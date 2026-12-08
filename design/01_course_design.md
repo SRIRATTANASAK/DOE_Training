@@ -1,7 +1,7 @@
-# DOE Course — 01 ออกแบบหลักสูตร (Design of Experiments for Manufacturing)
+# 01 — ออกแบบหลักสูตร DOE (Design of Experiments for Manufacturing)
 
-**หลักสูตรนี้เป็น DOE ล้วน** — ตัด Probability / Hypothesis Testing / ANOVA ออกไปเป็นอีกโปรเจกต์หนึ่ง
-(`design/hypothesis-testing/`) ที่นี่เหลือเฉพาะสิ่งที่ต้องใช้ "ออกแบบการทดลอง" จริงในโรงงาน
+**repo นี้เป็น DOE หลักสูตรเดียว** — Probability / Hypothesis Testing / ANOVA ย้ายไปเป็นอีกโปรเจกต์ (`Hypothesis_Testing`)
+ที่นี่เหลือเฉพาะสิ่งที่ต้องใช้ "ออกแบบการทดลอง" จริงในโรงงาน
 
 ## 1. ภาพรวม
 
@@ -80,3 +80,5 @@ flowchart LR
 | Module 4–5 t-test / paired t | Hypothesis Testing H4–H5 |
 | Module 6 ANOVA / CRD / RCBD | Hypothesis Testing H6 |
 | Module 7–12 (DOE) | **หลักสูตรนี้ D1–D6** |
+
+> โปรเจกต์ `Hypothesis_Testing` เก็บดีไซน์ของ H1–H6 แยกไปแล้ว (repo ของตัวเอง)

@@ -1,7 +1,7 @@
-# DOE Course — 06 ค่าอ้างอิงสำหรับตรวจตัวจำลอง
+# 06 — ค่าอ้างอิงสำหรับตรวจตัวจำลอง (DOE)
 
 ค่าทุกตัวในตารางนี้คำนวณด้วย SciPy จริง ไม่ได้กะเอง
-สคริปต์: [`design/tools/doe_reference_values.py`](../tools/doe_reference_values.py) · ผลรันล่าสุด: [`doe_reference_output.txt`](../tools/doe_reference_output.txt)
+สคริปต์: [`design/tools/doe_reference_values.py`](tools/doe_reference_values.py) · ผลรันล่าสุด: [`doe_reference_output.txt`](tools/doe_reference_output.txt)
 
 ```bash
 python design/tools/doe_reference_values.py    # ต้องตรงกับตารางด้านล่าง

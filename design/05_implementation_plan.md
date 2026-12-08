@@ -1,4 +1,4 @@
-# DOE Course — 05 แผนลงมือทำ (Implementation Plan)
+# 05 — แผนลงมือทำ (DOE Implementation Plan)
 
 ## 1. หลักการ
 
@@ -51,7 +51,7 @@
 
 ## 6. ขออนุมัติจากปะป๊า
 
-1. อนุมัติ **การแยกหลักสูตร** (DOE ล้วน 17 บท ≈11 ชม.) ตามชุดนี้
+1. ~~อนุมัติการแยกหลักสูตร~~ **อนุมัติแล้ว 8 ธ.ค. 2026** — DOE เป็นหลักสูตรเดียวของ repo นี้
 2. อนุมัติเริ่ม P0–P1
 3. อนุมัติแยกอีกครั้งก่อนเปิด GitHub Pages
 4. ตัดสินเรื่องเสียงบรรยาย (ยังไม่ทำ / TTS ในเครื่อง / Gemini TTS)
@@ -59,7 +59,7 @@
 ## 7. ลำดับ commit
 
 ```text
-design: split into DOE-only course + hypothesis-testing project   ← รอบนี้
+design: DOE-only course design package                            ← รอบนี้
 web: scaffold astro + ci                                          ← P0
 web: core stats lib + tests + progress                            ← P1
 data: doe sample datasets + generator (seed fixed)                ← P2.0

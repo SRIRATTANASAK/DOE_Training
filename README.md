@@ -1,22 +1,24 @@
 # DOE Training (Design of Experiments for Manufacturing)
 
-หลักสูตรอบรมสถิติสำหรับวิศวกรโรงงาน: Probability, Hypothesis Testing, ANOVA และ DOE เพื่อการตัดสินใจเชิงวิศวกรรม
+หลักสูตรอบรม DOE สำหรับวิศวกรโรงงาน: Screening → Full Factorial → Fractional Factorial → Response Surface → Capstone
+
+> เนื้อหาสถิติพื้นฐาน (Probability, Hypothesis Testing, ANOVA) อยู่ในโปรเจกต์แยก: `Hypothesis_Testing`
 
 ---
 
-## 🎓 บทเรียนออนไลน์ — แยกเป็น 2 หลักสูตร
+## 🎓 บทเรียนออนไลน์ — DOE หลักสูตรเดียว
 
-เนื้อหาเดิม 12 โมดูลถูกแยกเป็นสองหลักสูตร เพื่อให้เรียนสั้น กระชับ และโฟกัส (ดูภาพรวมที่ [`design/`](design/README.md))
+repo นี้เก็บ **หลักสูตร DOE เพียงหลักสูตรเดียว** (อนุมัติ 8 ธ.ค. 2026)
+เนื้อหาสถิติพื้นฐาน (variation, probability, p-value, t-test, ANOVA) แยกไปเป็นอีกโปรเจกต์: **`Hypothesis_Testing`**
 
 | หลักสูตร | ขอบเขต | โมดูล/บท | เวลาเรียน | ดีไซน์ |
 |---|---|---|---|---|
-| **A. DOE for Manufacturing Engineers** *(ทำก่อน)* | DOE ล้วน: screening → full factorial → fractional → RSM → capstone | 7 / 17 บท | ≈11 ชม. | [`design/doe/`](design/doe/) |
-| **B. Manufacturing Hypothesis Testing** | variation, probability, p-value, t-test, paired t, ANOVA/CRD/RCBD | 6 / 19 บท | ≈10.5 ชม. | [`design/hypothesis-testing/`](design/hypothesis-testing/) |
+| **DOE for Manufacturing Engineers** | DOE ล้วน: screening → full factorial → fractional factorial → RSM → capstone | 7 (D0–D6) / 17 บท | ≈11 ชม. | [`design/`](design/README.md) |
 
-เอกสารในแต่ละหลักสูตร: `01` โครงหลักสูตร · `02` พิมพ์เขียวรายโมดูล · `03` สเปกตัวจำลอง ·
-`05` แผนลงมือทำ · `06` ค่าอ้างอิงตรวจตัวเลข · สถาปัตยกรรมเว็บใช้ร่วมกันที่ [`design/shared/04_technical_architecture.md`](design/shared/04_technical_architecture.md)
+เอกสาร: `01` โครงหลักสูตร · `02` พิมพ์เขียวรายโมดูล · `03` สเปกตัวจำลอง 13 ตัว ·
+`04` สถาปัตยกรรมเว็บ · `05` แผนลงมือทำ · `06` ค่าอ้างอิงตรวจตัวเลข
 
-สถานะ: **แบบร่างเพื่อขออนุมัติ** — ยังไม่เริ่มสร้างเว็บ (`web-doe/`, `web-ht/` จะเกิดในเฟส 0)
+สถานะ: **แบบร่างเพื่อขออนุมัติสร้าง** — ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
 
 ## 🚀 วิธีเริ่มต้นโปรเจกต์บนเครื่องของคุณ (Local Setup: Windows)
 
