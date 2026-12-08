@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { MODULES, moduleById } from '../../lib/course';
+import { modulePath, withBase } from '../../lib/urls';
+
+export function getStaticPaths() {
+  return MODULES.map((m) => ({ params: { slug: m.slug }, props: { module: m } }));
+}
+
+const { module: mod } = Astro.props;
+const index = MODULES.findIndex((m) => m.id === mod.id);
+const next = MODULES[index + 1];
+const prev = MODULES[index - 1];
+const found = moduleById(mod.id);
+---
+
+<Layout title={`${mod.code} — ${mod.title}`}>
+  <nav aria-label="เส้นทาง" class="text-sm text-slate-500">
+    <a href={withBase('/')} class="hover:underline">หน้าแรก</a>
+    <span aria-hidden="true"> / </span>
+    <a href={withBase('/path')} class="hover:underline">แผนการเรียน</a>
+    <span aria-hidden="true"> / </span>
+    <span>{mod.code}</span>
+  </nav>
+
+  <h1 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+    {mod.code} — {mod.title}
+  </h1>
+  <p class="mt-2 max-w-2xl text-slate-600">{mod.goal}</p>
+
+  <div class="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-5">
+    <p class="text-sm font-semibold text-amber-900">บทเรียนเต็มกำลังสร้าง (เฟส 2–5)</p>
+    <p class="mt-1 text-sm text-amber-800">
+      หน้านี้มีโครงและรายชื่อบทแล้ว แต่เนื้อหา 8 บล็อก ตัวจำลอง และ quiz ยังไม่ถูกเขียน
+      — จะทยอยเปิดตามลำดับ D0 → D6
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <p class="text-sm font-semibold text-slate-900">{found?.minutes} นาที · {found?.lessons.length} บท</p>
+      <ul class="mt-2 space-y-1 text-sm text-slate-600">
+        {mod.lessons.map((l) => (
+          <li>{l.number} {l.title}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <p class="text-sm font-semibold text-slate-900">ข้อมูลและตัวจำลองของโมดูลนี้</p>
+      <ul class="mt-2 space-y-1 text-sm text-slate-600">
+        <li>ตัวจำลอง: {mod.lessons.flatMap((l) => l.sims).filter((v, i, a) => a.indexOf(v) === i).join(', ') || '—'}</li>
+        <li>ไฟล์ข้อมูล: {mod.lessons.map((l) => l.data).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ') || '—'}</li>
+        <li>quiz รวม: {mod.lessons.reduce((s, l) => s + l.quizCount, 0)} ข้อ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm">
+    {
+      prev ? (
+        <a href={modulePath(prev.slug)} class="text-sky-800 hover:underline">
+          ก่อนหน้า: {prev.code}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next ? (
+        <a href={modulePath(next.slug)} class="text-sky-800 hover:underline">
+          ถัดไป: {next.code}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </div>
+</Layout>

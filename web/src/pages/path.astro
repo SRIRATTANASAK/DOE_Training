@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { MODULES, TOTAL_LESSONS, TOTAL_SIMS, TOTAL_HOURS, LESSON_HOURS } from '../lib/course';
+import { modulePath } from '../lib/urls';
+
+---
+
+<Layout title="แผนการเรียน 7 โมดูล">
+  <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl">แผนการเรียน DOE (7 โมดูล)</h1>
+  <p class="mt-2 max-w-2xl text-slate-600">
+    {TOTAL_LESSONS} บท · ≈{TOTAL_HOURS} ชั่วโมง (บทเรียน {LESSON_HOURS} + แบบฝึกหัด ≈2) · {TOTAL_SIMS} ตัวจำลอง — เรียนตามลำดับได้เลย
+    ถ้าติดบทไหนให้กลับไปทำ D0 ก่อน
+  </p>
+
+  <ol class="mt-6 space-y-4">
+    {
+      MODULES.map((m, i) => (
+        <li class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-sky-700">
+                โมดูล {i === 0 ? 'เริ่มต้น' : i} · {m.code}
+              </p>
+              <h2 class="mt-1 text-lg font-semibold text-slate-900">{m.title}</h2>
+              <p class="mt-1 max-w-2xl text-sm text-slate-600">{m.goal}</p>
+            </div>
+            <p class="shrink-0 rounded-lg bg-slate-50 px-3 py-1 text-sm text-slate-600">
+              {m.minutes} นาที · {m.lessons.length} บท
+            </p>
+          </div>
+          <ul class="mt-4 divide-y divide-slate-100">
+            {m.lessons.map((l) => (
+              <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+                <a
+                  href={modulePath(m.slug, l.id)}
+                  class="text-sm font-medium text-sky-800 hover:underline"
+                >
+                  {l.number} {l.title}
+                </a>
+                <span class="text-xs text-slate-500">
+                  {l.minutes} นาที · {l.quizCount} ข้อ
+                  {l.sims.length > 0 && ` · ตัวจำลอง ${l.sims.join(', ')}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="mt-8 rounded-2xl bg-sky-50 p-5">
+    <h2 class="text-lg font-semibold text-slate-900">ยังไม่แน่ใจพื้นฐาน?</h2>
+    <p class="mt-1 text-sm text-slate-700">
+      ทำ D0 ก่อน 30 นาที (8 ข้อ) — ถ้าได้น้อยกว่า 6 ข้อ ให้เรียน H3–H6 ของหลักสูตร
+      <a class="underline" href="https://github.com/SRIRATTANASAK/Hypothesis_Testing">Hypothesis Testing</a>
+      ก่อน แล้วค่อยกลับมา
+    </p>
+  </section>
+</Layout>

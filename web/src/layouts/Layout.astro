@@ -1,0 +1,88 @@
+---
+import '@fontsource/ibm-plex-sans-thai/400.css';
+import '@fontsource/ibm-plex-sans-thai/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/global.css';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'หลักสูตร DOE สำหรับวิศวกรโรงงาน: screening → full factorial → fractional factorial → RSM → capstone' } = Astro.props;
+
+const nav = [
+  { href: withBase('/'), label: 'หน้าแรก' },
+  { href: withBase('/path'), label: 'แผนการเรียน' },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · DOE for Manufacturing Engineers</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:title" content={`${title} · DOE for Manufacturing Engineers`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-700 focus:px-4 focus:py-2 focus:text-white"
+    >
+      ข้ามไปเนื้อหาหลัก
+    </a>
+    <header class="no-print border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <a href={withBase('/')} class="text-base font-semibold text-slate-900">
+          DOE <span class="text-sky-700">for Manufacturing</span>
+        </a>
+        <nav aria-label="เมนูหลัก">
+          <ul class="flex items-center gap-1 text-sm">
+            {
+              nav.map((item) => {
+                const active = currentPath === item.href.replace(/\/$/, '');
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'rounded-lg px-3 py-2',
+                        active ? 'bg-sky-50 font-semibold text-sky-800' : 'text-slate-600 hover:bg-slate-50',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="mx-auto max-w-5xl px-4 py-8">
+      <slot />
+    </main>
+    <footer class="no-print mt-12 border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-500">
+        <p>หลักสูตร DOE 7 โมดูล (D0–D6) · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม · ไม่มีค่าใช้จ่าย</p>
+        <p class="mt-1">
+          เนื้อหาสถิติพื้นฐานอยู่ในหลักสูตรแยก:
+          <a class="text-sky-700 underline" href="https://github.com/SRIRATTANASAK/Hypothesis_Testing">
+            Hypothesis Testing
+          </a>
+        </p>
+        <p class="mt-1">สถานะ: กำลังสร้าง (เฟส 0–1 เสร็จแล้ว · บทเรียนเต็มอยู่ในเฟส 2–5)</p>
+      </div>
+    </footer>
+  </body>
+</html>
