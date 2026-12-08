@@ -2,7 +2,7 @@
 
 repo นี้เก็บ **หลักสูตร DOE เพียงหลักสูตรเดียว**: Design of Experiments for Manufacturing Engineers
 (จาก Screening ถึง Response Surface) · เนื้อหาสถิติพื้นฐาน (Probability, Hypothesis Testing, t-test, ANOVA)
-ย้ายไปเป็นอีกโปรเจกต์แล้ว: **`Hypothesis_Testing`**
+ย้ายไปเป็นอีกโปรเจกต์แล้ว: [**`Hypothesis_Testing`**](https://github.com/SRIRATTANASAK/Hypothesis_Testing)
 
 > สถานะ: **อนุมัติให้ DOE เป็นหลักสูตรเดียวของ repo นี้แล้ว (8 ธ.ค. 2026)**
 > ยังไม่เริ่มสร้างเว็บ — เอกสารชุดนี้เป็นพิมพ์เขียว + แผนงาน (เฟส 0 เริ่มเมื่อปะป๊าสั่ง)

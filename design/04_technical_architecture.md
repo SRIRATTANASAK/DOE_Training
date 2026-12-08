@@ -35,7 +35,7 @@ DOE_Training/                   # repo นี้ = หลักสูตร DOE 
 └── README.md
 ```
 
-> หลักสูตร Hypothesis Testing อยู่คนละโปรเจกต์ (`Hypothesis_Testing`) — repo นี้ไม่เก็บเนื้อหาสถิติพื้นฐาน
+> หลักสูตร Hypothesis Testing อยู่คนละโปรเจกต์: https://github.com/SRIRATTANASAK/Hypothesis_Testing — repo นี้ไม่เก็บเนื้อหาสถิติพื้นฐาน
 > ใช้ได้เพียงลิงก์ข้ามเว็บในหน้า D0
 
 ## 3. เส้นทาง URL
