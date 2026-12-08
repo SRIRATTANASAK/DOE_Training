@@ -67,4 +67,6 @@ web/
 
 `.github/workflows/pages.yml` ทำ 2 อย่างแยกกัน:
 - `verify` — รันทุก push/PR: `npm ci` → `npm test` → `npm run build` (กันเว็บพัง)
-- `deploy` — รันเฉพาะ push เข้า `main` และจะขึ้นเว็บจริงได้หลังตั้ง Settings → Pages → Source = **GitHub Actions** (ยังไม่อนุมัติในเฟสนี้)
+- `deploy` — รันเฉพาะ push เข้า `main` **และ** เมื่อมีตัวแปร repo `PAGES_ENABLED=true` เท่านั้น
+  (ต้องตั้ง Settings → Pages → Source = **GitHub Actions** ด้วย) — จนกว่าปะป๊าอนุมัติ P7 ตัว deploy จะถูก skip และ workflow เป็นเขียว
+- ตอนนี้ `verify` เขียบบน Ubuntu แล้ว (npm ci → vitest 23 เคส → astro build)

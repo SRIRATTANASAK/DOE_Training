@@ -2,7 +2,9 @@ name: Build and verify DOE site
 
 # แยก "push โค้ด" ออกจาก "ขึ้นเว็บจริง":
 # job `verify` รันทุก push/PR เพื่อกันเว็บพัง
-# job `deploy` รันเฉพาะ push เข้า main และต้องตั้ง Settings → Pages → Source = GitHub Actions ก่อน
+# job `deploy` รันเฉพาะ push เข้า main และเฉพาะเมื่อเปิด Pages แล้ว
+# (Settings → Pages → Source = GitHub Actions + ตัวแปร repo PAGES_ENABLED=true)
+# จนกว่าจะอนุมัติ P7 ตัว deploy จะถูก skip ทำให้ workflow เป็นเขียวเสมอ
 on:
   push:
     branches: [main]
@@ -59,7 +61,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
