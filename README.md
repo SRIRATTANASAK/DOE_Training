@@ -4,22 +4,19 @@
 
 ---
 
-## 🎓 บทเรียนออนไลน์ (Online Course Design)
+## 🎓 บทเรียนออนไลน์ — แยกเป็น 2 หลักสูตร
 
-หลักสูตรนี้ถูกออกแบบให้เรียนบนเว็บได้ (มือถือ/เดสก์ท็อป) — ดูชุดออกแบบที่ [`design/`](design/README.md)
+เนื้อหาเดิม 12 โมดูลถูกแยกเป็นสองหลักสูตร เพื่อให้เรียนสั้น กระชับ และโฟกัส (ดูภาพรวมที่ [`design/`](design/README.md))
 
-| เอกสาร | เนื้อหา |
-|---|---|
-| [01_course_design.md](design/01_course_design.md) | โครงหลักสูตร 12 โมดูล · 35 บท · ≈21 ชม. · ผลลัพธ์ 6 ข้อ · การวัดผล |
-| [02_module_blueprints.md](design/02_module_blueprints.md) | พิมพ์เขียวรายโมดูล: บท · เวลา · ตัวจำลอง · ข้อมูล · quiz |
-| [03_interaction_specs.md](design/03_interaction_specs.md) | สเปกตัวจำลอง 29 ตัว (ปุ่มที่ปรับ ค่าที่แสดง สูตร) |
-| [04_technical_architecture.md](design/04_technical_architecture.md) | Astro + React, โครงโฟลเดอร์, URL, deploy Pages, มือถือ |
-| [05_implementation_plan.md](design/05_implementation_plan.md) | แผนทำจริง 8 เฟส ≈21.5 วันทำงาน + เกณฑ์เสร็จ + ความเสี่ยง |
-| [06_verification_targets.md](design/06_verification_targets.md) | ค่าอ้างอิงจริงจาก SciPy สำหรับตรวจตัวเลขทุกตัว |
+| หลักสูตร | ขอบเขต | โมดูล/บท | เวลาเรียน | ดีไซน์ |
+|---|---|---|---|---|
+| **A. DOE for Manufacturing Engineers** *(ทำก่อน)* | DOE ล้วน: screening → full factorial → fractional → RSM → capstone | 7 / 17 บท | ≈11 ชม. | [`design/doe/`](design/doe/) |
+| **B. Manufacturing Hypothesis Testing** | variation, probability, p-value, t-test, paired t, ANOVA/CRD/RCBD | 6 / 19 บท | ≈10.5 ชม. | [`design/hypothesis-testing/`](design/hypothesis-testing/) |
 
-สถานะ: **แบบร่างเพื่อขออนุมัติ** — ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
+เอกสารในแต่ละหลักสูตร: `01` โครงหลักสูตร · `02` พิมพ์เขียวรายโมดูล · `03` สเปกตัวจำลอง ·
+`05` แผนลงมือทำ · `06` ค่าอ้างอิงตรวจตัวเลข · สถาปัตยกรรมเว็บใช้ร่วมกันที่ [`design/shared/04_technical_architecture.md`](design/shared/04_technical_architecture.md)
 
----
+สถานะ: **แบบร่างเพื่อขออนุมัติ** — ยังไม่เริ่มสร้างเว็บ (`web-doe/`, `web-ht/` จะเกิดในเฟส 0)
 
 ## 🚀 วิธีเริ่มต้นโปรเจกต์บนเครื่องของคุณ (Local Setup: Windows)
 

@@ -1,4 +1,4 @@
-# 04 — สถาปัตยกรรมเทคนิค (Technical Architecture)
+# 04 — สถาปัตยกรรมเทคนิค (Technical Architecture · ใช้ร่วมทั้ง 2 หลักสูตร)
 
 ## 1. เทคโนโลยี
 
@@ -15,39 +15,42 @@
 
 > ห้ามใช้: ฐานข้อมูล, API ภายนอก, plugin บราวเซอร์, หรือสคริปต์ที่ยิง service เสียเงิน ในหน้าบทเรียน
 
-## 2. โครงสร้างโฟลเดอร์
+## 2. โครงสร้างโฟลเดอร์ (สองหลักสูตรใน repo เดียว หนึ่ง build ต่อหนึ่งเว็บ)
 
 ```text
 DOE_Training/
-├── design/                 # ชุดเอกสารออกแบบ (ชุดนี้) + tools/reference_values.py
-├── data/                   # CSV ตัวอย่างทุกบท (ห้ามแก้โดยไม่มีหลักฐาน)
-├── notebooks/              # M01_...ipynb ถึง M12_...ipynb (เสริม)
-├── web/                    # ← เว็บจริงในเฟส 0
+├── design/                     # ชุดออกแบบ: doe/ · hypothesis-testing/ · shared/ · tools/
+├── data/                       # CSV ตัวอย่าง (doe_*.csv ใช้ใน DOE, ht_*.csv ใช้ใน HT)
+├── notebooks/                  # notebook เสริมรายโมดูล
+├── packages/course-core/       # แกนกลางใช้ร่วมทั้ง 2 หลักสูตร
+│   ├── lib/stats.ts            # t, paired t, ANOVA, distribution, factorial contrast, RSM
+│   ├── components/             # Quiz.tsx, SimShell.tsx, Chart*.tsx, Progress.tsx
+│   ├── theme/                  # ฟอนต์ไทย, สี, tokens
+│   └── tests/stats.test.ts     # เทียบค่าอ้างอิงใน 06 ของทั้งสองหลักสูตร
+├── web-doe/                    # ← เว็บหลักสูตร DOE (เริ่มก่อน)
 │   ├── astro.config.mjs
-│   ├── package.json
-│   ├── src/
-│   │   ├── components/     # Sim*.tsx, Chart*.tsx, Quiz.tsx, Layout
-│   │   ├── content/        # lessons/m01/01-voice-of-process.mdx ...
-│   │   ├── lib/stats.ts    # สูตรสถิติทั้งหมด (pure functions)
-│   │   ├── lib/data.ts     # โหลด CSV ตอน build → typed JSON
-│   │   └── pages/
-│   │       ├── index.astro
-│   │       ├── module/[slug].astro
-│   │       ├── path.astro          # เส้นทางเรียน 12 โมดูล
-│   │       └── certificate.astro
-│   └── tests/stats.test.ts
-├── .github/workflows/pages.yml
+│   ├── src/content/lessons/d0 ... d6/
+│   └── src/pages/{index,path,module/[slug],glossary,certificate}.astro
+├── web-ht/                     # ← เว็บหลักสูตร Hypothesis Testing (ทำทีหลัง)
+│   ├── astro.config.mjs
+│   └── src/content/lessons/h1 ... h6/
+├── .github/workflows/pages-doe.yml
+├── .github/workflows/pages-ht.yml
 └── README.md
 ```
+
+> ทำไมไม่แยกเป็น repo ที่สองทันที: ใช้ `packages/course-core` ร่วมกันได้ก่อน ทำให้สร้างหลักสูตรที่สองเร็วขึ้น
+> ถ้าปะป๊าต้องการแยก repo จริง ๆ ทีหลัง ใช้ `git subtree split` ย้าย `web-ht/` ออกไปได้โดยประวัติไม่หาย
 
 ## 3. เส้นทาง URL
 
 | URL | หน้า |
 |---|---|
-| `/` | หน้าแรก: หลักสูตรนี้เหมาะกับใคร, 6 ผลลัพธ์, ปุ่มเริ่มเรียน, ความคืบหน้า |
-| `/path` | แผนที่การเรียน 12 โมดูล แบบกดได้ |
-| `/module/m01` … `/module/m12` | หน้าบทเรียน (8 บล็อก) เรียงบทเป็นแถวบนลงล่าง |
-| `/module/m09#sim-cube` | ลิงก์ตรงไปยังตัวจำลองใด ๆ (ใช้สอนในห้องได้) |
+| `/` | หน้าแรกของหลักสูตรนั้น: เหมาะกับใคร, ผลลัพธ์, ปุ่มเริ่มเรียน, ความคืบหน้า |
+| `/path` | แผนที่การเรียนของหลักสูตรนั้น |
+| `/module/d1` … `/module/d6` (DOE) · `/module/h1` … `/module/h6` (HT) | หน้าบทเรียน 8 บล็อก |
+| `/module/d3#sim-cube` | ลิงก์ตรงไปยังตัวจำลอง (ใช้สอนในห้องได้) |
+| `/ht` ↔ `/doe` | ปุ่มข้ามหลักสูตร (DOE → HT เพื่อทบทวนสถิติ · HT → DOE เพื่อต่อยอด) |
 | `/glossary` | คำศัพท์ไทย–อังกฤษ ทุกคำที่ใช้ในหลักสูตร |
 | `/certificate` | สร้างใบประกาศจากคะแนนในเครื่อง |
 
@@ -55,16 +58,17 @@ DOE_Training/
 
 ```mermaid
 flowchart TD
-  A["data/*.csv"] -->|build| B["typed JSON ใน web/src/lib/data.ts"]
+  A["data/doe_*.csv · data/ht_*.csv"] -->|build| B["typed JSON ใน packages/course-core/lib/data.ts"]
   B --> C["บทเรียน MDX (ตาราง/กราฟตัวอย่าง)"]
   B --> D["React islands (Sim*.tsx)"]
-  E["src/lib/stats.ts"] --> D
+  E["packages/course-core/lib/stats.ts"] --> D
   E --> F["Vitest vs ค่าอ้างอิง scipy"]
   D --> G["localStorage: คะแนน + ความคืบหน้า"]
 ```
 
 - **ไม่มี backend** → ทุกอย่างคำนวณในเครื่องผู้เรียน
 - ข้อมูล CSV โหลดตอน build ทำให้หน้าเว็บเบาและตัวเลขคงที่ทุกคน
+- `packages/course-core` เป็นที่เดียวที่เก็บสูตร → แก้สูตรครั้งเดียวมีผลทั้งสองหลักสูตร และ test ชุดเดียวคุมทั้งคู่
 
 ## 5. คุณภาพและประสิทธิภาพ (เกณฑ์ผ่าน)
 
@@ -81,8 +85,8 @@ flowchart TD
 
 ## 6. การ deploy (และข้อควรระวัง)
 
-1. workflow `pages.yml` build โฟลเดอร์ `web/` แล้วอัปขึ้น Pages เมื่อ push เข้า `main` เฉพาะไฟล์ใต้ `web/`
-2. **แยก "push โค้ด" ออกจาก "ขึ้นเว็บจริง"**: การ push เอกสาร/บทเรียนไม่ทำให้เว็บเปลี่ยน จนกว่า workflow จะรัน
+1. workflow `pages-doe.yml` และ `pages-ht.yml` build แยกกัน แล้วขึ้น Pages คนละ path (`/doe/`, `/ht/`) หรือคนละ repo ตามที่ปะป๊าเลือก
+2. **แยก "push โค้ด" ออกจาก "ขึ้นเว็บจริง"**: push เอกสาร/บทเรียนไม่ทำให้เว็บเปลี่ยน จนกว่า workflow จะรัน
 3. ก่อนเปิดใช้ Pages ครั้งแรก ต้องตั้งค่า repo เป็น Pages source = GitHub Actions (ทำครั้งเดียว)
 4. ไม่มี `.env`, ไม่มีคีย์ใด ๆ ใน repo นี้
 

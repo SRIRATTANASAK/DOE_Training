@@ -1,0 +1,28 @@
+
+== H4 two-sample t (Welch) ===================================
+t = -4.9193   df = 10.9935   p = 0.000458
+pooled: t = -4.8608  df = 11  p = 0.000502
+diff = -0.5500   95% CI = [-0.7961, -0.3039]
+mean A = 12.1500  sd A = 0.1871 | mean B = 12.7000  sd B = 0.2160
+
+== H5 paired t (8 parts) =====================================
+t = 21.1162  df = 7  p = 1.344e-07
+mean diff = 1.0125  sd diff = 0.1356
+if pairing ignored (Welch): t = 7.9048  p = 0.000002
+
+== H6 one-way ANOVA (3 x 5) ==================================
+F = 19.8095  p = 0.000158
+SSB = 0.8320  SSW = 0.2520  SST = 1.0840  dfB = 2  dfW = 12
+MSB = 0.4160  MSW = 0.0210
+group means: 10.3000  10.7000  10.1400
+
+== H2 distribution spot values ===============================
+binom(n=20, p=0.05) P(X>=2) = 0.264160
+poisson(lam=3) P(X<=1)      = 0.199148
+normal(10, 0.2) P(X>10.35)  = 0.040059
+
+== H3 power / sample size ====================================
+n = 5   per group -> power = 0.286  (alpha 0.05, delta = 1 SD)
+n = 10  per group -> power = 0.562  (alpha 0.05, delta = 1 SD)
+n = 20  per group -> power = 0.869  (alpha 0.05, delta = 1 SD)
+n = 31  per group -> power = 0.972  (alpha 0.05, delta = 1 SD)

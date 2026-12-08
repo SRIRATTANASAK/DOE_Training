@@ -1,0 +1,40 @@
+
+== S05 2^3 full factorial effects (doe_pull_strength.csv) ====
+Mean       = +48.737
+effect A   = +10.625
+effect B   = +5.725
+effect C   = -0.525
+effect AB  = +2.475
+effect AC  = -0.075
+effect BC  = +0.125
+effect ABC = -0.025
+
+== S07 minimal standard designs ==============================
+k  full 2^k | screening res III | res IV | res V
+5  32        | 8                 | 16     | 16
+6  64        | 8                 | 16     | 32
+7  128       | 8                 | 16     | 32
+8  256       | 16                | 16     | 32
+9  512       | 16                | 32     | 32
+10 1024      | 16                | 32     | 32
+k=7 res IV fractional: 2^(7-3) = 16 runs vs full 128 runs (8x saving)
+
+== S11 quadratic RSM (coded x1,x2 in [-1,1]) =================
+model: y = 12.40 -1.35*x1 -0.85*x2 +0.62*x1x2 +0.95*x1^2 +0.55*x2^2
+min on 41x41 grid: y = 11.8272  at x1 = 0.550  x2 = 0.450
+
+== S13 capstone Ppk (gap dimension, target 10.00 +/- 0.20) ===
+before mean = 10.1000  sd = 0.0389  Ppk = 0.857  out-of-spec = 0.0%
+after  mean = 10.0000  sd = 0.0400  Ppk = 1.669  out-of-spec = 0.0%
+
+== S03 run counts (levels^factors * replicates + center points) =
+levels=2 k=3 replicates=1 cp=3 -> full runs = 11
+levels=2 k=4 replicates=2 cp=4 -> full runs = 36
+levels=2 k=7 replicates=1 cp=0 -> full runs = 128
+2^(7-3) fraction (res IV) -> 16 runs
+
+== S01 OFAT vs DOE (3 factors) ===============================
+OFAT, 3 levels each, 1 baseline + 2 steps per factor = 7 runs, sees NO interaction
+2^3 full factorial, 1 replicate                      = 8 runs, sees ALL interactions
+3^3 full factorial (curvature), 1 replicate          = 27 runs
+4+ factors: 2^7 full = 128 runs vs 2^(7-3) res IV = 16 runs (8x fewer)

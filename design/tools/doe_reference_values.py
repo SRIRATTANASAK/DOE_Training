@@ -1,0 +1,85 @@
+"""
+Reference values for the DOE course simulators.
+
+Every number printed here is the target that web/src/lib/stats.ts and the
+React simulators must reproduce. Data are defined inline so this file is the
+single source of truth for the doe_* sample datasets (data/make_data.py must
+generate CSVs that yield the same results).
+
+Run:  python design/tools/doe_reference_values.py
+Deps: numpy, scipy
+"""
+import numpy as np
+from scipy import stats
+
+def head(t):
+    print("\n== " + t + " " + "=" * max(1, 58 - len(t)))
+
+# ------------------------------------------------------------- S05 (D3.2)
+runs = [(-1, -1, -1), (-1, -1, 1), (-1, 1, -1), (-1, 1, 1),
+        (1, -1, -1), (1, -1, 1), (1, 1, -1), (1, 1, 1)]
+y = [42.1, 41.5, 45.2, 44.9, 50.3, 49.6, 58.4, 57.9]   # pull strength
+head("S05 2^3 full factorial effects (doe_pull_strength.csv)")
+X = np.array([[1, a, b, c, a*b, a*c, b*c, a*b*c] for a, b, c in runs], float)
+coef, *_ = np.linalg.lstsq(X, np.array(y), rcond=None)
+names = ["Mean", "A", "B", "C", "AB", "AC", "BC", "ABC"]
+for n, cf in zip(names, coef):
+    print("%-10s = %+.3f" % (n if n == "Mean" else "effect " + n,
+                             cf if n == "Mean" else 2*cf))
+
+# ------------------------------------------------------------- S07 (D4.1)
+head("S07 minimal standard designs")
+print("k  full 2^k | screening res III | res IV | res V")
+for k in range(5, 11):
+    print("%-2d %-9d | %-17d | %-6d | %d"
+          % (k, 2**k, 8 if k <= 7 else 16, 16 if k <= 8 else 32,
+             16 if k <= 5 else 32))
+print("k=7 res IV fractional: 2^(7-3) = 16 runs vs full 128 runs (8x saving)")
+
+# ------------------------------------------------------------- S11 (D5.2)
+head("S11 quadratic RSM (coded x1,x2 in [-1,1])")
+b0, b1, b2, b12, b11, b22 = 12.40, -1.35, -0.85, 0.62, 0.95, 0.55
+g = np.linspace(-1, 1, 41)
+best = None
+for x1 in g:
+    for x2 in g:
+        yy = b0 + b1*x1 + b2*x2 + b12*x1*x2 + b11*x1**2 + b22*x2**2
+        if best is None or yy < best[0]:
+            best = (yy, x1, x2)
+print("model: y = %.2f %+.2f*x1 %+.2f*x2 %+.2f*x1x2 %+.2f*x1^2 %+.2f*x2^2"
+      % (b0, b1, b2, b12, b11, b22))
+print("min on 41x41 grid: y = %.4f  at x1 = %.3f  x2 = %.3f" % best)
+
+# ------------------------------------------------------------- S13 (D6)
+head("S13 capstone Ppk (gap dimension, target 10.00 +/- 0.20)")
+before_dim = [10.030, 10.050, 10.066, 10.078, 10.089, 10.099, 10.109, 10.117,
+              10.127, 10.138, 10.146, 10.155, 10.042, 10.104, 10.059, 10.122,
+              10.165, 10.072, 10.096, 10.136]
+after_dim = [9.928, 9.949, 9.965, 9.978, 9.989, 9.999, 10.009, 10.017,
+             10.028, 10.039, 10.047, 10.057, 9.940, 10.004, 9.958, 10.022,
+             10.067, 9.971, 9.996, 10.037]
+LSL, USL = 9.80, 10.20
+def ppk(v):
+    v = np.array(v, float)
+    return min(USL - v.mean(), v.mean() - LSL) / (3 * v.std(ddof=1))
+for name, v in (("before", before_dim), ("after", after_dim)):
+    v = np.array(v)
+    print("%-6s mean = %.4f  sd = %.4f  Ppk = %.3f  out-of-spec = %.1f%%"
+          % (name, v.mean(), v.std(ddof=1), ppk(v),
+             100*np.mean((v < LSL) | (v > USL))))
+
+# ------------------------------------------------------------- S03 (D2.1)
+head("S03 run counts (levels^factors * replicates + center points)")
+for levels, k, rep, cp in ((2, 3, 1, 3), (2, 4, 2, 4), (2, 7, 1, 0)):
+    print("levels=%d k=%d replicates=%d cp=%d -> full runs = %d"
+          % (levels, k, rep, cp, levels**k * rep + cp))
+print("2^(7-3) fraction (res IV) -> 16 runs")
+
+# ------------------------------------------------------------- S01 (D1.1)
+head("S01 OFAT vs DOE (3 factors)")
+print("OFAT, 3 levels each, 1 baseline + 2 steps per factor = %d runs, sees NO interaction"
+      % (1 + 3*(3-1)))
+print("2^3 full factorial, 1 replicate                      = %d runs, sees ALL interactions" % 8)
+print("3^3 full factorial (curvature), 1 replicate          = %d runs" % 27)
+print("4+ factors: 2^7 full = %d runs vs 2^(7-3) res IV = %d runs (8x fewer)"
+      % (2**7, 2**4))
