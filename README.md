@@ -4,6 +4,23 @@
 
 ---
 
+## 🎓 บทเรียนออนไลน์ (Online Course Design)
+
+หลักสูตรนี้ถูกออกแบบให้เรียนบนเว็บได้ (มือถือ/เดสก์ท็อป) — ดูชุดออกแบบที่ [`design/`](design/README.md)
+
+| เอกสาร | เนื้อหา |
+|---|---|
+| [01_course_design.md](design/01_course_design.md) | โครงหลักสูตร 12 โมดูล · 35 บท · ≈21 ชม. · ผลลัพธ์ 6 ข้อ · การวัดผล |
+| [02_module_blueprints.md](design/02_module_blueprints.md) | พิมพ์เขียวรายโมดูล: บท · เวลา · ตัวจำลอง · ข้อมูล · quiz |
+| [03_interaction_specs.md](design/03_interaction_specs.md) | สเปกตัวจำลอง 29 ตัว (ปุ่มที่ปรับ ค่าที่แสดง สูตร) |
+| [04_technical_architecture.md](design/04_technical_architecture.md) | Astro + React, โครงโฟลเดอร์, URL, deploy Pages, มือถือ |
+| [05_implementation_plan.md](design/05_implementation_plan.md) | แผนทำจริง 8 เฟส ≈21.5 วันทำงาน + เกณฑ์เสร็จ + ความเสี่ยง |
+| [06_verification_targets.md](design/06_verification_targets.md) | ค่าอ้างอิงจริงจาก SciPy สำหรับตรวจตัวเลขทุกตัว |
+
+สถานะ: **แบบร่างเพื่อขออนุมัติ** — ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
+
+---
+
 ## 🚀 วิธีเริ่มต้นโปรเจกต์บนเครื่องของคุณ (Local Setup: Windows)
 
 หากต้องการนำโปรเจกต์นี้ไปรันที่เครื่องของคุณที่ไดเรกทอรี `C:\Project\DOE_Training` ให้ทำตามขั้นตอนดังนี้ค่ะ:
@@ -52,6 +69,7 @@ pip install -r requirements.txt
 ```text
 C:\Project\DOE_Training\
 ├── data/                                                            # ชุดข้อมูลตัวอย่างสำหรับการทดลอง/เวิร์กช็อป
+├── design/                                                          # ชุดออกแบบบทเรียนออนไลน์ + ค่าอ้างอิงตรวจตัวเลข
 ├── notebooks/                                                       # Jupyter Notebooks สำหรับแต่ละโมดูล
 ├── src/                                                             # สคริปต์ Python และ Utility functions
 ├── Manufacturing_Statistics_Training_Roadmap_Probability_to_DOE.md  # รายละเอียด Roadmap และเนื้อหาหลักสูตร

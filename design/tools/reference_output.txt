@@ -1,0 +1,56 @@
+
+== M4 two-sample t (Welch) ===================================
+t = -4.9193   df = 10.9935   p = 0.000458
+pooled: t = -4.8608  df = 11  p = 0.000502
+diff = -0.5500   95% CI = [-0.7961, -0.3039]
+mean A = 12.1500  sd A = 0.1871 | mean B = 12.7000  sd B = 0.2160
+
+== M5 paired t (8 parts) =====================================
+t = 21.1162  df = 7  p = 1.344e-07
+mean diff = 1.0125  sd diff = 0.1356
+if pairing ignored (Welch): t = 7.9048  p = 0.000002
+
+== M6 one-way ANOVA (3 x 5) ==================================
+F = 19.8095  p = 0.000158
+SSB = 0.8320  SSW = 0.2520  SST = 1.0840  dfB = 2  dfW = 12
+MSB = 0.4160  MSW = 0.0210
+group means: 10.3000  10.7000  10.1400
+
+== M9 2^3 full factorial effects =============================
+Mean = +48.737
+effect A = +10.625
+effect B = +5.725
+effect C = -0.525
+effect AB = +2.475
+effect AC = -0.075
+effect BC = +0.125
+effect ABC = -0.025
+
+== M10 run counts (minimal standard designs) =================
+k  full 2^k | screening res III | res IV | res V
+5  32      | 8                 | 16     | 16
+6  64      | 8                 | 16     | 32
+7  128     | 8                 | 16     | 32
+8  256     | 16                | 16     | 32
+9  512     | 16                | 32     | 32
+10 1024    | 16                | 32     | 32
+k=7 fractional res IV: 2^(7-3) = 16 runs vs full 128 runs (8x saving)
+
+== M11 quadratic RSM (coded x1,x2 in [-1,1]) =================
+coefs: b0=12.40 b1=-1.35 b2=-0.85 b12=0.62 b11=0.95 b22=0.55
+min on 41x41 grid: y = 11.8272  at x1 = 0.550  x2 = 0.450
+
+== M12 Ppk before / after (gap dimension, target 10.00 +/- 0.20) 
+before mean = 10.1000  sd = 0.0389  Ppk = 0.857  out-of-spec = 0.0%
+after  mean = 10.0000  sd = 0.0400  Ppk = 1.669  out-of-spec = 0.0%
+
+== M2 distribution spot values ===============================
+binom(n=20, p=0.05) P(X>=2) = 0.264160
+poisson(lam=3) P(X<=1)      = 0.199148
+normal(10, 0.2) P(X>10.35)  = 0.040059
+
+== M3 power / sample size ====================================
+n = 5   per group -> power = 0.286  (alpha 0.05, delta = 1 SD)
+n = 10  per group -> power = 0.562  (alpha 0.05, delta = 1 SD)
+n = 20  per group -> power = 0.869  (alpha 0.05, delta = 1 SD)
+n = 31  per group -> power = 0.972  (alpha 0.05, delta = 1 SD)
