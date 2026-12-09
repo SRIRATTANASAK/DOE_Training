@@ -66,6 +66,8 @@ quiz:
     why: 'จุดแข็งจริงของ DOE คือโครงสร้างการทดลองที่ทำให้สร้างโมเดลได้ จึงทำนายและบอกทิศทางต่อได้ ไม่ใช่แค่ประหยัดรันเสมอ (ที่ 3 ปัจจัย 2³ = 8 รัน ใกล้กับ OFAT 7 รัน)'
 ---
 
+import FigTrialVsDoe from '../../components/figures/FigTrialVsDoe.astro';
+
 import RaceSim from '../../components/RaceSim';
 
 ## ลองเล่นก่อนอ่าน
@@ -81,6 +83,8 @@ import RaceSim from '../../components/RaceSim';
 <RaceSim client:load />
 
 ## ความต่างที่แท้จริง
+
+<FigTrialVsDoe />
 
 | ประเด็น | Trial & error | DOE (factorial) |
 |---|---|---|

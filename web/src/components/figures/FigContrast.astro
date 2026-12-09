@@ -1,0 +1,47 @@
+---
+/** ตัวเลขจริงของบท 3.2: แยกตามปัจจัย B (สลับฝั่ง) แล้วลบกันเป็น effect */
+const runs = [
+  { run: 1, b: '−', y: '42.1', side: 'minus' },
+  { run: 2, b: '−', y: '41.5', side: 'minus' },
+  { run: 3, b: '+', y: '45.2', side: 'plus' },
+  { run: 4, b: '+', y: '44.9', side: 'plus' },
+  { run: 5, b: '−', y: '50.3', side: 'minus' },
+  { run: 6, b: '−', y: '49.6', side: 'minus' },
+  { run: 7, b: '+', y: '58.4', side: 'plus' },
+  { run: 8, b: '+', y: '57.9', side: 'plus' },
+];
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 600 235" role="img" aria-label="แยกรันเป็นฝั่งบวกและลบของปัจจัย B เพื่อคำนวณ effect B">
+      <text x="70" y="18" text-anchor="middle" class="fig-label">8 รัน (แรงดึง N)</text>
+      {runs.map((r, i) => (
+        <g class="fig-pop" style={`animation-delay:${i * 90}ms`}>
+          <rect x="18" y={26 + i * 24} width="104" height="20" rx="5" fill={r.side === 'plus' ? '#e0f2fe' : '#fef3c7'} />
+          <text x="70" y={40 + i * 24} text-anchor="middle" class="fig-note">รัน {r.run} · B={r.b} · {r.y}</text>
+        </g>
+      ))}
+      <path d="M136 116 L176 66" stroke="#94a3b8" stroke-width="2" class="fig-draw" style="animation-delay:900ms" />
+      <path d="M136 126 L176 176" stroke="#94a3b8" stroke-width="2" class="fig-draw" style="animation-delay:900ms" />
+      <g class="fig-pop" style="animation-delay:1150ms">
+        <rect x="186" y="36" width="180" height="58" rx="10" fill="#e0f2fe" stroke="#7dd3fc" />
+        <text x="276" y="60" text-anchor="middle" class="fig-label">ฝั่ง B+ (รัน 3,4,7,8)</text>
+        <text x="276" y="82" text-anchor="middle" class="fig-note">45.2 + 44.9 + 58.4 + 57.9 = 206.4</text>
+      </g>
+      <g class="fig-pop" style="animation-delay:1300ms">
+        <rect x="186" y="146" width="180" height="58" rx="10" fill="#fef3c7" stroke="#fcd34d" />
+        <text x="276" y="170" text-anchor="middle" class="fig-label">ฝั่ง B− (รัน 1,2,5,6)</text>
+        <text x="276" y="192" text-anchor="middle" class="fig-note">42.1 + 41.5 + 50.3 + 49.6 = 183.5</text>
+      </g>
+      <g class="fig-pop" style="animation-delay:1650ms">
+        <rect x="386" y="88" width="196" height="64" rx="10" fill="#012c47" />
+        <text x="484" y="112" text-anchor="middle" class="fig-cap-inv">effect B = (206.4 − 183.5) ÷ 4</text>
+        <text x="484" y="136" text-anchor="middle" class="fig-cap-inv">= +5.725 N</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    ตัวเลขชุดเดียวกับตารางในบทนี้ — แบ่งรันเป็นฝั่ง + และ − ของปัจจัยที่ต้องการ แล้วลบกัน
+    หารด้วยครึ่งหนึ่งของจำนวนรัน ได้ effect ออกมาทันที
+  </figcaption>
+</figure>

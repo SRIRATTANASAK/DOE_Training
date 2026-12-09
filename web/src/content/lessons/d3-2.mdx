@@ -75,9 +75,13 @@ quiz:
     why: 'effect ขึ้นกับผลรวมของแต่ละฝั่ง — ค่า y ที่โดดผิดปกติจะดึง effect ให้เอียง จึงต้องระวัง outlier'
 ---
 
+import FigContrast from '../../components/figures/FigContrast.astro';
+
 import EffectCalculator from '../../components/EffectCalculator';
 
 ## สูตรเดียวที่ต้องจำ
+
+<FigContrast />
 
 ```
 effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)

@@ -1,0 +1,42 @@
+---
+/** ลูกบาศก์ 2³ — เห็นว่า 8 รันคือมุมทั้งแปด และ center point อยู่กลางกล่อง */
+const front = [
+  { x: 150, y: 90, label: '−−−' }, { x: 290, y: 90, label: '+−−' },
+  { x: 150, y: 190, label: '−+−' }, { x: 290, y: 190, label: '++−' },
+];
+const back = [
+  { x: 210, y: 50, label: '−−+' }, { x: 350, y: 50, label: '+−+' },
+  { x: 210, y: 150, label: '−++' }, { x: 350, y: 150, label: '+++' },
+];
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 520 250" role="img" aria-label="ลูกบาศก์ 2 ยกกำลัง 3 มีแปดมุมและจุดกลาง">
+      <g class="fig-bob">
+        <path d="M150 90 L290 90 L290 190 L150 190 Z" fill="#e0f2fe" stroke="#7dd3fc" />
+        <path d="M210 50 L350 50 L350 150 L210 150 Z" fill="#f0f9ff" stroke="#7dd3fc" />
+        <path d="M150 90 L210 50 M290 90 L350 50 M290 190 L350 150 M150 190 L210 150"
+          fill="none" stroke="#7dd3fc" stroke-dasharray="4 4" />
+        {[...front, ...back].map((p, i) => (
+          <g class="fig-pop" style={`animation-delay:${i * 130}ms`}>
+            <circle cx={p.x} cy={p.y} r="6" fill="#0369a1" />
+            <text x={p.x} y={p.y - 12} text-anchor="middle" class="fig-note">{p.label}</text>
+          </g>
+        ))}
+        <circle cx="250" cy="120" r="6" fill="#f59e0b" class="fig-pulse" />
+        <text x="250" y="140" text-anchor="middle" class="fig-note">center</text>
+      </g>
+      <path d="M420 190 L470 190" stroke="#94a3b8" stroke-width="2" marker-end="url(#ax)" />
+      <text x="445" y="208" text-anchor="middle" class="fig-note">factor A</text>
+      <defs>
+        <marker id="ax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0 0 L8 4 L0 8 z" fill="#94a3b8" />
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    2³ = แปดมุม ป้าย −/+ บอกระดับต่ำ/สูงของแต่ละปัจจัย · การเปลี่ยนจาก − เป็น + ในแกนหนึ่ง
+    คือสิ่งที่ทำให้ effect ของแกนนั้นคำนวณได้
+  </figcaption>
+</figure>

@@ -65,6 +65,8 @@ quiz:
     why: 'เส้นตัด = อันดับความดีสลับกัน — ต้องเลือกคู่ระดับที่ชนะร่วมกัน ไม่ใช่ optimum ของแต่ละตัว'
 ---
 
+import FigInteraction from '../../components/figures/FigInteraction.astro';
+
 import InteractionBuilder from '../../components/InteractionBuilder';
 
 ## กราฟที่ต้องดูทุกครั้งที่มีปัจจัยตั้งแต่ 2 ตัว
@@ -78,6 +80,8 @@ import InteractionBuilder from '../../components/InteractionBuilder';
 <InteractionBuilder client:load />
 
 ## ตัวเลขจริงจาก 8 รัน
+
+<FigInteraction />
 
 | ช่อง | A | B | ค่าเฉลี่ย y (N) |
 |---|---|---|---|

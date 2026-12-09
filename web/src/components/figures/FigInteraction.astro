@@ -1,0 +1,29 @@
+---
+/** เส้นขนาน = ไม่มี interaction · เส้นตัดกัน = มี interaction */
+const panels = [
+  { x: 20, title: 'ไม่มี interaction', d1: 'M60 70 L160 54', d2: 'M60 130 L160 114', tone: '#0ea5e9' },
+  { x: 300, title: 'มี interaction ชัด', d1: 'M340 70 L440 44', d2: 'M340 130 L440 156', tone: '#e11d48' },
+];
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 600 190" role="img" aria-label="กราฟ interaction: เส้นขนานกับเส้นตัดกัน">
+      {panels.map((p, i) => (
+        <g>
+          <rect x={p.x} y="18" width="240" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+          <text x={p.x + 120} y="12" text-anchor="middle" class="fig-label">{p.title}</text>
+          <text x={p.x + 18} y="36" class="fig-note">y</text>
+          <text x={p.x + 212} y="158" class="fig-note">ปัจจัย A</text>
+          <path d={p.d1} stroke={p.tone} stroke-width="3" fill="none" class="fig-draw" style={`animation-delay:${300 + i * 400}ms`} />
+          <path d={p.d2} stroke="#f59e0b" stroke-width="3" fill="none" class="fig-draw" style={`animation-delay:${650 + i * 400}ms`} />
+          <text x={p.x + 224} y="62" text-anchor="end" class="fig-note">B+</text>
+          <text x={p.x + 224} y="126" text-anchor="end" class="fig-note">B−</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    เส้นสองเส้นขนานกัน = ปัจจัยสองตัวทำงานแยกกัน · ถ้าเบี้ยวหรือตัดกัน = ต้องอ่านคู่
+    เพราะผลของ A ขึ้นกับว่า B อยู่ระดับไหน
+  </figcaption>
+</figure>

@@ -75,6 +75,8 @@ quiz:
     why: 'ถ้าไม่รู้ baseline จะบอกไม่ได้ว่า DOE ช่วยจริงหรือเปล่า และแก้ผิดจุด (เยื้องศูนย์ vs กระจาย)'
 ---
 
+import FigPpkShift from '../../components/figures/FigPpkShift.astro';
+
 import PpkCalculator from '../../components/PpkCalculator';
 
 ## เคส capstone: ระยะห่าง (gap) ของชิ้นงานประกอบ
@@ -84,6 +86,8 @@ import PpkCalculator from '../../components/PpkCalculator';
 - วัดล่าสุด 20 ชิ้น: **ไม่มีชิ้นใดหลุดสเปก** แต่ค่าเฉลี่ยอยู่ที่ 10.10 mm
 
 ## คำนวณ baseline
+
+<FigPpkShift />
 
 ```
 mean = 10.1000 mm · SD = 0.0389 mm

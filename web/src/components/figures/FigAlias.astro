@@ -1,0 +1,29 @@
+---
+/** main effect กับ interaction ที่ปนกันในดีไซน์เศษส่วน — สองป้ายไถลมาทับกัน */
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 600 180" role="img" aria-label="alias: main effect A กับ interaction BCD ทับกัน">
+      <g class="fig-pop">
+        <rect x="40" y="40" width="150" height="54" rx="10" fill="#e0f2fe" stroke="#7dd3fc" />
+        <text x="115" y="66" text-anchor="middle" class="fig-label">main effect A</text>
+        <text x="115" y="84" text-anchor="middle" class="fig-note">คอลัมน์ A</text>
+      </g>
+      <g class="fig-pop" style="animation-delay:350ms">
+        <rect x="330" y="40" width="150" height="54" rx="10" fill="#fef3c7" stroke="#fcd34d" />
+        <text x="405" y="66" text-anchor="middle" class="fig-label">interaction BCD</text>
+        <text x="405" y="84" text-anchor="middle" class="fig-note">B×C×D</text>
+      </g>
+      <path d="M196 67 L326 67" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" class="fig-draw" style="animation-delay:700ms" />
+      <text x="261" y="58" text-anchor="middle" class="fig-note">คอลัมน์เหมือนกัน</text>
+      <g class="fig-pop" style="animation-delay:1150ms">
+        <rect x="200" y="118" width="200" height="46" rx="10" fill="#012c47" />
+        <text x="300" y="146" text-anchor="middle" class="fig-cap-inv">อ่านได้แค่ A + BCD</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    เมื่อสองพจน์ใช้คอลัมน์เดียวกัน ข้อมูลแยกไม่ออกว่า effect ที่เห็นมาจากตัวไหน —
+    นี่คือ alias และเป็นเหตุผลที่ resolution บอกได้แค่ว่า “ปนกันหรือไม่” ไม่ได้บอกว่าตัวไหนจริง
+  </figcaption>
+</figure>

@@ -1,0 +1,30 @@
+---
+/** เส้นโค้งการกระจายกว้าง (Ppk ต่ำ) หดแคบลงจนผ่านเกณฑ์ — ขยับเองด้วย CSS */
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 600 200" role="img" aria-label="การกระจายของกระบวนการก่อนและหลังปรับ จน Ppk ผ่านเกณฑ์">
+      <rect x="40" y="20" width="520" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+      <line x1="120" y1="30" x2="120" y2="160" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 4" />
+      <line x1="480" y1="30" x2="480" y2="160" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 4" />
+      <text x="120" y="176" text-anchor="middle" class="fig-note">LSL</text>
+      <text x="480" y="176" text-anchor="middle" class="fig-note">USL</text>
+      <line x1="300" y1="30" x2="300" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+      <text x="300" y="176" text-anchor="middle" class="fig-note">เป้าหมาย</text>
+      <path d="M150 158 C210 158 220 40 300 40 C380 40 390 158 450 158"
+        fill="none" stroke="#f59e0b" stroke-width="2.5" class="fig-fade" />
+      <path d="M200 158 C250 158 262 66 300 66 C338 66 350 158 400 158"
+        fill="none" stroke="#0f766e" stroke-width="3" class="fig-hide-late" />
+      <g class="fig-pop" style="animation-delay:300ms">
+        <text x="70" y="52" class="fig-note">ก่อนปรับ · Ppk 0.85</text>
+      </g>
+      <g class="fig-pop" style="animation-delay:2200ms">
+        <text x="70" y="76" class="fig-label" fill="#0f766e">หลังปรับ · Ppk 1.67</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    เป้าหมายของโครงการไม่ใช่ “ทำให้ค่าเฉลี่ยขยับ” อย่างเดียว แต่คือลดความกว้างของการกระจาย
+    จนขอบทั้งสองข้างมีระยะเหลือพอให้ Ppk ผ่านเกณฑ์
+  </figcaption>
+</figure>
