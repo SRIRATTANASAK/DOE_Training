@@ -24,6 +24,21 @@ export interface PullStrengthRow {
   pull_strength_N: number;
 }
 
+export interface ScreeningRow {
+  run_order: number;
+  A_coded: number;
+  B_coded: number;
+  C_coded: number;
+  D_coded: number;
+  E_coded: number;
+  F_coded: number;
+  G_coded: number;
+  H_coded: number;
+  I_coded: number;
+  J_coded: number;
+  Ra_um: number;
+}
+
 export interface PlanTemplateRow {
   row: number;
   section: string;
@@ -55,6 +70,33 @@ export const DOE_PULL_ROWS = [
   {run_order: 6, A_coded: 1, B_coded: -1, C_coded: 1, temp_C: 190, pressure_bar: 4, speed_mm_s: 15.0, pull_strength_N: 49.6},
   {run_order: 7, A_coded: 1, B_coded: 1, C_coded: -1, temp_C: 190, pressure_bar: 6, speed_mm_s: 10.0, pull_strength_N: 58.4},
   {run_order: 8, A_coded: 1, B_coded: 1, C_coded: 1, temp_C: 190, pressure_bar: 6, speed_mm_s: 15.0, pull_strength_N: 57.9},
+] as const;
+
+/** S04 — 3 center points (doe_pull_center.csv) */
+export const DOE_PULL_CENTER_ROWS = [
+  {run_order: 9, A_coded: 0, B_coded: 0, C_coded: 0, temp_C: 180, pressure_bar: 5, speed_mm_s: 12.5, pull_strength_N: 50.84},
+  {run_order: 10, A_coded: 0, B_coded: 0, C_coded: 0, temp_C: 180, pressure_bar: 5, speed_mm_s: 12.5, pull_strength_N: 50.49},
+  {run_order: 11, A_coded: 0, B_coded: 0, C_coded: 0, temp_C: 180, pressure_bar: 5, speed_mm_s: 12.5, pull_strength_N: 50.88},
+] as const;
+
+/** S09 — 2^(10-6) screening (doe_screening.csv) */
+export const DOE_SCREENING_ROWS = [
+  {run_order: 1, A_coded: -1, B_coded: -1, C_coded: -1, D_coded: -1, E_coded: -1, F_coded: -1, G_coded: -1, H_coded: -1, I_coded: 1, J_coded: 1, Ra_um: 2.44},
+  {run_order: 2, A_coded: -1, B_coded: -1, C_coded: -1, D_coded: 1, E_coded: -1, F_coded: 1, G_coded: 1, H_coded: 1, I_coded: -1, J_coded: 1, Ra_um: 2.342},
+  {run_order: 3, A_coded: -1, B_coded: -1, C_coded: 1, D_coded: -1, E_coded: 1, F_coded: 1, G_coded: 1, H_coded: -1, I_coded: -1, J_coded: 1, Ra_um: 2.216},
+  {run_order: 4, A_coded: -1, B_coded: -1, C_coded: 1, D_coded: 1, E_coded: 1, F_coded: -1, G_coded: -1, H_coded: 1, I_coded: 1, J_coded: 1, Ra_um: 2.405},
+  {run_order: 5, A_coded: -1, B_coded: 1, C_coded: -1, D_coded: -1, E_coded: 1, F_coded: 1, G_coded: -1, H_coded: 1, I_coded: -1, J_coded: -1, Ra_um: 1.399},
+  {run_order: 6, A_coded: -1, B_coded: 1, C_coded: -1, D_coded: 1, E_coded: 1, F_coded: -1, G_coded: 1, H_coded: -1, I_coded: 1, J_coded: -1, Ra_um: 2.353},
+  {run_order: 7, A_coded: -1, B_coded: 1, C_coded: 1, D_coded: -1, E_coded: -1, F_coded: -1, G_coded: 1, H_coded: 1, I_coded: 1, J_coded: -1, Ra_um: 2.378},
+  {run_order: 8, A_coded: -1, B_coded: 1, C_coded: 1, D_coded: 1, E_coded: -1, F_coded: 1, G_coded: -1, H_coded: -1, I_coded: -1, J_coded: -1, Ra_um: 1.492},
+  {run_order: 9, A_coded: 1, B_coded: -1, C_coded: -1, D_coded: -1, E_coded: 1, F_coded: -1, G_coded: 1, H_coded: 1, I_coded: -1, J_coded: -1, Ra_um: 1.68},
+  {run_order: 10, A_coded: 1, B_coded: -1, C_coded: -1, D_coded: 1, E_coded: 1, F_coded: 1, G_coded: -1, H_coded: -1, I_coded: 1, J_coded: -1, Ra_um: 0.825},
+  {run_order: 11, A_coded: 1, B_coded: -1, C_coded: 1, D_coded: -1, E_coded: -1, F_coded: 1, G_coded: -1, H_coded: 1, I_coded: 1, J_coded: -1, Ra_um: 0.788},
+  {run_order: 12, A_coded: 1, B_coded: -1, C_coded: 1, D_coded: 1, E_coded: -1, F_coded: -1, G_coded: 1, H_coded: -1, I_coded: -1, J_coded: -1, Ra_um: 1.662},
+  {run_order: 13, A_coded: 1, B_coded: 1, C_coded: -1, D_coded: -1, E_coded: -1, F_coded: 1, G_coded: 1, H_coded: -1, I_coded: 1, J_coded: 1, Ra_um: 1.631},
+  {run_order: 14, A_coded: 1, B_coded: 1, C_coded: -1, D_coded: 1, E_coded: -1, F_coded: -1, G_coded: -1, H_coded: 1, I_coded: -1, J_coded: 1, Ra_um: 1.778},
+  {run_order: 15, A_coded: 1, B_coded: 1, C_coded: 1, D_coded: -1, E_coded: 1, F_coded: -1, G_coded: -1, H_coded: -1, I_coded: -1, J_coded: 1, Ra_um: 1.758},
+  {run_order: 16, A_coded: 1, B_coded: 1, C_coded: 1, D_coded: 1, E_coded: 1, F_coded: 1, G_coded: 1, H_coded: 1, I_coded: 1, J_coded: 1, Ra_um: 1.669},
 ] as const;
 
 /** D2.2 — A4 planning sheet template */

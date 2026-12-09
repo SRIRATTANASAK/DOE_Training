@@ -45,3 +45,32 @@ OFAT  effect A=+1.0  effect B=+7.7  predicted(Ahigh,Bhigh)=58.9
 2^2   corners: (--)=32.6 (+-)=51.2 (-+)=65.0 (++)=51.1
 2^2   effect A=+2.35  B=+16.15  AB=-16.25
 best corner = 65.0 HV
+
+== S04 center points and curvature (data/doe_pull_center.csv) =
+center runs = 50.84 / 50.49 / 50.88  mean = 50.737
+corner mean = 48.737  curvature = +1.999 N
+
+== S06 two-way cell means (data/doe_pull_strength.csv) =======
+A x B cells: (--)=41.80 (-+)=45.05 (+-)=49.95 (++)=58.15  interaction=+2.475
+A x C cells: (--)=43.65 (-+)=43.20 (+-)=54.35 (++)=53.75  interaction=-0.075
+B x C cells: (--)=46.20 (-+)=45.55 (+-)=51.80 (++)=51.40  interaction=+0.125
+
+== S08 defining relation / resolution (independent check) ====
+D=ABC                            resolution 4   words: I ABCD
+E=ABCD                           resolution 5   words: I ABCDE
+D=AB E=AC                        resolution 3   words: I ABD ACE BCDE
+E=ABC F=BCD G=ACD                resolution 4   words: I ABFG BDEG BCDF ACDG CEFG
+
+== S09 screening 2^(10-6) res III (data/doe_screening.csv) ===
+effect A = -0.654
+effect B = +0.012
+effect C = -0.010
+effect D = +0.030
+effect E = -0.026
+effect F = -0.512
+effect G = +0.381
+effect H = +0.008
+effect I = +0.020
+effect J = +0.458
+largest three: A, F, J
+J is aliased with CE (J column = AB, and C*E exists) -> trap

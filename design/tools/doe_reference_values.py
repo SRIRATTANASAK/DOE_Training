@@ -110,3 +110,67 @@ eff_b = (at(-1, 1) + at(1, 1)) / 2 - (at(-1, -1) + at(1, -1)) / 2
 eff_ab = (at(-1, -1) + at(1, 1)) / 2 - (at(-1, 1) + at(1, -1)) / 2
 print("2^2   effect A=%+.2f  B=%+.2f  AB=%+.2f" % (eff_a, eff_b, eff_ab))
 print("best corner = %.1f HV" % max(at(-1, -1), at(1, -1), at(-1, 1), at(1, 1)))
+
+# ------------------------------------------------------------- S04 (D3.1)
+head("S04 center points and curvature (data/doe_pull_center.csv)")
+center_path = Path(__file__).resolve().parents[2] / "data" / "doe_pull_center.csv"
+center_rows = list(csv.DictReader(center_path.open(encoding="utf-8")))
+pull_path = Path(__file__).resolve().parents[2] / "data" / "doe_pull_strength.csv"
+pull_rows = list(csv.DictReader(pull_path.open(encoding="utf-8")))
+corner_y = [float(r["pull_strength_N"]) for r in pull_rows]
+center_y = [float(r["pull_strength_N"]) for r in center_rows]
+print("center runs = %s  mean = %.3f" % (" / ".join("%.2f" % v for v in center_y), float(np.mean(center_y))))
+print("corner mean = %.3f  curvature = %+.3f N" % (float(np.mean(corner_y)),
+                                                   float(np.mean(center_y) - np.mean(corner_y))))
+
+# ------------------------------------------------------------- S06 (D3.3)
+head("S06 two-way cell means (data/doe_pull_strength.csv)")
+def cells(i_key, j_key):
+    out = {}
+    for r in pull_rows:
+        key = (int(r[i_key]), int(r[j_key]))
+        out.setdefault(key, []).append(float(r["pull_strength_N"]))
+    return {k: float(np.mean(v)) for k, v in sorted(out.items())}
+
+for name, (i_key, j_key) in {"A x B": ("A_coded", "B_coded"),
+                             "A x C": ("A_coded", "C_coded"),
+                             "B x C": ("B_coded", "C_coded")}.items():
+    c = cells(i_key, j_key)
+    inter = (c[(1, 1)] + c[(-1, -1)]) / 2 - (c[(1, -1)] + c[(-1, 1)]) / 2
+    print("%s cells: (--)=%.2f (-+)=%.2f (+-)=%.2f (++)=%.2f  interaction=%+.3f"
+          % (name, c[(-1, -1)], c[(-1, 1)], c[(1, -1)], c[(1, 1)], inter))
+
+# ------------------------------------------------------------- S08 (D4.2)
+head("S08 defining relation / resolution (independent check)")
+def mul(a, b):
+    s = set(a)
+    for f in b:
+        s.symmetric_difference_update({f})
+    return tuple(sorted(s))
+
+def relation_of(generators):
+    words = {()}
+    for g in generators:
+        w = mul(tuple(g.split("=")[0]), tuple(g.split("=")[1]))
+        words |= {mul(w, x) for x in list(words)}
+    return sorted(words, key=len)
+
+for gens in (["D=ABC"], ["E=ABCD"], ["D=AB", "E=AC"], ["E=ABC", "F=BCD", "G=ACD"]):
+    rel = relation_of(gens)
+    shortest = min(len(w) for w in rel if w)
+    print("%-32s resolution %d   words: %s" % (" ".join(gens), shortest,
+          " ".join("".join(w) or "I" for w in rel[:6])))
+
+# ------------------------------------------------------------- S09 (D4.3)
+head("S09 screening 2^(10-6) res III (data/doe_screening.csv)")
+screen_path = Path(__file__).resolve().parents[2] / "data" / "doe_screening.csv"
+screen_rows = list(csv.DictReader(screen_path.open(encoding="utf-8")))
+ra = {f: [] for f in "ABCDEFGHIJ"}
+for f in ra:
+    hi = [float(r["Ra_um"]) for r in screen_rows if int(r[f + "_coded"]) == 1]
+    lo = [float(r["Ra_um"]) for r in screen_rows if int(r[f + "_coded"]) == -1]
+    ra[f] = float(np.mean(hi) - np.mean(lo))
+for f, v in ra.items():
+    print("effect %s = %+.3f" % (f, v))
+print("largest three: %s" % ", ".join(sorted(ra, key=lambda f: -abs(ra[f]))[:3]))
+print("J is aliased with CE (J column = AB, and C*E exists) -> trap")

@@ -1,0 +1,4 @@
+run_order,A_coded,B_coded,C_coded,temp_C,pressure_bar,speed_mm_s,pull_strength_N
+9,0,0,0,180,5,12.5,50.84
+10,0,0,0,180,5,12.5,50.49
+11,0,0,0,180,5,12.5,50.88

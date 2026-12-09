@@ -1,6 +1,6 @@
 # HANDOFF — DOE Training (ส่งต่องาน)
 
-อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P2)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **P0–P2 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
+อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P3)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **P0–P3 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
 
 > เอกสารนี้ทำให้คนใหม่ (หรือ agent ตัวใหม่) ทำงานต่อได้ทันทีโดยไม่ต้องย้อนอ่านแชท
 > อ่านคู่กับ [`design/01`–`06`](design/) ซึ่งเป็นแหล่งความจริงของหลักสูตร และ [`web/README.md`](web/README.md) ซึ่งเป็นคู่มือเว็บ
@@ -15,8 +15,8 @@
 | branch ที่ใช้งาน | `main` (commit ล่าสุดตอนเขียน: commit ของรอบ P2 — ดู `git log -1`) |
 | ขอบเขต repo | **หลักสูตร DOE หลักสูตรเดียว** (D0–D6, 17 บท ≈11 ชม.) — สถิติพื้นฐานแยกไป `SRIRATTANASAK/Hypothesis_Testing` |
 | เว็บ | `web/` — Astro 5 + React 19 + TypeScript strict + Tailwind v4 + MDX content collections |
-| บทเรียนที่เปิดแล้ว | **5 บท** (D0.1 · D1.1 · D1.2 · D2.1 · D2.2) จาก 17 · ตัวจำลอง S01–S03 · ใบวางแผน A4 ที่ `/plan-sheet` |
-| สถานะ CI | `verify` เขียบบน Ubuntu (test 39 เคส → build 15 หน้า) · `deploy` ถูก skip โดยเจตนา |
+| บทเรียนที่เปิดแล้ว | **11 บท** (D0–D4) จาก 17 · ตัวจำลอง S01–S09 · ใบวางแผน A4 ที่ `/plan-sheet` |
+| สถานะ CI | `verify` เขียบบน Ubuntu (test 55 เคส → build 21 หน้า) · `deploy` ถูก skip โดยเจตนา |
 | เว็บจริง | **ยังไม่ขึ้น** — GitHub Pages ยังไม่เปิด (รออนุมัติเฟส P7) |
 | เสียงบรรยาย | **ยังไม่ตัดสิน** (TTS ในเครื่องฟรี / Gemini TTS มีค่าใช้จ่าย) |
 
@@ -74,6 +74,24 @@
 | `web/tests/datasets.test.ts` | ยืนยันตัวเลขที่บทเรียน D1.2 อ้าง ตรงกับข้อมูลที่สร้าง |
 | `web/tests/race.test.ts` | ยืนยัน effect A +6.16 / B +1.26 / curvature +4.90 และยอดเนิน |
 
+### เฟส P3 — D3–D4 (เสร็จ 9 ธ.ค. 2026)
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `data/doe_pull_center.csv` | S04: 3 center point (เฉลี่ย 50.737 vs มุม 48.737 → ความโค้ง +2.00 N) |
+| `data/doe_screening.csv` | S09: 2^(10−6) res III 16 รัน 10 ปัจจัย (Ra µm) |
+| `web/src/lib/cube.ts` | S04: ฉายลูกบาศก์ลงจอ, สีตามผลตอบ, ความโค้ง + คำตัดสิน |
+| `web/src/lib/effects.ts` | S05/S06/S09: contrast, effect, cell mean, ความชัน, คำตัดสิน interaction |
+| `web/src/lib/screening.ts` | S08/S09: generator ของดีไซน์ 10 ปัจจัย (ตรงกับ `make_data.py`) + เฉลย/ตัวลวง |
+| `web/src/components/DoeCube.tsx` | S04 ลูกบาศก์ 2³ หมุนได้ + center point + ตารางสำรอง |
+| `web/src/components/EffectCalculator.tsx` | S05 แก้ค่า y ได้จริง + contrast + Pareto |
+| `web/src/components/InteractionBuilder.tsx` | S06 ข้อมูลจริง 3 คู่ + โหมด Baking ปรับ interaction |
+| `web/src/components/RunCounter.tsx` | S07 เทียบ full/fractional จากตารางดีไซน์มาตรฐาน |
+| `web/src/components/AliasExplorer.tsx` | S08 defining relation + resolution + alias จาก generator |
+| `web/src/components/ScreeningMiner.tsx` | S09 เกมหา 3 ปัจจัยจริงจาก 10 ตัว พร้อมคำอธิบายตัวลวง |
+| `web/src/content/lessons/d3-1 … d4-3.mdx` | 6 บทเรียน (quiz 6/6/5/5/6/6) |
+| `web/tests/p3.test.ts` | 16 เคส: ความโค้ง, effect, cell mean, alias/resolution, screening trap |
+
 ---
 
 ## 3. วิธีรันและวิธีตรวจ (ทำซ้ำได้ทุกครั้ง)
@@ -91,8 +109,8 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 
 **หลักฐานที่ตรวจไปแล้วรอบนี้**
 
-- `npm test` → **39/39 ผ่าน** · `npm run build` → **15 หน้า** · `npm run check` → 0 error 0 warning
-- `python data/make_data.py` → ค่าใน `design/tools/doe_data_output.txt` ตรงกับ S02 ใน `design/06`
+- `npm test` → **55/55 ผ่าน** · `npm run build` → **21 หน้า** · `npm run check` → 0 error 0 warning
+- `python data/make_data.py` → ค่าใน `design/tools/doe_data_output.txt` ตรงกับ S02/S04/S09 ใน `design/06`
 - GitHub Actions ของรอบ P2 → job `Test + build web/` = success, `Deploy to GitHub Pages` = skipped
 - เปิดเว็บที่ build แล้วกดเอง: แท็บ Ppk แสดง 0.857 (ไม่ผ่าน) → 1.669 (ผ่าน) · quiz ตอบถูก/ผิดมีคำอธิบาย · ความคืบหน้าบันทึกเป็น 1/17 บท (6%)
 
@@ -105,6 +123,10 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | `fullFactorial`, `factorialTerms`, `designMatrix`, `solveLeastSquares`, `factorialEffects` | S04/S05 | A = +10.625 · B = +5.725 · C = −0.525 · AB = +2.475 · AC = −0.075 · BC = +0.125 · ABC = −0.025 · mean 48.737 |
 | (ข้อมูล) `DOE_OFAT_ROWS` + `factorialEffects` | S02 | OFAT ทำนาย 58.9 แต่จริง 51.1 · effect A/B/AB = +2.35/+16.15/−16.25 · มุมดีสุด 65.0 ที่ 170 °C + 60 s |
 | `hillValue`, `factorialRuns`, `summarizeFactorial` (`lib/race.ts`) | S01 | effect A +6.16 · B +1.26 · curvature +4.90 · center 59.07 สูงสุดใน 5 รัน |
+| (ข้อมูล) `DOE_PULL_CENTER_ROWS` + `curvature` | S04 | ความโค้ง +2.00 N (center 50.84/50.49/50.88) |
+| `effectFromContrast`, `twoWayCells` | S05/S06 | A +10.625 · AB +2.475 · cell mean AB 41.80/45.05/49.95/58.15 · A×C interaction −0.075 |
+| `aliasOf`/`resolution`/`mainEffectAliases` | S08 | D=ABC → I=ABCD res 4 · D=AB,E=AC → res 3 · 2^(7−3) → res 4 |
+| `mainEffectsOf(SCREENING_RUNS)` | S09 | A −0.654 · F −0.512 · J +0.458 (alias CE) · G +0.381 · ที่เหลือ ±0.03 |
 | `runCount`, `ofatRuns` | S03 | 2³+3cp = 11 · 2⁴×2+4cp = 36 · OFAT 3×3 = 7 |
 | `minimalStandardDesign` | S07 | k=7 → full 128 vs res IV 16 (ประหยัด 8 เท่า) |
 | `definingRelation`, `resolution`, `aliasesOf`, `mainEffectAliases`, `DESIGN_2_7_3_GENERATORS` | S08 | 2⁷⁻³ → resolution IV, main effect ไม่ปนกับ 2fi, A = BCE = CDG |
@@ -148,9 +170,8 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
 | P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
 
-**ก่อนเริ่ม P3 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ค่าอ้างอิงของ S04–S09 ใน `design/06` (ยังมีแค่ S05) — S04/S06/S07/S08/S09 ต้องคำนวณเพิ่มก่อนเขียนบท
-(3) `doe_screening.csv` สำหรับ S09 (10 ปัจจัย 16 รัน) ซึ่งยังไม่มีใน `make_data.py`
-**หมายเหตุ:** D3 ใช้ `doe_pull_strength.csv` และสูตรใน `stats.ts` ที่มี test แล้ว ⇒ เริ่มได้เร็ว แต่ S06 (interaction plot) และ S09 ต้องเพิ่มข้อมูล
+**ก่อนเริ่ม P4 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ค่าอ้างอิง S10–S12 ใน `design/06` ส่วนที่มีอยู่คือ S11 (RSM optimum 11.8272 ที่ x₁=0.550 x₂=0.450) — S10 (effect dashboard) และ S12 (optimizer) ต้องคำนวณเพิ่ม
+(3) `doe_rsm.csv` (CCD 13 รัน) ซึ่งยังไม่มีใน `make_data.py`
 
 ---
 

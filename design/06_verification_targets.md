@@ -61,6 +61,56 @@ python design/tools/doe_reference_values.py    # ต้องตรงกับ�
 
 > จุดสอน: curvature เป็นบวก ⇒ ยอดอยู่ระหว่างช่วงทดลอง ต้องไปต่อด้วย RSM (D5) · assert ใน `web/tests/race.test.ts`
 
+## S04 — Center point & ความโค้ง (`doe_pull_center.csv`)
+
+มุมทั้ง 8 อยู่ในระนาบแรกพอดี (residual 0) ⇒ ความโค้งเห็นได้เฉพาะที่ center
+
+| ค่า | ผล |
+|---|---|
+| center 3 รัน | 50.84 · 50.49 · 50.88 N (SD ≈ 0.21) |
+| เฉลี่ยมุม | 48.737 N |
+| เฉลี่ย center | 50.737 N |
+| **ความโค้ง** | **+2.00 N** (ใหญ่กว่า noise ~10 เท่า) |
+
+> จุดสอน: ยังใช้แบบจำลองเส้นตรงได้ในเบื้องต้น (โค้ง 2 N เทียบ main effect A 10.6 N)
+> แต่ถ้าต้องการละเอียดต้องไป RSM · assert ใน `web/tests/p3.test.ts`
+
+## S06 — Cell means ของ interaction plot (`doe_pull_strength.csv`)
+
+| คู่ | (−,−) | (−,+) | (+,−) | (+,+) | interaction |
+|---|---|---|---|---|---|
+| A × B | 41.80 | 45.05 | 49.95 | 58.15 | **+2.475** |
+| A × C | 43.65 | 43.20 | 54.35 | 53.75 | −0.075 |
+| B × C | 46.20 | 45.55 | 51.80 | 51.40 | +0.125 |
+
+ความชันของ A×B: ตอน A ต่ำ +3.25 · ตอน A สูง +8.20 ⇒ เส้นไม่ขนาน
+ความชันของ A×C: −0.45 กับ −0.60 ⇒ ขนาน (แทบไม่มี interaction)
+
+## S09 — Screening 2^(10−6) res III (`doe_screening.csv`)
+
+16 รัน 10 ปัจจัย · generator E=ABC, F=BCD, G=ACD, H=ABD, I=ABCD, J=AB (res III)
+
+| ปัจจัย | effect (µm Ra) | หมายเหตุ |
+|---|---|---|
+| A | −0.654 | ปัจจัยจริง |
+| F | −0.512 | ปัจจัยจริง |
+| J | **+0.458** | **ตัวลวง** — alias กับ C×E ที่มี interaction จริง |
+| G | +0.381 | ปัจจัยจริง |
+| B, C, D, E, H, I | ±0.03 | noise |
+
+> จุดสอน: เรียงตามขนาด effect จะได้ A, F, J — ไม่ใช่ A, F, G
+> ⇒ screening เพียงอย่างเดียวแยก "ผลจริง" จาก "alias" ไม่ได้ ต้องมี full factorial/foldover ยืนยัน
+> ตัวเลขนี้ยืนยัน 2 ทาง: `web/tests/p3.test.ts` และสคริปต์ Python ที่อ่าน CSV
+
+## S08 — Defining relation / resolution (ตัวอย่างที่ใช้สอน)
+
+| generator | resolution | คำใน defining relation |
+|---|---|---|
+| D = ABC | 4 | I = ABCD |
+| E = ABCD | 5 | I = ABCDE |
+| D = AB, E = AC | 3 | I = ABD = ACE = BCDE |
+| E = ABC, F = BCD, G = ACD | 4 | I = ABFG = CEFG = ADEF = ABCE = BDEG (แสดง 5 คำแรก) |
+
 ## S07 — จำนวนรันขั้นต่ำ (ดีไซน์มาตรฐาน)
 
 | k | Full 2^k | Screening (res III) | res IV | res V |

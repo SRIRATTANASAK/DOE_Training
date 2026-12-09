@@ -1,0 +1,140 @@
+---
+moduleSlug: d4
+number: '4.2'
+title: 'Alias, confounding, resolution III/IV/V'
+minutes: 30
+hook: 'ในดีไซน์ fractional ทุกคอลัมน์ยังมีตัวเลขครบ — แต่ “ชื่อ” ของมันไม่ตรงกับความจริงอีกต่อไป: E กับ ABCD คือตัวเดียวกัน'
+objectives:
+  - 'สร้าง design matrix จาก generator ได้ด้วยมือ'
+  - 'คำนวณ defining relation และหาคำที่สั้นที่สุดเพื่อบอก resolution'
+  - 'บอกได้ว่า main effect ตัวที่สนใจปนกับอะไร และจะแก้ด้วย foldover อย่างไร'
+keywords:
+  - alias
+  - confounding
+  - defining relation
+  - generator
+  - foldover
+summary:
+  - 'alias = effect สองพจน์คำนวณได้ค่าเดียวกันเสมอ เพราะคอลัมน์ของมันเหมือนกันทุกแถว'
+  - 'defining relation คือรายการคำที่เท่ากับ I (identity) ใช้ตรวจทุก alias ได้'
+  - 'resolution = ความยาวของคำที่สั้นที่สุดใน defining relation'
+  - 'foldover (รันชุดกลับเครื่องหมาย) ใช้แยก main effect ออกจาก 2-factor interaction'
+quiz:
+  - id: d4-q1
+    question: 'defining relation ของดีไซน์ 2⁴⁻¹ ที่ใช้ D = ABC คือข้อใด'
+    choices:
+      - 'I = ABCD'
+      - 'I = ABD'
+      - 'I = ABC'
+      - 'I = D'
+    answer: 0
+    why: 'คูณทั้งสองข้างของ D = ABC ด้วย D จะได้ D² = ABCD และ D² = I จึงได้ I = ABCD'
+  - id: d4-q2
+    question: 'จาก I = ABCD (res IV) main effect A ปนกับข้อใด'
+    choices:
+      - 'BCD'
+      - 'BC'
+      - 'CD'
+      - 'B'
+    answer: 0
+    why: 'คูณ A ด้วยคำใน relation: A × ABCD = BCD'
+  - id: d4-q3
+    question: 'ดีไซน์ที่มี I = ABC (หรือ generator C = AB) มี resolution เท่าไร'
+    choices:
+      - 'resolution II'
+      - 'resolution III'
+      - 'resolution IV'
+      - 'resolution V'
+    answer: 1
+    why: 'คำที่สั้นที่สุดยาว 3 ตัวอักษร ⇒ resolution III — main effect ปนกับ 2-factor interaction'
+  - id: d4-q4
+    question: 'foldover ช่วยเรื่องอะไร'
+    choices:
+      - 'เพิ่มจำนวนรันโดยไม่จำเป็น'
+      - 'แยก main effect ออกจาก interaction 2 ปัจจัยที่ปนอยู่'
+      - 'ทำให้ดีไซน์เป็น full factorial'
+      - 'ลบ interaction ออก'
+    answer: 1
+    why: 'เมื่อรันชุดกลับเครื่องหมายแล้วนำมารวมกัน คำที่ปนกันจะกลับเครื่องหมายและหักล้างกัน เหลือ main effect กับ 3-factor interaction'
+  - id: d4-q5
+    question: 'ข้อใดเป็น alias ที่ “อันตราย” ที่สุดในงานจริง'
+    choices:
+      - 'main effect ปนกับ interaction 3 ปัจจัย'
+      - 'main effect ปนกับ interaction 2 ปัจจัย'
+      - '2fi ปนกับ 3fi'
+      - 'main effect ปนกับ 4fi'
+    answer: 1
+    why: 'interaction 2 ปัจจัยเกิดได้บ่อยในงานจริง จึงมีโอกาสสูงที่จะหลอกว่าเป็น main effect'
+  - id: d4-q6
+    question: 'ถ้าพบว่า effect ของ E ใหญ่ผิดปกติในดีไซน์ res III ควรทำอะไรต่อ'
+    choices:
+      - 'สรุปว่า E เป็นปัจจัยสำคัญทันที'
+      - 'ตรวจว่า E ปนกับ interaction คู่ใด แล้วทำ foldover หรือ full factorial ยืนยัน'
+      - 'ลบ E ออก'
+      - 'เพิ่ม center point'
+    answer: 1
+    why: 'ใน res III main effect ทุกตัวปนกับ 2fi — ต้องยืนยันก่อนลงทุนปรับไลน์'
+---
+
+import AliasExplorer from '../../components/AliasExplorer';
+
+## Alias คืออะไร (ในภาษาคนทำงาน)
+
+สองพจน์ alias กัน = **คอลัมน์ของมันเหมือนกันทุกแถว** ⇒ คำนวณ effect ออกมาได้ค่าเดียวกันเสมอ
+ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” — แยกจากข้อมูลชุดนี้ไม่ได้เลย
+
+## วิธีหา alias ทุกตัวใน 3 ขั้น
+
+1. เขียน generator เช่น `D = ABC`
+2. คูณทั้งสองข้างด้วย D ⇒ `I = ABCD` (นี่คือ defining relation)
+3. คูณพจน์ที่สนใจด้วยทุกคำใน relation เช่น `A × ABCD = BCD` ⇒ **A = BCD**
+
+ตัวอย่าง 2⁴⁻¹ (16 รัน, res IV):
+
+| พจน์ | alias |
+|---|---|
+| A | BCD |
+| B | ACD |
+| C | ABD |
+| D | ABC |
+| AB | CD |
+| AC | BD |
+| AD | BC |
+
+จะเห็นว่า **ไม่มี main effect ตัวไหนปนกับ 2fi** — จึงเรียกว่า resolution IV และ 2fi ปนกันเป็นคู่ ๆ
+
+<AliasExplorer client:load />
+
+## ตัวอย่าง res III ที่ต้องระวัง
+
+ดีไซน์ 2⁵⁻² ด้วย `D = AB` และ `E = AC`:
+
+- defining relation: `I = ABD = ACE = BCDE`
+- คำที่สั้นที่สุดยาว 3 ⇒ **resolution III**
+- main effect A ปนกับ BD และ CE — ถ้า `B×D` มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล
+
+<div class="callout">
+<strong>ข้อสังเกตที่ช่วยจำ:</strong> ยิ่ง resolution สูง ยิ่งต้องใช้รันมาก
+res III = คัดปัจจัย · res IV = ดู main effect ได้ · res V = ดู interaction 2 ปัจจัยได้
+</div>
+
+## ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้
+
+| วิธี | ต้นทุน | ได้อะไร |
+|---|---|---|
+| foldover (รันชุดกลับเครื่องหมาย) | +16 รัน | แยก main effect ออกจาก 2fi |
+| full factorial เฉพาะปัจจัยที่สงสัย | 8–16 รัน | ตัดสินใจได้เด็ดขาด |
+| ยืนยันที่จุดที่คาดว่าจะดี | 3–5 รัน | ตรวจว่าได้ผลจริงในไลน์ |
+
+<div class="warn">
+<strong>กับดัก:</strong> ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน alias set
+ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย
+</div>
+
+## แบบฝึกหัด
+
+1. เขียน design matrix 8 รันของ `C = AB` ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว
+2. จาก `I = ABCD` หา alias ของ AB และของ CD — ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้
+3. เลือกดีไซน์ในตัวจำลอง แล้วเขียน 2 บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน
+
+**บทถัดไป:** 4.3 Screening game — ลองหาปัจจัยจริง 3 ตัวจาก 10 ตัวด้วย 16 รัน

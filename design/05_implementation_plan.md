@@ -13,7 +13,7 @@
 | **P0** ✅ | โครง `web/`: Astro 5 + TS + Tailwind, CI `pages.yml`, ฟอนต์ไทย, layout | ทำแล้ว 8 ธ.ค. 2026 | 1.0 |
 | **P1** ✅ | แกนกลาง: `stats.ts` + Vitest ตามค่าอ้างอิง (23 เคส), Quiz, Sim wrapper, ความคืบหน้า localStorage, หน้าแรก + `/path` | ทำแล้ว 8 ธ.ค. 2026 | 2.0 |
 | **P2** ✅ | D0–D2 (5 บท, 3 ตัวจำลอง) + ใบวางแผน A4 + ชุดข้อมูล CSV 3 ไฟล์ | ทำแล้ว 9 ธ.ค. 2026 | 2.5 |
-| **P3** | D3–D4 (6 บท, 6 ตัวจำลอง) — หัวใจของหลักสูตร | มะลิ | 5.0 |
+| **P3** ✅ | D3–D4 (6 บท, 6 ตัวจำลอง) — หัวใจของหลักสูตร | ทำแล้ว 9 ธ.ค. 2026 | 5.0 |
 | **P4** | D5 (3 บท, 3 ตัวจำลอง) | มะลิ | 3.0 |
 | **P5** | D6 capstone + ใบประกาศ + glossary | มะลิ | 2.0 |
 | **P6** | QA รวม: มือถือ, a11y, Lighthouse, ตรวจตัวเลขทั้งชุด | น้ำฝน + สีนวล | 1.5 |
@@ -24,8 +24,8 @@
 
 ## 3. งานข้อมูล (ก่อน P2) — ทำแล้วบางส่วน 9 ธ.ค. 2026
 
-1. ~~สีนวลเขียนสเปกไฟล์ CSV 7 ไฟล์~~ **ทำแล้ว 3 ไฟล์ที่ P2 ใช้**: `doe_ofat`, `doe_plan_template`,
-   `doe_pull_strength` (ที่เหลือ 4 ไฟล์ทำตอน P3–P5 ตามลำดับ): `doe_ofat`, `doe_plan_template`, `doe_pull_strength`, `doe_screening`, `doe_rsm`, `doe_gap_dimension`, `doe_confirm`
+1. ~~สีนวลเขียนสเปกไฟล์ CSV 7 ไฟล์~~ **ทำแล้ว 5 ไฟล์**: P2 = `doe_ofat`, `doe_plan_template`,
+   `doe_pull_strength` · P3 = `doe_pull_center`, `doe_screening` — เหลือ P4–P5: `doe_rsm`, `doe_gap_dimension`, `doe_confirm`
 2. มะลิเขียน `data/make_data.py` (seed คงที่) แล้ว commit ข้อมูล + สคริปต์คู่กัน
 3. น้ำฝนคำนวณค่าสถิติจาก CSV จริง เทียบ [06_verification_targets.md](06_verification_targets.md) แล้วเซ็นรับรอง
 
