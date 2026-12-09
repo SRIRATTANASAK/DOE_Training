@@ -90,6 +90,10 @@ def tts_clean(text: str) -> str:
         ("÷", " หาร "),
         ("%", " เปอร์เซ็นต์ "),
         ("²", " กำลังสอง "),
+        ("³", " กำลังสาม "),
+        ("⁴", " กำลังสี่ "),
+        ("⁵", " กำลังห้า "),
+        ("⁻", " กำลังลบ "),
         ("√", " รากที่สอง "),
         ("Σ", " ซิกมา "),
         ("±", " บวกลบ "),
@@ -98,9 +102,13 @@ def tts_clean(text: str) -> str:
         ("=", " เท่ากับ "),
         ("–", " ถึง "),
         ("—", " "),
+        ("⇒", " แปลว่า "),
+        ("→", " ไปยัง "),
+        ("≥", " มากกว่าหรือเท่ากับ "),
     ]:
         out = out.replace(src, dst)
     out = re.sub(r"(?<=\d)-(?=\d)", " ถึง ", out)
+    out = re.sub(r"(?<=\d)\s*,\s*(?=\d{3}\b)", "", out)
     out = re.sub(r"\b\d+(?:\.\d+)?\b", lambda m: thai_number(m.group(0)), out)
     out = re.sub(r"\s+", " ", out)
     return clean(out)
@@ -202,7 +210,7 @@ def build_screens(html: str) -> list[dict]:
             for el in group:
                 if getattr(el, "name", None) is None:
                     continue
-                for cell in el.find_all(["td", "th"]):
+                for cell in el.find_all(["td"]):
                     text = text_of(cell)
                     if text and re.search(r"[\u0E00-\u0E7F]", text) and not re.search(r"\d", text):
                         cells.append(text)
@@ -211,11 +219,18 @@ def build_screens(html: str) -> list[dict]:
                 if cell not in seen:
                     seen.append(cell)
             prose = clean(" ".join(seen[:8]))
+        table_rows = []
+        for el in group:
+            for row in el.find_all("tr"):
+                cells = [text_of(c) for c in row.find_all(["td", "th"])]
+                cells = [c for c in cells if c]
+                if len(cells) >= 2:
+                    table_rows.append(cells)
         table_cells = []
         for el in group:
             if getattr(el, "name", None) is None:
                 continue
-            for cell in el.find_all(["td", "th"]):
+            for cell in el.find_all(["td"]):
                 text = text_of(cell)
                 if text and re.search(r"[\u0E00-\u0E7F]", text) and not re.search(r"\d", text) and text not in table_cells:
                     table_cells.append(text)
@@ -225,6 +240,8 @@ def build_screens(html: str) -> list[dict]:
                 "body": body,
                 "prose": prose,
                 "table_prose": clean(" ".join(table_cells[:8])),
+                "table_cells": table_cells[:8],
+                "table_rows": table_rows[:8],
                 "island": any(getattr(el, "name", "") == "astro-island" for el in group),
                 "has_table": bool("".join(str(el) for el in group).count("<table")),
             }
@@ -242,44 +259,74 @@ def excerpt(text: str, limit: int) -> str:
     return (window[:cut] if cut > 80 else window).strip() + " …"
 
 
-def narrate(screens: list[dict], lesson_code: str, lesson_title: str) -> list[dict]:
+from narration_style import compose
+
+
+LESSON_HOOKS = {
+    "0-1": "ยินดีต้อนรับเข้าสู่หลักสูตร DOE for Manufacturing หลักสูตรนี้ไม่มีสูตรให้ท่อง แต่จะฝึกให้คุณอ่านผลการทดลองออกด้วยตาตัวเอง ด่านแรกคืออ่าน p-value ค่า t และค่า F ให้เป็น ว่าตัวเลขที่โปรแกรมคำนวณออกมาแปลว่าอะไร และแปลว่าอะไรไม่ได้",
+    "1-1": "ยินดีต้อนรับเข้าสู่บทที่ 1.1 บทนี้เทียบให้เห็นด้วยการแข่งปีนเขา ว่าทำไมการลองสุ่มไปเรื่อย ๆ กินทั้งเวลาและเงินมากกว่าการวางแผนทดลองอย่างเป็นระบบ มาดูกันว่า DOE ต่างจากการลองผิดลองถูกตรงไหน",
+    "1-2": "ยินดีต้อนรับเข้าสู่บทที่ 1.2 บทนี้ตอบคำถามว่าทำไม DOE ถึงคุ้ม และพาคุณไปดูกับดักของ OFAT จากการทดลองจริง 9 ครั้ง เพื่อให้เห็นว่าการแก้ทีละปัจจัยพลาดตรงไหน",
+    "2-1": "ยินดีต้อนรับเข้าสู่บทที่ 2.1 โครงการ DOE ที่สำเร็จแบ่งงานเป็นสามระยะ คือ Screening, Optimization และ Confirmation บทนี้จะทำให้คุณรู้ว่าตอนนี้อยู่ระยะไหน และต้องส่งอะไรต่อให้ระยะถัดไป",
+    "2-2": "ยินดีต้อนรับเข้าสู่บทที่ 2.2 สามเครื่องมือที่ต้องใช้ทุกครั้งที่วางแผนทดลอง คือ Randomize, Block และ Center point บทนี้จะอธิบายว่าทำไมขาดข้อใดข้อหนึ่งแล้วผลทดลองเชื่อถือไม่ได้",
+    "3-1": "ยินดีต้อนรับเข้าสู่บทที่ 3.1 บทนี้พาคุณสร้างกล่องทดลองสองยกกำลัง k และอ่านมันออกมาเป็นลูกบาศก์ DOE ให้เห็นว่าการทดลองแต่ละรันอยู่มุมไหนของพื้นที่",
+    "3-2": "ยินดีต้อนรับเข้าสู่บทที่ 3.2 ถึงเวลาเอาตัวเลขจากการทดลองมาคำนวณจริง บทนี้ใช้สูตร contrast เพียงสูตรเดียว แล้วใช้มันหา effect ของทุกปัจจัยและ interaction",
+    "3-3": "ยินดีต้อนรับเข้าสู่บทที่ 3.3 บทนี้สอนอ่าน interaction plot กราฟที่ต้องเปิดดูทุกครั้งที่การทดลองมีปัจจัยตั้งแต่สองตัวขึ้นไป เพราะถ้าเส้นตัดกัน การอ่าน main effect เดี่ยว ๆ จะหลอกตา",
+    "4-1": "ยินดีต้อนรับเข้าสู่บทที่ 4.1 เมื่อปัจจัยเยอะจนทดลองครบไม่ได้ เราต้องยอมแลกความละเอียดเพื่อแลกจำนวนรัน บทนี้พาคุณดูว่าจาก 128 รัน เหลือ 16 รัน ได้มาอย่างไร และเสียอะไรไปบ้าง",
+    "4-2": "ยินดีต้อนรับเข้าสู่บทที่ 4.2 บทนี้อธิบายคำว่า Alias และ confounding ด้วยภาษาคนทำงาน พร้อมบอกว่า resolution III, IV และ V ให้อะไรได้ และห้ามสรุปอะไร",
+    "4-3": "ยินดีต้อนรับเข้าสู่บทที่ 4.3 ถึงเวลาลงสนามจริง ไลน์ชุบผิวมีปัญหา Ra สูง คุณมี 10 ปัจจัยแต่มีเวลาแค่ 16 รัน บทนี้คือเกมคัดปัจจัยที่ต้องเล่นให้จบ",
+    "5-1": "ยินดีต้อนรับเข้าสู่บทที่ 5.1 เมื่อรู้แล้วว่าปัจจัยไหนสำคัญ คำถามต่อไปคือตั้งค่าเท่าไร บทนี้พาคุณอ่าน dashboard ของ main effect และ interaction เพื่อตอบคำถามนั้น",
+    "5-2": "ยินดีต้อนรับเข้าสู่บทที่ 5.2 บทนี้พาคุณอ่าน contour plot และ response surface เพื่อหาว่าคำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง",
+    "5-3": "ยินดีต้อนรับเข้าสู่บทที่ 5.3 บทนี้พาคุณตั้งเป้าหมายหลายข้อพร้อมกัน ใช้ desirability รวมเป็นคะแนนเดียว แล้วปิดด้วยการทดลองยืนยัน (confirm run) ก่อนเชื่อผล",
+    "6-1": "ยินดีต้อนรับเข้าสู่บทที่ 6.1 บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ Ppk เพียง 0.85 แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ",
+    "6-2": "ยินดีต้อนรับเข้าสู่บทที่ 6.2 เฟส 1 ถึง 2 ของโครงงาน คัด 10 ปัจจัยด้วย 16 รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
+    "6-3": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Ppk ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
+}
+
+
+def classify(screen: dict, index: int) -> str:
+    title = screen["title"]
+    if index == 0:
+        return "open"
+    if screen.get("island"):
+        return "sim"
+    if screen.get("has_table") and len(screen.get("table_cells") or []) >= 3 and len(screen.get("prose") or "") < 120:
+        return "table"
+    if "เช็กความเข้าใจ" in title or "แบบทดสอบ" in title or "Quiz" in title:
+        return "quiz"
+    if "แบบฝึกหัด" in title or "Workshop" in title:
+        return "workout"
+    if "สรุป" in title or "ทบทวน" in title:
+        return "summary"
+    return "concept"
+
+
+def narrate(screens: list[dict], lesson_code: str, lesson_title: str, page_id: str = "") -> list[dict]:
     out = []
+    hook = LESSON_HOOKS.get(page_id) or LESSON_HOOKS.get(lesson_code.replace(".", "-")) or ""
+    if not hook:
+        hook = f"ยินดีต้อนรับเข้าสู่บทที่ {lesson_code} เรื่อง {lesson_title} บทนี้มี {len(screens)} หน้า"
     for i, screen in enumerate(screens):
         title = screen["title"] or f"หน้า {i + 1}"
         if i == 0:
             title = "เริ่มบทเรียน"
-        prose = screen.get("prose") or screen["body"]
-        if prose.startswith(title):
-            prose = prose[len(title):].strip()
-        prose = clean(prose)
-        if not prose:
-            prose = screen.get("table_prose", "")
-        script = ""
-        if i == 0:
-            opening = f"ยินดีต้อนรับสู่บทที่ {lesson_code} เรื่อง {lesson_title} บทนี้มี {len(screens)} หน้า"
-            script = f"{opening} {excerpt(prose, 180)}".strip()
-        elif screen["island"]:
-            script = f"หน้านี้เป็นตัวจำลอง {title} ลองเลื่อนสไลเดอร์หรือแก้ค่าตามที่หน้าจอแนะนำ แล้วดูว่าผลลัพธ์เปลี่ยนไปอย่างไร"
-        elif "สรุป" in title and "เช็ก" not in title:
-            script = f"สรุปท้ายบท {title} {excerpt(prose, 240)}"
-        elif "เช็กความเข้าใจ" in title or "แบบทดสอบ" in title:
-            script = "ถึงเวลาเช็กความเข้าใจ ลองตอบคำถามบนหน้าจอก่อนดูเฉลย ผิดไม่เป็นไร ย้อนกลับไปอ่านหน้าที่เกี่ยวข้องได้"
-        elif "แบบฝึกหัด" in title:
-            script = f"แบบฝึกหัดชุดนี้ คือส่วน {title} ลองทำบนหน้าจอก่อน แล้วค่อยกดดูเฉลย"
-        else:
-            picked = excerpt(prose, 230)
-            if not picked and screen.get("table_prose"):
-                picked = f"ตารางนี้สรุปว่า {excerpt(screen['table_prose'], 200)}"
-            if not picked:
-                picked = "ดูภาพและตารางบนหน้าจอประกอบคำอธิบาย"
-            if screen.get("has_table"):
-                picked = f"{picked} ตัวเลขทั้งหมดอยู่ในตารางบนหน้าจอ"
-            script = f"{title} {picked}".strip()
+        kind = classify(screen, i)
+        body = screen.get("prose") or ""
+        if screen.get("title") and body.startswith(screen["title"]):
+            body = body[len(screen["title"]):].strip()
+        if not body:
+            body = screen.get("table_prose") or screen["body"]
+        next_title = screens[i + 1]["title"] if i + 1 < len(screens) else ""
+        script = compose(
+            kind=kind,
+            title=screen["title"] or title,
+            body=body,
+            table_cells=screen.get("table_cells") or [],
+            table_rows=screen.get("table_rows") or [],
+            next_title=next_title,
+            hook=hook,
+            topic=screen["title"] if screen["title"] and "ท้ายบท" not in screen["title"] else lesson_title,
+        )
         script = clean(script)
-        if len(script) > 300:
-            cut = script[:300]
-            stop = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
-            script = cut[: stop + 1] if stop > 160 else cut.rstrip() + "…"
         seconds = max(6, min(150, round(len(script) / 12)))
         out.append(
             {
@@ -313,7 +360,7 @@ def main() -> None:
         lesson_title = clean(h1.get_text(" ", strip=True)).replace("·", "").strip() if h1 else lesson
         lesson_title = re.sub(r"\s*DOE for Manufacturing.*$", "", lesson_title).strip()
         lesson_title = re.sub(r"^[\d.]+\s*", "", lesson_title).strip()
-        entries = narrate(screens, code, lesson_title)
+        entries = narrate(screens, code, lesson_title, lesson)
         for entry in entries:
             entry["audioId"] = f"AUD-{code.replace('.', '')}-{entry['index'] + 1:02d}"
             entry["audioFile"] = f"/audio/{lesson}/AUD-{code.replace('.', '')}-{entry['index'] + 1:02d}.mp3"
