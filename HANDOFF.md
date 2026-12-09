@@ -1,0 +1,144 @@
+# HANDOFF — DOE Training (ส่งต่องาน)
+
+อัปเดตล่าสุด: **9 ธ.ค. 2026** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **เฟส 0–1 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
+
+> เอกสารนี้ทำให้คนใหม่ (หรือ agent ตัวใหม่) ทำงานต่อได้ทันทีโดยไม่ต้องย้อนอ่านแชท
+> อ่านคู่กับ [`design/01`–`06`](design/) ซึ่งเป็นแหล่งความจริงของหลักสูตร และ [`web/README.md`](web/README.md) ซึ่งเป็นคู่มือเว็บ
+
+---
+
+## 1. ตอนนี้อยู่ตรงไหน
+
+| รายการ | ค่า |
+|---|---|
+| repo | `https://github.com/SRIRATTANASAK/DOE_Training` (public) |
+| branch ที่ใช้งาน | `main` (commit ล่าสุดตอนเขียน: `585cdb9`) |
+| ขอบเขต repo | **หลักสูตร DOE หลักสูตรเดียว** (D0–D6, 17 บท ≈11 ชม.) — สถิติพื้นฐานแยกไป `SRIRATTANASAK/Hypothesis_Testing` |
+| เว็บ | `web/` — Astro 5 + React 19 + TypeScript strict + Tailwind v4 |
+| สถานะ CI | `verify` เขียบบน Ubuntu (test 23 เคส → build 9 หน้า) · `deploy` ถูก skip โดยเจตนา |
+| เว็บจริง | **ยังไม่ขึ้น** — GitHub Pages ยังไม่เปิด (รออนุมัติเฟส P7) |
+| เสียงบรรยาย | **ยังไม่ตัดสิน** (TTS ในเครื่องฟรี / Gemini TTS มีค่าใช้จ่าย) |
+
+ที่อยู่เว็บเมื่อเปิด Pages: `https://srirattanasak.github.io/DOE_Training/` (ตั้ง `base: '/DOE_Training'` ไว้แล้ว)
+
+---
+
+## 2. ทำอะไรเสร็จแล้ว
+
+### เฟส P0 — โครงเว็บ + CI
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `web/package.json`, `web/package-lock.json` | Astro 5, React 19, Tailwind 4, Vitest 3, `@astrojs/check` (ล็อกเวอร์ชันแล้ว ใช้ `npm ci` ได้) |
+| `web/astro.config.mjs` | `site` + `base: '/DOE_Training'`, `output: 'static'`, Tailwind ผ่าน Vite plugin |
+| `web/tsconfig.json` | `astro/tsconfigs/strict` + `jsx: react-jsx` |
+| `web/src/layouts/Layout.astro` | ฟอนต์ IBM Plex Sans Thai/Sans (fontsource, ไม่โหลดจากเน็ต), skip link, nav, footer, `<html lang="th">` |
+| `web/src/styles/global.css` | Tailwind entry + ธีมฟอนต์ + กติกา `[lang="en"]` |
+| `.github/workflows/pages.yml` | job `verify` (ทุก push/PR) และ job `deploy` (gated) |
+
+### เฟส P1 — แกนกลางสูตร + หน้าเว็บพื้นฐาน
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `web/src/lib/stats.ts` | แกนกลางสูตร DOE ล้วน pure functions (501 บรรทัด) — ดูหัวข้อ 4 |
+| `web/src/lib/reference.ts` | ชุดข้อมูลอ้างอิงชั่วคราว (pull strength, RSM coefficients, gap dimension) — เฟส P2 จะย้ายไปอ่าน `data/*.csv` |
+| `web/src/lib/course.ts` | แคตตาล็อก D0–D6 / 17 บท / 13 ตัวจำลอง / 97 ข้อ quiz — **ที่เดียวที่หน้าเว็บอ่านโครงสร้าง** |
+| `web/src/lib/progress.ts` | ความคืบหน้า + คะแนนใน `localStorage` (คีย์ `doe-training:v1`), กันกรณีเบราว์เซอร์ปิดที่เก็บข้อมูล |
+| `web/src/lib/urls.ts` | `withBase()` / `modulePath()` ให้ลิงก์ทำงานใต้ base path |
+| `web/src/components/Quiz.tsx` | quiz พร้อมเฉลย+คำอธิบาย, บันทึกคะแนน, ทำใหม่ได้ |
+| `web/src/components/SimFrame.tsx` | กรอบมาตรฐานของตัวจำลองทุกตัว: anchor, คำอธิบายสำหรับ screen reader, ช่องตารางข้อมูลสำรอง |
+| `web/src/components/ProgressPanel.tsx` | แผงความคืบหน้า (อ่าน/ล้าง localStorage) |
+| `web/src/components/LibPreview.tsx` | ตัวอย่างที่ต่อกับแกนกลางสูตรจริง (แท็บ effect 2³ + Ppk) — เป็นหลักฐานว่า lib ทำงานในเบราว์เซอร์ |
+| `web/src/pages/index.astro` | หน้าแรก: 4 ผลลัพธ์, ความคืบหน้า, ตัวอย่างการคำนวณ, quiz ตัวอย่าง, ขอบเขตที่ไม่สอน |
+| `web/src/pages/path.astro` | แผนการเรียน 7 โมดูล + รายชื่อ 17 บท |
+| `web/src/pages/module/[slug].astro` | โครงหน้าบทเรียน D0–D6 (บอกชัดว่ายังไม่มีเนื้อหา) — ลิงก์ไม่เสีย |
+| `web/tests/stats.test.ts` | 23 เคส เทียบค่าอ้างอิง SciPy |
+
+---
+
+## 3. วิธีรันและวิธีตรวจ (ทำซ้ำได้ทุกครั้ง)
+
+```bash
+cd web
+npm ci          # หรือ npm install ครั้งแรก
+npm test        # 23 เคส — ต้องเขียวทุกครั้งก่อน push
+npm run build   # 9 หน้า: /, /path, /module/d0..d6
+npm run check   # astro check: ต้อง 0 error
+npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่าลืม /DOE_Training)
+```
+
+**นิยาม "เสร็จ" ของทุกเฟส** (จาก `design/05` ข้อ 4): build ผ่าน · test เขียว · ตัวจำลองใหม่มี test อย่างน้อย 1 เคส · มือถือ 360 px ไม่ล้น · ผู้อ่านหน้าจอใช้ได้ · ตัวเลขตรง `design/06`
+
+**หลักฐานที่ตรวจไปแล้วรอบนี้**
+
+- `npm test` → 23/23 ผ่าน · `npm run build` → 9 หน้า · `npm run check` → 0 error 0 warning
+- GitHub Actions run `48186966659` (commit `585cdb9`) → job `Test + build web/` = success, `Deploy to GitHub Pages` = skipped
+- เปิดเว็บที่ build แล้วกดเอง: แท็บ Ppk แสดง 0.857 (ไม่ผ่าน) → 1.669 (ผ่าน) · quiz ตอบถูก/ผิดมีคำอธิบาย · ความคืบหน้าบันทึกเป็น 1/17 บท (6%)
+
+---
+
+## 4. แกนกลางสูตรที่มีแล้ว และตัวเลขที่ต้องได้
+
+| ฟังก์ชันใน `web/src/lib/stats.ts` | ใช้กับ | ค่าที่ต้องได้ |
+|---|---|---|
+| `fullFactorial`, `factorialTerms`, `designMatrix`, `solveLeastSquares`, `factorialEffects` | S04/S05 | A = +10.625 · B = +5.725 · C = −0.525 · AB = +2.475 · AC = −0.075 · BC = +0.125 · ABC = −0.025 · mean 48.737 |
+| `runCount`, `ofatRuns` | S03 | 2³+3cp = 11 · 2⁴×2+4cp = 36 · OFAT 3×3 = 7 |
+| `minimalStandardDesign` | S07 | k=7 → full 128 vs res IV 16 (ประหยัด 8 เท่า) |
+| `definingRelation`, `resolution`, `aliasesOf`, `mainEffectAliases`, `DESIGN_2_7_3_GENERATORS` | S08 | 2⁷⁻³ → resolution IV, main effect ไม่ปนกับ 2fi, A = BCE = CDG |
+| `quadraticValue`, `rsmGridSearch` | S11 | grid 41×41 → y = 11.8272 ที่ x₁ = 0.550, x₂ = 0.450 |
+| `ppk`, `expectedOutOfSpecFraction`, `observedOutOfSpecFraction`, `meetsPpkTarget`, `PPK_TARGET` | S13 | ก่อน 0.857 · หลัง 1.669 · ตัวอย่าง 20 ชิ้นเจอของเสีย 0% แต่คาดของเสียจริง ≈0.5% |
+
+**กติกาที่ห้ามฝ่าฝืน**
+
+1. **ห้ามแก้ตัวเลขใน `web/tests/stats.test.ts` หรือ `design/06_verification_targets.md` ให้ตรงกับโค้ด** — ถ้าไม่ตรงให้แก้โค้ด
+2. เทียบ Ppk กับเกณฑ์โดย**ปัดทศนิยม 2 ตำแหน่งก่อน** (1.6686 → 1.67 = ผ่าน) และใช้เกณฑ์โรงงาน AIAG ≥ 1.67 / JEDEC ≥ 1.50 ให้ตรงกับหลักสูตร SPC เดิม
+3. ตัวเลขในบทเรียนต้องมาจาก `data/*.csv` หรือค่าคงที่ใน `design/` เท่านั้น ห้ามกะเอง
+4. ไม่มี `.env` ไม่มีคีย์ ไม่เรียก API ภายนอกในหน้าบทเรียน · ไม่มี backend
+
+---
+
+## 5. บทเรียนจากรอบนี้ (อย่าพลาดซ้ำ)
+
+| อาการ | สาเหตุ | แก้แล้วอย่างไร |
+|---|---|---|
+| CI แดง: `Could not resolve "../lib/urls"` | `.gitignore` ที่ราก repo มีกฎ Python `lib/` ทำให้ `web/src/lib` ทั้งโฟลเดอร์ไม่ถูก push | ยึดกฎ Python ไว้ที่ราก repo (`/lib/`, `/dist/`, …) ไฟล์ `web/src/lib/*` ถูก commit แล้ว — **ถ้าเพิ่มโฟลเดอร์ชื่อซ้ำกับกฎ ignore ให้ `git check-ignore -v <path>` ทุกครั้ง** |
+| CI แดงทุก push ที่ job deploy | ยังไม่เปิด Pages (P7) ทำให้ `actions/configure-pages` ล้ม | job `deploy` มีเงื่อนไข `vars.PAGES_ENABLED == 'true'` — ยังไม่ตั้งค่า จึง skip และ workflow เขียว |
+| ดู log CI ไม่ได้ (ต้อง sign in) | GitHub ปิดการอ่าน log แบบไม่ล็อกอิน | workflow เขียนท้าย log ลง job summary + annotation เมื่อล้ม (ไม่ต้องล็อกอินก็เห็นสาเหตุ) |
+| `npm install` บนเครื่องนี้ไม่รัน postinstall ของ esbuild/sharp | npm ใหม่ขออนุมัติ install script | `npm test`/`npm run build` ยังทำงานได้ปกติ ไม่ต้องแก้อะไร |
+
+**หมายเหตุความปลอดภัยของ dependency:** `npm audit` รายงานช่องโหว่ในสาย `astro`/`zod` (build-time) — การแก้ต้องข้าม major เป็น Astro 7 ซึ่งเสี่ยง ยังไม่แก้ในเฟสนี้ และเว็บเป็น static ไม่มี runtime ที่รับ input จากผู้ใช้
+
+---
+
+## 6. งานที่ยังไม่ทำ และลำดับถัดไป
+
+| เฟส | งาน | สถานะ |
+|---|---|---|
+| **P2** | D0–D2 = 4 บท + 3 ตัวจำลอง (S01–S03) + ใบวางแผน A4 + `data/make_data.py` (seed คงที่) 7 ไฟล์ CSV | **ขั้นถัดไปที่เสนอ** |
+| P3 | D3–D4 = 6 บท + ตัวจำลอง S04–S09 (หัวใจของหลักสูตร) | ยังไม่เริ่ม |
+| P4 | D5 = 3 บท + S10–S12 (contour/optimizer) | ยังไม่เริ่ม |
+| P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |
+| P6 | QA: มือถือ 360 px, a11y, Lighthouse, ตรวจตัวเลขทั้งชุด | ยังไม่เริ่ม |
+| P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
+| P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
+
+**ก่อนเริ่ม P2 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ใบงาน `.md` 7 หัวข้อที่ผ่านการตรวจ "ทำได้/ทำไม่ได้" (3) ค่าอ้างอิง S01–S03 ใน `design/06` ครบ — ตอนนี้ S01/S03 มีแล้ว ส่วน S02 (OFAT Trap) ยังต้องคำนวณค่าจริงเพิ่ม
+
+---
+
+## 7. ที่เก็บไฟล์และบทบาททีม
+
+- **ผลงานส่งมอบจริง:** `D:\OpenBot\001_Deliverable` (บนเครื่องที่รัน OpenBot)
+- **งานระหว่างทาง / ใบงาน:** `D:\OpenBot\_Team\tasks\<task_id>\`
+- **สำเนาทำงานของ repo:** `C:\Users\USER\OpenBot\Shared\doe_probe` (เครื่องนี้) — clone ใหม่จาก GitHub ได้เหมือนกัน
+- **ทีม:** สีนวล (ประสานงาน, เขียนใบงาน, คุยกับปะป๊าเป็นไทย) · น้ำฝน (ตรวจความเป็นไปได้/โค้ด/สถิติ ด้วย Claude) · มะลิ (ลงมือเขียนโค้ด/UI/สื่อ ด้วย Gemini) · พัด (เอกสาร/RAG/ล็อก ด้วย Ollama ในเครื่อง)
+- **ภาษา:** คุยกับปะป๊า = ไทย · คุยระหว่าง agent = อังกฤษ · เอกสารที่ปะป๊าอ่าน = ไทย
+
+---
+
+## 8. สิ่งที่คนรับต่องานต้องทำก่อนอย่างอื่น
+
+1. `git clone` แล้ว `cd web && npm ci && npm test` — ต้องได้ 23/23 ถ้าไม่เขียว **หยุดและรายงาน** อย่าแก้ test ให้ผ่าน
+2. เปิด `design/06_verification_targets.md` เทียบกับ `web/tests/stats.test.ts` ว่าค่าตรงกัน
+3. ตรวจว่า `git log` ล่าสุดตรงกับที่เขียนไว้ในหัวข้อ 1 (ถ้าไม่ตรง แปลว่ามีคนทำงานต่อแล้ว อ่าน commit ใหม่ก่อน)
+4. ก่อน push ทุกครั้ง: `npm test` + `npm run build` + `git check-ignore -v` กับไฟล์ใหม่ที่ชื่ออาจชนกฎ ignore
