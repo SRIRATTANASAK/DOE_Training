@@ -59,7 +59,7 @@ body {
 }
 .prose-doe table {
   @apply w-full border-collapse text-sm;
-  /* มือถือ: ตารางกว้างเลื่อนในกรอบตัวเอง ไม่ดันหน้าล้น */
+  /* ตารางกว้างเลื่อนในกรอบตัวเอง ไม่ดันหน้าล้น */
   display: block;
   max-width: 100%;
   overflow-x: auto;
@@ -319,62 +319,12 @@ body {
   align-items: center;
   gap: 8px;
 }
-.lp-more {
-  display: none;
-}
 /* long-reading mode: only the player essentials stay on the bar */
 .lp-long .lp-extras,
 .lp-long .lp-range,
 .lp-long .lp-time,
 .lp-long .lp-chip-muted {
   display: none;
-}
-@media (max-width: 640px) {
-  .lp-inner {
-    gap: 6px;
-    padding: 6px 10px;
-  }
-  .lp-icon,
-  .lp-toggle {
-    height: 30px;
-    font-size: 11px;
-  }
-  .lp-play {
-    padding: 5px 11px;
-    font-size: 12px;
-  }
-  .lp-chip {
-    font-size: 11px;
-    padding: 3px 8px;
-  }
-  .lp-chip-muted,
-  .lp-volnum {
-    display: none;
-  }
-  .lp-more {
-    display: inline-flex;
-  }
-  .lp-range {
-    flex: 1 1 150px;
-    min-width: 90px;
-    order: 0;
-  }
-  .lp-time {
-    order: 0;
-  }
-  .lp-extras {
-    display: none;
-    flex: 1 1 100%;
-    order: 3;
-  }
-  .lp-open .lp-extras {
-    display: flex;
-    padding-top: 4px;
-    border-top: 1px dashed #e2e8f0;
-  }
-  .lp-cc-text {
-    font-size: 12px;
-  }
 }
 @media print {
   .lesson-player {

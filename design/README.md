@@ -14,7 +14,7 @@ repo นี้เก็บ **หลักสูตร DOE เพียงหล�
 | 1 | [01_course_design.md](01_course_design.md) | หลักสูตร DOE: 7 โมดูล (D0–D6) 17 บท ≈11 ชม. · ผลลัพธ์ 4 ข้อ · การวัดผล |
 | 2 | [02_module_blueprints.md](02_module_blueprints.md) | พิมพ์เขียวรายโมดูล: บท เวลา ตัวจำลอง ข้อมูล quiz |
 | 3 | [03_interaction_specs.md](03_interaction_specs.md) | สเปกตัวจำลอง 13 ตัว (ปุ่มที่ปรับ ค่าที่แสดง สูตร เกณฑ์ตรวจ) |
-| 4 | [04_technical_architecture.md](04_technical_architecture.md) | Astro 5 + React 19 + TS, โครงโฟลเดอร์, URL, มือถือ, deploy Pages |
+| 4 | [04_technical_architecture.md](04_technical_architecture.md) | Astro 5 + React 19 + TS, โครงโฟลเดอร์, URL, deploy Pages |
 | 5 | [05_implementation_plan.md](05_implementation_plan.md) | แผน 8 เฟส ≈17.5 วันทำการ (~4 สัปดาห์) + เกณฑ์เสร็จ + ความเสี่ยง |
 | 6 | [06_verification_targets.md](06_verification_targets.md) | ค่าอ้างอิงจริงจาก SciPy สำหรับตรวจทุกตัวเลข |
 | — | [tools/](tools/) | `doe_reference_values.py` + ผลรันที่บันทึกไว้ |
@@ -25,7 +25,7 @@ repo นี้เก็บ **หลักสูตร DOE เพียงหล�
 2. **ทุกบทจบด้วยการตัดสินใจในโรงงาน** เช่น "ควรเดิน 8 หรือ 16 รัน ด้วยงบ 40,000 บาท"
 3. **ตัวเลขทุกตัวมีที่มา** — ผูกกับ `data/doe_*.csv` และมีค่าอ้างอิงใน 06 ให้เทียบก่อน publish
 4. **ตัวจำลองคำนวณจริง** — สูตรเดียวกับที่สอบใน `web/src/lib/stats.ts` + unit test เทียบค่าอ้างอิง
-5. **ไม่ต้องติดตั้งอะไรก็เรียนได้** — เว็บ static เปิดบนมือถือได้; notebook เป็นของเสริม
+5. **ไม่ต้องติดตั้งอะไรก็เรียนได้** — เว็บ static เปิดในเบราว์เซอร์ได้; notebook เป็นของเสริม
 
 ## เนื้อหาที่มา
 

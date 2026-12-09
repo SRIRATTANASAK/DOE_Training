@@ -138,7 +138,6 @@ export function initDeck() {
         <span class="lp-chip lp-chip-muted" data-lp-nosound>ยังไม่มีไฟล์เสียง — ตัวอย่างการเล่น</span>
         <div class="lp-spacer"></div>
         <button type="button" data-lp-mode class="lp-toggle lp-toggle-quiet">อ่านแบบยาว</button>
-        <button type="button" data-lp-more class="lp-toggle lp-more" aria-expanded="false" aria-label="ตัวเลือกเพิ่มเติม">⋯</button>
       </div>
     </div>
     <div class="lp-seek-row">
@@ -186,10 +185,8 @@ export function initDeck() {
   const range = $<HTMLInputElement>('[data-lp-range]');
   const timeEl = $<HTMLElement>('[data-lp-time]');
   const restartBtn = $<HTMLButtonElement>('[data-lp-restart]');
-  const moreBtn = $<HTMLButtonElement>('[data-lp-more]');
   const prevBtn = $<HTMLButtonElement>('[data-lp-prev]');
   const nextBtn = $<HTMLButtonElement>('[data-lp-next]');
-  const extras = $<HTMLElement>('[data-lp-extras]');
   const ccBox = $<HTMLElement>('[data-lp-ccbox]');
   const ccText = $<HTMLElement>('[data-lp-cctext]');
 
@@ -279,7 +276,7 @@ export function initDeck() {
   function paint() {
     paintSlides();
     paintControls();
-    // the bar re-wraps between mobile and desktop, so reserve space after it settles
+    // keep the reserved space equal to the bar's real height
     document.body.style.paddingBottom = `${player.getBoundingClientRect().height + 8}px`;
   }
 
@@ -397,12 +394,6 @@ export function initDeck() {
   prevBtn.addEventListener('click', () => go(index - 1));
   nextBtn.addEventListener('click', () => go(index + 1));
   modeBtn.addEventListener('click', () => setMode(slideMode));
-  moreBtn.addEventListener('click', () => {
-    const open = player.classList.toggle('lp-open');
-    moreBtn.setAttribute('aria-expanded', String(open));
-    paint();
-  });
-  void extras;
 
   document.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;

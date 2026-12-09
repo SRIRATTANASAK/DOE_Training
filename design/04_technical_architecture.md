@@ -71,7 +71,6 @@ flowchart TD
 | JS ต่อหน้า | ≤ 150 KB (gzip) |
 | First load (3G) | อ่านเนื้อหาหลักได้ ≤ 3 วินาที |
 | Lighthouse | Performance ≥ 90 · Accessibility ≥ 95 · Best practices = 100 |
-| มือถือ | ใช้งานครบที่ 360 px ไม่เลื่อนแนวนอน |
 | คีย์บอร์ด | ปุ่ม/สไลเดอร์ใช้ Tab + ลูกศรได้ มี focus ring ชัด |
 | ผู้อ่านหน้าจอ | กราฟทุกตัวมี `<desc>` หรือตารางข้อมูลสำรอง |
 | ภาษา | `<html lang="th">` · ศัพท์อังกฤษครอบด้วย `<span lang="en">` |

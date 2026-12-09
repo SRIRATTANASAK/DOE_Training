@@ -137,7 +137,7 @@ npm run check   # astro check: ต้อง 0 error
 npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่าลืม /DOE_Training)
 ```
 
-**นิยาม "เสร็จ" ของทุกเฟส** (จาก `design/05` ข้อ 4): build ผ่าน · test เขียว · ตัวจำลองใหม่มี test อย่างน้อย 1 เคส · มือถือ 360 px ไม่ล้น · ผู้อ่านหน้าจอใช้ได้ · ตัวเลขตรง `design/06`
+**นิยาม "เสร็จ" ของทุกเฟส** (จาก `design/05` ข้อ 4): build ผ่าน · test เขียว · ตัวจำลองใหม่มี test อย่างน้อย 1 เคส · ผู้อ่านหน้าจอใช้ได้ · ตัวเลขตรง `design/06`
 
 **หลักฐานที่ตรวจไปแล้วรอบนี้**
 
@@ -201,7 +201,7 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | **P3** | D3–D4 = 6 บท + ตัวจำลอง S04–S09 + `doe_screening.csv` (หัวใจของหลักสูตร) | **ขั้นถัดไปที่เสนอ** |
 | P4 | D5 = 3 บท + S10–S12 (contour/optimizer) | ยังไม่เริ่ม |
 | P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |
-| P6 | QA: มือถือ 360 px, a11y, Lighthouse, ตรวจตัวเลขทั้งชุด | ยังไม่เริ่ม |
+| P6 | QA: a11y, Lighthouse, ตรวจตัวเลขทั้งชุด | ยังไม่เริ่ม |
 | P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
 | P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
 

@@ -52,7 +52,7 @@ export function projectPoint(coded: number[], viewDeg: number): Projected {
   };
 }
 
-/** สีตามค่าผลตอบ: ต่ำ = ฟ้า, สูง = ส้ม (ใช้ HSL เพื่อให้อ่านง่ายบนมือถือ) */
+/** สีตามค่าผลตอบ: ต่ำ = ฟ้า, สูง = ส้ม (ใช้ HSL เพื่อให้อ่านง่าย) */
 export function responseColor(value: number, min: number, max: number): string {
   const span = max - min || 1;
   const t = Math.min(1, Math.max(0, (value - min) / span));
