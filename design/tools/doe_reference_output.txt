@@ -38,3 +38,10 @@ OFAT, 3 levels each, 1 baseline + 2 steps per factor = 7 runs, sees NO interacti
 2^3 full factorial, 1 replicate                      = 8 runs, sees ALL interactions
 3^3 full factorial (curvature), 1 replicate          = 27 runs
 4+ factors: 2^7 full = 128 runs vs 2^(7-3) res IV = 16 runs (8x fewer)
+
+== S02 OFAT trap (data/doe_ofat.csv) =========================
+OFAT  base=50.2  A low=48.6  A high=51.2  B low=41.9  B high=57.9
+OFAT  effect A=+1.0  effect B=+7.7  predicted(Ahigh,Bhigh)=58.9
+2^2   corners: (--)=32.6 (+-)=51.2 (-+)=65.0 (++)=51.1
+2^2   effect A=+2.35  B=+16.15  AB=-16.25
+best corner = 65.0 HV

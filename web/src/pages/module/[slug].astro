@@ -1,7 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { MODULES, moduleById } from '../../lib/course';
-import { modulePath, withBase } from '../../lib/urls';
+import { lessonPath, modulePath, withBase } from '../../lib/urls';
 
 export function getStaticPaths() {
   return MODULES.map((m) => ({ params: { slug: m.slug }, props: { module: m } }));
@@ -12,6 +13,8 @@ const index = MODULES.findIndex((m) => m.id === mod.id);
 const next = MODULES[index + 1];
 const prev = MODULES[index - 1];
 const found = moduleById(mod.id);
+const entries = await getCollection('lessons');
+const existing = new Set(entries.map((e) => e.id));
 ---
 
 <Layout title={`${mod.code} — ${mod.title}`}>
@@ -28,20 +31,42 @@ const found = moduleById(mod.id);
   </h1>
   <p class="mt-2 max-w-2xl text-slate-600">{mod.goal}</p>
 
-  <div class="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-5">
-    <p class="text-sm font-semibold text-amber-900">บทเรียนเต็มกำลังสร้าง (เฟส 2–5)</p>
-    <p class="mt-1 text-sm text-amber-800">
-      หน้านี้มีโครงและรายชื่อบทแล้ว แต่เนื้อหา 8 บล็อก ตัวจำลอง และ quiz ยังไม่ถูกเขียน
-      — จะทยอยเปิดตามลำดับ D0 → D6
-    </p>
-  </div>
+  {
+    mod.lessons.some((l) => existing.has(l.id)) ? (
+      <div class="mt-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-5">
+        <p class="text-sm font-semibold text-emerald-900">โมดูลนี้เปิดให้เรียนแล้วบางบท</p>
+        <p class="mt-1 text-sm text-emerald-800">
+          บทที่ยังไม่เปิดจะทยอยตามลำดับ — เนื้อหาที่เปิดแล้วผ่านการตรวจตัวเลขกับค่าอ้างอิงใน{' '}
+          <code>design/06</code> แล้ว
+        </p>
+      </div>
+    ) : (
+      <div class="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-5">
+        <p class="text-sm font-semibold text-amber-900">บทเรียนเต็มกำลังสร้าง (เฟส 3–5)</p>
+        <p class="mt-1 text-sm text-amber-800">
+          หน้านี้มีโครงและรายชื่อบทแล้ว แต่เนื้อหา 8 บล็อก ตัวจำลอง และ quiz ยังไม่ถูกเขียน
+          — จะทยอยเปิดตามลำดับ D0 → D6
+        </p>
+      </div>
+    )
+  }
 
   <div class="mt-6 grid gap-4 sm:grid-cols-2">
     <div class="rounded-xl border border-slate-200 bg-white p-4">
       <p class="text-sm font-semibold text-slate-900">{found?.minutes} นาที · {found?.lessons.length} บท</p>
-      <ul class="mt-2 space-y-1 text-sm text-slate-600">
+      <ul class="mt-2 space-y-1 text-sm">
         {mod.lessons.map((l) => (
-          <li>{l.number} {l.title}</li>
+          <li>
+            {existing.has(l.id) ? (
+              <a href={lessonPath(mod.slug, l.number)} class="font-medium text-sky-800 hover:underline">
+                {l.number} {l.title}
+              </a>
+            ) : (
+              <span class="text-slate-600">
+                {l.number} {l.title} <span class="ml-1 text-xs text-slate-400">(ยังไม่เปิด)</span>
+              </span>
+            )}
+          </li>
         ))}
       </ul>
     </div>

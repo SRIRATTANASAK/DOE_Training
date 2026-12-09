@@ -6,6 +6,11 @@ export function withBase(path: string): string {
   return `${base}${clean}`;
 }
 
+/** /module/d1/1-2 — เลขบทใช้รูปแบบ 1-2 (แทน 1.2) เพื่อให้ URL สะอาด */
+export function lessonPath(moduleSlug: string, number: string): string {
+  return withBase(`/module/${moduleSlug}/${number.replace('.', '-')}`);
+}
+
 export function modulePath(slug: string, hash?: string): string {
   return withBase(`/module/${slug}${hash ? `#${hash.replace(/^#/, '')}` : ''}`);
 }

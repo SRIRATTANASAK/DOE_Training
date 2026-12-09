@@ -1,6 +1,6 @@
 # HANDOFF — DOE Training (ส่งต่องาน)
 
-อัปเดตล่าสุด: **9 ธ.ค. 2026** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **เฟส 0–1 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
+อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P2)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **P0–P2 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
 
 > เอกสารนี้ทำให้คนใหม่ (หรือ agent ตัวใหม่) ทำงานต่อได้ทันทีโดยไม่ต้องย้อนอ่านแชท
 > อ่านคู่กับ [`design/01`–`06`](design/) ซึ่งเป็นแหล่งความจริงของหลักสูตร และ [`web/README.md`](web/README.md) ซึ่งเป็นคู่มือเว็บ
@@ -12,10 +12,11 @@
 | รายการ | ค่า |
 |---|---|
 | repo | `https://github.com/SRIRATTANASAK/DOE_Training` (public) |
-| branch ที่ใช้งาน | `main` (commit ล่าสุดตอนเขียน: `585cdb9`) |
+| branch ที่ใช้งาน | `main` (commit ล่าสุดตอนเขียน: commit ของรอบ P2 — ดู `git log -1`) |
 | ขอบเขต repo | **หลักสูตร DOE หลักสูตรเดียว** (D0–D6, 17 บท ≈11 ชม.) — สถิติพื้นฐานแยกไป `SRIRATTANASAK/Hypothesis_Testing` |
-| เว็บ | `web/` — Astro 5 + React 19 + TypeScript strict + Tailwind v4 |
-| สถานะ CI | `verify` เขียบบน Ubuntu (test 23 เคส → build 9 หน้า) · `deploy` ถูก skip โดยเจตนา |
+| เว็บ | `web/` — Astro 5 + React 19 + TypeScript strict + Tailwind v4 + MDX content collections |
+| บทเรียนที่เปิดแล้ว | **5 บท** (D0.1 · D1.1 · D1.2 · D2.1 · D2.2) จาก 17 · ตัวจำลอง S01–S03 · ใบวางแผน A4 ที่ `/plan-sheet` |
+| สถานะ CI | `verify` เขียบบน Ubuntu (test 39 เคส → build 15 หน้า) · `deploy` ถูก skip โดยเจตนา |
 | เว็บจริง | **ยังไม่ขึ้น** — GitHub Pages ยังไม่เปิด (รออนุมัติเฟส P7) |
 | เสียงบรรยาย | **ยังไม่ตัดสิน** (TTS ในเครื่องฟรี / Gemini TTS มีค่าใช้จ่าย) |
 
@@ -54,6 +55,25 @@
 | `web/src/pages/module/[slug].astro` | โครงหน้าบทเรียน D0–D6 (บอกชัดว่ายังไม่มีเนื้อหา) — ลิงก์ไม่เสีย |
 | `web/tests/stats.test.ts` | 23 เคส เทียบค่าอ้างอิง SciPy |
 
+### เฟส P2 — D0–D2 (เสร็จ 9 ธ.ค. 2026)
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `data/make_data.py` | สร้างข้อมูล 3 ไฟล์ + `web/src/lib/datasets.ts` (seed `20261208`) |
+| `data/doe_ofat.csv` | S02: 5 รัน OFAT + 4 มุม factorial (ความแข็งผิว HV) |
+| `data/doe_pull_strength.csv` | S05: 2³ pull strength 8 รัน (ค่าตรง `design/06`) |
+| `data/doe_plan_template.csv` | 10 หัวข้อของใบวางแผน A4 |
+| `web/src/lib/race.ts` | S01: เนินทดลอง + RNG seed คงที่ + สรุป effect/curvature จาก 5 รัน |
+| `web/src/lib/datasets.ts` | ข้อมูล typed ที่เว็บ import (ห้ามแก้มือ) |
+| `web/src/content.config.ts` | schema บทเรียน: `moduleSlug`, `objectives` ≥3, `summary` ≥2, `quiz` ≥5 |
+| `web/src/content/lessons/d0-1 … d2-2.mdx` | 5 บทเรียน (hook → วัตถุประสงค์ → แนวคิด/สูตร → ตัวอย่างจริง → ตัวจำลอง → แบบฝึกหัด → สรุป → quiz) |
+| `web/src/pages/module/[slug]/[lesson].astro` | หน้าเรียนจริง: สารบัญบท, MDX, quiz จาก frontmatter, ปุ่ม “อ่านจบแล้ว”, ปุ่มก่อน/ถัดไป |
+| `web/src/pages/plan-sheet.astro` | ใบวางแผน A4 พร้อมพิมพ์ (`window.print`) |
+| `web/src/components/RaceSim.tsx` · `OfatTrapSim.tsx` · `BudgetPlannerSim.tsx` | ตัวจำลอง S01–S03 |
+| `web/src/components/LessonDone.tsx` | บันทึก “อ่านจบแล้ว” ลง localStorage |
+| `web/tests/datasets.test.ts` | ยืนยันตัวเลขที่บทเรียน D1.2 อ้าง ตรงกับข้อมูลที่สร้าง |
+| `web/tests/race.test.ts` | ยืนยัน effect A +6.16 / B +1.26 / curvature +4.90 และยอดเนิน |
+
 ---
 
 ## 3. วิธีรันและวิธีตรวจ (ทำซ้ำได้ทุกครั้ง)
@@ -71,8 +91,9 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 
 **หลักฐานที่ตรวจไปแล้วรอบนี้**
 
-- `npm test` → 23/23 ผ่าน · `npm run build` → 9 หน้า · `npm run check` → 0 error 0 warning
-- GitHub Actions run `48186966659` (commit `585cdb9`) → job `Test + build web/` = success, `Deploy to GitHub Pages` = skipped
+- `npm test` → **39/39 ผ่าน** · `npm run build` → **15 หน้า** · `npm run check` → 0 error 0 warning
+- `python data/make_data.py` → ค่าใน `design/tools/doe_data_output.txt` ตรงกับ S02 ใน `design/06`
+- GitHub Actions ของรอบ P2 → job `Test + build web/` = success, `Deploy to GitHub Pages` = skipped
 - เปิดเว็บที่ build แล้วกดเอง: แท็บ Ppk แสดง 0.857 (ไม่ผ่าน) → 1.669 (ผ่าน) · quiz ตอบถูก/ผิดมีคำอธิบาย · ความคืบหน้าบันทึกเป็น 1/17 บท (6%)
 
 ---
@@ -82,6 +103,8 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | ฟังก์ชันใน `web/src/lib/stats.ts` | ใช้กับ | ค่าที่ต้องได้ |
 |---|---|---|
 | `fullFactorial`, `factorialTerms`, `designMatrix`, `solveLeastSquares`, `factorialEffects` | S04/S05 | A = +10.625 · B = +5.725 · C = −0.525 · AB = +2.475 · AC = −0.075 · BC = +0.125 · ABC = −0.025 · mean 48.737 |
+| (ข้อมูล) `DOE_OFAT_ROWS` + `factorialEffects` | S02 | OFAT ทำนาย 58.9 แต่จริง 51.1 · effect A/B/AB = +2.35/+16.15/−16.25 · มุมดีสุด 65.0 ที่ 170 °C + 60 s |
+| `hillValue`, `factorialRuns`, `summarizeFactorial` (`lib/race.ts`) | S01 | effect A +6.16 · B +1.26 · curvature +4.90 · center 59.07 สูงสุดใน 5 รัน |
 | `runCount`, `ofatRuns` | S03 | 2³+3cp = 11 · 2⁴×2+4cp = 36 · OFAT 3×3 = 7 |
 | `minimalStandardDesign` | S07 | k=7 → full 128 vs res IV 16 (ประหยัด 8 เท่า) |
 | `definingRelation`, `resolution`, `aliasesOf`, `mainEffectAliases`, `DESIGN_2_7_3_GENERATORS` | S08 | 2⁷⁻³ → resolution IV, main effect ไม่ปนกับ 2fi, A = BCE = CDG |
@@ -105,6 +128,9 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | CI แดงทุก push ที่ job deploy | ยังไม่เปิด Pages (P7) ทำให้ `actions/configure-pages` ล้ม | job `deploy` มีเงื่อนไข `vars.PAGES_ENABLED == 'true'` — ยังไม่ตั้งค่า จึง skip และ workflow เขียว |
 | ดู log CI ไม่ได้ (ต้อง sign in) | GitHub ปิดการอ่าน log แบบไม่ล็อกอิน | workflow เขียนท้าย log ลง job summary + annotation เมื่อล้ม (ไม่ต้องล็อกอินก็เห็นสาเหตุ) |
 | `npm install` บนเครื่องนี้ไม่รัน postinstall ของ esbuild/sharp | npm ใหม่ขออนุมัติ install script | `npm test`/`npm run build` ยังทำงานได้ปกติ ไม่ต้องแก้อะไร |
+| build แดง `Expected component S01 to be defined` | MDX ไม่รู้จักคอมโพเนนต์ถ้าไม่ import ในไฟล์นั้น | ทุก .mdx ต้องมี `import X from '../../components/X'` ก่อนใช้ และใช้ `<X client:load />` |
+| `@astrojs/mdx` เวอร์ชันใหม่ไม่รับ Astro 5 | mdx v8 บังคับ Astro 7 | ล็อก `@astrojs/mdx@^4` |
+| `astro check` ฟ้อง `Property 'a' does not exist` | `bestOf` คืน type แคบเกิน | ทำให้เป็น generic `<T extends {y:number}>` |
 
 **หมายเหตุความปลอดภัยของ dependency:** `npm audit` รายงานช่องโหว่ในสาย `astro`/`zod` (build-time) — การแก้ต้องข้าม major เป็น Astro 7 ซึ่งเสี่ยง ยังไม่แก้ในเฟสนี้ และเว็บเป็น static ไม่มี runtime ที่รับ input จากผู้ใช้
 
@@ -114,15 +140,17 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 
 | เฟส | งาน | สถานะ |
 |---|---|---|
-| **P2** | D0–D2 = 4 บท + 3 ตัวจำลอง (S01–S03) + ใบวางแผน A4 + `data/make_data.py` (seed คงที่) 7 ไฟล์ CSV | **ขั้นถัดไปที่เสนอ** |
-| P3 | D3–D4 = 6 บท + ตัวจำลอง S04–S09 (หัวใจของหลักสูตร) | ยังไม่เริ่ม |
+| **P2** ✅ | D0–D2 = 5 บท + S01–S03 + ใบวางแผน A4 + CSV 3 ไฟล์ | เสร็จ 9 ธ.ค. 2026 |
+| **P3** | D3–D4 = 6 บท + ตัวจำลอง S04–S09 + `doe_screening.csv` (หัวใจของหลักสูตร) | **ขั้นถัดไปที่เสนอ** |
 | P4 | D5 = 3 บท + S10–S12 (contour/optimizer) | ยังไม่เริ่ม |
 | P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |
 | P6 | QA: มือถือ 360 px, a11y, Lighthouse, ตรวจตัวเลขทั้งชุด | ยังไม่เริ่ม |
 | P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
 | P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
 
-**ก่อนเริ่ม P2 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ใบงาน `.md` 7 หัวข้อที่ผ่านการตรวจ "ทำได้/ทำไม่ได้" (3) ค่าอ้างอิง S01–S03 ใน `design/06` ครบ — ตอนนี้ S01/S03 มีแล้ว ส่วน S02 (OFAT Trap) ยังต้องคำนวณค่าจริงเพิ่ม
+**ก่อนเริ่ม P3 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ค่าอ้างอิงของ S04–S09 ใน `design/06` (ยังมีแค่ S05) — S04/S06/S07/S08/S09 ต้องคำนวณเพิ่มก่อนเขียนบท
+(3) `doe_screening.csv` สำหรับ S09 (10 ปัจจัย 16 รัน) ซึ่งยังไม่มีใน `make_data.py`
+**หมายเหตุ:** D3 ใช้ `doe_pull_strength.csv` และสูตรใน `stats.ts` ที่มี test แล้ว ⇒ เริ่มได้เร็ว แต่ S06 (interaction plot) และ S09 ต้องเพิ่มข้อมูล
 
 ---
 

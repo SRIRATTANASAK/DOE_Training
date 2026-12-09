@@ -1,0 +1,10 @@
+design,label,run_order,A_coded,B_coded,curing_temp_C,dip_time_s,hardness_HV
+ofat,baseline,1,0,0,180,45,50.2
+ofat,A low,2,-1,0,170,45,48.6
+ofat,A high,3,1,0,190,45,51.2
+ofat,B low,4,0,-1,180,30,41.9
+ofat,B high,5,0,1,180,60,57.9
+factorial,2^2 corner,6,-1,-1,170,30,32.6
+factorial,2^2 corner,7,1,-1,190,30,51.2
+factorial,2^2 corner,8,-1,1,170,60,65.0
+factorial,2^2 corner,9,1,1,190,60,51.1

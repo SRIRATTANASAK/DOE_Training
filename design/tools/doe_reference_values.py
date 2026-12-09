@@ -83,3 +83,30 @@ print("2^3 full factorial, 1 replicate                      = %d runs, sees ALL 
 print("3^3 full factorial (curvature), 1 replicate          = %d runs" % 27)
 print("4+ factors: 2^7 full = %d runs vs 2^(7-3) res IV = %d runs (8x fewer)"
       % (2**7, 2**4))
+
+# ------------------------------------------------------------- S02 (D1.2)
+# อ่านจาก data/doe_ofat.csv เพื่อเป็น "เส้นทางตรวจที่สอง" ไม่ใช่คำนวณซ้ำจากโมเดล
+head("S02 OFAT trap (data/doe_ofat.csv)")
+import csv
+from pathlib import Path
+csv_path = Path(__file__).resolve().parents[2] / "data" / "doe_ofat.csv"
+rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+ofat = [r for r in rows if r["design"] == "ofat"]
+fac = [r for r in rows if r["design"] == "factorial"]
+val = lambda row: float(row["hardness_HV"])
+pick = lambda label: next(val(r) for r in ofat if r["label"] == label)
+base, a_hi, a_lo, b_hi, b_lo = (pick("baseline"), pick("A high"), pick("A low"),
+                                pick("B high"), pick("B low"))
+at = lambda a, b: next(val(r) for r in fac
+                       if int(r["A_coded"]) == a and int(r["B_coded"]) == b)
+print("OFAT  base=%.1f  A low=%.1f  A high=%.1f  B low=%.1f  B high=%.1f"
+      % (base, a_lo, a_hi, b_lo, b_hi))
+print("OFAT  effect A=%+.1f  effect B=%+.1f  predicted(Ahigh,Bhigh)=%.1f"
+      % (a_hi - base, b_hi - base, a_hi + (b_hi - base)))
+print("2^2   corners: (--)=%.1f (+-)=%.1f (-+)=%.1f (++)=%.1f"
+      % (at(-1, -1), at(1, -1), at(-1, 1), at(1, 1)))
+eff_a = (at(1, -1) + at(1, 1)) / 2 - (at(-1, -1) + at(-1, 1)) / 2
+eff_b = (at(-1, 1) + at(1, 1)) / 2 - (at(-1, -1) + at(1, -1)) / 2
+eff_ab = (at(-1, -1) + at(1, 1)) / 2 - (at(-1, 1) + at(1, -1)) / 2
+print("2^2   effect A=%+.2f  B=%+.2f  AB=%+.2f" % (eff_a, eff_b, eff_ab))
+print("best corner = %.1f HV" % max(at(-1, -1), at(1, -1), at(-1, 1), at(1, 1)))

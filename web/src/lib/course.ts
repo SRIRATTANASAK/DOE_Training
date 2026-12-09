@@ -65,7 +65,7 @@ export const MODULES: Module[] = [
         minutes: 20,
         sims: ['S02'],
         data: 'doe_ofat.csv',
-        quizCount: 5,
+        quizCount: 6,
       },
     ],
   },

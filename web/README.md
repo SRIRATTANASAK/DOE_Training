@@ -21,7 +21,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/DOE_Training` (GitHub Pag
 |---|---|---|
 | P0 | โครง `web/`, Astro + TS + Tailwind, ฟอนต์ไทย, layout, workflow CI | เสร็จ |
 | P1 | `lib/stats.ts` + test, `Quiz`, `SimFrame`, ความคืบหน้า localStorage, หน้าแรก + `/path` | เสร็จ |
-| P2 | D0–D2 (4 บท, 3 ตัวจำลอง) + ใบวางแผน A4 | ยังไม่เริ่ม |
+| P2 | D0–D2 (5 บท, S01–S03) + ใบวางแผน A4 + CSV 3 ไฟล์ | เสร็จ |
 | P3 | D3–D4 (6 บท, 6 ตัวจำลอง) | ยังไม่เริ่ม |
 | P4 | D5 (3 บท, 3 ตัวจำลอง) | ยังไม่เริ่ม |
 | P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |
@@ -39,11 +39,28 @@ web/
 │   ├── lib/course.ts         # แคตตาล็อก D0–D6 (17 บท) ที่เดียว
 │   ├── lib/progress.ts       # คะแนน/ความคืบหน้าใน localStorage
 │   ├── lib/urls.ts           # ลิงก์ภายใต้ base path
-│   ├── components/           # Quiz, SimFrame, ProgressPanel, LibPreview (React islands)
+│   ├── content/lessons/      # บทเรียน .mdx (d0-1 … d6-3) — เนื้อหา + quiz อยู่ในไฟล์เดียว
+│   ├── content.config.ts     # schema ของบทเรียน (moduleSlug, quiz 5+ ข้อ, objectives 3+)
+│   ├── components/           # Quiz, SimFrame, ProgressPanel, LibPreview, LessonDone
+│   │                          # + ตัวจำลอง S01 RaceSim, S02 OfatTrapSim, S03 BudgetPlannerSim
 │   ├── layouts/Layout.astro  # ฟอนต์ IBM Plex Sans Thai, nav, skip link
-│   └── pages/                # index, path, module/[slug] (โครงรอเนื้อหา)
-└── tests/stats.test.ts       # 23 เคส เทียบค่าอ้างอิง design/06
+│   └── pages/                # index, path, plan-sheet (A4), module/[slug], module/[slug]/[lesson]
+└── tests/                   # stats 23 เคส + datasets 8 + race 8 = 39 เคส
 ```
+
+## ชุดข้อมูล (P2)
+
+`python data/make_data.py` (ที่ราก repo, seed `20261208`) เขียนพร้อมกัน 4 ที่:
+
+| ไฟล์ | ใช้ใน |
+|---|---|
+| `data/doe_ofat.csv` | D1.2 · S02 (5 รัน OFAT + 4 มุม factorial) |
+| `data/doe_pull_strength.csv` | D3 (2³ pull strength) |
+| `data/doe_plan_template.csv` | D2.2 + หน้า `/plan-sheet` |
+| `web/src/lib/datasets.ts` | ไฟล์ที่เว็บ import (typed, auto-generated) |
+
+ห้ามแก้ CSV หรือ `datasets.ts` ด้วยมือ — แก้ที่ `make_data.py` แล้วรันใหม่
+จากนั้น `npm test` ต้องยังเขียว (มี test ยืนยันตัวเลขที่บทเรียนอ้าง)
 
 ## แกนกลางสูตรที่มีแล้ว (`src/lib/stats.ts`)
 

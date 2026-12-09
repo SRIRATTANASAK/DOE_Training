@@ -1,15 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { MODULES, TOTAL_LESSONS, TOTAL_SIMS, TOTAL_HOURS, LESSON_HOURS } from '../lib/course';
-import { modulePath } from '../lib/urls';
+import { lessonPath, modulePath } from '../lib/urls';
 
+const entries = await getCollection('lessons');
+const existing = new Set(entries.map((e) => e.id));
+const readyCount = entries.length;
 ---
 
 <Layout title="แผนการเรียน 7 โมดูล">
   <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl">แผนการเรียน DOE (7 โมดูล)</h1>
   <p class="mt-2 max-w-2xl text-slate-600">
-    {TOTAL_LESSONS} บท · ≈{TOTAL_HOURS} ชั่วโมง (บทเรียน {LESSON_HOURS} + แบบฝึกหัด ≈2) · {TOTAL_SIMS} ตัวจำลอง — เรียนตามลำดับได้เลย
-    ถ้าติดบทไหนให้กลับไปทำ D0 ก่อน
+    {TOTAL_LESSONS} บท · ≈{TOTAL_HOURS} ชั่วโมง (บทเรียน {LESSON_HOURS} + แบบฝึกหัด ≈2) · {TOTAL_SIMS} ตัวจำลอง
+    — เรียนตามลำดับได้เลย ถ้าติดบทไหนให้กลับไปทำ D0 ก่อน
+  </p>
+  <p class="mt-2 text-sm text-slate-500">
+    เปิดให้เรียนแล้ว {readyCount} จาก {TOTAL_LESSONS} บท · บทที่ยังไม่เปิดจะพาไปหน้าภาพรวมของโมดูลนั้น
   </p>
 
   <ol class="mt-6 space-y-4">
@@ -21,7 +28,9 @@ import { modulePath } from '../lib/urls';
               <p class="text-xs font-semibold text-sky-700">
                 โมดูล {i === 0 ? 'เริ่มต้น' : i} · {m.code}
               </p>
-              <h2 class="mt-1 text-lg font-semibold text-slate-900">{m.title}</h2>
+              <h2 class="mt-1 text-lg font-semibold text-slate-900">
+                <a href={modulePath(m.slug)} class="hover:underline">{m.title}</a>
+              </h2>
               <p class="mt-1 max-w-2xl text-sm text-slate-600">{m.goal}</p>
             </div>
             <p class="shrink-0 rounded-lg bg-slate-50 px-3 py-1 text-sm text-slate-600">
@@ -31,12 +40,16 @@ import { modulePath } from '../lib/urls';
           <ul class="mt-4 divide-y divide-slate-100">
             {m.lessons.map((l) => (
               <li class="flex flex-wrap items-center justify-between gap-2 py-2">
-                <a
-                  href={modulePath(m.slug, l.id)}
-                  class="text-sm font-medium text-sky-800 hover:underline"
-                >
-                  {l.number} {l.title}
-                </a>
+                {existing.has(l.id) ? (
+                  <a href={lessonPath(m.slug, l.number)} class="text-sm font-medium text-sky-800 hover:underline">
+                    {l.number} {l.title}
+                  </a>
+                ) : (
+                  <a href={modulePath(m.slug)} class="text-sm text-slate-600 hover:underline">
+                    {l.number} {l.title}
+                    <span class="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-500">ยังไม่เปิด</span>
+                  </a>
+                )}
                 <span class="text-xs text-slate-500">
                   {l.minutes} นาที · {l.quizCount} ข้อ
                   {l.sims.length > 0 && ` · ตัวจำลอง ${l.sims.join(', ')}`}
