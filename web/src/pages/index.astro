@@ -41,56 +41,135 @@ const panelModules = MODULES.map((m) => ({
 ---
 
 <Layout title="หลักสูตร DOE สำหรับวิศวกรโรงงาน">
-  <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-    <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">หลักสูตรออนไลน์ · ฟรี</p>
-    <h1 class="mt-2 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-      DOE สำหรับวิศวกรโรงงาน
-    </h1>
-    <p class="mt-3 max-w-2xl text-slate-600">
-      จาก <span lang="en">screening</span> ถึง <span lang="en">response surface</span> —
-      เรียนด้วยข้อมูลโรงงานจริง เล่นตัวจำลองในเบราว์เซอร์ แล้วจบด้วยโครงการ capstone ที่วัดผลเป็น
-      <span lang="en">Ppk</span> ได้
-    </p>
-    <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="rounded-xl bg-slate-50 p-4">
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-6">
+    <div class="grid items-center gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-300">
+            Curriculum Hub • {MODULES.length} โมดูล ({TOTAL_LESSONS} บท)
+          </span>
+          <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-300">
+            เปิดให้เรียนครบ {readyCount} จาก {TOTAL_LESSONS} บท (D0–D6)
+          </span>
+        </div>
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          DOE สำหรับวิศวกรโรงงาน
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          จาก <span lang="en">screening</span> ถึง <span lang="en">response surface</span> —
+          เรียนด้วยข้อมูลโรงงานจริง เล่นตัวจำลองในเบราว์เซอร์ แล้วจบด้วยโครงการ capstone ที่วัดผลเป็น
+          <span lang="en">Ppk</span> ได้
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={withBase('/path')}
+            class="inline-flex min-h-11 items-center rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+          >
+            เริ่มเรียน / ดูแผนการเรียน
+          </a>
+          <a
+            href={withBase('/module/d0/0-1')}
+            class="inline-flex min-h-11 items-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            ตรวจพื้นฐานก่อน (D0 · 30 นาที)
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">
+          เหมาะกับวิศวกรกระบวนการ/คุณภาพที่อ่าน <span lang="en">p-value, t, F</span> ออก ·
+          มี {QUIZ_TOTAL} ข้อเช็กความเข้าใจ · ไม่ต้องติดตั้งโปรแกรม ไม่มีค่าใช้จ่าย
+        </p>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="overflow-hidden rounded-xl border border-slate-300 bg-white">
+          <img
+            src={withBase('/images/hero-line.webp')}
+            width="1536"
+            height="864"
+            loading="eager"
+            decoding="async"
+            alt="วิศวกรสองคนยืนดูแดชบอร์ดบนแท็บเล็ตข้างไลน์ผลิต CNC ในโรงงาน"
+            class="h-48 w-full object-cover"
+          />
+          <p class="bg-white/90 px-3 py-2 text-[11px] leading-snug text-slate-600">
+            ไลน์ผลิต CNC จริง: DOE เริ่มจากข้อมูลหน้างาน แล้วค่อยเลือกจุดทดลองที่ให้คำตอบ
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6" aria-label="สรุปโครงสร้างหลักสูตร">
+    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
         <dt class="text-xs text-slate-500">โมดูล</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{MODULES.length}</dd>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{MODULES.length} โมดูล</dd>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
         <dt class="text-xs text-slate-500">บทเรียน</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{TOTAL_LESSONS}</dd>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{TOTAL_LESSONS} บท</dd>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">เวลาเรียน</dt>
-        <dd class="text-2xl font-semibold text-slate-900">≈{TOTAL_HOURS} ชม.</dd>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">ตัวจำลอง</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{TOTAL_SIMS} ตัว</dd>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">เวลาเรียนรวม</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">≈{TOTAL_HOURS} ชั่วโมง</dd>
         <dd class="mt-1 text-xs text-slate-500">บทเรียน {LESSON_HOURS} + แบบฝึกหัด ≈2</dd>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">ตัวจำลอง</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{TOTAL_SIMS}</dd>
-      </div>
     </dl>
-    <p class="mt-4 rounded-lg bg-emerald-50 px-4 py-2 text-sm text-emerald-900">
-      เปิดให้เรียนครบแล้ว <strong>{readyCount} จาก {TOTAL_LESSONS} บท</strong> (D0–D6) — เรียนจบครบแล้วออกใบประกาศได้ที่หน้า “ใบประกาศ”
-    </p>
-    <div class="mt-4 flex flex-wrap items-center gap-3">
-      <a
-        href={withBase('/path')}
-        class="rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
-      >
-        เริ่มเรียน / ดูแผนการเรียน
-      </a>
-      <a
-        href={withBase('/path')}
-        class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
-      >
-        ตรวจพื้นฐานก่อน (D0 · 30 นาที)
+  </section>
+
+  <section class="mt-8" aria-labelledby="modules-heading">
+    <div class="flex items-baseline justify-between gap-2">
+      <h2 id="modules-heading" class="text-xl font-semibold text-slate-900">
+        โมดูลทั้งหมด ({MODULES.length} โมดูล)
+      </h2>
+      <a href={withBase('/path')} class="text-sm font-medium text-sky-700 hover:text-sky-600">
+        ดูแผนการเรียนทั้งหมด →
       </a>
     </div>
-    <p class="mt-4 text-sm text-slate-500">
-      เหมาะกับวิศวกรกระบวนการ/คุณภาพที่อ่าน <span lang="en">p-value, t, F</span> ออก ·
-      มี {QUIZ_TOTAL} ข้อเช็กความเข้าใจ · ไม่ต้องติดตั้งโปรแกรม ไม่มีค่าใช้จ่าย
-    </p>
+    <ul class="mt-3 grid gap-3 lg:grid-cols-3">
+      {
+        MODULES.map((m) => {
+          const first = m.lessons[0];
+          return (
+            <li class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-sky-300">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md bg-sky-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
+                    {m.code}
+                  </span>
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    {m.lessons.length} บท
+                  </span>
+                  <span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                    ≈{m.minutes} นาที
+                  </span>
+                </div>
+                <h3 class="mt-2 text-base font-bold leading-snug text-slate-900">{m.title}</h3>
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{m.goal}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={withBase(`/module/${m.slug}/${first.id.replace(`${m.id}-`, '')}`)}
+                  class="inline-flex min-h-11 items-center justify-center rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500"
+                >
+                  เริ่มเรียน {m.code}
+                </a>
+                <a
+                  href={withBase('/path')}
+                  class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                >
+                  ดูบททั้งหมด
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
   </section>
 
   <section class="mt-8" aria-labelledby="outcomes">
