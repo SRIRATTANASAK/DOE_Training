@@ -87,7 +87,10 @@ function makeBar(total: number) {
   bar.className = 'deck-bar no-print';
   bar.innerHTML = `
     <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
-      <div class="min-w-0 flex-1">
+      <p data-deck-long-hint class="hidden min-w-0 flex-1 text-xs text-slate-600">
+        โหมดอ่านต่อเนื่อง — กดปุ่มขวาเพื่อกลับไปอ่านทีละหน้า
+      </p>
+      <div class="min-w-0 flex-1" data-deck-progress-wrap>
         <div class="flex items-center justify-between text-xs text-slate-600">
           <span data-deck-title class="truncate font-medium text-slate-700"></span>
           <span data-deck-count class="ml-3 shrink-0 tabular-nums"></span>
@@ -194,9 +197,10 @@ export function initDeck() {
   function setMode(long: boolean) {
     slideMode = !long;
     localStorage.setItem(MODE_KEY, slideMode ? 'slide' : 'long');
-    modeBtn.textContent = slideMode ? 'แบบยาว' : 'ทีละหน้า';
-    modeBtn.setAttribute('aria-label', slideMode ? 'สลับเป็นอ่านแบบเลื่อนยาว' : 'สลับเป็นอ่านทีละหน้า');
-    bar.hidden = !slideMode;
+    modeBtn.textContent = slideMode ? 'อ่านแบบยาว' : 'อ่านทีละหน้า';
+    modeBtn.setAttribute('aria-label', slideMode ? 'สลับเป็นอ่านแบบเลื่อนยาว' : 'สลับกลับเป็นอ่านทีละหน้า');
+    bar.classList.toggle('deck-bar-long', !slideMode);
+    bar.hidden = false; // the toggle must stay reachable in both modes
     paint();
   }
 

@@ -113,6 +113,18 @@ body {
 .deck-btn-primary {
   @apply border-sky-700 bg-sky-700 text-white hover:bg-sky-800;
 }
+/* long-reading mode: only the switch back to slides stays on the bar */
+.deck-bar-long [data-deck-progress-wrap],
+.deck-bar-long [data-deck-prev],
+.deck-bar-long [data-deck-next] {
+  display: none;
+}
+.deck-bar-long [data-deck-title] {
+  color: #0f172a;
+}
+.deck-bar-long [data-deck-long-hint] {
+  display: block;
+}
 .deck-btn-ghost {
   @apply border-transparent text-slate-500 hover:text-slate-800;
 }
