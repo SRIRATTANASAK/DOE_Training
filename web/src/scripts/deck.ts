@@ -1,10 +1,13 @@
 /**
- * Slide reader with a lesson player, in the layout of the SPC course:
- * transport controls (play, -10s/+10s, restart), narration time bar, volume
- * with mute, auto-advance, playback speed, closed captions, and the slide
- * counter. The speech itself is not recorded yet, so playback uses a virtual
- * clock with an estimated duration per slide; once mp3 files exist the same
- * clock drives them (see `attachAudio`).
+ * Lesson player for DOE, laid out like the SPC course: a bar across the top of
+ * the lesson page with the course name, the current screen title, the progress
+ * of the lesson, a contents drawer, a resources menu, the transport controls,
+ * the narration time bar and the caption line. Colours stay in the light DOE
+ * palette.
+ *
+ * The speech is not recorded yet, so playback runs a virtual clock with an
+ * estimated duration per screen; real files plug in through
+ * `<audio data-slide-audio="n">` and the same clock drives them.
  */
 
 type Group = {
@@ -17,13 +20,24 @@ const MODE_KEY = 'doe-deck-mode';
 const POS_KEY = (lesson: string) => `doe-deck:${lesson}`;
 const PLAYER_KEY = 'doe-deck-player';
 
-/** Narration pace used to estimate a slide duration until real audio exists. */
+/** Narration pace used to estimate a screen duration until real audio exists. */
 const CHARS_PER_SECOND = 12;
 const MIN_SLIDE_SECONDS = 6;
 const MAX_SLIDE_SECONDS = 150;
 
+const SPEEDS = [1, 1.25, 1.5, 0.75];
+
 function textOf(el: Element | null): string {
   return (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
+/** One readable caption: the first sentences of the screen, capped for two lines. */
+function trimCaption(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 200) return clean;
+  const window = clean.slice(0, 200);
+  const cut = Math.max(window.lastIndexOf('. '), window.lastIndexOf('? '), window.lastIndexOf('! '), window.lastIndexOf(' — '));
+  return cut > 80 ? window.slice(0, cut + 1) : `${window.trimEnd()}…`;
 }
 
 function buildGroups(deck: HTMLElement): Group[] {
@@ -83,22 +97,13 @@ function buildGroups(deck: HTMLElement): Group[] {
   return groups;
 }
 
-/** One readable caption: the first sentences of the slide, capped for two lines. */
-function trimCaption(text: string): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= 200) return clean;
-  const window = clean.slice(0, 200);
-  const cut = Math.max(window.lastIndexOf('. '), window.lastIndexOf('? '), window.lastIndexOf('! '), window.lastIndexOf(' — '));
-  return cut > 80 ? window.slice(0, cut + 1) : `${window.trimEnd()}…`;
-}
-
 function secondsFor(group: Group): number {
   const raw = group.caption.length / CHARS_PER_SECOND;
   return Math.max(MIN_SLIDE_SECONDS, Math.min(MAX_SLIDE_SECONDS, Math.round(raw)));
 }
 
 function clock(seconds: number): string {
-  const s = Math.max(0, Math.round(seconds));
+  const s = Math.max(0, Math.round(seconds || 0));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
@@ -119,60 +124,126 @@ export function initDeck() {
   const groups = buildGroups(deck);
   if (groups.length < 2) return;
 
-  const lessonNav = document.querySelector<HTMLElement>('nav[aria-label="บทถัดไป"]');
+  const lessonTitle = textOf(document.querySelector('h1')).replace(/^[\d.]+\s*/, '');
+  const lessonNumber = textOf(deck.querySelector('nav[aria-label="เส้นทาง"] span:nth-child(3)')).replace(/^บท\s*/, '');
+  const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
-  /* ------------------------------------------------------------ player UI */
-  const player = document.createElement('section');
+  /* ------------------------------------------------------------- player UI */
+  const player = document.createElement('header');
   player.id = 'lesson-player';
-  player.className = 'lesson-player no-print';
+  player.className = 'lp no-print';
   player.setAttribute('aria-label', 'เครื่องเล่นบทเรียน');
   player.innerHTML = `
-    <div class="lp-top">
+    <div class="lp-head">
       <div class="lp-inner">
-        <button type="button" data-lp-play class="lp-play" aria-label="เล่นเสียงบรรยาย">
-          <span data-lp-icon>▶</span><span data-lp-dur class="lp-dur">(0:06)</span>
-        </button>
-        <span class="lp-chip" data-lp-chip>กำลังอ่าน (หน้า 1/1)</span>
-        <button type="button" data-lp-prev class="lp-icon lp-nav" aria-label="หน้าก่อนหน้า">‹</button>
-        <button type="button" data-lp-next class="lp-icon lp-nav" aria-label="หน้าถัดไป">›</button>
-        <span class="lp-chip lp-chip-muted" data-lp-nosound>ยังไม่มีไฟล์เสียง — ตัวอย่างการเล่น</span>
+        <a class="lp-brand" href="${base}">DOE <span>for Manufacturing</span></a>
+        <span class="lp-sep" aria-hidden="true">|</span>
+        <span class="lp-code">${lessonNumber ? `บท ${lessonNumber}` : ''}</span>
+        <span class="lp-title" data-lp-title></span>
+        <span class="lp-hint" data-lp-nosound>ยังไม่มีไฟล์เสียง</span>
         <div class="lp-spacer"></div>
-        <button type="button" data-lp-mode class="lp-toggle lp-toggle-quiet">อ่านแบบยาว</button>
-      </div>
-    </div>
-    <div class="lp-seek-row">
-      <div class="lp-inner">
-        <input type="range" data-lp-range class="lp-range" min="0" max="1000" value="0" aria-label="ตำแหน่งการบรรยาย" />
-        <span class="lp-time" data-lp-time>0:00 / 0:06</span>
-        <div class="lp-extras" data-lp-extras>
-          <button type="button" data-lp-back class="lp-icon" aria-label="ถอยหลัง 10 วินาที">-10s</button>
-          <button type="button" data-lp-fwd class="lp-icon" aria-label="ไปข้างหน้า 10 วินาที">+10s</button>
-          <button type="button" data-lp-restart class="lp-toggle lp-toggle-quiet">เริ่มใหม่</button>
-          <div class="lp-vol" role="group" aria-label="ระดับเสียง">
-            <button type="button" data-lp-mute class="lp-icon" aria-label="ปิดเสียง">🔊</button>
-            <input type="range" data-lp-vol min="0" max="100" step="5" value="80" aria-label="ระดับเสียง" />
-            <span class="lp-volnum" data-lp-volnum>80%</span>
-          </div>
-          <button type="button" data-lp-auto class="lp-toggle" aria-pressed="true">Auto On</button>
-          <button type="button" data-lp-speed class="lp-toggle" aria-label="ความเร็วการเล่น">1x</button>
-          <button type="button" data-lp-cc class="lp-toggle" aria-pressed="true">CC On</button>
+        <div class="lp-progress" role="group" aria-label="ความคืบหน้าของบทเรียน">
+          <div class="lp-progress-track"><div class="lp-progress-fill" data-lp-fill></div></div>
+          <span class="lp-progress-count"><span data-lp-count>1 / 1</span></span>
         </div>
+        <button type="button" class="lp-btn" data-lp-toc aria-expanded="false">☰ สารบัญ</button>
+        <button type="button" class="lp-btn" data-lp-res aria-expanded="false">Resources</button>
       </div>
     </div>
+
+    <div class="lp-controls">
+      <div class="lp-inner">
+        <button type="button" class="lp-play" data-lp-play aria-label="เล่นเสียงบรรยาย">
+          <span data-lp-icon>▶</span>
+        </button>
+        <span class="lp-dur" data-lp-dur>(0:06)</span>
+        <span class="lp-sep" aria-hidden="true"></span>
+        <button type="button" class="lp-mini" data-lp-back aria-label="ถอยหลัง 10 วินาที">«10</button>
+        <button type="button" class="lp-mini" data-lp-fwd aria-label="ไปข้างหน้า 10 วินาที">10»</button>
+        <button type="button" class="lp-mini" data-lp-restart aria-label="เริ่มใหม่">⟲</button>
+        <button type="button" class="lp-mini lp-mute" data-lp-mute aria-label="ปิดเสียง">🔊</button>
+        <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="80" aria-label="ระดับเสียง" />
+        <span class="lp-volnum" data-lp-volnum>80%</span>
+        <div class="lp-spacer"></div>
+        <button type="button" class="lp-btn" data-lp-auto aria-pressed="true">AUTO ON</button>
+        <button type="button" class="lp-btn" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
+        <button type="button" class="lp-btn" data-lp-mode>อ่านแบบยาว</button>
+        <button type="button" class="lp-btn" data-lp-cc aria-pressed="true">CC ON</button>
+      </div>
+    </div>
+
+    <div class="lp-seek">
+      <div class="lp-inner">
+        <button type="button" class="lp-mini" data-lp-prev aria-label="หน้าก่อนหน้า">‹</button>
+        <input type="range" class="lp-range" data-lp-range min="0" max="1000" value="0" aria-label="ตำแหน่งการบรรยาย" />
+        <button type="button" class="lp-mini" data-lp-next aria-label="หน้าถัดไป">›</button>
+        <span class="lp-time" data-lp-time>0:00 / 0:06</span>
+      </div>
+    </div>
+
     <div class="lp-cc" data-lp-ccbox>
       <div class="lp-inner">
-        <span class="lp-cc-tag">CC</span>
         <p class="lp-cc-text" data-lp-cctext aria-live="polite"></p>
       </div>
     </div>
+
+    <div class="lp-panel" data-panel-toc hidden>
+      <div class="lp-inner lp-panel-inner">
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">หน้าย่อยของบทนี้ (${groups.length})</p>
+          <ol class="lp-toc" data-lp-toc-list></ol>
+        </div>
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">หลักสูตร</p>
+          <ul class="lp-links">
+            <li><a href="${base}">หน้าแรก</a></li>
+            <li><a href="${base}path/">แผนการเรียน 17 บท</a></li>
+            <li><a href="${base}glossary/">คำศัพท์ 30 คำ</a></li>
+            <li><a href="${base}certificate/">ใบประกาศ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-panel-res hidden>
+      <div class="lp-inner lp-panel-inner">
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">เครื่องมือใช้บ่อย</p>
+          <ul class="lp-links">
+            <li><a href="${base}plan-sheet/">ใบวางแผน DOE (A4 พิมพ์ได้)</a></li>
+            <li><a href="${base}glossary/">คำศัพท์และตัวย่อ</a></li>
+            <li><a href="${base}certificate/">ใบประกาศจบหลักสูตร</a></li>
+            <li><a href="${base}path/">ลำดับการเรียนที่แนะนำ</a></li>
+          </ul>
+        </div>
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">ปุ่มลัด</p>
+          <ul class="lp-links">
+            <li>← → เปลี่ยนหน้า</li>
+            <li>PageUp / PageDown เปลี่ยนหน้า</li>
+            <li>Home / End ไปหน้าแรก–หน้าสุดท้าย</li>
+            <li>ลิงก์ <code>#s3</code> เปิดตรงหน้าที่ต้องการได้</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   `.trim();
-  document.body.appendChild(player);
+  document.body.prepend(player);
+  document.body.classList.add('deck-active');
 
   const $ = <T extends HTMLElement>(sel: string) => player.querySelector<T>(sel)!;
+  const playButton = $<HTMLButtonElement>('[data-lp-play]');
   const icon = $<HTMLElement>('[data-lp-icon]');
   const durEl = $<HTMLElement>('[data-lp-dur]');
-  const chip = $<HTMLElement>('[data-lp-chip]');
+  const titleEl = $<HTMLElement>('[data-lp-title]');
   const noSound = $<HTMLElement>('[data-lp-nosound]');
+  const progressFill = $<HTMLElement>('[data-lp-fill]');
+  const countEl = $<HTMLElement>('[data-lp-count]');
+  const tocBtn = $<HTMLButtonElement>('[data-lp-toc]');
+  const resBtn = $<HTMLButtonElement>('[data-lp-res]');
+  const tocPanel = $<HTMLElement>('[data-panel-toc]');
+  const resPanel = $<HTMLElement>('[data-panel-res]');
+  const tocList = $<HTMLElement>('[data-lp-toc-list]');
   const muteBtn = $<HTMLButtonElement>('[data-lp-mute]');
   const volRange = $<HTMLInputElement>('[data-lp-vol]');
   const volNum = $<HTMLElement>('[data-lp-volnum]');
@@ -182,17 +253,15 @@ export function initDeck() {
   const modeBtn = $<HTMLButtonElement>('[data-lp-mode]');
   const backBtn = $<HTMLButtonElement>('[data-lp-back]');
   const fwdBtn = $<HTMLButtonElement>('[data-lp-fwd]');
-  const range = $<HTMLInputElement>('[data-lp-range]');
-  const timeEl = $<HTMLElement>('[data-lp-time]');
   const restartBtn = $<HTMLButtonElement>('[data-lp-restart]');
   const prevBtn = $<HTMLButtonElement>('[data-lp-prev]');
   const nextBtn = $<HTMLButtonElement>('[data-lp-next]');
+  const range = $<HTMLInputElement>('[data-lp-range]');
+  const timeEl = $<HTMLElement>('[data-lp-time]');
   const ccBox = $<HTMLElement>('[data-lp-ccbox]');
   const ccText = $<HTMLElement>('[data-lp-cctext]');
 
-  const playButton = player.querySelector<HTMLButtonElement>('[data-lp-play]')!;
-
-  /* -------------------------------------------------------------- state */
+  /* ---------------------------------------------------------------- state */
   const saved = JSON.parse(localStorage.getItem(PLAYER_KEY) ?? '{}') as {
     volume?: number;
     muted?: boolean;
@@ -225,29 +294,37 @@ export function initDeck() {
     );
   }
 
-  /* ------------------------------------------------------------- render */
+  /* --------------------------------------------------------------- render */
   function paintControls() {
+    const total = duration();
     icon.textContent = playing ? '❚❚' : '▶';
     playButton.setAttribute('aria-label', playing ? 'หยุดเสียงบรรยาย' : 'เล่นเสียงบรรยาย');
-    const total = duration();
+    playButton.classList.toggle('is-playing', playing);
     durEl.textContent = `(${clock(total)})`;
     range.value = String(Math.round((elapsed / total) * 1000));
     timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
-    chip.textContent = `กำลังอ่าน (หน้า ${index + 1}/${groups.length})`;
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === groups.length - 1;
-    nextBtn.title = groups[index + 1]?.title ?? '';
-    prevBtn.title = groups[index - 1]?.title ?? '';
+    titleEl.textContent = groups[index]?.title ?? lessonTitle;
+    titleEl.title = groups[index]?.title ?? '';
+    countEl.textContent = `${index + 1} / ${groups.length}`;
+    progressFill.style.width = `${((index + 1) / groups.length) * 100}%`;
     volNum.textContent = `${muted ? 0 : volume}%`;
-    muteBtn.textContent = muted || volume === 0 ? '🔇' : '🔊';
     volRange.value = String(muted ? 0 : volume);
-    autoBtn.textContent = auto ? 'Auto On' : 'Auto Off';
+    muteBtn.textContent = muted || volume === 0 ? '🔇' : '🔊';
+    autoBtn.textContent = auto ? 'AUTO ON' : 'AUTO OFF';
     autoBtn.setAttribute('aria-pressed', String(auto));
     speedBtn.textContent = `${speed}x`;
-    ccBtn.textContent = cc ? 'CC On' : 'CC Off';
+    ccBtn.textContent = cc ? 'CC ON' : 'CC OFF';
     ccBtn.setAttribute('aria-pressed', String(cc));
     ccBox.hidden = !cc;
     ccText.textContent = groups[index]?.caption ?? '';
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === groups.length - 1;
+    ccText.parentElement?.parentElement?.classList.toggle('lp-cc-empty', !groups[index]?.caption);
+    [...tocList.children].forEach((li, i) => {
+      li.classList.toggle('is-current', i === index);
+      const btn = li.querySelector('button');
+      if (btn) btn.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
   }
 
   function paintSlides() {
@@ -267,20 +344,18 @@ export function initDeck() {
         }
       }
     });
-    if (lessonNav) lessonNav.hidden = slideMode && index !== groups.length - 1;
     player.classList.toggle('lp-long', !slideMode);
-    player.classList.toggle('lp-complete', index === groups.length - 1);
     modeBtn.textContent = slideMode ? 'อ่านแบบยาว' : 'อ่านทีละหน้า';
+    document.body.classList.toggle('deck-long', !slideMode);
   }
 
   function paint() {
     paintSlides();
     paintControls();
-    // keep the reserved space equal to the bar's real height
-    document.body.style.paddingBottom = `${player.getBoundingClientRect().height + 8}px`;
+    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
   }
 
-  /* ----------------------------------------------------------- playback */
+  /* ------------------------------------------------------------- playback */
   let raf = 0;
   let last = 0;
 
@@ -292,7 +367,7 @@ export function initDeck() {
     paintControls();
     if (elapsed >= duration()) {
       if (auto && index < groups.length - 1) {
-        go(index + 1, { scroll: true, keepPlaying: true });
+        go(index + 1, { keepPlaying: true });
       } else {
         stop();
         return;
@@ -316,11 +391,7 @@ export function initDeck() {
     paintControls();
   }
 
-  function togglePlay() {
-    playing ? stop() : start();
-  }
-
-  function go(next: number, options: { scroll?: boolean; keepPlaying?: boolean } = {}) {
+  function go(next: number, options: { keepPlaying?: boolean } = {}) {
     const clamped = Math.max(0, Math.min(groups.length - 1, next));
     if (clamped === index) return;
     index = clamped;
@@ -328,24 +399,41 @@ export function initDeck() {
     localStorage.setItem(POS_KEY(lessonId), String(index + 1));
     history.replaceState(null, '', `#s${index + 1}`);
     paint();
-    if (options.scroll !== false) {
-      const top = deck!.getBoundingClientRect().top + window.scrollY - 16;
-      window.scrollTo({
-        top,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      });
-    }
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
     if (!options.keepPlaying) stop();
   }
 
-  function setMode(long: boolean) {
-    slideMode = !long;
-    persist();
-    paint();
+  function setPanel(which: 'toc' | 'res' | null) {
+    const openToc = which === 'toc';
+    const openRes = which === 'res';
+    tocPanel.hidden = !openToc;
+    resPanel.hidden = !openRes;
+    tocBtn.setAttribute('aria-expanded', String(openToc));
+    resBtn.setAttribute('aria-expanded', String(openRes));
+    tocBtn.classList.toggle('is-open', openToc);
+    resBtn.classList.toggle('is-open', openRes);
+    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
   }
 
-  /* ------------------------------------------------------------- events */
-  playButton.addEventListener('click', togglePlay);
+  /* ----------------------------------------------------------- contents */
+  groups.forEach((group, i) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = `<span class="lp-toc-num">${i + 1}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
+    btn.addEventListener('click', () => {
+      setPanel(null);
+      go(i);
+    });
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  /* --------------------------------------------------------------- events */
+  playButton.addEventListener('click', () => (playing ? stop() : start()));
   backBtn.addEventListener('click', () => {
     elapsed = Math.max(0, elapsed - 10);
     paintControls();
@@ -381,8 +469,7 @@ export function initDeck() {
     paintControls();
   });
   speedBtn.addEventListener('click', () => {
-    const ladders = [1, 1.25, 1.5, 0.75];
-    speed = ladders[(ladders.indexOf(speed) + 1) % ladders.length] ?? 1;
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? 1;
     persist();
     paintControls();
   });
@@ -391,14 +478,24 @@ export function initDeck() {
     persist();
     paintControls();
   });
+  modeBtn.addEventListener('click', () => {
+    slideMode = !slideMode;
+    persist();
+    paint();
+  });
   prevBtn.addEventListener('click', () => go(index - 1));
   nextBtn.addEventListener('click', () => go(index + 1));
-  modeBtn.addEventListener('click', () => setMode(slideMode));
+  tocBtn.addEventListener('click', () => setPanel(tocPanel.hidden ? 'toc' : null));
+  resBtn.addEventListener('click', () => setPanel(resPanel.hidden ? 'res' : null));
 
   document.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target as HTMLElement | null;
     if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (event.key === 'Escape') {
+      setPanel(null);
+      return;
+    }
     if (event.key === 'ArrowRight' || event.key === 'PageDown') {
       event.preventDefault();
       go(index + 1);
@@ -414,16 +511,15 @@ export function initDeck() {
     }
   });
 
-  paint();
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(paint, 150);
   });
 
-  /* Hook for real audio: <audio data-slide-audio="3" src="…"> children of the deck. */
-  const audioFor = (i: number) => deck!.querySelector<HTMLAudioElement>(`audio[data-slide-audio="${i + 1}"]`);
-  if (audioFor(index)) noSound.hidden = true;
+  paint();
+  setPanel(null);
+  if (deck.querySelector('audio[data-slide-audio]')) noSound.hidden = true;
 }
 
 if (document.readyState === 'loading') {
