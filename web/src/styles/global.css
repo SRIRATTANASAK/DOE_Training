@@ -69,6 +69,8 @@ body {
 }
 .prose-doe pre code {
   white-space: pre;
+  /* โค้ดในบล็อกสูตร: ห้ามรับพื้นหลังสว่างจาก `.prose-doe code` ไม่งั้นตัวอักษรจมพื้น */
+  @apply bg-transparent p-0 text-inherit;
 }
 .prose-doe th {
   @apply border-b border-slate-300 bg-slate-50 px-3 py-2 text-left font-semibold text-slate-700;
