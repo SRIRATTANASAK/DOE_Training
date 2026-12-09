@@ -14,7 +14,24 @@ type Group = {
   elements: HTMLElement[];
   title: string;
   caption: string;
+  /** Length of the recorded narration for this screen, when a script exists. */
+  seconds?: number;
+  audio?: string;
 };
+
+type NarrationEntry = {
+  index: number;
+  title: string;
+  displayScriptTh: string;
+  ttsCleanTh: string;
+  seconds: number;
+  audioFile: string;
+};
+
+/** Spoken scripts written for the recording step, one file per lesson. */
+const NARRATION = import.meta.glob<{ default: { lesson: string; screens: NarrationEntry[] } }>(
+  '../data/narration/*.json',
+);
 
 const MODE_KEY = 'doe-deck-mode';
 const POS_KEY = (lesson: string) => `doe-deck:${lesson}`;
@@ -98,6 +115,7 @@ function buildGroups(deck: HTMLElement): Group[] {
 }
 
 function secondsFor(group: Group): number {
+  if (typeof group.seconds === 'number' && group.seconds > 0) return group.seconds;
   const raw = group.caption.length / CHARS_PER_SECOND;
   return Math.max(MIN_SLIDE_SECONDS, Math.min(MAX_SLIDE_SECONDS, Math.round(raw)));
 }
@@ -113,7 +131,7 @@ declare global {
   }
 }
 
-export function initDeck() {
+export async function initDeck() {
   if (window.__doeDeckInit) return;
   const deck = document.querySelector<HTMLElement>('[data-deck]');
   if (!deck) return;
@@ -125,6 +143,30 @@ export function initDeck() {
   if (groups.length < 2) return;
 
   const lessonTitle = textOf(document.querySelector('h1')).replace(/^[\d.]+\s*/, '');
+
+  /* The written narration drives the captions and the estimated length; when a
+     lesson has no script yet the player falls back to the screen text. */
+  let hasScript = false;
+  const scriptId = lessonId.replace(/^d(?=\d)/, '');
+  const loader = Object.entries(NARRATION).find(([path]) => path.endsWith(`/${scriptId}.json`));
+  if (loader) {
+    try {
+      const mod = await loader[1]();
+      const screens = mod.default.screens ?? [];
+      if (screens.length === groups.length) {
+        screens.forEach((entry, i) => {
+          const group = groups[i];
+          if (!group) return;
+          group.caption = entry.displayScriptTh;
+          group.seconds = entry.seconds;
+          group.audio = entry.audioFile;
+        });
+        hasScript = true;
+      }
+    } catch {
+      hasScript = false;
+    }
+  }
   const lessonNumber = textOf(deck.querySelector('nav[aria-label="เส้นทาง"] span:nth-child(3)')).replace(/^บท\s*/, '');
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
@@ -140,7 +182,7 @@ export function initDeck() {
         <span class="lp-sep" aria-hidden="true">|</span>
         <span class="lp-code">${lessonNumber ? `บท ${lessonNumber}` : ''}</span>
         <span class="lp-title" data-lp-title></span>
-        <span class="lp-hint" data-lp-nosound>ยังไม่มีไฟล์เสียง</span>
+        <span class="lp-hint" data-lp-nosound>${hasScript ? 'บทบรรยายพร้อม · ยังไม่มีไฟล์เสียง' : 'ยังไม่มีไฟล์เสียง'}</span>
         <div class="lp-spacer"></div>
         <div class="lp-progress" role="group" aria-label="ความคืบหน้าของบทเรียน">
           <div class="lp-progress-track"><div class="lp-progress-fill" data-lp-fill></div></div>
