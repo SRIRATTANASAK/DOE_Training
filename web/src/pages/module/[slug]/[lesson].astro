@@ -46,6 +46,7 @@ const allIds = ALL_LESSONS.map((l) => l.id);
 ---
 
 <Layout title={`${entry.data.number} ${entry.data.title}`} description={entry.data.hook}>
+  <div data-deck={entry.id} id="deck">
   <nav aria-label="เส้นทาง" class="text-sm text-slate-500">
     <a href={modulePath(mod.slug)} class="hover:underline">{mod.code}</a>
     <span aria-hidden="true"> / </span>
@@ -99,9 +100,12 @@ const allIds = ALL_LESSONS.map((l) => l.id);
     </div>
   </section>
 
-  <LessonDone client:load lessonId={entry.id} allLessonIds={allIds} />
+  <div class="mt-10">
+    <LessonDone client:load lessonId={entry.id} allLessonIds={allIds} />
+  </div>
+  </div>
 
-  <nav class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm" aria-label="บทถัดไป">
+  <nav class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 pb-24 text-sm" aria-label="บทถัดไป">
     {
       prevLink ? (
         <a href={prevLink.href} class="text-sky-800 hover:underline">
@@ -122,3 +126,8 @@ const allIds = ALL_LESSONS.map((l) => l.id);
     }
   </nav>
 </Layout>
+
+<script>
+  import { initDeck } from '../../../scripts/deck';
+  initDeck();
+</script>
