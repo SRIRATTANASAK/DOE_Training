@@ -26,6 +26,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/DOE_Training` (GitHub Pag
 | P4 | D5 (3 บท, S10–S12) + `doe_rsm.csv` | เสร็จ |
 | P5 | D6 capstone (3 บท, S13) + `/certificate` + `/glossary` + CSV 2 ไฟล์ | เสร็จ |
 | P6 | QA: มือถือ 360 px, a11y, ลิงก์ภายใน, ตัวเลขทั้งชุด | เสร็จ |
+| P7 | ขึ้น GitHub Pages | เปิดแล้ว 9 ธ.ค. 2026 |
 | P3 | D3–D4 (6 บท, 6 ตัวจำลอง) | ยังไม่เริ่ม |
 | P4 | D5 (3 บท, 3 ตัวจำลอง) | ยังไม่เริ่ม |
 | P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |

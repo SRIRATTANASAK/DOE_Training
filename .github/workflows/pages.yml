@@ -4,7 +4,8 @@ name: Build and verify DOE site
 # job `verify` รันทุก push/PR เพื่อกันเว็บพัง
 # job `deploy` รันเฉพาะ push เข้า main และเฉพาะเมื่อเปิด Pages แล้ว
 # (Settings → Pages → Source = GitHub Actions + ตัวแปร repo PAGES_ENABLED=true)
-# จนกว่าจะอนุมัติ P7 ตัว deploy จะถูก skip ทำให้ workflow เป็นเขียวเสมอ
+# ตัว deploy ทำงานเมื่อ PAGES_ENABLED=true เท่านั้น (ปะป๊าอนุมัติเปิด Pages 9 ธ.ค. 2026)
+# เปิดแล้ว: https://srirattanasak.github.io/DOE_Training/ · ถ้าต้องการหยุด deploy ให้ตั้ง variable เป็น false
 on:
   push:
     branches: [main]
@@ -61,7 +62,9 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    if: >-
+      vars.PAGES_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     needs: verify
     runs-on: ubuntu-latest
     permissions:

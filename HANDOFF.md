@@ -1,6 +1,6 @@
 # HANDOFF — DOE Training (ส่งต่องาน)
 
-อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P4–P6)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **เนื้อหาครบ 17 บท, QA ผ่าน, CI เขียว — เหลือเปิด GitHub Pages (P7) ที่รออนุมัติ**
+อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P4–P6)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **ครบ 17 บท, QA ผ่าน, CI เขียว, เว็บจริงเปิดแล้ว** → <https://srirattanasak.github.io/DOE_Training/>
 
 > เอกสารนี้ทำให้คนใหม่ (หรือ agent ตัวใหม่) ทำงานต่อได้ทันทีโดยไม่ต้องย้อนอ่านแชท
 > อ่านคู่กับ [`design/01`–`06`](design/) ซึ่งเป็นแหล่งความจริงของหลักสูตร และ [`web/README.md`](web/README.md) ซึ่งเป็นคู่มือเว็บ
@@ -190,9 +190,10 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
 | P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
 
-**ก่อนเปิดเว็บจริง (P7):** ต้องได้อนุมัติจากปะป๊าก่อนทุกครั้ง (design/05 ข้อ 6.3) — ขั้นตอนคือ
-ตั้ง repository variable `PAGES_ENABLED=true` (Settings → Secrets and variables → Actions → Variables)
-แล้วรัน `.github/workflows/pages.yml` อีกครั้ง · ตรวจว่า base path ยังเป็น `/DOE_Training/` ใน `astro.config.mjs`
+**เว็บจริง (P7 เปิดแล้ว 9 ธ.ค. 2026):** <https://srirattanasak.github.io/DOE_Training/>
+- ปิด/หยุด deploy ชั่วคราว: ตั้ง repository variable `PAGES_ENABLED=false` (Settings → Secrets and variables → Actions → Variables)
+- deploy ใหม่: push เข้า `main` หรือ Run workflow `pages.yml` (workflow_dispatch ทำงานได้แล้ว)
+- base path ต้องคงเป็น `/DOE_Training/` ใน `astro.config.mjs`
 **P8 (เสียงบรรยาย):** ปะป๊าสั่งพักไว้ จนกว่าเนื้อหาและเว็บจะจบครบก่อน
 
 ---
