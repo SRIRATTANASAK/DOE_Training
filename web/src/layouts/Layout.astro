@@ -16,6 +16,8 @@ const { title, description = 'หลักสูตร DOE สำหรับว
 const nav = [
   { href: withBase('/'), label: 'หน้าแรก' },
   { href: withBase('/path'), label: 'แผนการเรียน' },
+  { href: withBase('/glossary'), label: 'คำศัพท์' },
+  { href: withBase('/certificate'), label: 'ใบประกาศ' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 ---
@@ -81,7 +83,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
             Hypothesis Testing
           </a>
         </p>
-        <p class="mt-1">สถานะ: เปิดให้เรียนแล้ว D0–D4 (11 บท) · โมดูล D5–D6 กำลังสร้าง</p>
+        <p class="mt-1">สถานะ: ครบทั้ง 17 บท (D0–D6) · ตัวจำลอง 13 ตัว · ไม่มีค่าใช้จ่าย</p>
       </div>
     </footer>
   </body>

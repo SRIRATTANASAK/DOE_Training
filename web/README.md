@@ -23,6 +23,9 @@ Node ≥ 22 · `base` ของเว็บคือ `/DOE_Training` (GitHub Pag
 | P1 | `lib/stats.ts` + test, `Quiz`, `SimFrame`, ความคืบหน้า localStorage, หน้าแรก + `/path` | เสร็จ |
 | P2 | D0–D2 (5 บท, S01–S03) + ใบวางแผน A4 + CSV 3 ไฟล์ | เสร็จ |
 | P3 | D3–D4 (6 บท, S04–S09) + CSV 2 ไฟล์ | เสร็จ |
+| P4 | D5 (3 บท, S10–S12) + `doe_rsm.csv` | เสร็จ |
+| P5 | D6 capstone (3 บท, S13) + `/certificate` + `/glossary` + CSV 2 ไฟล์ | เสร็จ |
+| P6 | QA: มือถือ 360 px, a11y, ลิงก์ภายใน, ตัวเลขทั้งชุด | เสร็จ |
 | P3 | D3–D4 (6 บท, 6 ตัวจำลอง) | ยังไม่เริ่ม |
 | P4 | D5 (3 บท, 3 ตัวจำลอง) | ยังไม่เริ่ม |
 | P5 | D6 capstone + ใบประกาศ + glossary | ยังไม่เริ่ม |
@@ -46,9 +49,10 @@ web/
 │   │                          # S01 RaceSim · S02 OfatTrapSim · S03 BudgetPlannerSim
 │   │                          # S04 DoeCube · S05 EffectCalculator · S06 InteractionBuilder
 │   │                          # S07 RunCounter · S08 AliasExplorer · S09 ScreeningMiner
+│   │                          # S10 EffectDashboard · S11 ContourExplorer · S12 OptimizerChallenge · S13 PpkCalculator
 │   ├── layouts/Layout.astro  # ฟอนต์ IBM Plex Sans Thai, nav, skip link
 │   └── pages/                # index, path, plan-sheet (A4), module/[slug], module/[slug]/[lesson]
-└── tests/                   # stats 23 + datasets 8 + race 8 + p3 16 = 55 เคส
+└── tests/                   # stats 23 + datasets 8 + race 8 + p3 16 + p4 16 = 71 เคส
 ```
 
 ## ชุดข้อมูล (P2)
@@ -62,6 +66,9 @@ web/
 | `data/doe_plan_template.csv` | D2.2 + หน้า `/plan-sheet` |
 | `data/doe_pull_center.csv` | S04 center points (ความโค้ง +2.00 N) |
 | `data/doe_screening.csv` | S09 screening 10 ปัจจัย 16 รัน (res III) |
+| `data/doe_rsm.csv` | S10–S12 CCD 13 รัน (warpage) |
+| `data/doe_gap_dimension.csv` | S13 baseline 20 ชิ้น (Ppk 0.857) |
+| `data/doe_confirm.csv` | S13 หลังปรับ 20 ชิ้น (Ppk 1.669) |
 | `web/src/lib/datasets.ts` | ไฟล์ที่เว็บ import (typed, auto-generated) |
 
 ห้ามแก้ CSV หรือ `datasets.ts` ด้วยมือ — แก้ที่ `make_data.py` แล้วรันใหม่

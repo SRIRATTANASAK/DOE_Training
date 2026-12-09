@@ -41,7 +41,7 @@ export default function RunCounter() {
       </p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <label className="block text-sm">
             <span className="text-slate-700">จำนวนปัจจัย: {k}</span>
             <input
@@ -81,7 +81,7 @@ export default function RunCounter() {
             />
           </label>
 
-          <div className="overflow-x-auto text-sm">
+          <div className="min-w-0 overflow-x-auto text-sm">
             <table className="w-full min-w-[30rem] border-collapse">
               <thead>
                 <tr className="bg-slate-100 text-left text-xs text-slate-600">
@@ -113,7 +113,7 @@ export default function RunCounter() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-slate-50 p-4 text-sm">
+        <div className="min-w-0 rounded-xl bg-slate-50 p-4 text-sm">
           <p className="text-xs uppercase tracking-wide text-slate-500">ที่เลือกอยู่</p>
           <p className="mt-1 text-3xl font-semibold text-slate-900">{runsFrac} รัน</p>
           <p className="mt-1 text-slate-600">

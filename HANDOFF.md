@@ -1,6 +1,6 @@
 # HANDOFF — DOE Training (ส่งต่องาน)
 
-อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P3)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **P0–P3 เสร็จ, CI เขียว, ยังไม่เปิดเว็บจริง**
+อัปเดตล่าสุด: **9 ธ.ค. 2026 (รอบ P4–P6)** · ผู้ส่งต่อ: น้องสีนวล · สถานะ: **เนื้อหาครบ 17 บท, QA ผ่าน, CI เขียว — เหลือเปิด GitHub Pages (P7) ที่รออนุมัติ**
 
 > เอกสารนี้ทำให้คนใหม่ (หรือ agent ตัวใหม่) ทำงานต่อได้ทันทีโดยไม่ต้องย้อนอ่านแชท
 > อ่านคู่กับ [`design/01`–`06`](design/) ซึ่งเป็นแหล่งความจริงของหลักสูตร และ [`web/README.md`](web/README.md) ซึ่งเป็นคู่มือเว็บ
@@ -15,8 +15,8 @@
 | branch ที่ใช้งาน | `main` (commit ล่าสุดตอนเขียน: commit ของรอบ P2 — ดู `git log -1`) |
 | ขอบเขต repo | **หลักสูตร DOE หลักสูตรเดียว** (D0–D6, 17 บท ≈11 ชม.) — สถิติพื้นฐานแยกไป `SRIRATTANASAK/Hypothesis_Testing` |
 | เว็บ | `web/` — Astro 5 + React 19 + TypeScript strict + Tailwind v4 + MDX content collections |
-| บทเรียนที่เปิดแล้ว | **11 บท** (D0–D4) จาก 17 · ตัวจำลอง S01–S09 · ใบวางแผน A4 ที่ `/plan-sheet` |
-| สถานะ CI | `verify` เขียบบน Ubuntu (test 55 เคส → build 21 หน้า) · `deploy` ถูก skip โดยเจตนา |
+| บทเรียนที่เปิดแล้ว | **17/17 บท** (D0–D6) · ตัวจำลอง S01–S13 · `/plan-sheet`, `/glossary`, `/certificate` |
+| สถานะ CI | `verify` เขียบบน Ubuntu (test 71 เคส → build 29 หน้า) · `deploy` ถูก skip โดยเจตนา (รอ `PAGES_ENABLED=true`) |
 | เว็บจริง | **ยังไม่ขึ้น** — GitHub Pages ยังไม่เปิด (รออนุมัติเฟส P7) |
 | เสียงบรรยาย | **ยังไม่ตัดสิน** (TTS ในเครื่องฟรี / Gemini TTS มีค่าใช้จ่าย) |
 
@@ -92,6 +92,23 @@
 | `web/src/content/lessons/d3-1 … d4-3.mdx` | 6 บทเรียน (quiz 6/6/5/5/6/6) |
 | `web/tests/p3.test.ts` | 16 เคส: ความโค้ง, effect, cell mean, alias/resolution, screening trap |
 
+### เฟส P4–P6 (เสร็จ 9 ธ.ค. 2026)
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `data/doe_rsm.csv` | CCD 13 รัน (factorial 4 + axial 4 + center 5) warpage mm |
+| `data/doe_gap_dimension.csv` · `doe_confirm.csv` | 20 ชิ้นก่อน/หลังปรับ (mean 10.1000/10.0000) |
+| `web/src/lib/rsm.ts` | พื้นผิวกำลังสอง, grid search, contour (marching squares), desirability, จุดที่ดีที่สุด |
+| `web/src/lib/glossary.ts` | อภิธานศัพท์ 30 คำ (ใช้ใน `/glossary`) |
+| `web/src/components/EffectDashboard.tsx` | S10 เส้นทำนาย + ช่วง ±2SD |
+| `web/src/components/ContourExplorer.tsx` | S11 heat map + เส้นชั้นความสูง + จุดต่ำสุด |
+| `web/src/components/OptimizerChallenge.tsx` | S12 desirability + checklist confirm |
+| `web/src/components/PpkCalculator.tsx` | S13 Ppk ก่อน/หลัง + ของเสียคาดการณ์ |
+| `web/src/components/CertificatePanel.tsx` · `pages/certificate.astro` | ใบประกาศจาก localStorage (17 บท + quiz ≥70%) |
+| `web/src/pages/glossary.astro` | หน้ารวมคำศัพท์ (ค้นด้วย Ctrl+F) |
+| `web/src/content/lessons/d5-1 … d6-3.mdx` | 6 บทเรียน (quiz 5/6/6/6/6/6) |
+| `web/tests/p4.test.ts` | 16 เคส: grid optimum, CCD, desirability, Ppk, อภิธานศัพท์, โครงหลักสูตร |
+
 ---
 
 ## 3. วิธีรันและวิธีตรวจ (ทำซ้ำได้ทุกครั้ง)
@@ -109,7 +126,7 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 
 **หลักฐานที่ตรวจไปแล้วรอบนี้**
 
-- `npm test` → **55/55 ผ่าน** · `npm run build` → **21 หน้า** · `npm run check` → 0 error 0 warning
+- `npm test` → **71/71 ผ่าน** · `npm run build` → **29 หน้า** · `npm run check` → 0 error 0 warning
 - `python data/make_data.py` → ค่าใน `design/tools/doe_data_output.txt` ตรงกับ S02/S04/S09 ใน `design/06`
 - GitHub Actions ของรอบ P2 → job `Test + build web/` = success, `Deploy to GitHub Pages` = skipped
 - เปิดเว็บที่ build แล้วกดเอง: แท็บ Ppk แสดง 0.857 (ไม่ผ่าน) → 1.669 (ผ่าน) · quiz ตอบถูก/ผิดมีคำอธิบาย · ความคืบหน้าบันทึกเป็น 1/17 บท (6%)
@@ -127,6 +144,9 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | `effectFromContrast`, `twoWayCells` | S05/S06 | A +10.625 · AB +2.475 · cell mean AB 41.80/45.05/49.95/58.15 · A×C interaction −0.075 |
 | `aliasOf`/`resolution`/`mainEffectAliases` | S08 | D=ABC → I=ABCD res 4 · D=AB,E=AC → res 3 · 2^(7−3) → res 4 |
 | `mainEffectsOf(SCREENING_RUNS)` | S09 | A −0.654 · F −0.512 · J +0.458 (alias CE) · G +0.381 · ที่เหลือ ±0.03 |
+| `rsmGrid(41)` / `rsmValue` | S11 | min 11.8272 ที่ x₁ 0.550 x₂ 0.450 · center 12.400 · มุมแย่สุด 16.720 |
+| `desirabilityAt` / `bestFeasiblePoint` | S12 | w 0.9 → (0.50, 0.40) 11.835 mm · w 0.7 → (0.30, 0.23) 11.959 mm · w 0.5 → (0.27, 0.18) 11.999 mm |
+| `ppk` จาก `DOE_GAP_*_ROWS` | S13 | baseline 0.8567 (mean 10.1000, SD 0.03891) · after 1.6688 (mean 10.0000, SD 0.03995) |
 | `runCount`, `ofatRuns` | S03 | 2³+3cp = 11 · 2⁴×2+4cp = 36 · OFAT 3×3 = 7 |
 | `minimalStandardDesign` | S07 | k=7 → full 128 vs res IV 16 (ประหยัด 8 เท่า) |
 | `definingRelation`, `resolution`, `aliasesOf`, `mainEffectAliases`, `DESIGN_2_7_3_GENERATORS` | S08 | 2⁷⁻³ → resolution IV, main effect ไม่ปนกับ 2fi, A = BCE = CDG |
@@ -170,8 +190,10 @@ npm run preview # เปิด http://localhost:4321/DOE_Training/  (อย่�
 | P7 | เปิด GitHub Pages (Settings → Pages → Source = GitHub Actions + ตัวแปร repo `PAGES_ENABLED=true`) | **รออนุมัติปะป๊า** |
 | P8 | เสียงบรรยาย 17 บท | รอเลือก engine |
 
-**ก่อนเริ่ม P4 ต้องมี:** (1) อนุมัติจากปะป๊า (2) ค่าอ้างอิง S10–S12 ใน `design/06` ส่วนที่มีอยู่คือ S11 (RSM optimum 11.8272 ที่ x₁=0.550 x₂=0.450) — S10 (effect dashboard) และ S12 (optimizer) ต้องคำนวณเพิ่ม
-(3) `doe_rsm.csv` (CCD 13 รัน) ซึ่งยังไม่มีใน `make_data.py`
+**ก่อนเปิดเว็บจริง (P7):** ต้องได้อนุมัติจากปะป๊าก่อนทุกครั้ง (design/05 ข้อ 6.3) — ขั้นตอนคือ
+ตั้ง repository variable `PAGES_ENABLED=true` (Settings → Secrets and variables → Actions → Variables)
+แล้วรัน `.github/workflows/pages.yml` อีกครั้ง · ตรวจว่า base path ยังเป็น `/DOE_Training/` ใน `astro.config.mjs`
+**P8 (เสียงบรรยาย):** ปะป๊าสั่งพักไว้ จนกว่าเนื้อหาและเว็บจะจบครบก่อน
 
 ---
 

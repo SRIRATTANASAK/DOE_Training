@@ -59,6 +59,16 @@ body {
 }
 .prose-doe table {
   @apply w-full border-collapse text-sm;
+  /* มือถือ: ตารางกว้างเลื่อนในกรอบตัวเอง ไม่ดันหน้าล้น */
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose-doe pre {
+  @apply overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100;
+}
+.prose-doe pre code {
+  white-space: pre;
 }
 .prose-doe th {
   @apply border-b border-slate-300 bg-slate-50 px-3 py-2 text-left font-semibold text-slate-700;

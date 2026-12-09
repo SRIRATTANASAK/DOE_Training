@@ -174,3 +174,61 @@ for f, v in ra.items():
     print("effect %s = %+.3f" % (f, v))
 print("largest three: %s" % ", ".join(sorted(ra, key=lambda f: -abs(ra[f]))[:3]))
 print("J is aliased with CE (J column = AB, and C*E exists) -> trap")
+
+# ------------------------------------------------------------- S11 (D5)
+head("S11 quadratic surface and grid search (model from design/03)")
+def rsm(x1, x2):
+    return 12.40 - 1.35 * x1 - 0.85 * x2 + 0.62 * x1 * x2 + 0.95 * x1**2 + 0.55 * x2**2
+
+grid41 = [(i / 40 * 2 - 1, j / 40 * 2 - 1) for i in range(41) for j in range(41)]
+best = min(grid41, key=lambda p: rsm(*p))
+print("grid 41x41 min = %.4f at x1=%.3f x2=%.3f" % (rsm(*best), best[0], best[1]))
+print("value at center (0,0) = %.3f" % rsm(0, 0))
+print("worst corner (-1,-1)  = %.3f" % rsm(-1, -1))
+rsm_path = Path(__file__).resolve().parents[2] / "data" / "doe_rsm.csv"
+rsm_rows = list(csv.DictReader(rsm_path.open(encoding="utf-8")))
+print("doe_rsm.csv rows = %d (factorial %d / axial %d / center %d)" % (
+    len(rsm_rows),
+    sum(1 for r in rsm_rows if r["run_type"] == "factorial"),
+    sum(1 for r in rsm_rows if r["run_type"] == "axial"),
+    sum(1 for r in rsm_rows if r["run_type"] == "center"),
+))
+resid = [abs(float(r["warpage_mm"]) - rsm(float(r["x1_coded"]), float(r["x2_coded"]))) for r in rsm_rows]
+print("max |measured - model| = %.3f mm" % max(resid))
+
+# ------------------------------------------------------------- S12 (D5)
+head("S12 desirability trade-off (warpage vs cycle time)")
+def cycle(x1, x2):
+    return 30 + 3 * x1 + 2 * x2
+
+def desirability(x1, x2, w):
+    yv, cv = rsm(x1, x2), cycle(x1, x2)
+    ws = max(0.0, min(1.0, (16.65 - yv) / (16.65 - 11.827)))
+    cs = max(0.0, min(1.0, (35 - cv) / (35 - 25)))
+    return w * ws + (1 - w) * cs, yv, cv
+
+for w in (0.9, 0.7, 0.5):
+    best = None
+    for i in range(81):
+        for j in range(81):
+            x1, x2 = -1 + 2 * i / 80, -1 + 2 * j / 80
+            d, yv, cv = desirability(x1, x2, w)
+            if yv > 12.0 or cv > 33:
+                continue
+            if best is None or d > best[0]:
+                best = (d, x1, x2, yv, cv)
+    print("w=%.1f  best x1=%.2f x2=%.2f  warpage=%.3f mm  cycle=%.2f s  score=%.3f" % (w, best[1], best[2], best[3], best[4], best[0]))
+
+# ------------------------------------------------------------- S13 (D6)
+head("S13 gap dimension Ppk (data/doe_gap_dimension.csv + doe_confirm.csv)")
+from math import erf, sqrt
+def normal_cdf(z):
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+for label, fname in (("baseline", "doe_gap_dimension.csv"), ("after", "doe_confirm.csv")):
+    path = Path(__file__).resolve().parents[2] / "data" / fname
+    vals = np.array([float(r["gap_mm"]) for r in csv.DictReader(path.open(encoding="utf-8"))])
+    m, sd = float(vals.mean()), float(vals.std(ddof=1))
+    pk = min(10.2 - m, m - 9.8) / (3 * sd)
+    oos = normal_cdf((9.8 - m) / sd) + (1 - normal_cdf((10.2 - m) / sd))
+    print("%-9s n=%d mean=%.4f sd=%.5f Ppk=%.4f out-of-spec=%.4f%%" % (label, len(vals), m, sd, pk, oos * 100))

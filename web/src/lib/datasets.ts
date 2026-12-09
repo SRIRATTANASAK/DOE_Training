@@ -39,6 +39,21 @@ export interface ScreeningRow {
   Ra_um: number;
 }
 
+export interface RsmRow {
+  run_order: number;
+  run_type: "factorial" | "axial" | "center";
+  x1_coded: number;
+  x2_coded: number;
+  mold_temp_C: number;
+  injection_pressure_MPa: number;
+  warpage_mm: number;
+}
+
+export interface GapRow {
+  part: number;
+  gap_mm: number;
+}
+
 export interface PlanTemplateRow {
   row: number;
   section: string;
@@ -97,6 +112,71 @@ export const DOE_SCREENING_ROWS = [
   {run_order: 14, A_coded: 1, B_coded: 1, C_coded: -1, D_coded: 1, E_coded: -1, F_coded: -1, G_coded: -1, H_coded: 1, I_coded: -1, J_coded: 1, Ra_um: 1.778},
   {run_order: 15, A_coded: 1, B_coded: 1, C_coded: 1, D_coded: -1, E_coded: 1, F_coded: -1, G_coded: -1, H_coded: -1, I_coded: -1, J_coded: 1, Ra_um: 1.758},
   {run_order: 16, A_coded: 1, B_coded: 1, C_coded: 1, D_coded: 1, E_coded: 1, F_coded: 1, G_coded: 1, H_coded: 1, I_coded: 1, J_coded: 1, Ra_um: 1.669},
+] as const;
+
+/** S10-S12 — CCD 13 runs (doe_rsm.csv) */
+export const DOE_RSM_ROWS = [
+  {run_order: 1, run_type: 'factorial', x1_coded: -1, x2_coded: -1, mold_temp_C: 180.0, injection_pressure_MPa: 65.0, warpage_mm: 16.642},
+  {run_order: 2, run_type: 'factorial', x1_coded: 1, x2_coded: -1, mold_temp_C: 220.0, injection_pressure_MPa: 65.0, warpage_mm: 12.808},
+  {run_order: 3, run_type: 'factorial', x1_coded: -1, x2_coded: 1, mold_temp_C: 180.0, injection_pressure_MPa: 95.0, warpage_mm: 13.767},
+  {run_order: 4, run_type: 'factorial', x1_coded: 1, x2_coded: 1, mold_temp_C: 220.0, injection_pressure_MPa: 95.0, warpage_mm: 12.295},
+  {run_order: 5, run_type: 'axial', x1_coded: 1.4142, x2_coded: 0.0, mold_temp_C: 228.3, injection_pressure_MPa: 80.0, warpage_mm: 12.327},
+  {run_order: 6, run_type: 'axial', x1_coded: -1.4142, x2_coded: 0.0, mold_temp_C: 171.7, injection_pressure_MPa: 80.0, warpage_mm: 16.215},
+  {run_order: 7, run_type: 'axial', x1_coded: 0.0, x2_coded: 1.4142, mold_temp_C: 200.0, injection_pressure_MPa: 101.2, warpage_mm: 12.302},
+  {run_order: 8, run_type: 'axial', x1_coded: 0.0, x2_coded: -1.4142, mold_temp_C: 200.0, injection_pressure_MPa: 58.8, warpage_mm: 14.695},
+  {run_order: 9, run_type: 'center', x1_coded: 0.0, x2_coded: 0.0, mold_temp_C: 200.0, injection_pressure_MPa: 80.0, warpage_mm: 12.414},
+  {run_order: 10, run_type: 'center', x1_coded: 0.0, x2_coded: 0.0, mold_temp_C: 200.0, injection_pressure_MPa: 80.0, warpage_mm: 12.408},
+  {run_order: 11, run_type: 'center', x1_coded: 0.0, x2_coded: 0.0, mold_temp_C: 200.0, injection_pressure_MPa: 80.0, warpage_mm: 12.405},
+  {run_order: 12, run_type: 'center', x1_coded: 0.0, x2_coded: 0.0, mold_temp_C: 200.0, injection_pressure_MPa: 80.0, warpage_mm: 12.412},
+  {run_order: 13, run_type: 'center', x1_coded: 0.0, x2_coded: 0.0, mold_temp_C: 200.0, injection_pressure_MPa: 80.0, warpage_mm: 12.446},
+] as const;
+
+/** S13 — baseline 20 parts (doe_gap_dimension.csv) */
+export const DOE_GAP_BASELINE_ROWS = [
+  {part: 1, gap_mm: 10.0905},
+  {part: 2, gap_mm: 10.1036},
+  {part: 3, gap_mm: 10.0656},
+  {part: 4, gap_mm: 10.0965},
+  {part: 5, gap_mm: 10.1067},
+  {part: 6, gap_mm: 10.1642},
+  {part: 7, gap_mm: 10.0423},
+  {part: 8, gap_mm: 10.0409},
+  {part: 9, gap_mm: 10.0948},
+  {part: 10, gap_mm: 10.192},
+  {part: 11, gap_mm: 10.0924},
+  {part: 12, gap_mm: 10.089},
+  {part: 13, gap_mm: 10.0574},
+  {part: 14, gap_mm: 10.0774},
+  {part: 15, gap_mm: 10.1565},
+  {part: 16, gap_mm: 10.1102},
+  {part: 17, gap_mm: 10.0724},
+  {part: 18, gap_mm: 10.1088},
+  {part: 19, gap_mm: 10.1366},
+  {part: 20, gap_mm: 10.1022},
+] as const;
+
+/** S13 — after tuning (doe_confirm.csv) */
+export const DOE_GAP_CONFIRM_ROWS = [
+  {part: 1, gap_mm: 10.0156},
+  {part: 2, gap_mm: 9.9511},
+  {part: 3, gap_mm: 9.9673},
+  {part: 4, gap_mm: 10.0177},
+  {part: 5, gap_mm: 10.0379},
+  {part: 6, gap_mm: 10.0017},
+  {part: 7, gap_mm: 9.9836},
+  {part: 8, gap_mm: 10.0256},
+  {part: 9, gap_mm: 10.031},
+  {part: 10, gap_mm: 10.0164},
+  {part: 11, gap_mm: 9.9885},
+  {part: 12, gap_mm: 10.0076},
+  {part: 13, gap_mm: 9.9058},
+  {part: 14, gap_mm: 9.9291},
+  {part: 15, gap_mm: 10.0455},
+  {part: 16, gap_mm: 10.0676},
+  {part: 17, gap_mm: 9.9832},
+  {part: 18, gap_mm: 10.0381},
+  {part: 19, gap_mm: 9.9845},
+  {part: 20, gap_mm: 10.0023},
 ] as const;
 
 /** D2.2 — A4 planning sheet template */

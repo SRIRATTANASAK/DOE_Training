@@ -38,5 +38,13 @@ effect J = +0.458
 active: A (negative), F (negative), G (positive)
 trap: J looks active (+0.46) but is 100% aliased with C*E
 
+== S11 CCD (doe_rsm.csv) =================================
+13 runs written (2^2 + 4 axial + 5 center)
+grid 41x41 min = 11.8272 at x1=0.550 x2=0.450
+
+== S13 gap dimension (doe_gap_dimension.csv / doe_confirm.csv) ==
+baseline  n=20 mean=10.1000 sd=0.03891 Ppk=0.8567
+after     n=20 mean=10.0000 sd=0.03995 Ppk=1.6688
+
 == D2.2 planning sheet ===================================
 10 rows written to data/doe_plan_template.csv

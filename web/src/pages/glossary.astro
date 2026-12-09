@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { GLOSSARY } from '../lib/glossary';
+
+const sorted = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+const byModule = new Map<string, number>();
+for (const item of sorted) byModule.set(item.module, (byModule.get(item.module) ?? 0) + 1);
+---
+
+<Layout title="อภิธานศัพท์ DOE" description="คำศัพท์ DOE 30 คำ พร้อมคำอธิบายภาษาไทยและโมดูลที่ใช้">
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-slate-900">อภิธานศัพท์ DOE</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      คำศัพท์ {sorted.length} คำที่ใช้ในหลักสูตร — เรียงตามตัวอักษรอังกฤษ ค้นได้ด้วย Ctrl+F
+    </p>
+
+    <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-600">
+      {[...byModule.entries()].sort().map(([mod, count]) => (
+        <span class="rounded bg-slate-100 px-2 py-1">{mod} · {count} คำ</span>
+      ))}
+    </div>
+
+    <dl class="mt-6 divide-y divide-slate-200">
+      {sorted.map((item) => (
+        <div class="py-3">
+          <dt class="flex flex-wrap items-baseline gap-2">
+            <span class="font-mono text-sm font-semibold text-slate-900">{item.term}</span>
+            <span class="text-sm text-slate-700">{item.th}</span>
+            <span class="rounded bg-sky-50 px-1.5 py-0.5 text-[11px] font-medium text-sky-800">{item.module}</span>
+          </dt>
+          <dd class="mt-1 text-sm text-slate-600">{item.meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Layout>

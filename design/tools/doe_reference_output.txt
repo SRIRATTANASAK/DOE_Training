@@ -59,7 +59,7 @@ B x C cells: (--)=46.20 (-+)=45.55 (+-)=51.80 (++)=51.40  interaction=+0.125
 D=ABC                            resolution 4   words: I ABCD
 E=ABCD                           resolution 5   words: I ABCDE
 D=AB E=AC                        resolution 3   words: I ABD ACE BCDE
-E=ABC F=BCD G=ACD                resolution 4   words: I ABFG BDEG BCDF ACDG CEFG
+E=ABC F=BCD G=ACD                resolution 4   words: I ABCE CEFG BCDF ABFG BDEG
 
 == S09 screening 2^(10-6) res III (data/doe_screening.csv) ===
 effect A = -0.654
@@ -74,3 +74,19 @@ effect I = +0.020
 effect J = +0.458
 largest three: A, F, J
 J is aliased with CE (J column = AB, and C*E exists) -> trap
+
+== S11 quadratic surface and grid search (model from design/03) =
+grid 41x41 min = 11.8272 at x1=0.550 x2=0.450
+value at center (0,0) = 12.400
+worst corner (-1,-1)  = 16.720
+doe_rsm.csv rows = 13 (factorial 4 / axial 4 / center 5)
+max |measured - model| = 0.078 mm
+
+== S12 desirability trade-off (warpage vs cycle time) ========
+w=0.9  best x1=0.50 x2=0.40  warpage=11.835 mm  cycle=32.30 s  score=0.926
+w=0.7  best x1=0.30 x2=0.23  warpage=11.959 mm  cycle=31.35 s  score=0.790
+w=0.5  best x1=0.27 x2=0.18  warpage=11.999 mm  cycle=31.18 s  score=0.673
+
+== S13 gap dimension Ppk (data/doe_gap_dimension.csv + doe_confirm.csv) =
+baseline  n=20 mean=10.1000 sd=0.03891 Ppk=0.8567 out-of-spec=0.5082%
+after     n=20 mean=10.0000 sd=0.03995 Ppk=1.6688 out-of-spec=0.0001%
