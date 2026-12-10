@@ -10,6 +10,8 @@
  * `<audio data-slide-audio="n">` and the same clock drives them.
  */
 
+import { getSlidesRead, recordSlidesRead } from '../lib/progress';
+
 type Group = {
   elements: HTMLElement[];
   title: string;
@@ -204,12 +206,11 @@ export async function initDeck() {
         <button type="button" class="lp-mini" data-lp-fwd aria-label="ไปข้างหน้า 10 วินาที">10»</button>
         <button type="button" class="lp-mini" data-lp-restart aria-label="เริ่มใหม่">⟲</button>
         <button type="button" class="lp-mini lp-mute" data-lp-mute aria-label="ปิดเสียง">🔊</button>
-        <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="80" aria-label="ระดับเสียง" />
-        <span class="lp-volnum" data-lp-volnum>80%</span>
+        <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="100" aria-label="ระดับเสียง" />
+        <span class="lp-volnum" data-lp-volnum>100%</span>
         <div class="lp-spacer"></div>
         <button type="button" class="lp-btn" data-lp-auto aria-pressed="true">AUTO ON</button>
         <button type="button" class="lp-btn" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
-        <button type="button" class="lp-btn" data-lp-mode>อ่านแบบยาว</button>
         <button type="button" class="lp-btn" data-lp-cc aria-pressed="true">CC ON</button>
       </div>
     </div>
@@ -283,10 +284,8 @@ export async function initDeck() {
 
   // Fixed 1280x720 training stage: the same screen on every window size.
   const fitStage = () => {
-    if (!frame.classList.contains('deck-long')) {
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = `scale(${scale})`;
-    }
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = `scale(${scale})`;
   };
   fitStage();
   window.addEventListener('resize', fitStage);
@@ -310,7 +309,6 @@ export async function initDeck() {
   const autoBtn = $<HTMLButtonElement>('[data-lp-auto]');
   const speedBtn = $<HTMLButtonElement>('[data-lp-speed]');
   const ccBtn = $<HTMLButtonElement>('[data-lp-cc]');
-  const modeBtn = $<HTMLButtonElement>('[data-lp-mode]');
   const backBtn = $<HTMLButtonElement>('[data-lp-back]');
   const fwdBtn = $<HTMLButtonElement>('[data-lp-fwd]');
   const restartBtn = $<HTMLButtonElement>('[data-lp-restart]');
@@ -328,11 +326,9 @@ export async function initDeck() {
     auto?: boolean;
     speed?: number;
     cc?: boolean;
-    mode?: 'slide' | 'long';
   };
 
-  let slideMode = saved.mode !== 'long';
-  let volume = typeof saved.volume === 'number' ? saved.volume : 80;
+  let volume = typeof saved.volume === 'number' ? saved.volume : 100;
   let muted = saved.muted === true;
   let auto = saved.auto !== false;
   let speed = typeof saved.speed === 'number' ? saved.speed : 1;
@@ -347,10 +343,12 @@ export async function initDeck() {
 
   const duration = () => secondsFor(groups[index]!);
 
+  let slidesRead = Math.min(groups.length, getSlidesRead(lessonId));
+
   function persist() {
     localStorage.setItem(
       PLAYER_KEY,
-      JSON.stringify({ volume, muted, auto, speed, cc, mode: slideMode ? 'slide' : 'long' }),
+      JSON.stringify({ volume, muted, auto, speed, cc }),
     );
   }
 
@@ -365,7 +363,7 @@ export async function initDeck() {
     timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
     titleEl.textContent = groups[index]?.title ?? lessonTitle;
     titleEl.title = groups[index]?.title ?? '';
-    countEl.textContent = `${index + 1} / ${groups.length}`;
+    countEl.textContent = `${index + 1} / ${groups.length} ( ${slidesRead} อ่านแล้ว)`;
     progressFill.style.width = `${((index + 1) / groups.length) * 100}%`;
     volNum.textContent = `${muted ? 0 : volume}%`;
     volRange.value = String(muted ? 0 : volume);
@@ -388,15 +386,14 @@ export async function initDeck() {
   }
 
   function paintSlides() {
-    deck!.classList.toggle('deck-on', slideMode);
+    deck!.classList.add('deck-on');
     groups.forEach((group, i) => {
-      const active = !slideMode || i === index;
+      const active = i === index;
       for (const el of group.elements) {
         if (active) {
           el.hidden = false;
           el.removeAttribute('aria-hidden');
-          if (slideMode) el.setAttribute('data-deck-reveal', '');
-          else el.removeAttribute('data-deck-reveal');
+          el.setAttribute('data-deck-reveal', '');
         } else {
           el.hidden = true;
           el.setAttribute('aria-hidden', 'true');
@@ -404,15 +401,11 @@ export async function initDeck() {
         }
       }
     });
-    player.classList.toggle('lp-long', !slideMode);
-    modeBtn.textContent = slideMode ? 'อ่านแบบยาว' : 'อ่านทีละหน้า';
-    document.body.classList.toggle('deck-long', !slideMode);
   }
 
   function paint() {
     paintSlides();
     paintControls();
-    frame.classList.toggle('deck-long', !slideMode);
     fitStage();
     document.body.style.paddingTop = '0px';
   }
@@ -457,6 +450,7 @@ export async function initDeck() {
     const clamped = Math.max(0, Math.min(groups.length - 1, next));
     if (clamped === index) return;
     index = clamped;
+    slidesRead = recordSlidesRead(lessonId, index, groups.length);
     elapsed = 0;
     localStorage.setItem(POS_KEY(lessonId), String(index + 1));
     history.replaceState(null, '', `#s${index + 1}`);
@@ -477,7 +471,6 @@ export async function initDeck() {
     resBtn.setAttribute('aria-expanded', String(openRes));
     tocBtn.classList.toggle('is-open', openToc);
     resBtn.classList.toggle('is-open', openRes);
-    frame.classList.toggle('deck-long', !slideMode);
     fitStage();
     document.body.style.paddingTop = '0px';
   }
@@ -541,11 +534,6 @@ export async function initDeck() {
     cc = !cc;
     persist();
     paintControls();
-  });
-  modeBtn.addEventListener('click', () => {
-    slideMode = !slideMode;
-    persist();
-    paint();
   });
   prevBtn.addEventListener('click', () => go(index - 1));
   nextBtn.addEventListener('click', () => go(index + 1));

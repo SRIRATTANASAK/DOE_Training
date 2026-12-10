@@ -5,13 +5,15 @@ const KEY = 'doe-training:v1';
 export interface ModuleProgress {
   /** บทที่อ่านจบแล้ว (id เช่น 'd3-2') */
   lessons: string[];
+  /** จำนวนสไลด์ที่อ่านแล้วต่อบท */
+  slidesRead?: Record<string, number>;
   /** คะแนน quiz ล่าสุดต่อบท */
   quiz: Record<string, { correct: number; total: number; at: string }>;
   /** อัปเดตล่าสุด */
   updatedAt: string | null;
 }
 
-export const EMPTY_PROGRESS: ModuleProgress = { lessons: [], quiz: {}, updatedAt: null };
+export const EMPTY_PROGRESS: ModuleProgress = { lessons: [], slidesRead: {}, quiz: {}, updatedAt: null };
 
 function storage(): Storage | null {
   try {
@@ -31,6 +33,7 @@ export function loadProgress(): ModuleProgress {
     const parsed = JSON.parse(raw) as Partial<ModuleProgress>;
     return {
       lessons: Array.isArray(parsed.lessons) ? parsed.lessons : [],
+      slidesRead: parsed.slidesRead && typeof parsed.slidesRead === 'object' ? parsed.slidesRead : {},
       quiz: parsed.quiz && typeof parsed.quiz === 'object' ? parsed.quiz : {},
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
     };
@@ -70,6 +73,26 @@ export function recordQuiz(
   };
   saveProgress(next);
   return next;
+}
+
+export function getSlidesRead(lessonId: string): number {
+  const current = loadProgress();
+  const val = current.slidesRead?.[lessonId];
+  return typeof val === 'number' && Number.isFinite(val) ? val : 0;
+}
+
+export function recordSlidesRead(lessonId: string, count: number, maxSlides: number): number {
+  const clamped = Math.max(0, Math.min(maxSlides, count));
+  const current = loadProgress();
+  const prev = current.slidesRead?.[lessonId] ?? 0;
+  const nextCount = Math.min(maxSlides, Math.max(prev, clamped));
+  if (nextCount === prev && current.slidesRead?.[lessonId] !== undefined) return nextCount;
+  const next: ModuleProgress = {
+    ...current,
+    slidesRead: { ...(current.slidesRead ?? {}), [lessonId]: nextCount },
+  };
+  saveProgress(next);
+  return nextCount;
 }
 
 export function clearProgress(): void {

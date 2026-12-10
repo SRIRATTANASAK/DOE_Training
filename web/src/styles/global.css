@@ -297,12 +297,6 @@ body {
 .lp-cc-empty {
   display: none;
 }
-/* long-reading mode keeps the player but drops the time bar and captions */
-.lp-long .lp-seek,
-.lp-long .lp-cc,
-.lp-long .lp-hint {
-  display: none;
-}
 /* contents and resources drawers */
 .lp-panel {
   border-top: 1px solid #e2e8f0;
@@ -547,62 +541,30 @@ body.deck-active > footer {
   min-height: 0;
   overflow-y: auto;
 }
-body.deck-active:not(.deck-long) {
+body.deck-active {
   overflow: hidden;
 }
-body.deck-active:not(.deck-long) > header.site-header,
-body.deck-active:not(.deck-long) > footer,
-body.deck-active:not(.deck-long) > aside,
-body.deck-active:not(.deck-long) > nav {
+body.deck-active > header.site-header,
+body.deck-active > footer,
+body.deck-active > aside,
+body.deck-active > nav {
   display: none;
 }
-/* long reading mode leaves the stage so the whole article can be read */
-.deck-frame.deck-long {
-  position: static;
-  display: block;
-  overflow: visible;
-  background: none;
-  z-index: auto;
-}
-.deck-frame.deck-long .deck-stage {
-  display: block;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  background: none;
-  box-shadow: none;
-  transform: none !important;
-}
-.deck-frame.deck-long .lp {
-  position: sticky;
-  top: 0;
-}
-.deck-frame.deck-long .deck-stage > main#main {
-  max-width: 72rem;
-  margin: 16px auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  padding: 28px 32px 36px;
-  overflow: visible;
-}
 @media print {
-  .deck-frame,
-  .deck-frame.deck-long {
+  .deck-frame {
     position: static !important;
     display: block !important;
     overflow: visible !important;
     background: none !important;
   }
-  .deck-stage,
-  .deck-frame.deck-long .deck-stage {
+  .deck-stage {
     width: auto !important;
     height: auto !important;
     overflow: visible !important;
     transform: none !important;
     box-shadow: none !important;
   }
-  body.deck-active:not(.deck-long) {
+  body.deck-active {
     overflow: visible !important;
   }
   .deck-frame .deck-stage > main#main {
