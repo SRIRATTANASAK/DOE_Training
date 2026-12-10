@@ -270,8 +270,26 @@ export async function initDeck() {
       </div>
     </div>
   `.trim();
-  document.body.prepend(player);
+  const mainEl = document.querySelector<HTMLElement>('main#main');
+  const frame = document.createElement('div');
+  frame.className = 'deck-frame';
+  const stage = document.createElement('div');
+  stage.className = 'deck-stage';
+  stage.append(player);
+  if (mainEl) stage.append(mainEl);
+  frame.append(stage);
+  document.body.prepend(frame);
   document.body.classList.add('deck-active');
+
+  // Fixed 1280x720 training stage: the same screen on every window size.
+  const fitStage = () => {
+    if (!frame.classList.contains('deck-long')) {
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+  };
+  fitStage();
+  window.addEventListener('resize', fitStage);
 
   const $ = <T extends HTMLElement>(sel: string) => player.querySelector<T>(sel)!;
   const playButton = $<HTMLButtonElement>('[data-lp-play]');
@@ -394,7 +412,9 @@ export async function initDeck() {
   function paint() {
     paintSlides();
     paintControls();
-    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
+    frame.classList.toggle('deck-long', !slideMode);
+    fitStage();
+    document.body.style.paddingTop = '0px';
   }
 
   /* ------------------------------------------------------------- playback */
@@ -457,7 +477,9 @@ export async function initDeck() {
     resBtn.setAttribute('aria-expanded', String(openRes));
     tocBtn.classList.toggle('is-open', openToc);
     resBtn.classList.toggle('is-open', openRes);
-    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
+    frame.classList.toggle('deck-long', !slideMode);
+    fitStage();
+    document.body.style.paddingTop = '0px';
   }
 
   /* ----------------------------------------------------------- contents */

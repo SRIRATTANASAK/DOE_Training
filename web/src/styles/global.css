@@ -506,3 +506,107 @@ body.deck-active > footer {
 @media print {
   .fig { break-inside: avoid; }
 }
+
+
+/* ---------- fixed 1280x720 training stage (matches the SPC course) ---------- */
+.deck-frame {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e2e8f0;
+  z-index: 30;
+}
+.deck-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #f8fafc;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+  transform-origin: center center;
+}
+.deck-frame .lp {
+  position: static;
+  flex: 0 0 auto;
+}
+.deck-frame .deck-stage > main#main {
+  max-width: none;
+  width: auto;
+  margin: 10px 16px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  padding: 20px 24px 24px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+body.deck-active:not(.deck-long) {
+  overflow: hidden;
+}
+body.deck-active:not(.deck-long) > header.site-header,
+body.deck-active:not(.deck-long) > footer,
+body.deck-active:not(.deck-long) > aside,
+body.deck-active:not(.deck-long) > nav {
+  display: none;
+}
+/* long reading mode leaves the stage so the whole article can be read */
+.deck-frame.deck-long {
+  position: static;
+  display: block;
+  overflow: visible;
+  background: none;
+  z-index: auto;
+}
+.deck-frame.deck-long .deck-stage {
+  display: block;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  transform: none !important;
+}
+.deck-frame.deck-long .lp {
+  position: sticky;
+  top: 0;
+}
+.deck-frame.deck-long .deck-stage > main#main {
+  max-width: 72rem;
+  margin: 16px auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  padding: 28px 32px 36px;
+  overflow: visible;
+}
+@media print {
+  .deck-frame,
+  .deck-frame.deck-long {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+  .deck-stage,
+  .deck-frame.deck-long .deck-stage {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  body.deck-active:not(.deck-long) {
+    overflow: visible !important;
+  }
+  .deck-frame .deck-stage > main#main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
