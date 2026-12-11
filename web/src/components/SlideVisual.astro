@@ -551,6 +551,70 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 6 ข้อ: คำนวณ Ppk, ความเสี่ยงหางกราฟ และเกณฑ์ผ่านที่ตกลงก่อนเริ่ม',
     },
   },
+  'd6-2': {
+    intro: {
+      alt: 'Capstone Phase 1-2 funnel: 10 factors screened in 16 runs (19,200 THB) narrowed to 3 active factors + J check in 11-run full factorial.',
+      caption: 'D6.2 เฟส 1–2: คัด 10 ปัจจัยใน 16 รัน (19,200 บาท) → ยืนยัน A, F, G ด้วย full factorial 11 รัน',
+    },
+    '1': {
+      alt: 'Phase 1 screening results: A (-0.654), F (-0.512), G (+0.381), J (+0.458 alias with CxE), others ±0.03; cost 19,200 THB.',
+      caption: 'เฟส 1 (16 รัน = 19,200 บาท): เก็บ A, F, G และกัน J (+0.458) ไว้ตรวจแยก alias C×E',
+    },
+    '2': {
+      alt: 'Phase 2 full factorial: 2^3 + 3 center = 11 runs (13,200 THB) on A, F, G to separate main effects and A x F interaction.',
+      caption: 'เฟส 2 (2³ + 3 center = 11 รัน, 13,200 บาท): แยก effect A, F, G และ interaction A×F ชัดเจน',
+    },
+    '3': {
+      alt: 'Nuisance factor controls: block 2 raw material lots, hold shift constant or block, randomize run order for room temp.',
+      caption: 'คุมตัวแปรกวน: ล็อตสารตั้งต้น → block · กะทำงาน → คงที่/block · อุณหภูมิห้อง → สุ่มลำดับรัน',
+    },
+    '4': {
+      alt: 'Exercise guide: compute Phase 1+2 budget (27 runs × 1,200 THB = 32,400 THB), plan J follow-up, and list 2 nuisance controls.',
+      caption: 'แบบฝึกหัด: คำนวณงบรวม 27 รัน (32,400 บาท), วางแผนตรวจ J และระบุวิธีคุมตัวแปรกวน 2 ตัว',
+    },
+    summary: {
+      alt: 'Summary of D6.2: screening finds suspects (16 runs), full factorial confirms active effects (11 runs), nuisance factors are blocked.',
+      caption: 'สรุป: เฟส 1 คัดผู้ต้องสงสัย · เฟส 2 ยืนยันด้วย full factorial · และ block ตัวแปรกวนทุกครั้ง',
+    },
+    quiz: {
+      alt: '6-question understanding check covering Phase 1-2 budget, J alias handling, and nuisance factor blocking.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: งบประมาณเฟส 1–2, การจัดการตัวลวง J และการ block ตัวแปรกวน',
+    },
+  },
+  'd6-3': {
+    intro: {
+      alt: 'Capstone Phase 3-4 overview: optimize to (206 C, 83.5 MPa), confirm run within ±2SD, lift Ppk from 0.857 to 1.669.',
+      caption: 'D6.3 เฟส 3–4: เลือกจุดตั้ง 206 °C / 83.5 MPa → confirm run → Ppk เพิ่มจาก 0.857 เป็น 1.669',
+    },
+    '1': {
+      alt: 'Phase 3 operating window: x1 = 0.30 (206 C, window 205-207 C), x2 = 0.23 (83.5 MPa), warpage 11.96 mm, cycle time 31.4 s.',
+      caption: 'เฟส 3: จุดตั้ง 206 °C (ช่วง 205–207 °C) และ 83.5 MPa ให้ warpage 11.96 mm · เวลารอบ 31.4 s',
+    },
+    '2': {
+      alt: 'Phase 4 confirm run and Ppk: 3-5 trials within ±2SD, 20-piece mean 10.0000 mm, SD 0.03995 mm, Ppk = 1.669 (passes AIAG 1.67).',
+      caption: 'เฟส 4: confirm run ผ่าน ±2SD · วัด 20 ชิ้นได้ mean 10.0000, SD 0.03995 ⇒ Ppk = 1.669',
+    },
+    sim: {
+      alt: 'S13 Ppk Calculator simulator: compare baseline Ppk 0.857 (mean 10.10) against post-DOE Ppk 1.669 (mean 10.00).',
+      caption: 'ตัวจำลอง S13: เทียบกราฟก่อนปรับ (Ppk 0.857) กับหลังปรับศูนย์ (Ppk 1.669)',
+    },
+    '3': {
+      alt: '8-section DOE report structure: problem, baseline, 10 factors, design, effects/contour, confirm run, business impact, next steps.',
+      caption: 'รายงาน DOE 8 หัวข้อ: ปัญหา → baseline → ปัจจัย → ดีไซน์ → ผล → confirm → ผลธุรกิจ → ขั้นต่อไป',
+    },
+    '4': {
+      alt: 'DOE course map D1 to D6: mindset and planning (D1-D2), factorial and alias (D3-D4), RSM (D5), capstone and report (D6).',
+      caption: 'สรุปหลักสูตร D1–D6: คิดเป็น DOE → factorial/fractional → RSM → ทำโครงการจบวงจร',
+    },
+    summary: {
+      alt: 'Summary of D6.3: centering lifted Ppk to 1.669; next project targets variation (SD) reduction with full 8-section documentation.',
+      caption: 'สรุป: การปรับศูนย์ดัน Ppk เป็น 1.669 · โครงการถัดไปมุ่งลด SD พร้อมรายงานครบ 8 หัวข้อ',
+    },
+    quiz: {
+      alt: '6-question understanding check covering Phase 3-4 settings, Ppk 1.669, centering vs SD, and 8-section report.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: ค่าตั้งเฟส 3–4, Ppk 1.669, การแก้เยื้องศูนย์ และรายงาน 8 หัวข้อ',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -2364,6 +2428,210 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.1: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Ppk 0.857 · PPM Risk · Centering · Pass Criteria</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2: Phase 1–2 Screening Funnel</text>
+          <rect x="70" y="125" width="200" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="170" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Phase 1: Screen</text>
+          <text x="170" y="230" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">10 → 3 (+J)</text>
+          <text x="170" y="280" text-anchor="middle" font-size="17" fill="#64748b">16 runs (19,200 THB)</text>
+          <text x="305" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">→</text>
+          <rect x="340" y="125" width="200" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="440" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Phase 2: 2³ Full</text>
+          <text x="440" y="230" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">A, F, G</text>
+          <text x="440" y="280" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">11 runs (13,200 THB)</text>
+          <text x="575" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">→</text>
+          <rect x="610" y="125" width="130" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="675" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Clear</text>
+          <text x="675" y="230" text-anchor="middle" font-size="18" fill="#334155">Effects &amp;</text>
+          <text x="675" y="260" text-anchor="middle" font-size="18" fill="#334155">A × F</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 1: 16-Run Screen (19,200 THB)</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="170" font-size="20" font-weight="700" fill="#1e3a8a">Keep: A (−0.654), F (−0.512), G (+0.381 µm)</text>
+          <text x="130" y="225" font-size="20" font-weight="700" fill="#334155">Flag: J (+0.458) — aliases with C × E (do not drop!)</text>
+          <text x="130" y="280" font-size="19" fill="#64748b">Drop: B, C, D, E, H, I (±0.03 noise level)</text>
+          <text x="130" y="322" font-size="18" font-weight="700" fill="#1d4ed8">Cost: 16 runs × 1,200 THB = 19,200 THB (~2 days)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 2: 2³ Full Factorial + 3 Center (11 Runs)</text>
+          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">8 Corners + 3 Center = 11 Runs (13,200 THB)</text>
+          <text x="400" y="230" text-anchor="middle" font-size="19" fill="#334155">Separates A, F, G main effects &amp; A × F interaction</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Optional: +16-run foldover if J vs C × E must be split</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Controlling Nuisance Factors</text>
+          <rect x="90" y="115" width="620" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="155" font-size="19" font-weight="700" fill="#1e3a8a">2 Raw Material Lots → Block (full set per lot)</text>
+          <rect x="90" y="198" width="620" height="65" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="238" font-size="19" font-weight="700" fill="#1e3a8a">Day / Night Shift → Hold constant or Block</text>
+          <rect x="90" y="281" width="620" height="65" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="120" y="321" font-size="19" font-weight="700" fill="#334155">Room Temperature → Randomize run order</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Compute Phase 1 + 2 budget: 27 × 1,200 = 32,400 THB</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Write a 4-line plan to verify J if still suspect</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Name 2 nuisance factors on your line &amp; how to block</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screen (16 Runs) → Full Factorial (11 Runs)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Never jump straight from Phase 1 to tuning the line</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Phase 1–2 Budget · J Alias · Nuisance Blocking</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: Phase 3–4 Optimize, Confirm &amp; Report</text>
+          <rect x="80" y="125" width="260" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Baseline</text>
+          <text x="210" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#334155">Ppk 0.857</text>
+          <text x="210" y="285" text-anchor="middle" font-size="17" fill="#64748b">Mean 10.10 mm</text>
+          <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
+          <rect x="460" y="125" width="260" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Post-DOE (20 pcs)</text>
+          <text x="590" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#1d4ed8">Ppk 1.669</text>
+          <text x="590" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Centered 10.00 mm</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 3: Operating Window</text>
+          <rect x="90" y="120" width="620" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">x₁ = 0.30 → 206 °C (Window: 205–207 °C)</text>
+          <text x="400" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">x₂ = 0.23 → 83.5 MPa</text>
+          <text x="400" y="285" text-anchor="middle" font-size="19" fill="#334155">Predicted: Warpage 11.96 mm (≤ 12.0) · Cycle 31.4 s (≤ 33)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 4: Confirm Run + Ppk 1.669</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="130" y="170" font-size="20" font-weight="700" fill="#1e3a8a">1. Confirm Run (3–5 trials): inside ±2SD prediction</text>
+          <text x="130" y="225" font-size="20" font-weight="700" fill="#1e3a8a">2. 20-pc Sample: mean 10.0000 · SD 0.03995 mm</text>
+          <text x="130" y="280" font-size="22" font-weight="700" fill="#1d4ed8">3. Ppk = 1.669 (Passes AIAG ≥ 1.67 &amp; JEDEC ≥ 1.50)</text>
+          <text x="130" y="322" font-size="17" fill="#334155">Note: Centering fixed mean (10.10 → 10.00); SD unchanged</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Ppk Before vs After</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Compare Baseline (0.857) vs Post-DOE (1.669)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Verify how centering mean at 10.00 mm lifts Ppk past 1.67</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8-Section DOE Report</text>
+          <rect x="70" y="105" width="315" height="250" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="95" y="150" font-size="18" font-weight="700" fill="#1e3a8a">1. Problem &amp; Impact</text>
+          <text x="95" y="195" font-size="18" font-weight="700" fill="#1e3a8a">2. Baseline (Ppk 0.857)</text>
+          <text x="95" y="240" font-size="18" font-weight="700" fill="#1e3a8a">3. 10 Suspect Factors</text>
+          <text x="95" y="285" font-size="18" font-weight="700" fill="#1e3a8a">4. Design &amp; Blocking</text>
+          <rect x="415" y="105" width="315" height="250" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="440" y="150" font-size="18" font-weight="700" fill="#1e3a8a">5. Effects &amp; Contour</text>
+          <text x="440" y="195" font-size="18" font-weight="700" fill="#1e3a8a">6. Confirm Run (±2SD)</text>
+          <text x="440" y="240" font-size="18" font-weight="700" fill="#1d4ed8">7. Business (Ppk 1.669)</text>
+          <text x="440" y="285" font-size="18" font-weight="700" fill="#334155">8. Limits &amp; Next Steps</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">DOE Course Summary (D1–D6)</text>
+          <rect x="90" y="110" width="620" height="55" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="120" y="145" font-size="18" font-weight="700" fill="#334155">D1–D2: DOE Mindset, Randomize, Block, Center Points</text>
+          <rect x="90" y="177" width="620" height="55" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="212" font-size="18" font-weight="700" fill="#1e3a8a">D3–D4: Full Factorial, Interactions, Fractional &amp; Alias</text>
+          <rect x="90" y="244" width="620" height="55" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="279" font-size="18" font-weight="700" fill="#1e3a8a">D5: RSM, Contour Plots, Optimizer &amp; Confirm Run</text>
+          <rect x="90" y="311" width="620" height="55" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="120" y="346" font-size="18" font-weight="700" fill="#1d4ed8">D6: Full-Cycle Capstone (0.857 → 1.669) &amp; Report</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Centering Lifted Ppk to 1.669 (Next: Reduce SD)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Document all 8 sections so results stay repeatable</text>
+        </svg>
+      )}
+
+      {lessonId === 'd6-3' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Phase 3–4 · Ppk 1.669 · Centering vs SD · Report</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}

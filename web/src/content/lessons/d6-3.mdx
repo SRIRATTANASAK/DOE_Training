@@ -76,8 +76,11 @@ quiz:
 ---
 
 import PpkCalculator from '../../components/PpkCalculator';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## เฟส 3: เลือกจุดตั้ง
+
+<SlideVisual lessonId="d6-3" slideIndex={1} />
 
 จาก S12 (น้ำหนัก warpage 0.7) จุดที่แนะนำคือ (x₁, x₂) ≈ (0.30, 0.23)
 
@@ -91,6 +94,8 @@ import PpkCalculator from '../../components/PpkCalculator';
 
 ## เฟส 4: confirm run + Ppk
 
+<SlideVisual lessonId="d6-3" slideIndex={2} />
+
 | ขั้น | ทำอะไร | ผล |
 |---|---|---|
 | confirm run | รัน 3–5 ครั้งที่จุดที่เลือก | อยู่ในช่วงทำนาย ±2SD |
@@ -103,9 +108,13 @@ import PpkCalculator from '../../components/PpkCalculator';
 ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด)
 </div>
 
+<SlideVisual lessonId="d6-3" slideIndex="sim" />
+
 <PpkCalculator client:load />
 
 ## รายงาน DOE 8 หัวข้อ
+
+<SlideVisual lessonId="d6-3" slideIndex={3} />
 
 1. **ปัญหาและผลกระทบ** — ลูกค้าพบอะไร เสียเท่าไร
 2. **baseline** — mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด
@@ -122,6 +131,8 @@ import PpkCalculator from '../../components/PpkCalculator';
 </div>
 
 ## สรุปหลักสูตร
+
+<SlideVisual lessonId="d6-3" slideIndex={4} />
 
 | โมดูล | สิ่งที่ได้ |
 |---|---|
