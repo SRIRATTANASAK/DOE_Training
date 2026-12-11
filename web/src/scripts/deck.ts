@@ -83,10 +83,13 @@ function buildGroups(deck: HTMLElement): Group[] {
   let currentTitle = '';
   for (const block of articleBlocks) {
     if (block.tagName === 'ASTRO-ISLAND') {
+      const pairedVisual = current.length > 0 && current[current.length - 1].hasAttribute('data-slide-visual')
+        ? current.pop()!
+        : null;
       push(current, currentTitle);
       const heading = block.querySelector('h2, h3, h4');
       groups.push({
-        elements: [block],
+        elements: pairedVisual ? [pairedVisual, block] : [block],
         title: (textOf(heading) || textOf(block).slice(0, 40) || 'ตัวจำลอง').trim(),
         caption: trimCaption(textOf(block)),
       });

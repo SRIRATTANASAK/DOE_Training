@@ -69,8 +69,11 @@ quiz:
 import FigTrialVsDoe from '../../components/figures/FigTrialVsDoe.astro';
 
 import RaceSim from '../../components/RaceSim';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## ลองเล่นก่อนอ่าน
+
+<SlideVisual lessonId="d1-1" slideIndex={1} />
 
 เนินด้านล่างคือ “พื้นผิวผลตอบ” ของกระบวนการหนึ่ง — สูงคือดี
 ทั้งสองปุ่มใช้ **8 รันเท่ากัน** แต่ให้ข้อมูลกลับมาไม่เหมือนกัน
@@ -80,9 +83,13 @@ import RaceSim from '../../components/RaceSim';
 จากนั้นกด “แบบ DOE” แล้วดูว่า 5 รันให้ข้อมูลมากกว่าอย่างไร
 </div>
 
+<SlideVisual lessonId="d1-1" slideIndex={2} />
+
 <RaceSim client:load />
 
 ## ความต่างที่แท้จริง
+
+<SlideVisual lessonId="d1-1" slideIndex={3} />
 
 <FigTrialVsDoe />
 
@@ -98,6 +105,8 @@ import RaceSim from '../../components/RaceSim';
 
 ## จำนวนรันพื้นฐาน (ใช้ตลอดหลักสูตร)
 
+<SlideVisual lessonId="d1-1" slideIndex={4} />
+
 <div class="formula">รัน = levels^factors × replicates + center points</div>
 
 | ดีไซน์ | จำนวนรัน | หมายเหตุ |
@@ -112,6 +121,8 @@ import RaceSim from '../../components/RaceSim';
 
 ## ตัวอย่างโรงงาน: ทำไม 40 ครั้งยังไม่เจอ
 
+<SlideVisual lessonId="d1-1" slideIndex={5} />
+
 ไลน์เชื่อมแห่งหนึ่งปรับ 3 ปัจจัย (กระแสไฟ, เวลาเชื่อม, แรงกด) ทีละตัวมา 40 ครั้ง
 ทุกครั้งที่ขยับ จะเห็นผลบ้างไม่เห็นบ้าง เพราะ **สัญญาณรบกวนกลบผลของปัจจัย** และเมื่อมี interaction
 การขยับทีละตัวจะเดินไปในทิศที่ไม่ใช่ทางขึ้นเขา
@@ -123,11 +134,15 @@ import RaceSim from '../../components/RaceSim';
 
 ## แบบฝึกหัด (ทำในหน้าเว็บ)
 
+<SlideVisual lessonId="d1-1" slideIndex={6} />
+
 1. เปิด **S01** แล้วกด “ลองเดาสุ่ม” บันทึกว่าจุดที่ดีที่สุดได้ค่าเท่าไร
 2. กด “แบบ DOE” แล้วเขียนลงกระดาษว่า effect A, effect B และ curvature เป็นเท่าไร (ค่าที่หน้าเว็บแสดง)
 3. ถ้า curvature เป็นบวก แปลว่ายอดอยู่ทางใดเมื่อเทียบกับค่าเฉลี่ยมุม — และควรขยับไปทางไหนต่อ
 
 ## สรุป
+
+<SlideVisual lessonId="d1-1" slideIndex={7} />
 
 - trial & error ไม่ผิดเสมอ แต่ **ให้ข้อมูลไม่พอที่จะตัดสินใจ** เมื่อมีหลายปัจจัย
 - DOE เริ่มจาก “วางแผนจุดทดลอง” ไม่ใช่ “เก็บข้อมูลให้ได้มากที่สุด”

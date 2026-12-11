@@ -1,52 +1,129 @@
 ---
 interface Props {
   lessonId: string;
-  slideIndex: number;
+  slideIndex: number | string;
 }
 
 const { lessonId, slideIndex } = Astro.props;
+const key = String(slideIndex);
 
 type VisualSpec = {
   alt: string;
   caption: string;
 };
 
-const visuals: Record<string, Record<number, VisualSpec>> = {
+const visuals: Record<string, Record<string, VisualSpec>> = {
   'd0-1': {
-    0: {
+    intro: {
       alt: 'Flowchart of the 30-minute statistics checkpoint leading to D1 Why DOE or Hypothesis Testing review.',
       caption: 'ด่านตรวจ 30 นาที: อ่าน p-value, t และ F ให้คล่องก่อนเข้าสู่ D1 Why DOE',
     },
-    1: {
+    '1': {
       alt: 'Decision gate showing quiz score of 6 or more out of 8 unlocks D1, while below 6 routes to Hypothesis Testing H3-H6.',
       caption: 'เกณฑ์ผ่านด่านตรวจ: ตอบถูก ≥ 6 จาก 8 ข้อ ไปต่อ D1 ได้ทันที',
     },
-    2: {
+    '2': {
       alt: 'Normal distribution curve under H0 showing shaded tail area representing p-value and the 0.05 reference.',
       caption: 'p-value คือพื้นที่หางของข้อมูลสุดขั้วภายใต้สมมติฐาน H0 เป็นจริง',
     },
-    3: {
+    '3': {
       alt: 'Comparison between t-test for 2 groups and ANOVA F-test for 3 or more groups.',
       caption: 'เทียบ 2 กลุ่มใช้ t-test · เทียบ 3 กลุ่มขึ้นไปใช้ ANOVA (F = MS_between / MS_within)',
     },
-    4: {
+    summary: {
       alt: 'Bar comparison showing statistical significance (p = 0.001) versus small practical effect size (0.02 mm).',
       caption: 'p ต่ำบอกแค่มีหลักฐานความต่าง ต้องดู effect size เทียบกับสเปกจริงเสมอ',
     },
-    5: {
+    quiz: {
       alt: '8-question quiz guide showing three question types: definition, calculation, and interpretation, with 6 out of 8 passing target.',
       caption: 'เช็กความเข้าใจ 8 ข้อ: แยกให้ออกว่าโจทย์ถามนิยาม การคำนวณ หรือการตีความ',
     },
   },
+  'd1-1': {
+    intro: {
+      alt: 'Comparison of random hill climbing versus systematic DOE grid search.',
+      caption: 'แข่งปีนเขา: สุ่มเดาใช้ทุนและเวลาสูงกว่าการวางแผนทดลอง DOE อย่างเป็นระบบ',
+    },
+    '1': {
+      alt: 'Response surface hill showing 8 random guess runs versus 5 DOE runs plus 3 confirmation runs.',
+      caption: 'พื้นผิวผลตอบ: ทั้งสองวิธีใช้ 8 รันเท่ากัน แต่ DOE เก็บ 3 รันไว้ยืนยันผล',
+    },
+    '2': {
+      alt: 'Simulator S01 overview comparing Random Guess path and DOE Approach on a fixed-seed hill.',
+      caption: 'ตัวจำลอง S01: กดเทียบเส้นทางลองเดาสุ่มกับแบบ DOE บนเนินเดียวกัน',
+    },
+    '3': {
+      alt: 'Feature comparison showing DOE factorial grid gives model, predictions, and root cause.',
+      caption: 'ความต่างที่แท้จริง: DOE แยก effect และ interaction ได้พร้อมทำนายจุดใหม่',
+    },
+    '4': {
+      alt: 'Run count scaling chart: 2 factors take 4 runs, 3 factors take 8 runs, and 7 factors drop from 128 to 16 runs.',
+      caption: 'จำนวนรันพื้นฐาน: 2 ปัจจัย 4 รัน · 3 ปัจจัย 8 รัน · 7 ปัจจัยลดจาก 128 เหลือ 16 รัน',
+    },
+    '5': {
+      alt: 'Welding line case: 40 OFAT runs masked by noise versus 8 factorial runs plus 3 center points.',
+      caption: 'เคสโรงงาน: ปรับทีละตัว 40 รันยังไม่เจอ แต่ 2³ factorial 8 รัน + 3 center เห็นครบ',
+    },
+    '6': {
+      alt: 'Exercise workflow: record best Random Guess value then record DOE effect A, effect B, and curvature.',
+      caption: 'แบบฝึกหัด S01: บันทึกค่าสูงสุดจากสุ่ม แล้วเทียบกับ effect A, B และความโค้ง',
+    },
+    '7': {
+      alt: 'DOE planning mindset: plan test points upfront so run count and budget are predictable.',
+      caption: 'DOE เริ่มจากวางแผนจุดทดลอง ทำให้คำนวณจำนวนรันและงบประมาณได้ล่วงหน้า',
+    },
+    summary: {
+      alt: 'Summary comparison: trial and error gives one good point while DOE gives a predictive model.',
+      caption: 'สรุป: ลองผิดลองถูกได้แค่จุดที่เคยดี แต่ DOE ให้โมเดลที่บอกทางไปต่อ',
+    },
+    quiz: {
+      alt: '5-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
+  'd1-2': {
+    intro: {
+      alt: '9-run OFAT trap overview showing why changing one factor at a time misses factor interactions.',
+      caption: 'กับดัก OFAT จาก 9 รันจริง: การปรับทีละปัจจัยพลาดเมื่อมี interaction',
+    },
+    '1': {
+      alt: 'Experimental setup: Factor A baking temp (170-190 C) and Factor B soaking time (30-60 s) measuring hardness HV.',
+      caption: 'ปัจจัย A (อุณหภูมิอบ) × ปัจจัย B (เวลาแช่สาร) → ผลตอบความแข็งผิว (HV)',
+    },
+    '2': {
+      alt: 'Simulator S02 OFAT Trap showing interactive controls for Factor A and Factor B.',
+      caption: 'ตัวจำลอง S02: ลองปรับค่า A และ B เพื่อดูผลต่อความแข็งผิว HV',
+    },
+    '3': {
+      alt: 'OFAT predicted 58.9 HV at high A and high B, but actual result was 51.1 HV due to -16.25 HV interaction.',
+      caption: 'OFAT ทำนาย 58.9 HV แต่ของจริงได้ 51.1 HV เพราะ interaction AB = −16.25 HV',
+    },
+    '4': {
+      alt: 'Five outputs of DOE: main effects, interactions, predictive model, curvature check, and optimum.',
+      caption: '5 อย่างที่ DOE ให้: effect, interaction, โมเดลทำนาย, ตรวจความโค้ง และจุดคุ้มที่สุด',
+    },
+    '5': {
+      alt: 'Hand calculation of effect A from 4 corners and testing reversed OFAT order.',
+      caption: 'แบบฝึกหัด: คำนวณ effect A จาก 4 มุม และลองสลับลำดับ OFAT',
+    },
+    summary: {
+      alt: 'Summary: OFAT overpredicted by 7.8 HV while 4-run 2-squared factorial revealed AB = -16.25 HV.',
+      caption: 'สรุป: 2² factorial 4 รันจับ interaction AB = −16.25 HV ที่ OFAT มองไม่เห็น',
+    },
+    quiz: {
+      alt: '6-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
 };
 
-const spec = visuals[lessonId]?.[slideIndex];
+const spec = visuals[lessonId]?.[key];
 ---
 
 {spec && (
-  <figure class="my-5 not-prose" data-slide-visual={`${lessonId}-${slideIndex}`}>
+  <figure class="my-5 not-prose" data-slide-visual={`${lessonId}-${key}`}>
     <div class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
-      {lessonId === 'd0-1' && slideIndex === 0 && (
+      {lessonId === 'd0-1' && key === 'intro' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -70,7 +147,7 @@ const spec = visuals[lessonId]?.[slideIndex];
         </svg>
       )}
 
-      {lessonId === 'd0-1' && slideIndex === 1 && (
+      {lessonId === 'd0-1' && key === '1' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -91,7 +168,7 @@ const spec = visuals[lessonId]?.[slideIndex];
         </svg>
       )}
 
-      {lessonId === 'd0-1' && slideIndex === 2 && (
+      {lessonId === 'd0-1' && key === '2' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -112,7 +189,7 @@ const spec = visuals[lessonId]?.[slideIndex];
         </svg>
       )}
 
-      {lessonId === 'd0-1' && slideIndex === 3 && (
+      {lessonId === 'd0-1' && key === '3' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -138,7 +215,7 @@ const spec = visuals[lessonId]?.[slideIndex];
         </svg>
       )}
 
-      {lessonId === 'd0-1' && slideIndex === 4 && (
+      {lessonId === 'd0-1' && key === 'summary' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -155,7 +232,7 @@ const spec = visuals[lessonId]?.[slideIndex];
         </svg>
       )}
 
-      {lessonId === 'd0-1' && slideIndex === 5 && (
+      {lessonId === 'd0-1' && key === 'quiz' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
@@ -171,6 +248,274 @@ const spec = visuals[lessonId]?.[slideIndex];
           <text x="632" y="202" text-anchor="middle" font-size="18" fill="#334155">95% CI &amp; Effect Size</text>
           <rect x="170" y="300" width="460" height="82" rx="12" fill="#1d4ed8" />
           <text x="400" y="349" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Target: ≥ 6 / 8 Correct to Unlock D1</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.1: Hill-Climbing Race</text>
+          <rect x="70" y="115" width="300" height="220" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5" />
+          <text x="220" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Random Guessing</text>
+          <text x="220" y="210" text-anchor="middle" font-size="18" fill="#334155">Scattered points</text>
+          <text x="220" y="245" text-anchor="middle" font-size="18" fill="#334155">No model of slope</text>
+          <text x="220" y="285" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">High cost &amp; time</text>
+          <rect x="430" y="115" width="300" height="220" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="580" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Systematic DOE</text>
+          <text x="580" y="210" text-anchor="middle" font-size="18" fill="#1e3a8a">Planned corner grid</text>
+          <text x="580" y="245" text-anchor="middle" font-size="18" fill="#1e3a8a">Separates effects</text>
+          <text x="580" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Predictable budget</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Response Surface: 8 Runs Each</text>
+          <path d="M 80 320 Q 260 110 440 240 T 720 140" fill="none" stroke="#2563eb" stroke-width="4" />
+          <circle cx="150" cy="240" r="8" fill="#64748b" />
+          <circle cx="290" cy="180" r="8" fill="#64748b" />
+          <circle cx="520" cy="230" r="8" fill="#64748b" />
+          <rect x="90" y="340" width="280" height="70" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="230" y="370" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Random: 8 runs</text>
+          <text x="230" y="396" text-anchor="middle" font-size="17" fill="#334155">Only best point found</text>
+          <rect x="430" y="340" width="280" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="570" y="370" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">DOE: 5 + 3 confirm</text>
+          <text x="570" y="396" text-anchor="middle" font-size="17" fill="#1e3a8a">Maps slope + confirms</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S01 Simulator: Fixed-Seed Hill</text>
+          <rect x="110" y="120" width="580" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <rect x="160" y="165" width="210" height="75" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="265" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Random Guess (8)</text>
+          <rect x="430" y="165" width="210" height="75" rx="12" fill="#1d4ed8" />
+          <text x="535" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">DOE Approach (5+3)</text>
+          <text x="400" y="295" text-anchor="middle" font-size="19" fill="#334155">Compare both paths on the exact same surface below</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">What DOE Factorial Gives You</text>
+          <rect x="70" y="110" width="200" height="230" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="170" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Grid</text>
+          <text x="170" y="205" text-anchor="middle" font-size="18" fill="#334155">Corners + Center</text>
+          <rect x="300" y="110" width="200" height="230" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="400" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Model</text>
+          <text x="400" y="205" text-anchor="middle" font-size="18" fill="#334155">Effects + Interaction</text>
+          <rect x="530" y="110" width="200" height="230" rx="14" fill="#1d4ed8" />
+          <text x="630" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3. Predict</text>
+          <text x="630" y="205" text-anchor="middle" font-size="18" fill="#dbeafe">Untried points</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Base Run Counts Across the Course</text>
+          <rect x="90" y="270" width="120" height="80" rx="8" fill="#93c5fd" />
+          <text x="150" y="255" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">4 runs</text>
+          <text x="150" y="382" text-anchor="middle" font-size="18" fill="#334155">2 factors</text>
+          <rect x="290" y="210" width="120" height="140" rx="8" fill="#3b82f6" />
+          <text x="350" y="195" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">8 runs</text>
+          <text x="350" y="382" text-anchor="middle" font-size="18" fill="#334155">3 factors</text>
+          <rect x="500" y="115" width="210" height="235" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="605" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">7+ Factors (D4)</text>
+          <text x="605" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">128 → 16 runs</text>
+          <text x="605" y="260" text-anchor="middle" font-size="18" fill="#334155">8x cost savings</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Welding Line: 40 OFAT vs 11 DOE Runs</text>
+          <rect x="70" y="120" width="300" height="210" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="220" y="170" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">OFAT: 40 Runs</text>
+          <text x="220" y="215" text-anchor="middle" font-size="18" fill="#334155">Noise hides effects</text>
+          <text x="220" y="250" text-anchor="middle" font-size="18" fill="#334155">Interaction misleads path</text>
+          <rect x="430" y="120" width="300" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="580" y="170" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2³ DOE: 8 + 3 Runs</text>
+          <text x="580" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">All 3 factor effects</text>
+          <text x="580" y="250" text-anchor="middle" font-size="18" fill="#1e3a8a">Plus curvature check</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '6' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Web Exercise Checklist</text>
+          <rect x="110" y="110" width="580" height="260" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="150" y="165" font-size="20" font-weight="700" fill="#1e3a8a">1. Click Random Guess → Record best score</text>
+          <text x="150" y="220" font-size="20" font-weight="700" fill="#1e3a8a">2. Click DOE Approach → Note Effect A, B, Curvature</text>
+          <text x="150" y="275" font-size="20" font-weight="700" fill="#334155">3. Check if curvature is positive</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === '7' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Plan Test Points Before Running</text>
+          <rect x="90" y="130" width="180" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="180" y="195" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Plan Grid</text>
+          <line x1="270" y1="190" x2="310" y2="190" stroke="#64748b" stroke-width="3" />
+          <rect x="310" y="130" width="180" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="400" y="195" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Known Runs</text>
+          <line x1="490" y1="190" x2="530" y2="190" stroke="#64748b" stroke-width="3" />
+          <rect x="530" y="130" width="180" height="120" rx="12" fill="#1d4ed8" />
+          <text x="620" y="195" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Known Budget</text>
+          <text x="400" y="330" text-anchor="middle" font-size="19" fill="#334155">Next: 1.2 Five Things DOE Gives You + OFAT Trap</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.1 One-Page Summary</text>
+          <rect x="70" y="115" width="300" height="220" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="220" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Trial &amp; Error</text>
+          <text x="220" y="215" text-anchor="middle" font-size="18" fill="#334155">Gives a past good point</text>
+          <text x="220" y="250" text-anchor="middle" font-size="18" fill="#334155">No direction model</text>
+          <rect x="430" y="115" width="300" height="220" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="580" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">DOE Factorial</text>
+          <text x="580" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">Separates effects</text>
+          <text x="580" y="250" text-anchor="middle" font-size="18" fill="#1e3a8a">2²=4 · 2³=8 runs</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-1' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.1: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2: The 9-Run OFAT Trap</text>
+          <rect x="110" y="120" width="580" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Why Changing One Factor at a Time Fails</text>
+          <text x="400" y="230" text-anchor="middle" font-size="18" fill="#334155">Real 9-run baking &amp; soaking dataset</text>
+          <text x="400" y="265" text-anchor="middle" font-size="18" fill="#334155">Reveals how interactions break OFAT predictions</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Experiment Factors &amp; Response</text>
+          <rect x="65" y="120" width="210" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="170" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Factor A</text>
+          <text x="170" y="215" text-anchor="middle" font-size="18" fill="#334155">Baking Temp</text>
+          <text x="170" y="250" text-anchor="middle" font-size="18" fill="#334155">170 / 180 / 190 °C</text>
+          <rect x="295" y="120" width="210" height="190" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="400" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Factor B</text>
+          <text x="400" y="215" text-anchor="middle" font-size="18" fill="#334155">Soaking Time</text>
+          <text x="400" y="250" text-anchor="middle" font-size="18" fill="#334155">30 / 45 / 60 s</text>
+          <rect x="525" y="120" width="210" height="190" rx="14" fill="#1d4ed8" />
+          <text x="630" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Response</text>
+          <text x="630" y="215" text-anchor="middle" font-size="18" fill="#dbeafe">Hardness (HV)</text>
+          <text x="630" y="250" text-anchor="middle" font-size="18" fill="#dbeafe">Higher is better</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S02 Simulator: OFAT Trap</text>
+          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Adjust Factor A &amp; Factor B Below</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Compare OFAT prediction against actual 2² factorial data</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">OFAT Prediction vs Actual Result</text>
+          <rect x="110" y="130" width="240" height="190" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="230" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">OFAT Predicted</text>
+          <text x="230" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">58.9 HV</text>
+          <text x="230" y="275" text-anchor="middle" font-size="17" fill="#475569">Overpredicted +7.8 HV</text>
+          <rect x="450" y="130" width="240" height="190" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="570" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Actual (190°C, 60s)</text>
+          <text x="570" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">51.1 HV</text>
+          <text x="570" y="275" text-anchor="middle" font-size="17" fill="#1e3a8a">AB = −16.25 HV</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">5 Things DOE Gives You</text>
+          <rect x="60" y="110" width="210" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="165" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">1. Main Effects</text>
+          <rect x="295" y="110" width="210" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="400" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">2. Interactions</text>
+          <rect x="530" y="110" width="210" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="635" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">3. Model</text>
+          <rect x="175" y="260" width="210" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="280" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">4. Curvature</text>
+          <rect x="415" y="260" width="210" height="120" rx="12" fill="#1d4ed8" />
+          <text x="520" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">5. Optimum</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Hand Calculation Exercise</text>
+          <rect x="90" y="120" width="620" height="230" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Effect A = Avg(51.2, 51.1) − Avg(32.6, 65.0)</text>
+          <text x="130" y="245" font-size="20" font-weight="700" fill="#334155">2. Reverse OFAT: Move B first, then A at high B</text>
+          <text x="130" y="305" font-size="18" fill="#475569">Compare where you land and the resulting HV</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">OFAT Assumed Effects Add Up (+7.8 HV Error)</text>
+          <text x="400" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">2² Factorial (4 Runs) Caught AB = −16.25 HV</text>
+        </svg>
+      )}
+
+      {lessonId === 'd1-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}
     </div>

@@ -76,15 +76,22 @@ quiz:
 ---
 
 import OfatTrapSim from '../../components/OfatTrapSim';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## ก่อนอ่าน: เล่นตัวจำลองนี้ก่อน
+
+<SlideVisual lessonId="d1-2" slideIndex={1} />
 
 ข้อมูลชุดนี้มาจากการทดลองจริงในรูปแบบจำลอง (seed คงที่): ปัจจัย A = อุณหภูมิอบ (170/180/190 °C),
 ปัจจัย B = เวลาแข่สาร (30/45/60 s), ผลตอบ = ความแข็งผิว (HV) ยิ่งสูงยิ่งดี
 
+<SlideVisual lessonId="d1-2" slideIndex={2} />
+
 <OfatTrapSim client:load />
 
 ## อ่านตารางให้เป็น
+
+<SlideVisual lessonId="d1-2" slideIndex={3} />
 
 | แบบ | จำนวนรัน | ได้ข้อมูลอะไร |
 |---|---|---|
@@ -107,6 +114,8 @@ import OfatTrapSim from '../../components/OfatTrapSim';
 
 ## 5 อย่างที่ DOE ให้ (ที่ OFAT ให้ไม่ได้)
 
+<SlideVisual lessonId="d1-2" slideIndex={4} />
+
 1. **Effect ของทุกปัจจัย พร้อมทิศทาง** — รู้ว่าควรเพิ่มหรือลด และคุ้มแค่ไหน
 2. **Interaction** — รู้ว่าปัจจัยไหนต้องจูนคู่กัน (เคสนี้คือ A กับ B)
 3. **โมเดลที่ใช้ทำนายได้** — ทำนายมุมที่ยังไม่ได้ทดลอง แล้วเลือกจุดที่คุ้มที่สุด
@@ -114,6 +123,8 @@ import OfatTrapSim from '../../components/OfatTrapSim';
 5. **หลักฐานสำหรับตัดสินใจ** — ตาราง effect ที่ตรวจซ้ำได้ ไม่ใช่ “รู้สึกว่าใช่”
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d1-2" slideIndex={5} />
 
 1. คำนวณ effect A จาก 4 มุมด้วยมือ: เฉลี่ยฝั่ง A สูง (51.2 กับ 51.1) − เฉลี่ยฝั่ง A ต่ำ (32.6 กับ 65.0) ได้เท่าไร
 2. ถ้าเปลี่ยนลำดับ OFAT เป็น “ขยับ B ก่อน แล้วขยับ A ที่ B สูง” จะได้จุดไหน และได้ค่าประมาณเท่าไร
