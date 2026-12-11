@@ -50,12 +50,21 @@ def rewrite_index() -> None:
     INDEX.write_text("\ufeff" + "\n".join(lines) + "\n", encoding="utf-8")
 
 
+# A few slashes mean division rather than "or"; the reading must match the maths.
+POST = [
+    (")/สอง", ") หาร สอง"),
+    (") / ห้า", ") หรือ ห้า"),
+]
+
+
 def main() -> None:
     patched = dirty = 0
     for path in sorted(OUT.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         for screen in data["screens"]:
             spoken_text = spoken(screen["ttsCleanTh"])
+            for src, dst in POST:
+                spoken_text = spoken_text.replace(src, dst)
             if spoken_text != screen["ttsCleanTh"]:
                 patched += 1
             screen["ttsCleanTh"] = spoken_text

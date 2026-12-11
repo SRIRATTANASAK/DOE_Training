@@ -343,6 +343,8 @@ def spoken(text: str) -> str:
     for symbol, thai in GREEK.items():
         out = out.replace(symbol, " " + thai + " ")
     out = re.sub(r"\d[\d.,]*%?", lambda m: thai_number(m.group(0)), out)
+    # a slash between two Thai words is an alternative, not a symbol
+    out = re.sub(r"(?<=[\u0e00-\u0e7f0-9])\s*/\s*(?=[\u0e00-\u0e7f0-9])", " หรือ ", out)
     # a hyphen between two Thai words is read as a pause, not a word
     out = out.replace("-", " ")
     out = re.sub(r"\s+", " ", out).strip()
