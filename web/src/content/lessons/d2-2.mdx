@@ -120,7 +120,7 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 9 | ต้นทุน/เวลา/งบรวม | 1,200 บาท/รัน · 40 นาที · รวม 13,200 บาท |
 | 10 | เกณฑ์ตัดสินก่อนเห็นข้อมูล | Ppk ≥ 1.67 และแรงดึงเฉลี่ย ≥ 55 N |
 
-<a class="inline-block rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-sky-800" href={import.meta.env.BASE_URL + "plan-sheet"}>
+<a class="inline-block rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-sky-800" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/plan-sheet/"}>
 เปิดใบวางแผน A4 (พร้อมพิมพ์)
 </a>
 
