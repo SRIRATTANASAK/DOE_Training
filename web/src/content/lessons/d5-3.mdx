@@ -76,8 +76,11 @@ quiz:
 ---
 
 import OptimizerChallenge from '../../components/OptimizerChallenge';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## เป้าหมายเดียว → หลายเป้าหมาย
+
+<SlideVisual lessonId="d5-3" slideIndex={1} />
 
 ในเคสนี้เราอยากได้สองอย่างพร้อมกัน:
 
@@ -87,6 +90,8 @@ import OptimizerChallenge from '../../components/OptimizerChallenge';
 สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว)
 
 ## desirability รวมเป็นคะแนนเดียว
+
+<SlideVisual lessonId="d5-3" slideIndex={2} />
 
 ```
 score = w × score(warpage) + (1 − w) × score(cycle time)
@@ -108,9 +113,13 @@ score = w × score(warpage) + (1 − w) × score(cycle time)
 ดังนั้นการเถียงกันเรื่องน้ำหนักจึงต้องเกิดก่อน ไม่ใช่หลังเห็นผล
 </div>
 
+<SlideVisual lessonId="d5-3" slideIndex="sim" />
+
 <OptimizerChallenge client:load />
 
 ## confirm run: ขั้นที่คนมักข้าม
+
+<SlideVisual lessonId="d5-3" slideIndex={3} />
 
 ก่อนปรับไลน์จริง ต้องทำ 3 อย่าง:
 
@@ -126,6 +135,8 @@ score = w × score(warpage) + (1 − w) × score(cycle time)
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d5-3" slideIndex={4} />
 
 1. ลองปรับน้ำหนักเป็น 0.9 และ 0.4 แล้วบันทึกว่าจุดที่แนะนำขยับไปทางไหน
 2. เขียน checklist 5 ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป

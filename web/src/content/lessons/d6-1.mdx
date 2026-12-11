@@ -78,14 +78,19 @@ quiz:
 import FigPpkShift from '../../components/figures/FigPpkShift.astro';
 
 import PpkCalculator from '../../components/PpkCalculator';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## เคส capstone: ระยะห่าง (gap) ของชิ้นงานประกอบ
+
+<SlideVisual lessonId="d6-1" slideIndex={1} />
 
 - สเปก: **10.00 ± 0.20 mm** (LSL 9.80 · USL 10.20)
 - ลูกค้าบ่นว่า “ระยะไม่คงที่” ทำให้ประกอบยาก
 - วัดล่าสุด 20 ชิ้น: **ไม่มีชิ้นใดหลุดสเปก** แต่ค่าเฉลี่ยอยู่ที่ 10.10 mm
 
 ## คำนวณ baseline
+
+<SlideVisual lessonId="d6-1" slideIndex={2} />
 
 <FigPpkShift />
 
@@ -98,9 +103,13 @@ Ppk  = min(10.20 − 10.10, 10.10 − 9.80) ÷ (3 × 0.0389)
 
 เทียบเกณฑ์โรงงาน (ปัดทศนิยม 2 ตำแหน่ง): AIAG ≥ 1.67 · JEDEC ≥ 1.50 ⇒ **ยังไม่ผ่านทั้งสองเกณฑ์**
 
+<SlideVisual lessonId="d6-1" slideIndex="sim" />
+
 <PpkCalculator client:load />
 
 ## ทำไม “ไม่เจอของเสีย” ยังไม่พอ
+
+<SlideVisual lessonId="d6-1" slideIndex={3} />
 
 ที่ Ppk 0.857 ของเสียคาดการณ์อยู่ราว **0.5% (≈5,000 ชิ้นในล้าน)** — การวัด 20 ชิ้นมีโอกาสเจอของเสียเพียงประมาณ 10%
 ถ้าสรุปว่า “ไม่มีของเสีย = กระบวนการดี” จะพลาดปัญหาทั้งหมด
@@ -111,6 +120,8 @@ Ppk ต่ำแปลว่า “มีของเสียสะสมอย
 </div>
 
 ## โจทย์ capstone 4 เฟส
+
+<SlideVisual lessonId="d6-1" slideIndex={4} />
 
 | เฟส | ทำอะไร | ผลลัพธ์ |
 |---|---|---|
@@ -131,6 +142,8 @@ Ppk ต่ำแปลว่า “มีของเสียสะสมอย
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d6-1" slideIndex={5} />
 
 1. ใช้ตัวจำลองด้านบน สลับดู baseline กับหลังปรับ แล้วบันทึก Ppk ทั้งสองค่า
 2. ถ้า SD ลดจาก 0.0389 เป็น 0.030 โดย mean ยัง 10.10 Ppk จะเป็นเท่าไร (คำนวณมือ)
