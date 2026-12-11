@@ -1,0 +1,179 @@
+---
+interface Props {
+  lessonId: string;
+  slideIndex: number;
+}
+
+const { lessonId, slideIndex } = Astro.props;
+
+type VisualSpec = {
+  alt: string;
+  caption: string;
+};
+
+const visuals: Record<string, Record<number, VisualSpec>> = {
+  'd0-1': {
+    0: {
+      alt: 'Flowchart of the 30-minute statistics checkpoint leading to D1 Why DOE or Hypothesis Testing review.',
+      caption: 'ด่านตรวจ 30 นาที: อ่าน p-value, t และ F ให้คล่องก่อนเข้าสู่ D1 Why DOE',
+    },
+    1: {
+      alt: 'Decision gate showing quiz score of 6 or more out of 8 unlocks D1, while below 6 routes to Hypothesis Testing H3-H6.',
+      caption: 'เกณฑ์ผ่านด่านตรวจ: ตอบถูก ≥ 6 จาก 8 ข้อ ไปต่อ D1 ได้ทันที',
+    },
+    2: {
+      alt: 'Normal distribution curve under H0 showing shaded tail area representing p-value and the 0.05 reference.',
+      caption: 'p-value คือพื้นที่หางของข้อมูลสุดขั้วภายใต้สมมติฐาน H0 เป็นจริง',
+    },
+    3: {
+      alt: 'Comparison between t-test for 2 groups and ANOVA F-test for 3 or more groups.',
+      caption: 'เทียบ 2 กลุ่มใช้ t-test · เทียบ 3 กลุ่มขึ้นไปใช้ ANOVA (F = MS_between / MS_within)',
+    },
+    4: {
+      alt: 'Bar comparison showing statistical significance (p = 0.001) versus small practical effect size (0.02 mm).',
+      caption: 'p ต่ำบอกแค่มีหลักฐานความต่าง ต้องดู effect size เทียบกับสเปกจริงเสมอ',
+    },
+    5: {
+      alt: '8-question quiz guide showing three question types: definition, calculation, and interpretation, with 6 out of 8 passing target.',
+      caption: 'เช็กความเข้าใจ 8 ข้อ: แยกให้ออกว่าโจทย์ถามนิยาม การคำนวณ หรือการตีความ',
+    },
+  },
+};
+
+const spec = visuals[lessonId]?.[slideIndex];
+---
+
+{spec && (
+  <figure class="my-5 not-prose" data-slide-visual={`${lessonId}-${slideIndex}`}>
+    <div class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+      {lessonId === 'd0-1' && slideIndex === 0 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D0.1: 30-Minute Statistics Checkpoint</text>
+          <rect x="60" y="120" width="200" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="160" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Core Tools</text>
+          <text x="160" y="198" text-anchor="middle" font-size="18" fill="#334155">p-value · t · F</text>
+          <line x1="260" y1="175" x2="310" y2="175" stroke="#64748b" stroke-width="3" />
+          <polygon points="310,168 324,175 310,182" fill="#64748b" />
+          <rect x="324" y="120" width="200" height="110" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="424" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Quiz (8 Qs)</text>
+          <text x="424" y="198" text-anchor="middle" font-size="18" fill="#334155">Pass ≥ 6 / 8</text>
+          <line x1="524" y1="175" x2="574" y2="175" stroke="#64748b" stroke-width="3" />
+          <polygon points="574,168 588,175 574,182" fill="#64748b" />
+          <rect x="588" y="120" width="160" height="110" rx="14" fill="#1d4ed8" />
+          <text x="668" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3. D1 DOE</text>
+          <text x="668" y="198" text-anchor="middle" font-size="18" fill="#dbeafe">Why DOE</text>
+          <rect x="140" y="295" width="520" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="400" y="334" text-anchor="middle" font-size="19" font-weight="600" fill="#1e293b">Goal: Read software output with your own eyes</text>
+          <text x="400" y="366" text-anchor="middle" font-size="18" fill="#475569">No formula memorization — focus on meaning &amp; limits</text>
+        </svg>
+      )}
+
+      {lessonId === 'd0-1' && slideIndex === 1 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Course Gate: 11-Hour DOE Track</text>
+          <rect x="80" y="155" width="210" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="185" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">D0.1 Quiz</text>
+          <text x="185" y="240" text-anchor="middle" font-size="18" fill="#334155">8 Questions (30 min)</text>
+          <line x1="290" y1="190" x2="430" y2="125" stroke="#2563eb" stroke-width="3" />
+          <polygon points="424,119 440,121 430,133" fill="#2563eb" />
+          <rect x="445" y="78" width="285" height="95" rx="14" fill="#1d4ed8" />
+          <text x="587" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Score ≥ 6 / 8</text>
+          <text x="587" y="150" text-anchor="middle" font-size="18" fill="#dbeafe">Proceed to D1 Why DOE</text>
+          <line x1="290" y1="240" x2="430" y2="305" stroke="#64748b" stroke-width="3" />
+          <polygon points="430,297 440,309 424,311" fill="#64748b" />
+          <rect x="445" y="265" width="285" height="105" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="587" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Score &lt; 6 / 8</text>
+          <text x="587" y="340" text-anchor="middle" font-size="18" fill="#334155">Review HT H3–H6 (~3 hrs)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd0-1' && slideIndex === 2 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">p-value = P(Extreme Data | H0 True)</text>
+          <line x1="90" y1="310" x2="710" y2="310" stroke="#334155" stroke-width="2.5" />
+          <path d="M 110 310 C 210 310, 270 110, 400 110 C 530 110, 590 310, 690 310" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="3.5" />
+          <path d="M 555 235 C 590 278, 635 310, 690 310 L 555 310 Z" fill="#1d4ed8" fill-opacity="0.75" />
+          <line x1="555" y1="185" x2="555" y2="325" stroke="#1e3a8a" stroke-width="2.5" stroke-dasharray="6 5" />
+          <text x="400" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Expected if H0 is True</text>
+          <text x="625" y="215" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4ed8">p-value</text>
+          <text x="625" y="240" text-anchor="middle" font-size="17" fill="#334155">(tail area)</text>
+          <rect x="95" y="345" width="290" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="240" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Small p (&lt; 0.05)</text>
+          <text x="240" y="402" text-anchor="middle" font-size="17" fill="#334155">Evidence against H0</text>
+          <rect x="415" y="345" width="290" height="72" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="560" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Large p (≥ 0.05)</text>
+          <text x="560" y="402" text-anchor="middle" font-size="17" fill="#334155">Not enough evidence yet</text>
+        </svg>
+      )}
+
+      {lessonId === 'd0-1' && slideIndex === 3 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Choosing the Right Comparison Test</text>
+          <rect x="55" y="95" width="320" height="295" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="215" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2 Groups → t-test</text>
+          <circle cx="145" cy="220" r="42" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="145" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="215" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">vs</text>
+          <circle cx="285" cy="220" r="42" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="285" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="215" y="330" text-anchor="middle" font-size="18" fill="#334155">Compare 2 means</text>
+          <rect x="425" y="95" width="320" height="295" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="585" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">3+ Groups → ANOVA (F)</text>
+          <circle cx="495" cy="220" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="495" y="227" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">A</text>
+          <circle cx="585" cy="220" r="34" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="585" y="227" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">B</text>
+          <circle cx="675" cy="220" r="34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="675" y="227" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">C</text>
+          <text x="585" y="315" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">F = MS_between / MS_within</text>
+          <text x="585" y="348" text-anchor="middle" font-size="17" fill="#475569">Avoids Type I error inflation</text>
+        </svg>
+      )}
+
+      {lessonId === 'd0-1' && slideIndex === 4 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">p-value vs Practical Effect Size</text>
+          <rect x="70" y="100" width="660" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="100" y="142" font-size="20" font-weight="700" fill="#1e3a8a">Large Sample (n = 2,000)</text>
+          <text x="100" y="178" font-size="18" fill="#334155">p = 0.001 (Statistically Significant)</text>
+          <rect x="470" y="132" width="220" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="580" y="167" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Diff = 0.02 mm</text>
+          <rect x="70" y="255" width="660" height="135" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Always Check Both Questions:</text>
+          <text x="400" y="338" text-anchor="middle" font-size="19" fill="#1e3a8a">1. Is there evidence? (p-value &amp; 95% CI)</text>
+          <text x="400" y="368" text-anchor="middle" font-size="19" fill="#334155">2. Is the difference big enough to matter? (Effect Size)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd0-1' && slideIndex === 5 && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8-Question Understanding Check</text>
+          <rect x="65" y="110" width="205" height="145" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="167" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Definition</text>
+          <text x="167" y="202" text-anchor="middle" font-size="18" fill="#334155">What is p-value?</text>
+          <rect x="297" y="110" width="205" height="145" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="400" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Calculation</text>
+          <text x="400" y="202" text-anchor="middle" font-size="18" fill="#334155">t-test vs ANOVA F</text>
+          <rect x="530" y="110" width="205" height="145" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5" />
+          <text x="632" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Interpretation</text>
+          <text x="632" y="202" text-anchor="middle" font-size="18" fill="#334155">95% CI &amp; Effect Size</text>
+          <rect x="170" y="300" width="460" height="82" rx="12" fill="#1d4ed8" />
+          <text x="400" y="349" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Target: ≥ 6 / 8 Correct to Unlock D1</text>
+        </svg>
+      )}
+    </div>
+    <figcaption class="mt-2 text-sm text-slate-600 text-center">{spec.caption}</figcaption>
+  </figure>
+)}
