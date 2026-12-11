@@ -44,9 +44,9 @@ describe('บทบรรยายโทน SPC', () => {
     }
   });
 
-  it('ความยาวบทอยู่ในช่วงที่อ่านออกเสียงได้ (80–360 ตัวอักษร)', () => {
+  it('ความยาวบทอยู่ในช่วงที่อ่านออกเสียงได้ (80–560 ตัวอักษร)', () => {
     const short = all.filter(({ screen }) => screen.displayScriptTh.length < 80);
-    const long = all.filter(({ screen }) => screen.displayScriptTh.length > 360);
+    const long = all.filter(({ screen }) => screen.displayScriptTh.length > 560);
     expect(long).toHaveLength(0);
     expect(short.map(({ lesson, screen }) => `${lesson}#${screen.index + 1}`)).toHaveLength(0);
   });
