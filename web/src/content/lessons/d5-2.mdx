@@ -76,8 +76,11 @@ quiz:
 ---
 
 import ContourExplorer from '../../components/ContourExplorer';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## contour plot คืออะไร
+
+<SlideVisual lessonId="d5-2" slideIndex={1} />
 
 เส้นแต่ละเส้นคือ **ค่าผลตอบเท่ากัน** (isoline) — เหมือนเส้นความสูงในแผนที่
 ระยะห่างของเส้นบอกความชัน: ชิด = เปลี่ยนเร็ว, ห่าง = เปลี่ยนช้า
@@ -87,9 +90,13 @@ import ContourExplorer from '../../components/ContourExplorer';
 - บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ 11.8 mm
 - แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ = 0.62)
 
+<SlideVisual lessonId="d5-2" slideIndex="sim" />
+
 <ContourExplorer client:load />
 
 ## ค่าต่ำสุดบน grid
+
+<SlideVisual lessonId="d5-2" slideIndex={2} />
 
 ```
 grid 41×41 → min = 11.8272 mm ที่ x₁ = 0.550, x₂ = 0.450
@@ -113,6 +120,8 @@ grid 41×41 → min = 11.8272 mm ที่ x₁ = 0.550, x₂ = 0.450
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d5-2" slideIndex={3} />
 
 1. คลิก 3 จุดบนแผนที่ (ใกล้ขอบ, กลาง, ใกล้จุดต่ำสุด) แล้วบันทึกค่า warpage ที่ได้
 2. เลือกจุดที่ให้ warpage ≤ 12.0 mm แล้วแปลงเป็นหน่วยจริง 2 ค่า

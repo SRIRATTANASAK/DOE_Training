@@ -411,6 +411,74 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านตัวลวง alias, การทำ foldover และต้นทุนของการเลือกตัวเกิน',
     },
   },
+  'd5-1': {
+    intro: {
+      alt: 'RSM and Central Composite Design overview: moving from screening to curved response surface optimization.',
+      caption: 'D5.1 RSM & CCD: จาก “ปัจจัยไหนสำคัญ” สู่ “ตั้งค่าเท่าไรจึงดีที่สุด” บนพื้นผิวโค้ง',
+    },
+    '1': {
+      alt: 'Flat 2-level factorial plane versus curved response surface when center point shows +2.00 N curvature.',
+      caption: 'Factorial 2 ระดับได้แค่ระนาบตรง · เมื่อ center point ฟ้องความโค้ง (+2.00 N) ต้องใช้พื้นผิวโค้ง',
+    },
+    '2': {
+      alt: 'Central Composite Design (CCD) 13 runs for 2 factors: 4 factorial corners, 4 axial points (±1.414), and 5 center points.',
+      caption: 'CCD 13 รัน (2 ปัจจัย): 4 มุม ±1 · 4 จุดแกน ±1.414 · 5 จุดกลาง (0, 0)',
+    },
+    sim: {
+      alt: 'S10 Effect Dashboard simulator: adjust coded x1 and x2 to inspect predicted warpage and ±2SD interval.',
+      caption: 'ตัวจำลอง S10: ปรับค่า x₁, x₂ บน Effect Dashboard เพื่อดูค่า warpage ทำนายและช่วง ±2SD',
+    },
+    '3': {
+      alt: 'Real 13-run plastic injection warpage data: corner (16.642 mm), center (12.4 mm), and axial x1 = -1.414 (16.215 mm).',
+      caption: 'ข้อมูลจริง warpage 13 รัน: จุดกลาง ~12.4 mm · ขยับ x₁ = −1.414 พุ่งเป็น 16.215 mm',
+    },
+    '4': {
+      alt: 'Quadratic warpage model: 12.40 - 1.35*x1 - 0.85*x2 + 0.62*x1*x2 + 0.95*x1^2 + 0.55*x2^2 with positive squared terms.',
+      caption: 'แบบจำลองกำลังสอง: พจน์ x₁² (+0.95) และ x₂² (+0.55) เป็นบวก ⇒ มีจุดต่ำสุดอยู่ข้างใน',
+    },
+    '5': {
+      alt: 'Exercise guide: sweep x1 from -1 to +1 at x2 = 0, compute warpage at (0.55, 0.45) by hand, and explain ±2SD.',
+      caption: 'แบบฝึกหัด: เลื่อน x₁ ดูจุดต่ำสุด คำนวณที่ (0.55, 0.45) ด้วยมือ และอธิบายช่วงทำนาย ±2SD',
+    },
+    summary: {
+      alt: 'Summary of D5.1: CCD adds axial and center points to fit quadratic curvature; never extrapolate outside experimental bounds.',
+      caption: 'สรุป: CCD เพิ่มจุด axial เพื่อ fit กำลังสอง · ห้ามทำนายนอกช่วงที่ทดลองเด็ดขาด',
+    },
+    quiz: {
+      alt: '5-question understanding check covering CCD axial points, curvature, quadratic terms, and extrapolation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: จุด axial, พจน์กำลังสอง และข้อห้ามเรื่อง extrapolation',
+    },
+  },
+  'd5-2': {
+    intro: {
+      alt: 'Contour plot overview: isoline rings showing warpage from 16.6 mm at (-1,-1) down to 11.8 mm basin.',
+      caption: 'Contour plot: เห็นพื้นผิวทั้งใบในภาพเดียว จากมุมแย่สุด ~16.6 mm สู่แอ่งต่ำสุด ~11.8 mm',
+    },
+    '1': {
+      alt: 'Contour isoline map: closely spaced lines mean steep slope, wide spacing means flat; diagonal descent from (-1,-1) to basin.',
+      caption: 'เส้น contour = เส้นค่าผลตอบเท่ากัน · เส้นชิด = ชัน · เส้นห่าง = ราบ · ลาดลงแนวทแยง',
+    },
+    sim: {
+      alt: 'S11 Contour Explorer simulator: click points on the 41x41 grid to read predicted warpage and robust window.',
+      caption: 'ตัวจำลอง S11: คลิกสำรวจแผนที่ contour 41×41 เพื่อหาจุดต่ำสุดและช่วงตั้งค่าที่ทนทาน',
+    },
+    '2': {
+      alt: 'Grid 41x41 minimum: 11.8272 mm at x1 = 0.550 (211 C) and x2 = 0.450 (86.8 MPa), with robust operating window.',
+      caption: 'จุดต่ำสุดบน grid 41×41: 11.8272 mm ที่ 211 °C และ 86.8 MPa (ควรเลือกเป็นช่วงที่ทนทาน)',
+    },
+    '3': {
+      alt: 'Exercise guide: click 3 points on contour map, pick warpage <= 12.0 mm in real units, and explain window vs single point.',
+      caption: 'แบบฝึกหัด: คลิก 3 จุดบนแผนที่ แปลงจุด warpage ≤ 12.0 mm เป็นหน่วยจริง และอธิบายการเลือกช่วง',
+    },
+    summary: {
+      alt: 'Summary of D5.2: contour plots reveal steepness, interaction tilt, and robust operating windows.',
+      caption: 'สรุป: contour plot บอกความชัน ทิศทาง interaction และช่วยเลือกช่วงตั้งค่าที่ทนทานต่อ drift',
+    },
+    quiz: {
+      alt: '6-question understanding check covering isolines, steepness, robust window, and boundary risk.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านเส้น contour, ช่วงตั้งค่าที่ทนทาน และความเสี่ยงจุดติดขอบ',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -1782,6 +1850,223 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2¹⁰⁻⁶ · Alias Decoy J · Foldover · False Positive</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1: RSM &amp; Central Composite Design</text>
+          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">From “Which Factors Matter?” → “What Exact Settings?”</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Fit a curved quadratic surface to find the true optimum</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">13 runs (2 factors) · Warpage case study</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Flat Plane vs Curved Surface</text>
+          <rect x="80" y="120" width="290" height="220" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="225" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">2-Level Factorial</text>
+          <line x1="120" y1="260" x2="330" y2="200" stroke="#64748b" stroke-width="4" />
+          <text x="225" y="310" text-anchor="middle" font-size="18" fill="#64748b">Linear plane only</text>
+          <rect x="430" y="120" width="290" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="575" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">RSM Quadratic</text>
+          <path d="M 470 205 Q 575 295 680 205" fill="none" stroke="#1d4ed8" stroke-width="4.5" />
+          <text x="575" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Finds interior optimum</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">CCD Layout (13 Runs for 2 Factors)</text>
+          <rect x="290" y="140" width="160" height="160" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
+          <circle cx="290" cy="140" r="8" fill="#2563eb" />
+          <circle cx="450" cy="140" r="8" fill="#2563eb" />
+          <circle cx="290" cy="300" r="8" fill="#2563eb" />
+          <circle cx="450" cy="300" r="8" fill="#2563eb" />
+          <circle cx="370" cy="105" r="9" fill="#1d4ed8" />
+          <circle cx="370" cy="335" r="9" fill="#1d4ed8" />
+          <circle cx="255" cy="220" r="9" fill="#1d4ed8" />
+          <circle cx="485" cy="220" r="9" fill="#1d4ed8" />
+          <circle cx="370" cy="220" r="10" fill="#0f172a" />
+          <text x="530" y="160" font-size="18" font-weight="700" fill="#2563eb">● 4 Factorial (±1, ±1)</text>
+          <text x="530" y="210" font-size="18" font-weight="700" fill="#1d4ed8">● 4 Axial (±1.414, 0)</text>
+          <text x="530" y="260" font-size="18" font-weight="700" fill="#0f172a">● 5 Center (0, 0)</text>
+          <text x="400" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Total = 13 runs (3 factors = 8 + 6 + 5 = 19 runs)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S10 Simulator: Effect Dashboard</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Adjust Coded x₁ (Temp) &amp; x₂ (Pressure)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Inspect predicted warpage (mm) and ±2SD prediction interval</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Real Warpage Data (13 Runs)</text>
+          <rect x="80" y="120" width="200" height="210" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="180" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">Axial (−1.414, 0)</text>
+          <text x="180" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">16.215</text>
+          <text x="180" y="275" text-anchor="middle" font-size="17" fill="#64748b">mm (steep rise)</text>
+          <rect x="300" y="120" width="200" height="210" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Center (0, 0) ×5</text>
+          <text x="400" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#1d4ed8">12.42</text>
+          <text x="400" y="275" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">mm (low basin)</text>
+          <rect x="520" y="120" width="200" height="210" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="620" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Corner (+1, +1)</text>
+          <text x="620" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#1e3a8a">12.295</text>
+          <text x="620" y="275" text-anchor="middle" font-size="17" fill="#475569">mm (220 °C, 95 MPa)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Fitted Quadratic Model</text>
+          <rect x="70" y="120" width="660" height="215" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 0.55·x₂²</text>
+          <text x="400" y="235" text-anchor="middle" font-size="19" fill="#334155">Both x₁² (+0.95) &amp; x₂² (+0.55) &gt; 0  ⇒  Bowl with interior minimum</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Never extrapolate outside coded [−1.414, +1.414]</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Sweep x₁ from −1 to +1 at x₂ = 0 in S10</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute warpage at (0.55, 0.45) by hand</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Explain why ±2SD interval matters before tuning</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">CCD Adds Axial &amp; Center Points to Fit Curvature</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Stay inside experimental bounds · Never extrapolate</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-1' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">CCD · Axial Points · Quadratic Terms · Extrapolation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2: Contour Plot (Response Surface)</text>
+          <ellipse cx="480" cy="210" rx="180" ry="120" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+          <ellipse cx="480" cy="210" rx="125" ry="82" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+          <ellipse cx="480" cy="210" rx="70" ry="45" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" />
+          <circle cx="480" cy="210" r="7" fill="#1d4ed8" />
+          <text x="480" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">11.83 mm (min)</text>
+          <text x="170" y="340" font-size="18" font-weight="700" fill="#475569">16.6 mm (−1, −1)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Reading Contour Isolines</text>
+          <rect x="80" y="120" width="290" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="225" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Close Lines = Steep</text>
+          <line x1="120" y1="210" x2="330" y2="210" stroke="#2563eb" stroke-width="3" />
+          <line x1="120" y1="230" x2="330" y2="230" stroke="#2563eb" stroke-width="3" />
+          <line x1="120" y1="250" x2="330" y2="250" stroke="#2563eb" stroke-width="3" />
+          <text x="225" y="305" text-anchor="middle" font-size="18" fill="#334155">Response changes fast</text>
+          <rect x="430" y="120" width="290" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="575" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Wide Lines = Flat</text>
+          <line x1="470" y1="205" x2="680" y2="205" stroke="#60a5fa" stroke-width="3" />
+          <line x1="470" y1="265" x2="680" y2="265" stroke="#60a5fa" stroke-width="3" />
+          <text x="575" y="305" text-anchor="middle" font-size="18" fill="#1e3a8a">Robust operating zone</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S11 Simulator: Contour Explorer</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Click Anywhere on the 41×41 Contour Grid</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Read coded (x₁, x₂), real units (°C, MPa), and warpage</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Grid Minimum &amp; Robust Window</text>
+          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Min = 11.8272 mm at (x₁ = 0.550, x₂ = 0.450)</text>
+          <text x="400" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Mold Temp = 211 °C  ·  Pressure = 86.8 MPa</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#1e3a8a">Pick a robust window (11.9–12.1 mm) rather than a single point</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Click 3 points (edge, center, near minimum)</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Pick a point ≤ 12.0 mm &amp; convert to °C / MPa</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Explain why a robust window beats a single point</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Contour Plots Show Slope, Tilt &amp; Operating Window</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Always check the numeric scale, not just color</text>
+        </svg>
+      )}
+
+      {lessonId === 'd5-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Isolines · Steepness · Robust Window · Boundary Risk</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}

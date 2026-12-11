@@ -67,8 +67,11 @@ quiz:
 ---
 
 import EffectDashboard from '../../components/EffectDashboard';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## จาก “ปัจจัยไหนสำคัญ” สู่ “ตั้งเท่าไร”
+
+<SlideVisual lessonId="d5-1" slideIndex={1} />
 
 หลัง D3–D4 เรารู้ว่า A, B สำคัญและมี interaction — แต่ยังไม่รู้ว่าจุดที่ดีที่สุดอยู่ตรงไหน
 เพราะ factorial 2 ระดับได้แค่ **ระนาบ** (เส้นตรง) ไม่ใช่ **พื้นผิวโค้ง**
@@ -76,6 +79,8 @@ import EffectDashboard from '../../components/EffectDashboard';
 สัญญาณที่บอกว่าต้องเปลี่ยน: center point สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง +2.00 N)
 
 ## CCD: ดีไซน์สำหรับ fit กำลังสอง
+
+<SlideVisual lessonId="d5-1" slideIndex={2} />
 
 | กลุ่มจุด | จำนวน | อยู่ตรงไหน | ให้ข้อมูลอะไร |
 |---|---|---|---|
@@ -85,9 +90,13 @@ import EffectDashboard from '../../components/EffectDashboard';
 
 รวม **13 รัน** สำหรับ 2 ปัจจัย — ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน
 
+<SlideVisual lessonId="d5-1" slideIndex="sim" />
+
 <EffectDashboard client:load />
 
 ## ข้อมูลจริง: warpage ของชิ้นงานฉีดพลาสติก
+
+<SlideVisual lessonId="d5-1" slideIndex={3} />
 
 | รัน | ชนิด | x₁ (mold temp) | x₂ (pressure) | warpage (mm) |
 |---|---|---|---|---|
@@ -104,6 +113,8 @@ import EffectDashboard from '../../components/EffectDashboard';
 จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 — สูงกว่ามุมทั้งสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง
 
 ## แบบจำลองที่ได้
+
+<SlideVisual lessonId="d5-1" slideIndex={4} />
 
 ```
 warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 0.55·x₂²
@@ -124,6 +135,8 @@ warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d5-1" slideIndex={5} />
 
 1. ใช้ตัวจำลองด้านบน เลื่อน x₁ จาก −1 ถึง +1 แล้วดูว่า warpage ต่ำสุดที่ตำแหน่งใด (ตอน x₂ = 0)
 2. คำนวณ warpage ที่ (x₁, x₂) = (0.55, 0.45) จากสมการด้วยมือ แล้วเทียบกับตัวเลขบนหน้าจอ
