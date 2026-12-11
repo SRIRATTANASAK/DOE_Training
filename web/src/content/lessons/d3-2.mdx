@@ -78,8 +78,11 @@ quiz:
 import FigContrast from '../../components/figures/FigContrast.astro';
 
 import EffectCalculator from '../../components/EffectCalculator';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## สูตรเดียวที่ต้องจำ
+
+<SlideVisual lessonId="d3-2" slideIndex={1} />
 
 <FigContrast />
 
@@ -93,6 +96,8 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 สำหรับ interaction ให้ใช้ **คอลัมน์ผลคูณ**: AB ของรันใด = (coded A) × (coded B)
 
 ## คำนวณมือจากข้อมูลจริง (แรงดึง)
+
+<SlideVisual lessonId="d3-2" slideIndex={2} />
 
 | รัน | A | B | C | y (N) |
 |---|---|---|---|---|
@@ -126,6 +131,8 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 
 ## ตาราง effect ครบชุด
 
+<SlideVisual lessonId="d3-2" slideIndex={3} />
+
 | พจน์ | effect (N) | อ่านว่า |
 |---|---|---|
 | A อุณหภูมิ | **+10.625** | เพิ่มอุณหภูมิ = แรงขึ้นชัด |
@@ -137,6 +144,8 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 | ABC | −0.025 | ไม่มี |
 
 ## effect กับสัมประสิทธิ์ต่างกันอย่างไร
+
+<SlideVisual lessonId="d3-2" slideIndex={4} />
 
 สมการถดถอยในหน่วย coded:
 
@@ -153,9 +162,13 @@ y = 48.737 + 5.3125·A + 2.8625·B − 0.2625·C + 1.2375·AB
 อ่านผิดแบบนี้ทำให้คิดว่าผลของปัจจัยใหญ่เป็นสองเท่าหรือเล็กเป็นครึ่งหนึ่ง
 </div>
 
+<SlideVisual lessonId="d3-2" slideIndex={5} />
+
 <EffectCalculator client:load />
 
 ## Pareto: จัดลำดับก่อนลงมือ
+
+<SlideVisual lessonId="d3-2" slideIndex={6} />
 
 เรียงขนาด effect จากมากไปน้อย: A (10.6) → B (5.7) → AB (2.5) → C (0.5) → …
 จะเห็นทันทีว่าจูน C ไปก็ไม่มีอะไรเกิดขึ้น — แต่การจูน A กับ B พร้อมกันให้ผลมากกว่าจูนแยก
@@ -165,6 +178,8 @@ y = 48.737 + 5.3125·A + 2.8625·B − 0.2625·C + 1.2375·AB
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d3-2" slideIndex={7} />
 
 1. คำนวณ effect C ด้วยมือ (ฝั่ง + คือรัน 2,4,6,8) แล้วเทียบกับ −0.525
 2. คำนวณ effect AC จากคอลัมน์ (+,−,+,−,−,+,−,+) ตรวจว่าตรงกับ −0.075

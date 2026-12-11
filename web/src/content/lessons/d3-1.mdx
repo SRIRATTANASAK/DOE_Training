@@ -78,8 +78,11 @@ quiz:
 import FigCube23 from '../../components/figures/FigCube23.astro';
 
 import DoeCube from '../../components/DoeCube';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## กล่องทดลองที่เรียกว่า 2^k
+
+<SlideVisual lessonId="d3-1" slideIndex={1} />
 
 <FigCube23 />
 
@@ -97,6 +100,8 @@ import DoeCube from '../../components/DoeCube';
 
 ## ตัวอย่างจริง: แรงดึงรอยเชื่อม
 
+<SlideVisual lessonId="d3-1" slideIndex={2} />
+
 | ปัจจัย | ต่ำ (−1) | กลาง (0) | สูง (+1) |
 |---|---|---|---|
 | A อุณหภูมิ | 170 °C | 180 °C | 190 °C |
@@ -110,9 +115,13 @@ import DoeCube from '../../components/DoeCube';
 เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว — จึงเปรียบเทียบกันได้อย่างยุติธรรม
 </div>
 
+<SlideVisual lessonId="d3-1" slideIndex={3} />
+
 <DoeCube client:load />
 
 ## ผลจริงจาก 8 มุม + center
+
+<SlideVisual lessonId="d3-1" slideIndex={4} />
 
 | จุด | A | B | C | แรงดึง (N) |
 |---|---|---|---|---|
@@ -131,6 +140,8 @@ import DoeCube from '../../components/DoeCube';
 
 ## ทำไม center point ถึงสำคัญ
 
+<SlideVisual lessonId="d3-1" slideIndex={5} />
+
 มุมทั้ง 8 บอกได้แค่ว่า “เอียงไปทางไหน” แต่บอกไม่ได้ว่า “กลางสูงหรือต่ำกว่าที่เส้นตรงทำนาย”
 ถ้า center สูงกว่ามาก แปลว่าค่าที่ดีที่สุดอาจอยู่ตรงกลางช่วง ไม่ใช่ที่มุม — ต้องไปใช้ RSM (D5)
 
@@ -140,6 +151,8 @@ import DoeCube from '../../components/DoeCube';
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d3-1" slideIndex={6} />
 
 1. เปิดตัวจำลองด้านบน เลือกมุมที่ให้แรงดึงสูงสุด แล้วเขียนเงื่อนไขการรันเป็นหน่วยจริง
 2. ถ้าเพิ่มปัจจัยที่สี่ (เช่น เวลาให้ความร้อน 30/60 s) จำนวนรันจะเป็นเท่าไร

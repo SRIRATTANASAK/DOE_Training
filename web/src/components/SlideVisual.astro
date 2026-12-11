@@ -179,6 +179,86 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
     },
   },
+  'd3-1': {
+    intro: {
+      alt: '2-to-the-k DOE cube showing 8 corner runs in 3D space.',
+      caption: 'ลูกบาศก์ DOE 2^k: วางจุดทดลองที่มุมกล่องและอ่านตำแหน่งแต่ละรัน',
+    },
+    '1': {
+      alt: 'Coded level conversion: low equals -1, center equals 0, high equals +1 across different units.',
+      caption: 'แปลงหน่วยจริงเป็น coded level (−1, 0, +1) เพื่อเทียบปัจจัยที่หน่วยต่างกันได้',
+    },
+    '2': {
+      alt: 'Weld tensile strength 2-cubed design: 8 corners plus 3 center points equals 11 randomized runs.',
+      caption: 'ตัวอย่างรอยเชื่อม: 8 มุม + 3 center points = 11 รัน (สุ่มลำดับแล้ว)',
+    },
+    '3': {
+      alt: 'Simulator S04 DOE Cube showing 8 corners with 57.9 N peak at (+, +, +).',
+      caption: 'ตัวจำลอง S04: คลิกมุมลูกบาศก์เพื่อดูสภาพรันจริง (สูงสุด 57.9 N ที่ +,+,+)',
+    },
+    '4': {
+      alt: 'Real results: corner mean 48.74 N, center mean 50.74 N, curvature +2.00 N vs SD 0.21 N.',
+      caption: 'ผลจริง: เฉลี่ยมุม 48.74 N · center 50.74 N · ความโค้ง +2.00 N (เทียบ SD 0.21 N)',
+    },
+    '5': {
+      alt: 'Center points detect curvature: 2 to 3 center points separate real curvature from noise.',
+      caption: 'ต้องใช้ 2–3 center points เพื่อแยกความโค้งจริงออกจาก noise',
+    },
+    '6': {
+      alt: 'Exercise: find highest tensile corner, compute runs for 4 factors (16), and explain 8 corners.',
+      caption: 'แบบฝึกหัด S04: อ่านมุมสูงสุด หาจำนวนรันเมื่อเพิ่มเป็น 4 ปัจจัย',
+    },
+    summary: {
+      alt: 'Summary of 2-to-the-k full factorial: equal corner information and center points for curvature.',
+      caption: 'สรุป: 2^k full factorial ให้ข้อมูลทุกมุมเท่ากัน พร้อม 2–3 center points',
+    },
+    quiz: {
+      alt: '6-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
+  'd3-2': {
+    intro: {
+      alt: 'Contrast formula overview for computing main effects and interactions.',
+      caption: 'สูตร contrast เดียว: คำนวณ effect ของทุกปัจจัยและ interaction',
+    },
+    '1': {
+      alt: 'Contrast formula: (Sum y+ minus Sum y-) divided by (n / 2), using product columns for AB.',
+      caption: 'Effect = (ผลรวม y ฝั่ง +1 − ผลรวม y ฝั่ง −1) ÷ (n / 2)',
+    },
+    '2': {
+      alt: 'Hand calculation on weld data: A+ = 216.2 vs A- = 173.7; B+ = 206.4 vs B- = 183.5.',
+      caption: 'คำนวณมือ: ฝั่ง A+ = 216.2, A− = 173.7 · ฝั่ง B+ = 206.4, B− = 183.5',
+    },
+    '3': {
+      alt: 'Full effect table showing Temperature A (+10.625 N) and Pressure B (+5.725 N) driving strength.',
+      caption: 'ตาราง effect: อุณหภูมิ A (+10.6 N) และแรงกด B (+5.7 N) ขับเคลื่อนแรงดึงชัด',
+    },
+    '4': {
+      alt: 'Regression coefficient vs effect: Effect equals 2 times coefficient.',
+      caption: 'Effect = 2 × Coefficient (สัมประสิทธิ์คือการเปลี่ยนต่อ 1 หน่วย coded)',
+    },
+    '5': {
+      alt: 'Simulator S05 Contrast Effect Calculator showing mean 48.737 N and A contrast 42.500.',
+      caption: 'ตัวจำลอง S05: แก้ค่า y แล้วดู effect ที่ไวที่สุด (A = 10.625 N)',
+    },
+    '6': {
+      alt: 'Pareto ranking of effects: A (10.6) > B (5.7) > AB (2.5) > C (0.5).',
+      caption: 'Pareto จัดลำดับ: A (10.6) → B (5.7) → AB (2.5) → C (0.5)',
+    },
+    '7': {
+      alt: 'Exercise: hand-calculate effect C (-0.525) and AC (-0.075), then test +10 N on run 7.',
+      caption: 'แบบฝึกหัด: คำนวณมือ effect C (−0.525) และ AC (−0.075)',
+    },
+    summary: {
+      alt: 'Summary of contrast formula, product columns for interactions, and Effect = 2 x Coefficient.',
+      caption: 'สรุป: Contrast = ผลต่างสองฝั่งหาร n/2 · Effect = 2 × สัมประสิทธิ์',
+    },
+    quiz: {
+      alt: '6-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -775,6 +855,274 @@ const spec = visuals[lessonId]?.[key];
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.2: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1: The 2³ DOE Cube (8 Corners)</text>
+          <rect x="240" y="130" width="200" height="200" fill="none" stroke="#2563eb" stroke-width="3" />
+          <rect x="330" y="85" width="200" height="200" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 4" />
+          <line x1="240" y1="130" x2="330" y2="85" stroke="#64748b" stroke-width="2" />
+          <line x1="440" y1="130" x2="530" y2="85" stroke="#64748b" stroke-width="2" />
+          <line x1="240" y1="330" x2="330" y2="285" stroke="#64748b" stroke-width="2" />
+          <line x1="440" y1="330" x2="530" y2="285" stroke="#64748b" stroke-width="2" />
+          <circle cx="240" cy="130" r="8" fill="#1d4ed8" />
+          <circle cx="440" cy="130" r="8" fill="#1d4ed8" />
+          <circle cx="240" cy="330" r="8" fill="#1d4ed8" />
+          <circle cx="440" cy="330" r="8" fill="#1d4ed8" />
+          <circle cx="330" cy="85" r="8" fill="#3b82f6" />
+          <circle cx="530" cy="85" r="10" fill="#1e3a8a" />
+          <circle cx="330" cy="285" r="8" fill="#3b82f6" />
+          <circle cx="530" cy="285" r="8" fill="#3b82f6" />
+          <circle cx="385" cy="207" r="9" fill="#64748b" />
+          <text x="548" y="82" font-size="18" font-weight="700" fill="#1e3a8a">(+,+,+)</text>
+          <text x="155" y="355" font-size="18" font-weight="700" fill="#334155">(−,−,−)</text>
+          <text x="400" y="405" text-anchor="middle" font-size="18" fill="#334155">Every corner is a planned run condition</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Coded Levels: −1 · 0 · +1</text>
+          <line x1="120" y1="220" x2="680" y2="220" stroke="#2563eb" stroke-width="4" />
+          <circle cx="160" cy="220" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="3" />
+          <text x="160" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">−1 (Low)</text>
+          <text x="160" y="265" text-anchor="middle" font-size="18" fill="#334155">170 °C / 4 bar</text>
+          <circle cx="400" cy="220" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">0 (Center)</text>
+          <text x="400" y="265" text-anchor="middle" font-size="18" fill="#334155">180 °C / 5 bar</text>
+          <circle cx="640" cy="220" r="14" fill="#1d4ed8" />
+          <text x="640" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">+1 (High)</text>
+          <text x="640" y="265" text-anchor="middle" font-size="18" fill="#334155">190 °C / 6 bar</text>
+          <text x="400" y="355" text-anchor="middle" font-size="19" fill="#334155">Coding lets you compare °C, bar, and mm/s fairly</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Weld Tensile Case: 11 Runs Total</text>
+          <rect x="90" y="130" width="270" height="180" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="225" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">8 Corners</text>
+          <text x="225" y="235" text-anchor="middle" font-size="18" fill="#334155">2³ Factorial Grid</text>
+          <text x="398" y="228" text-anchor="middle" font-size="30" font-weight="700" fill="#64748b">+</text>
+          <rect x="440" y="130" width="270" height="180" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="575" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">3 Center Points</text>
+          <text x="575" y="235" text-anchor="middle" font-size="18" fill="#334155">Curvature + Noise</text>
+          <text x="400" y="375" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Total = 11 Randomized Runs</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S04 Simulator: DOE Cube</text>
+          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Peak: 57.9 N at (+, +, +)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">190 °C · 6 bar · 15 mm/s (Click any corner below)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8 Corners vs 3 Center Points</text>
+          <rect x="70" y="125" width="205" height="190" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="172" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Corner Mean</text>
+          <text x="172" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">48.74 N</text>
+          <rect x="297" y="125" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Center Mean</text>
+          <text x="400" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#1d4ed8">50.74 N</text>
+          <rect x="525" y="125" width="205" height="190" rx="14" fill="#1d4ed8" />
+          <text x="627" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Curvature</text>
+          <text x="627" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">+2.00 N</text>
+          <text x="400" y="370" text-anchor="middle" font-size="18" fill="#334155">Curvature (+2.00 N) &gt; Noise (SD ≈ 0.21 N), smaller than A (10.6 N)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why 2–3 Center Points Matter</text>
+          <rect x="85" y="125" width="290" height="200" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="230" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">1 Center Point</text>
+          <text x="230" y="230" text-anchor="middle" font-size="18" fill="#334155">Cannot separate</text>
+          <text x="230" y="265" text-anchor="middle" font-size="18" fill="#334155">curvature from noise</text>
+          <rect x="425" y="125" width="290" height="200" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="570" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2–3 Center Points</text>
+          <text x="570" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">Detects curvature</text>
+          <text x="570" y="265" text-anchor="middle" font-size="18" fill="#1d4ed8">+ Estimates SD</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === '6' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S04 Exercise</text>
+          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Pick highest tensile corner in real units</text>
+          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Add 4th factor (30/60 s) → 2⁴ = 16 runs</text>
+          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Explain why 8 corners are needed in 2 lines</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1 One-Page Summary</text>
+          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2^k Corners + 2–3 Center Points</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Equal corner information · Simultaneous effects · Curvature check</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-1' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: Contrast &amp; Effect Calculation</text>
+          <rect x="110" y="130" width="580" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">One Contrast Formula</text>
+          <text x="400" y="250" text-anchor="middle" font-size="19" fill="#334155">Computes every main effect &amp; interaction from real data</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">The Contrast Formula</text>
+          <rect x="90" y="120" width="620" height="130" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">Effect = (Σ y₊ − Σ y₋) ÷ (n / 2)</text>
+          <rect x="140" y="285" width="520" height="90" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="400" y="338" text-anchor="middle" font-size="19" font-weight="600" fill="#0f172a">For interaction AB: multiply coded A × coded B</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Hand Calculation (Weld Data, n = 8)</text>
+          <rect x="75" y="125" width="305" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="227" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect A</text>
+          <text x="227" y="218" text-anchor="middle" font-size="18" fill="#334155">Σ y₊ = 216.2 · Σ y₋ = 173.7</text>
+          <text x="227" y="265" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">(216.2 − 173.7) / 4 = +10.625 N</text>
+          <rect x="420" y="125" width="305" height="205" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="572" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect B</text>
+          <text x="572" y="218" text-anchor="middle" font-size="18" fill="#334155">Σ y₊ = 206.4 · Σ y₋ = 183.5</text>
+          <text x="572" y="265" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">(206.4 − 183.5) / 4 = +5.725 N</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Full Effect Table</text>
+          <rect x="110" y="110" width="580" height="260" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="160" y="165" font-size="20" font-weight="700" fill="#1e3a8a">A (Temperature): +10.625 N (Strongest)</text>
+          <text x="160" y="220" font-size="20" font-weight="700" fill="#2563eb">B (Pressure): +5.725 N (Clear)</text>
+          <text x="160" y="275" font-size="20" font-weight="700" fill="#3b82f6">AB (Interaction): +2.475 N</text>
+          <text x="160" y="330" font-size="20" font-weight="600" fill="#64748b">C (Speed): −0.525 N (Minimal)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Effect vs Regression Coefficient</text>
+          <rect x="90" y="130" width="280" height="180" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="230" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Coefficient (β)</text>
+          <text x="230" y="235" text-anchor="middle" font-size="18" fill="#334155">0 → +1 (1 coded unit)</text>
+          <rect x="430" y="130" width="280" height="180" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="570" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Effect = 2 × β</text>
+          <text x="570" y="235" text-anchor="middle" font-size="18" fill="#1d4ed8">−1 → +1 (full span)</text>
+          <text x="400" y="370" text-anchor="middle" font-size="18" fill="#334155">Always check whether software reports Effect or Coefficient</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S05 Simulator: Contrast Calculator</text>
+          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Mean = 48.737 N · Contrast A = 42.500</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Edit y values below to see which effect responds fastest</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '6' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Pareto: Prioritize Before Acting</text>
+          <rect x="140" y="115" width="480" height="45" rx="6" fill="#1d4ed8" />
+          <text x="155" y="145" font-size="19" font-weight="700" fill="#ffffff">A: 10.6 N</text>
+          <rect x="140" y="180" width="260" height="45" rx="6" fill="#2563eb" />
+          <text x="155" y="210" font-size="19" font-weight="700" fill="#ffffff">B: 5.7 N</text>
+          <rect x="140" y="245" width="120" height="45" rx="6" fill="#60a5fa" />
+          <text x="275" y="275" font-size="19" font-weight="700" fill="#1e3a8a">AB: 2.5 N</text>
+          <rect x="140" y="310" width="30" height="45" rx="6" fill="#94a3b8" />
+          <text x="185" y="340" font-size="19" font-weight="700" fill="#475569">C: 0.5 N</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === '7' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S05 Exercise</text>
+          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Compute Effect C by hand (−0.525)</text>
+          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute Effect AC (−0.075)</text>
+          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Add +10 N to Run 7 in simulator</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2 One-Page Summary</text>
+          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect = (Σ y₊ − Σ y₋) ÷ (n / 2)</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Product columns for interactions · Effect = 2 × Coefficient</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
