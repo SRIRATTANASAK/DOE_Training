@@ -76,8 +76,11 @@ quiz:
 ---
 
 import ScreeningMiner from '../../components/ScreeningMiner';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## สถานการณ์: ไลน์ชุบผิวมีปัญหา Ra สูง
+
+<SlideVisual lessonId="d4-3" slideIndex={1} />
 
 ทีมสงสัย 10 ปัจจัย — อุณหภูมิ baths, ความเข้มข้น, เวลา, การกวน, pH, สารเติมแต่ง ฯลฯ
 งบประมาณจำกัด จึงใช้ดีไซน์ **2^(10−6) = 16 รัน** (resolution III)
@@ -91,9 +94,13 @@ import ScreeningMiner from '../../components/ScreeningMiner';
 | I = ABCD | ปัจจัยที่ 9 |
 | J = AB | ปัจจัยที่ 10 → ทำให้เกิดคำสั้น ABJ (res III) |
 
+<SlideVisual lessonId="d4-3" slideIndex="sim" />
+
 <ScreeningMiner client:load />
 
 ## ผลที่คำนวณได้จาก 16 รัน
+
+<SlideVisual lessonId="d4-3" slideIndex={2} />
 
 | ปัจจัย | effect (µm) | อ่านว่า |
 |---|---|---|
@@ -105,10 +112,14 @@ import ScreeningMiner from '../../components/ScreeningMiner';
 
 ## เรียงตามขนาด effect ได้ A, F, J — แต่คำตอบจริงคือ A, F, G
 
+<SlideVisual lessonId="d4-3" slideIndex={3} />
+
 นี่คือจุดที่ต้องระวังที่สุดของ screening: effect ที่ใหญ่เป็นอันดับ 3 คือ **J** ไม่ใช่ **G**
 ถ้าเชื่อขนาด effect อย่างเดียว จะลงทุนผิดตัว — และคำตอบที่ถูกต้องรู้ได้จากการทดลองยืนยันภายหลังเท่านั้น
 
 ## ตัวลวง: J ใหญ่ทั้งที่ไม่มีผล
+
+<SlideVisual lessonId="d4-3" slideIndex={4} />
 
 - คอลัมน์ของ J = A × B ⇒ J alias กับ C×E
 - ในกระบวนการนี้มี interaction **C×E = +0.44 µm** จริง (สารสองตัวทำปฏิกิริยากัน)
@@ -121,6 +132,8 @@ import ScreeningMiner from '../../components/ScreeningMiner';
 
 ## แผนที่ควรทำต่อ (3 ขั้น)
 
+<SlideVisual lessonId="d4-3" slideIndex={5} />
+
 1. **ยืนยัน:** full factorial 2³ กับ A, F, G (8 รัน) — ตรวจ main effect และ interaction ของสามตัวนี้
 2. **แยกตัวลวง:** foldover 16 รันของชุดเดิม หรือ full factorial เล็ก ๆ กับ C, E, J
 3. **หาจุดที่เหมาะสม:** เมื่อเหลือปัจจัย 2–3 ตัว ใช้ RSM (D5) เพื่อหาจุดที่ดีที่สุดจริง
@@ -131,6 +144,8 @@ import ScreeningMiner from '../../components/ScreeningMiner';
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d4-3" slideIndex={6} />
 
 1. เล่นเกมด้านบนให้ได้ 3/3 โดยไม่เลือกตัวลวง แล้วบันทึกว่าคุณใช้เกณฑ์อะไรตัดสิน
 2. คำนวณด้วยมือ: effect ของ J = เฉลี่ยฝั่ง J+ ลบ เฉลี่ยฝั่ง J− (ใช้ตาราง 16 รัน) เทียบกับ +0.458

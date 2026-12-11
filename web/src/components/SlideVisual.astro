@@ -331,6 +331,86 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 5 ข้อ: คำนวณจำนวนรัน อ่าน Resolution IV และลำดับการคัดปัจจัย',
     },
   },
+  'd4-2': {
+    intro: {
+      alt: 'Alias and confounding overview: identical columns produce identical effects, traced via defining relation I = ABCD.',
+      caption: 'Alias & Confounding: พจน์ที่คอลัมน์เหมือนกันจะคำนวณได้ effect ชุดเดียวกันเสมอ',
+    },
+    '1': {
+      alt: 'Two terms aliasing means every row of their coded columns matches, making their effects inseparable in that dataset.',
+      caption: 'Alias = คอลัมน์เหมือนกันทุกแถว ⇒ แยกผลออกจากข้อมูลชุดนี้ไม่ได้เลย',
+    },
+    '2': {
+      alt: 'Three-step alias derivation for 2^(4-1) with D = ABC, I = ABCD: main effects alias with 3-factor interactions, 2fi alias in pairs.',
+      caption: '3 ขั้นหา alias (I = ABCD): main effect ปนกับ 3fi · ส่วน 2fi ปนกันเป็นคู่ (Res IV)',
+    },
+    sim: {
+      alt: 'S08 Alias Explorer simulator: inspect generators, defining relations, and alias chains.',
+      caption: 'ตัวจำลอง S08: สำรวจ generator, defining relation และสายโซ่ alias ของแต่ละดีไซน์',
+    },
+    '3': {
+      alt: 'Resolution III example 2^(5-2) with D = AB and E = AC, giving I = ABD = ACE = BCDE where A aliases with BD and CE.',
+      caption: 'ตัวอย่าง Res III (I = ABD = ACE = BCDE): A ปนกับ BD และ CE จนอาจหลงทางได้',
+    },
+    '4': {
+      alt: 'Solutions when aliases block decisions: foldover (+16 runs), targeted full factorial (8-16 runs), and confirmation (3-5 runs).',
+      caption: 'ทางแก้เมื่อ alias บังทาง: foldover (+16 รัน) · full factorial เฉพาะตัว · หรือรันยืนยัน',
+    },
+    '5': {
+      alt: 'Exercise guide: build 8-run matrix for C = AB, verify I = ABCD aliases, and plan confirmation in the simulator.',
+      caption: 'แบบฝึกหัด: เขียนตาราง C = AB ด้วยมือ หา alias ของ AB/CD และวางแผนยืนยันผล',
+    },
+    summary: {
+      alt: 'Summary of alias and resolution: defining relation reveals every alias chain; Res III screens, Res IV clears main effects, Res V clears 2fi.',
+      caption: 'สรุป: defining relation บอกสายโซ่ alias ทั้งหมด · Res สูงขึ้น = แยกพจน์ได้ชัดขึ้น',
+    },
+    quiz: {
+      alt: '6-question understanding check covering alias meaning, defining relation, Resolution III vs IV, and foldover.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่าน defining relation, สายโซ่ alias และวิธีแก้ด้วยการทำ foldover',
+    },
+  },
+  'd4-3': {
+    intro: {
+      alt: '10-factor screening game overview: 2^(10-6) = 16 runs (Resolution III) to find 3 true factors amid alias traps.',
+      caption: 'เกมคัดปัจจัย 10 ตัวใน 16 รัน (2^(10-6) Res III): หา 3 ตัวจริงให้เจอโดยไม่หลงตัวลวง',
+    },
+    '1': {
+      alt: 'Plating line Ra problem with 10 factors in 16 runs using generators E=ABC, F=BCD, G=ACD, H=ABD, I=ABCD, J=AB (Res III).',
+      caption: 'สถานการณ์ไลน์ชุบผิว: 10 ปัจจัยใน 16 รัน (Res III) โดย J = AB ทำให้เกิดคำสั้น ABJ',
+    },
+    sim: {
+      alt: 'S09 Screening Miner game: analyze 16-run effects and pick the 3 true factors within the screening budget.',
+      caption: 'ตัวจำลอง S09: วิเคราะห์ผล 16 รันและเลือก 3 ปัจจัยจริงให้ถูกโดยไม่ติดกับดักตัวลวง',
+    },
+    '2': {
+      alt: '16-run effect results: A = -0.654, F = -0.512, J = +0.458, G = +0.381, while B, C, D, E, H, I are near noise (±0.03).',
+      caption: 'ผลจาก 16 รัน: A (−0.654), F (−0.512), J (+0.458), G (+0.381) · ที่เหลือระดับ noise',
+    },
+    '3': {
+      alt: 'Effect ranking shows A, F, J as top 3, but the true active factors are A, F, G.',
+      caption: 'เรียงตามขนาดได้ A, F, J แต่คำตอบจริงคือ A, F, G — อย่าเชื่อขนาด effect เพียงอย่างเดียว',
+    },
+    '4': {
+      alt: 'Decoy explanation: J = AB aliases with C x E (+0.44 um), making J look large even though J has no real effect.',
+      caption: 'ตัวลวง J: คอลัมน์ J = A×B ปนกับ C×E (+0.44 µm) ทำให้ J ดูใหญ่ทั้งที่ไม่มีผลจริง',
+    },
+    '5': {
+      alt: '3-step follow-up plan: 8-run full factorial on A, F, G; 16-run foldover or mini factorial on C, E, J; then RSM (D5).',
+      caption: 'แผน 3 ขั้นต่อจาก screening: ยืนยัน A,F,G (8 รัน) → แยกตัวลวง C,E,J → ต่อยอดด้วย RSM',
+    },
+    '6': {
+      alt: 'Exercise guide: score 3/3 in Screening Miner, compute J effect (+0.458) by hand, and write a 5-line confirmation plan.',
+      caption: 'แบบฝึกหัด: เล่นให้ได้ 3/3 คำนวณ effect J ด้วยมือ (+0.458) และเขียนแผนยืนยัน 5 บรรทัด',
+    },
+    summary: {
+      alt: 'Summary of D4.3: Res III screening finds candidate alias groups; always confirm before tuning the production line.',
+      caption: 'สรุป: Res III ใช้คัดผู้ต้องสงสัยเท่านั้น ต้องยืนยันผลก่อนปรับไลน์จริงเสมอ',
+    },
+    quiz: {
+      alt: '6-question understanding check covering 2^(10-6) = 16 runs, alias decoy J, foldover, and false positives.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านตัวลวง alias, การทำ foldover และต้นทุนของการเลือกตัวเกิน',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -1448,6 +1528,260 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: 5-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2⁷ = 128 · 2⁷⁻³ = 16 · Res IV · Aliasing</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2: Alias &amp; Confounding</text>
+          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Defining Relation: I = ABCD</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Identical coded columns → Identical calculated effects</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Trace every alias chain before concluding</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">What Alias Means</text>
+          <rect x="100" y="125" width="240" height="205" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="220" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Column A</text>
+          <text x="220" y="225" text-anchor="middle" font-size="19" fill="#334155">−, +, −, +, ...</text>
+          <text x="400" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">=</text>
+          <rect x="460" y="125" width="240" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="580" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Column BCD</text>
+          <text x="580" y="225" text-anchor="middle" font-size="19" fill="#334155">−, +, −, +, ...</text>
+          <text x="400" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Exact same numbers → Inseparable in this dataset</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3-Step Alias Derivation (2⁴⁻¹ Res IV)</text>
+          <rect x="80" y="95" width="640" height="105" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="110" y="135" font-size="19" font-weight="700" fill="#1e3a8a">1. Generator: D = ABC  →  2. Relation: I = ABCD</text>
+          <text x="110" y="172" font-size="18" fill="#334155">3. Multiply: A × ABCD = BCD  ⇒  A = BCD</text>
+          <rect x="80" y="225" width="305" height="145" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="232" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Main Effects Clear</text>
+          <text x="232" y="305" text-anchor="middle" font-size="18" fill="#334155">A=BCD · B=ACD</text>
+          <text x="232" y="335" text-anchor="middle" font-size="18" fill="#334155">C=ABD · D=ABC</text>
+          <rect x="415" y="225" width="305" height="145" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="567" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">2fi Alias Pairs</text>
+          <text x="567" y="305" text-anchor="middle" font-size="18" fill="#475569">AB=CD · AC=BD</text>
+          <text x="567" y="335" text-anchor="middle" font-size="18" fill="#475569">AD=BC</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S08 Simulator: Alias Explorer</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Pick Design → See Defining Relation &amp; Aliases</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Check which 2-factor interactions confound with main effects</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Res III Trap: 2⁵⁻² (D = AB, E = AC)</text>
+          <rect x="90" y="120" width="620" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">I = ABD = ACE = BCDE (Shortest word = 3)</text>
+          <text x="400" y="235" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Main Effect A = A + BD + CE</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#475569">If B×D is real, A looks large even if A has zero effect</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">How to Break Alias Chains</text>
+          <rect x="90" y="115" width="620" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="155" font-size="19" font-weight="700" fill="#1e3a8a">Foldover (+16 runs) → Separates main effects from 2fi</text>
+          <rect x="90" y="198" width="620" height="65" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="120" y="238" font-size="19" font-weight="700" fill="#1e3a8a">Targeted Full Factorial (8–16 runs) → Definitive answer</text>
+          <rect x="90" y="281" width="620" height="65" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="120" y="321" font-size="19" font-weight="700" fill="#334155">Confirmation (3–5 runs) → Verify optimum on the line</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Build 8-run matrix for C = AB by hand</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Find aliases of AB &amp; CD from I = ABCD</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Pick a design in S08 &amp; write confirmation plan</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Defining Relation Reveals Every Alias Chain</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Res III: Screen · Res IV: Main Clear · Res V: 2fi Clear</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Alias · Defining Relation · Res III/IV · Foldover</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: 10-Factor Screening Game</text>
+          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">2¹⁰⁻⁶ = 16 Runs (Resolution III)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Find the 3 true factors amid 10 suspects &amp; alias decoys</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Budget: 16 screening runs + follow-up</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Plating Line Ra: 2¹⁰⁻⁶ Generators</text>
+          <rect x="90" y="110" width="620" height="240" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="165" font-size="20" font-weight="700" fill="#1e3a8a">E = ABC · F = BCD · G = ACD</text>
+          <text x="140" y="215" font-size="20" font-weight="700" fill="#1e3a8a">H = ABD · I = ABCD</text>
+          <text x="140" y="270" font-size="20" font-weight="700" fill="#1d4ed8">J = AB  →  Shortest word ABJ (Res III)</text>
+          <text x="140" y="318" font-size="18" fill="#475569">10 factors packed into 16 runs (1,024 → 16)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S09 Simulator: Screening Miner</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Inspect 16-Run Effects &amp; Pick 3 Active Factors</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Watch out for alias decoys before spending follow-up budget</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">16-Run Effect Results (µm)</text>
+          <rect x="120" y="105" width="460" height="45" rx="6" fill="#1d4ed8" />
+          <text x="135" y="135" font-size="19" font-weight="700" fill="#ffffff">A: −0.654 µm</text>
+          <rect x="120" y="165" width="360" height="45" rx="6" fill="#2563eb" />
+          <text x="135" y="195" font-size="19" font-weight="700" fill="#ffffff">F: −0.512 µm</text>
+          <rect x="120" y="225" width="320" height="45" rx="6" fill="#64748b" />
+          <text x="135" y="255" font-size="19" font-weight="700" fill="#ffffff">J: +0.458 µm (Decoy!)</text>
+          <rect x="120" y="285" width="270" height="45" rx="6" fill="#3b82f6" />
+          <text x="135" y="315" font-size="19" font-weight="700" fill="#ffffff">G: +0.381 µm</text>
+          <rect x="120" y="345" width="40" height="45" rx="6" fill="#cbd5e1" />
+          <text x="175" y="375" font-size="18" font-weight="700" fill="#475569">B, C, D, E, H, I: ±0.03 (noise)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Ranking vs Reality</text>
+          <rect x="80" y="125" width="280" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="220" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Top 3 by |Effect|</text>
+          <text x="220" y="235" text-anchor="middle" font-size="34" font-weight="700" fill="#334155">A, F, J</text>
+          <text x="220" y="285" text-anchor="middle" font-size="17" fill="#64748b">J is a false positive</text>
+          <text x="400" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">≠</text>
+          <rect x="440" y="125" width="280" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="580" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">True Active Factors</text>
+          <text x="580" y="235" text-anchor="middle" font-size="34" font-weight="700" fill="#1d4ed8">A, F, G</text>
+          <text x="580" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Confirmed by follow-up</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why J Looks Large: J = AB = CE</text>
+          <rect x="90" y="125" width="620" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Real interaction C × E = +0.44 µm</text>
+          <text x="400" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">J aliases with C × E in this Res III design</text>
+          <text x="400" y="290" text-anchor="middle" font-size="18" fill="#475569">Large effect in Res III means “something in this alias group”</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3-Step Follow-Up Plan</text>
+          <rect x="60" y="130" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="162" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Confirm</text>
+          <text x="162" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">2³ on A, F, G (8 runs)</text>
+          <text x="290" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
+          <rect x="315" y="130" width="205" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="417" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. De-alias</text>
+          <text x="417" y="230" text-anchor="middle" font-size="18" fill="#334155">Foldover or C, E, J</text>
+          <text x="545" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
+          <rect x="570" y="130" width="170" height="190" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="655" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">3. RSM (D5)</text>
+          <text x="655" y="230" text-anchor="middle" font-size="18" fill="#334155">Optimize 2–3</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === '6' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Score 3/3 in Screening Miner without decoys</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute J effect (+0.458) by hand from 16 runs</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Write a 5-line confirmation plan (runs &amp; budget)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Res III Screening Finds Candidate Alias Groups</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Always confirm with full factorial or foldover before tuning</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-3' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2¹⁰⁻⁶ · Alias Decoy J · Foldover · False Positive</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}

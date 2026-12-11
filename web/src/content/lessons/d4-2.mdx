@@ -79,8 +79,11 @@ quiz:
 import FigAlias from '../../components/figures/FigAlias.astro';
 
 import AliasExplorer from '../../components/AliasExplorer';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## Alias คืออะไร (ในภาษาคนทำงาน)
+
+<SlideVisual lessonId="d4-2" slideIndex={1} />
 
 <FigAlias />
 
@@ -88,6 +91,8 @@ import AliasExplorer from '../../components/AliasExplorer';
 ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” — แยกจากข้อมูลชุดนี้ไม่ได้เลย
 
 ## วิธีหา alias ทุกตัวใน 3 ขั้น
+
+<SlideVisual lessonId="d4-2" slideIndex={2} />
 
 1. เขียน generator เช่น `D = ABC`
 2. คูณทั้งสองข้างด้วย D ⇒ `I = ABCD` (นี่คือ defining relation)
@@ -107,9 +112,13 @@ import AliasExplorer from '../../components/AliasExplorer';
 
 จะเห็นว่า **ไม่มี main effect ตัวไหนปนกับ 2fi** — จึงเรียกว่า resolution IV และ 2fi ปนกันเป็นคู่ ๆ
 
+<SlideVisual lessonId="d4-2" slideIndex="sim" />
+
 <AliasExplorer client:load />
 
 ## ตัวอย่าง res III ที่ต้องระวัง
+
+<SlideVisual lessonId="d4-2" slideIndex={3} />
 
 ดีไซน์ 2⁵⁻² ด้วย `D = AB` และ `E = AC`:
 
@@ -124,6 +133,8 @@ res III = คัดปัจจัย · res IV = ดู main effect ได้ �
 
 ## ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้
 
+<SlideVisual lessonId="d4-2" slideIndex={4} />
+
 | วิธี | ต้นทุน | ได้อะไร |
 |---|---|---|
 | foldover (รันชุดกลับเครื่องหมาย) | +16 รัน | แยก main effect ออกจาก 2fi |
@@ -136,6 +147,8 @@ res III = คัดปัจจัย · res IV = ดู main effect ได้ �
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d4-2" slideIndex={5} />
 
 1. เขียน design matrix 8 รันของ `C = AB` ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว
 2. จาก `I = ABCD` หา alias ของ AB และของ CD — ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้
