@@ -9,6 +9,7 @@
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 4.1 เมื่อปัจจัยเยอะจนทดลองครบไม่ได้ เราต้องยอมแลกความละเอียดเพื่อแลกจำนวนรัน บทนี้พาคุณดูว่าจาก 128 รัน เหลือ 16 รัน ได้มาอย่างไร และเสียอะไรไปบ้าง",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สี่ จุด หนึ่ง เมื่อปัจจัยเยอะจนทดลองครบไม่ได้ เราต้องยอมแลกความละเอียดเพื่อแลกจำนวนรัน บทนี้พาคุณดูว่าจาก หนึ่งร้อยยี่สิบแปด รัน เหลือ สิบหก รัน ได้มาอย่างไร และเสียอะไรไปบ้าง",
    "seconds": 14,
+   "enReference": "Welcome to Lesson 4.1. When there are too many factors to test every combination, we trade resolution to save runs. This lesson shows how 128 runs drop to 16 runs, and what you give up in return.",
    "audioId": "AUD-41-01",
    "audioFile": "/audio/4-1/AUD-41-01.mp3"
   },
@@ -18,6 +19,7 @@
    "displayScriptTh": "ปัญหาจริง: ปัจจัยเยอะ แต่เวลาน้อย ที่ 10 ปัจจัย full factorial = 1, 024 รัน ถ้ารันละ 1, 200 บาท = 1.2 ล้านบาท และใช้เวลาเป็นเดือน fractional 16 รัน = 19, 200 บาท คำถามคือ “เราเสียอะไรไป” จากนั้นไปต่อที่หน้า “S07, นับรัน: ยอมแลกอะไรเพื่อลดรัน” กัน",
    "ttsCleanTh": "ปัญหาจริง: ปัจจัยเยอะ แต่เวลาน้อย ที่ สิบ ปัจจัย ฟูล แฟกทอเรียล เท่ากับ หนึ่งพันยี่สิบสี่ รัน ถ้ารันละ หนึ่งพันสองร้อย บาท เท่ากับ หนึ่ง จุด สอง ล้านบาท และใช้เวลาเป็นเดือน เฟรกชันนัล สิบหก รัน เท่ากับ หนึ่งหมื่นเก้าพันสองร้อย บาท คำถามคือ “เราเสียอะไรไป” จากนั้นไปต่อที่หน้า “เอสศูนย์เจ็ด, นับรัน: ยอมแลกอะไรเพื่อลดรัน” กัน",
    "seconds": 20,
+   "enReference": "Real problem: many factors, little time. At 10 factors, a full factorial takes 1,024 runs. At 1,200 baht per run, that is 1.2 million baht and takes months. A 16-run fractional design costs 19,200 baht. The question is: what did we lose? Next, let us go to S07, Run Counter: What You Trade to Cut Runs.",
    "audioId": "AUD-41-02",
    "audioFile": "/audio/4-1/AUD-41-02.mp3"
   },
@@ -27,6 +29,7 @@
    "displayScriptTh": "มาลองเล่นนับรัน: ยอมแลกอะไรเพื่อลดรันกัน ที่ 7 ปัจจัย full factorial = 128 รัน, fractional resolution IV = 16 รัน (1/8) แลกด้วยการที่ interaction 2 ปัจจัยปนกัน ที่เลือกอยู่ 16 รัน 2 7 ⁻ 3 = 2 4 = 16 × 1 main effect ไม่ปนกับ 2fi แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “กลไก: สร้างปัจจัยใหม่จากผลคูณ” กัน",
    "ttsCleanTh": "มาลองเล่นนับรัน: ยอมแลกอะไรเพื่อลดรันกัน ที่ เจ็ด ปัจจัย ฟูล แฟกทอเรียล เท่ากับ หนึ่งร้อยยี่สิบแปด รัน, เฟรกชันนัล เรโซลูชัน สี่ เท่ากับ สิบหก รัน (หนึ่ง/แปด) แลกด้วยการที่ อินเทอร์แอกชัน สอง ปัจจัยปนกัน ที่เลือกอยู่ สิบหก รัน สอง เจ็ด กำลังลบ สาม เท่ากับ สอง สี่ เท่ากับ สิบหก คูณ หนึ่ง เมน เอฟเฟกต์ ไม่ปนกับ สองเอฟไอ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “กลไก: สร้างปัจจัยใหม่จากผลคูณ” กัน",
    "seconds": 28,
+   "enReference": "Let us try the Run Counter simulator. At 7 factors, full factorial is 128 runs, while fractional resolution IV is 16 runs, one-eighth the cost, trading off 2-factor interactions aliasing with each other. Currently selected: 16 runs, 2 to the 7 minus 3 equals 2 to the 4th equals 16, where main effects do not alias with 2-factor interactions. Observe how the results change. Once you get it, go to Mechanism: Creating New Factors from Products.",
    "audioId": "AUD-41-03",
    "audioFile": "/audio/4-1/AUD-41-03.mp3"
   },
@@ -36,6 +39,7 @@
    "displayScriptTh": "เอา 4 ปัจจัยฐาน (A, B, C, D) ทำ full factorial 16 รัน แล้ว กำหนดปัจจัยที่ 5 จากผลคูณ: ผลคือ E ไม่ได้ถูกทดลองอย่างอิสระ ค่า E ของแต่ละรันถูกกำหนดจาก A×B×C×D จึงเกิดความสัมพันธ์ I = ABCDE (เรียก defining relation) ผลที่ตามมา: effect ของ E กับ ABCD คำนวณได้ค่าเดียวกันเสมอ → alias กัน นี่คือการแลก: จากนั้นไปต่อที่หน้า “Resolution: บอกว่ารุนแรงแค่ไหน” กัน",
    "ttsCleanTh": "เอา สี่ ปัจจัยฐาน (เอ, บี, ซี, ดี) ทำ ฟูล แฟกทอเรียล สิบหก รัน แล้ว กำหนดปัจจัยที่ ห้า จากผลคูณ: ผลคือ อี ไม่ได้ถูกทดลองอย่างอิสระ ค่า อี ของแต่ละรันถูกกำหนดจาก เอ คูณ บี คูณ ซี คูณ ดี จึงเกิดความสัมพันธ์ ไอ เท่ากับ เอ บี ซี ดี อี (เรียก ดีไฟน์นิง รีเลชัน) ผลที่ตามมา: เอฟเฟกต์ ของ อี กับ เอ บี ซี ดี คำนวณได้ค่าเดียวกันเสมอ ไปยัง อะเลียส กัน นี่คือการแลก: จากนั้นไปต่อที่หน้า “เรโซลูชัน: บอกว่ารุนแรงแค่ไหน” กัน",
    "seconds": 29,
+   "enReference": "Take 4 base factors (A, B, C, D) in a 16-run full factorial, then define a 5th factor from their product. As a result, E is not tested independently; its value in each run is set by A times B times C times D. This creates the defining relation I = ABCDE. Consequently, the effects of E and ABCD always compute to the exact same number, meaning they alias. Next, go to Resolution: Measuring Severity.",
    "audioId": "AUD-41-04",
    "audioFile": "/audio/4-1/AUD-41-04.mp3"
   },
@@ -45,6 +49,7 @@
    "displayScriptTh": "Resolution: บอกว่ารุนแรงแค่ไหน Resolution III, IV, and V comparison showing what aliases with main effects and two-factor interactions. Resolution III, IV, V Res III Main effects alias with 2fi Screening only Res IV Main effects clear of 2fi 2fi alias 2fi Res V Main & 2fi both clear More runs จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
    "ttsCleanTh": "เรโซลูชัน: บอกว่ารุนแรงแค่ไหน เรโซลูชัน สาม, สี่, แอนด์ ห้า คอมพาริซัน โชว์อิง วอต อะเลียส วิท เมน เอฟเฟกต์ส แอนด์ ทูแฟกเตอร์ อินเทอร์แอกชัน. เรโซลูชัน สาม, สี่, ห้า เรส สาม เมน เอฟเฟกต์ส อะเลียส วิท สองเอฟไอ สกรีนนิง โอนลี เรส สี่ เมน เอฟเฟกต์ส เคลียร์ ออฟ สองเอฟไอ สองเอฟไอ อะเลียส สองเอฟไอ เรส ห้า เมน และ สองเอฟไอ โบธ เคลียร์ มอร์ รัน จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
    "seconds": 28,
+   "enReference": "Resolution tells you how severe the aliasing is, based on the shortest word in the defining relation. Resolution III means main effects alias with 2-factor interactions, so use it only for screening. Resolution IV means main effects are clear of 2-factor interactions, though 2-factor interactions alias with each other. Resolution V keeps main effects and 2-factor interactions separate. Next, go to Questions Before Choosing.",
    "audioId": "AUD-41-05",
    "audioFile": "/audio/4-1/AUD-41-05.mp3"
   },
@@ -54,6 +59,7 @@
    "displayScriptTh": "ต้องรู้ interaction ไหม ถ้าใช่ ต้อง res IV ขึ้นไป มีงบเท่าไร res IV ที่ 7 ปัจจัย = 16 รัน (ถูกมาก) จะทำต่อหรือไม่ screening แล้วต้องมีแผน follow-up กับปัจจัยที่รอด ไม่ใช่สรุปจบที่ screening กับดักที่แพงที่สุด: ใช้ res III แล้วสรุปว่า “ปัจจัยนี้มีผล” ทั้งที่สิ่งที่เห็นอาจเป็น interaction จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "ต้องรู้ อินเทอร์แอกชัน ไหม ถ้าใช่ ต้อง เรส สี่ ขึ้นไป มีงบเท่าไร เรส สี่ ที่ เจ็ด ปัจจัย เท่ากับ สิบหก รัน (ถูกมาก) จะทำต่อหรือไม่ สกรีนนิง แล้วต้องมีแผน ฟอลโลอัป กับปัจจัยที่รอด ไม่ใช่สรุปจบที่ สกรีนนิง กับดักที่แพงที่สุด: ใช้ เรส สาม แล้วสรุปว่า “ปัจจัยนี้มีผล” ทั้งที่สิ่งที่เห็นอาจเป็น อินเทอร์แอกชัน จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 27,
+   "enReference": "Do you need to know interactions? If yes, you need resolution IV or higher. What is your budget? Resolution IV for 7 factors takes just 16 runs, very affordable. Will you follow up? Screening requires a follow-up plan for surviving factors, not stopping at screening. Costliest trap: using resolution III and concluding a factor has an effect when it might be an interaction. Next, go to the Exercise.",
    "audioId": "AUD-41-06",
    "audioFile": "/audio/4-1/AUD-41-06.mp3"
   },
@@ -63,6 +69,7 @@
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก k = 7 เทียบ full กับ res IV แล้วคำนวณส่วนต่างงบ (รันละ 1, 200 บาท) ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน เขียนแผน 3 บรรทัด: screening 16 รัน → full",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก เค เท่ากับ เจ็ด เทียบ ฟูล กับ เรส สี่ แล้วคำนวณส่วนต่างงบ (รันละ หนึ่งพันสองร้อย บาท) ถ้าต้องการดู อินเทอร์แอกชัน สอง ปัจจัยที่ เก้า ปัจจัย ต้องใช้ เรโซลูชัน ใด และกี่รัน เขียนแผน สาม บรรทัด: สกรีนนิง สิบหก รัน ไปยัง ฟูล",
    "seconds": 20,
+   "enReference": "Time for this exercise. Use the simulator above, pick k = 7, compare full versus resolution IV, and calculate the budget difference at 1,200 baht per run. If you need 2-factor interactions with 9 factors, which resolution and how many runs are needed? Write a 3-line plan from 16-run screening to full.",
    "audioId": "AUD-41-07",
    "audioFile": "/audio/4-1/AUD-41-07.mp3"
   },
@@ -72,6 +79,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ fractional factorial คือการเลือก “ครึ่ง/เสี้ยว” ของมุมทั้งชุด โดยกำหนดปัจจัยใหม่จากผลคูณของปัจจัยฐาน ยิ่งลดรันมาก ยิ่งปนกันมาก resolution III/IV/V บอกระดับการปน ใช้ fractional เพื่อ “คัดปัจจัย” ก่อน แล้วค่อยทำ full factorial หรือ RSM ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟรกชันนัล แฟกทอเรียล คือการเลือก “ครึ่ง/เสี้ยว” ของมุมทั้งชุด โดยกำหนดปัจจัยใหม่จากผลคูณของปัจจัยฐาน ยิ่งลดรันมาก ยิ่งปนกันมาก เรโซลูชัน สาม/สี่/ห้า บอกระดับการปน ใช้ เฟรกชันนัล เพื่อ “คัดปัจจัย” ก่อน แล้วค่อยทำ ฟูล แฟกทอเรียล หรือ อาร์เอสเอ็ม ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
    "seconds": 26,
+   "enReference": "Quick recap before moving on. Fractional factorial picks a half or fraction of all corners by defining new factors from products of base factors. Fewer runs mean more aliasing. Resolution III, IV, and V describe the aliasing level. Use fractional designs to screen factors first, then run full factorial or RSM. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-41-08",
    "audioFile": "/audio/4-1/AUD-41-08.mp3"
   },
@@ -81,6 +89,7 @@
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "seconds": 8,
+   "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-41-09",
    "audioFile": "/audio/4-1/AUD-41-09.mp3"
   }

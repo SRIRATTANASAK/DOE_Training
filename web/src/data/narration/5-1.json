@@ -9,6 +9,7 @@
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.1 เมื่อรู้แล้วว่าปัจจัยไหนสำคัญ คำถามต่อไปคือตั้งค่าเท่าไร บทนี้พาคุณอ่าน dashboard ของ main effect และ interaction เพื่อตอบคำถามนั้น",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด หนึ่ง เมื่อรู้แล้วว่าปัจจัยไหนสำคัญ คำถามต่อไปคือตั้งค่าเท่าไร บทนี้พาคุณอ่าน แดชบอร์ด ของ เมน เอฟเฟกต์ และ อินเทอร์แอกชัน เพื่อตอบคำถามนั้น",
    "seconds": 13,
+   "enReference": "Welcome to Lesson 5.1. Once you know which factors matter, the next question is what values to set. This lesson teaches you to read a main effect and interaction dashboard to answer that.",
    "audioId": "AUD-51-01",
    "audioFile": "/audio/5-1/AUD-51-01.mp3"
   },
@@ -18,6 +19,7 @@
    "displayScriptTh": "หลัง D3–D4 เรารู้ว่า A, B สำคัญและมี interaction แต่ยังไม่รู้ว่าจุดที่ดีที่สุดอยู่ตรงไหน เพราะ factorial 2 ระดับได้แค่ ระนาบ (เส้นตรง) ไม่ใช่ พื้นผิวโค้ง สัญญาณที่บอกว่าต้องเปลี่ยน: center point สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง +2.00 N) จากนั้นไปต่อที่หน้า “CCD: ดีไซน์สำหรับ fit กำลังสอง” กัน",
    "ttsCleanTh": "หลัง ดีสาม ถึง ดีสี่ เรารู้ว่า เอ, บี สำคัญและมี อินเทอร์แอกชัน แต่ยังไม่รู้ว่าจุดที่ดีที่สุดอยู่ตรงไหน เพราะ แฟกทอเรียล สอง ระดับได้แค่ ระนาบ (เส้นตรง) ไม่ใช่ พื้นผิวโค้ง สัญญาณที่บอกว่าต้องเปลี่ยน: เซนเตอร์ พอยต์ สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง บวก สอง จุด ศูนย์ ศูนย์ เอ็น) จากนั้นไปต่อที่หน้า “ซีซีดี: ดีไซน์สำหรับ ฟิต กำลังสอง” กัน",
    "seconds": 26,
+   "enReference": "After D3 and D4, we know A and B matter and interact, but not where the optimum lies, because a 2-level factorial only gives a flat plane, not a curved surface. Signal to switch: center point is clearly above or below the corner average, like +2.00 N curvature in the tensile case. Next, let us go to CCD: Design for Quadratic Fit.",
    "audioId": "AUD-51-02",
    "audioFile": "/audio/5-1/AUD-51-02.mp3"
   },
@@ -27,6 +29,7 @@
    "displayScriptTh": "CCD: ดีไซน์สำหรับ fit กำลังสอง รวม 13 รัน สำหรับ 2 ปัจจัย ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน จากนั้นไปต่อที่หน้า “S10, แดชบอร์ด effect ของพื้นผิว” กัน",
    "ttsCleanTh": "ซีซีดี: ดีไซน์สำหรับ ฟิต กำลังสอง รวม สิบสาม รัน สำหรับ สอง ปัจจัย ถ้าใช้ สาม ปัจจัยจะเป็น แปด บวก หก บวก ห้า เท่ากับ สิบเก้า รัน จากนั้นไปต่อที่หน้า “เอสหนึ่งศูนย์, แดชบอร์ด เอฟเฟกต์ ของพื้นผิว” กัน",
    "seconds": 13,
+   "enReference": "CCD: design for quadratic fit, totaling 13 runs for 2 factors. With 3 factors, it takes 8 + 6 + 5 = 19 runs. Next, let us go to S10, Surface Effect Dashboard.",
    "audioId": "AUD-51-03",
    "audioFile": "/audio/5-1/AUD-51-03.mp3"
   },
@@ -36,6 +39,7 @@
    "displayScriptTh": "มาลองเล่นแดชบอร์ด effect ของพื้นผิวกัน จากข้อมูล CCD 13 รัน: เส้นโค้งบอกว่า “ยิ่งขยับยิ่งดี” หรือ “มีจุดต่ำสุดอยู่ตรงกลาง” ซึ่ง factorial อย่างเดียวไม่เคยบอกได้ ทำนายที่จุดนี้ 11.945 mm ช่วงทำนาย ±2SD = 11.845 ถึง 12.045 mm แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ข้อมูลจริง: warpage ของชิ้นงานฉีดพลาสติก” กัน",
    "ttsCleanTh": "มาลองเล่นแดชบอร์ด เอฟเฟกต์ ของพื้นผิวกัน จากข้อมูล ซีซีดี สิบสาม รัน: เส้นโค้งบอกว่า “ยิ่งขยับยิ่งดี” หรือ “มีจุดต่ำสุดอยู่ตรงกลาง” ซึ่ง แฟกทอเรียล อย่างเดียวไม่เคยบอกได้ ทำนายที่จุดนี้ สิบเอ็ด จุด เก้า สี่ ห้า มิลลิเมตร ช่วงทำนาย บวกลบ สองเอสดี เท่ากับ สิบเอ็ด จุด แปด สี่ ห้า ถึง สิบสอง จุด ศูนย์ สี่ ห้า มิลลิเมตร แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ข้อมูลจริง: ดับเบิลยู เอ อาร์ พี เอ จี อี ของชิ้นงานฉีดพลาสติก” กัน",
    "seconds": 28,
+   "enReference": "Let us try the Surface Effect Dashboard. From 13 CCD runs, the curve shows whether moving further helps or if a minimum sits in the middle, which factorial alone could never tell. Predicted value here is 11.945 mm, with a plus/minus 2SD prediction interval of 11.845 to 12.045 mm. Observe how the results change. Once you get it, go to Real Data: Plastic Injection Warpage.",
    "audioId": "AUD-51-04",
    "audioFile": "/audio/5-1/AUD-51-04.mp3"
   },
@@ -45,6 +49,7 @@
    "displayScriptTh": "จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 สูงกว่ามุมทั้งสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
    "ttsCleanTh": "จุด แอกเซียล ให้ข้อมูลที่มุมให้ไม่ได้: จาก เซนเตอร์ (สิบสอง จุด สี่) ขยับ เอ็กซ์ หนึ่ง ออกไปทางลบแค่ ลบ หนึ่ง จุด สี่ หนึ่ง สี่ ค่า ดับเบิลยู เอ อาร์ พี เอ จี อี พุ่งขึ้นเป็น สิบหก จุด สอง สูงกว่ามุมทั้งสี่มุม แปลว่า เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
    "seconds": 17,
+   "enReference": "Axial points give information corners cannot: from the center at 12.4, moving x1 negatively to -1.414 jumps warpage up to 16.2, higher than all four corners. So the line must curve, not stay straight. Next, let us go to The Resulting Model.",
    "audioId": "AUD-51-05",
    "audioFile": "/audio/5-1/AUD-51-05.mp3"
   },
@@ -54,6 +59,7 @@
    "displayScriptTh": "สัมประสิทธิ์ x₁, x₂ เป็นลบ ⇒ ขยับขึ้น (ค่ามากขึ้น) แล้ว warpage ลด สัมประสิทธิ์ x₁², x₂² เป็นบวก ⇒ พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ x₁x₂ บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ S11 จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "สัมประสิทธิ์ เอ็กซ์ หนึ่ง , เอ็กซ์ สอง เป็นลบ แปลว่า ขยับขึ้น (ค่ามากขึ้น) แล้ว ดับเบิลยู เอ อาร์ พี เอ จี อี ลด สัมประสิทธิ์ เอ็กซ์ หนึ่ง กำลังสอง , เอ็กซ์ สอง กำลังสอง เป็นบวก แปลว่า พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ เอ็กซ์ หนึ่ง เอ็กซ์ สอง บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ แปลว่า มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ เอสหนึ่งหนึ่ง จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 27,
+   "enReference": "Negative x1 and x2 coefficients mean increasing them reduces warpage. Positive x1-squared and x2-squared coefficients mean the surface curves upward away from the center. The x1-x2 term shows the two factors behave differently at opposite corners. How to read it: both quadratic terms are positive, so a minimum sits inside the range, which S11 locates. Next, go to the Exercise.",
    "audioId": "AUD-51-06",
    "audioFile": "/audio/5-1/AUD-51-06.mp3"
   },
@@ -63,6 +69,7 @@
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลื่อน x₁ จาก −1 ถึง +1 แล้วดูว่า warpage ต่ำสุดที่ตำแหน่งใด (ตอน x₂ = 0) คำนวณ warpage ที่ (x₁, x₂) = (0.55, 0.45) จากสมการด้วยมือ แล้วเทียบกับตัวเลขบนหน้าจอ เขียน 2 บรรทัดว่าทำไมต้องมีช่วงทำนาย ±2SD",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลื่อน เอ็กซ์ หนึ่ง จาก ลบ หนึ่ง ถึง บวก หนึ่ง แล้วดูว่า ดับเบิลยู เอ อาร์ พี เอ จี อี ต่ำสุดที่ตำแหน่งใด (ตอน เอ็กซ์ สอง เท่ากับ ศูนย์) คำนวณ ดับเบิลยู เอ อาร์ พี เอ จี อี ที่ (เอ็กซ์ หนึ่ง , เอ็กซ์ สอง ) เท่ากับ (ศูนย์ จุด ห้า ห้า, ศูนย์ จุด สี่ ห้า) จากสมการด้วยมือ แล้วเทียบกับตัวเลขบนหน้าจอ เขียน สอง บรรทัดว่าทำไมต้องมีช่วงทำนาย บวกลบ สองเอสดี",
    "seconds": 21,
+   "enReference": "Time for this exercise. Use the simulator above, slide x1 from -1 to +1, and see where warpage is lowest when x2 = 0. Calculate warpage at (x1, x2) = (0.55, 0.45) from the equation by hand and compare with the screen. Write 2 lines on why a plus/minus 2SD prediction interval is needed.",
    "audioId": "AUD-51-07",
    "audioFile": "/audio/5-1/AUD-51-07.mp3"
   },
@@ -72,6 +79,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี center point แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด axial เพื่อ fit แบบจำลองกำลังสอง CCD = 2^k factorial + 2k axial (±1.414) + center 3–5 จุด รวม 13 รันสำหรับ 2 ปัจจัย ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ คำสำคัญ: RSM ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี เซนเตอร์ พอยต์ แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด แอกเซียล เพื่อ ฟิต แบบจำลองกำลังสอง ซีซีดี เท่ากับ สอง กำลัง เค แฟกทอเรียล บวก สองเค แอกเซียล ( บวกลบ หนึ่ง จุด สี่ หนึ่ง สี่) บวก เซนเตอร์ สาม ถึง ห้า จุด รวม สิบสาม รันสำหรับ สอง ปัจจัย ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน ( บวกลบ สองเอสดี) เสมอ คำสำคัญ: อาร์เอสเอ็ม ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
    "seconds": 25,
+   "enReference": "Quick recap before moving on. When center points reveal a curved surface, add axial points to fit a quadratic model. CCD equals 2-to-the-k factorial plus 2k axial points at plus/minus 1.414 plus 3 to 5 center points, totaling 13 runs for 2 factors. Predictions must always include an uncertainty interval of plus/minus 2SD. Key term: RSM. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-51-08",
    "audioFile": "/audio/5-1/AUD-51-08.mp3"
   },
@@ -81,6 +89,7 @@
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "seconds": 8,
+   "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-51-09",
    "audioFile": "/audio/5-1/AUD-51-09.mp3"
   }

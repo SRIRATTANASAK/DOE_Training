@@ -9,6 +9,7 @@
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 3.3 บทนี้สอนอ่าน interaction plot กราฟที่ต้องเปิดดูทุกครั้งที่การทดลองมีปัจจัยตั้งแต่สองตัวขึ้นไป เพราะถ้าเส้นตัดกัน การอ่าน main effect เดี่ยว ๆ จะหลอกตา",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สาม จุด สาม บทนี้สอนอ่าน อินเทอร์แอกชัน พลอต กราฟที่ต้องเปิดดูทุกครั้งที่การทดลองมีปัจจัยตั้งแต่สองตัวขึ้นไป เพราะถ้าเส้นตัดกัน การอ่าน เมน เอฟเฟกต์ เดี่ยว ๆ จะหลอกตา",
    "seconds": 15,
+   "enReference": "Welcome to Lesson 3.3. This lesson teaches you to read an interaction plot, a chart you must check whenever an experiment has two or more factors. If the lines cross, reading main effects alone will mislead you.",
    "audioId": "AUD-33-01",
    "audioFile": "/audio/3-3/AUD-33-01.mp3"
   },
@@ -18,6 +19,7 @@
    "displayScriptTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น A กับ B) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย y ของทุกวันที่ A อยู่ระดับนั้นและ B อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน x = ระดับของ B สองเส้น = A ต่ำ / A สูง จากนั้นไปต่อที่หน้า “S06, วาดกราฟ interaction เอง” กัน",
    "ttsCleanTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น เอ กับ บี) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย วาย ของทุกวันที่ เอ อยู่ระดับนั้นและ บี อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน เอ็กซ์ เท่ากับ ระดับของ บี สองเส้น เท่ากับ เอ ต่ำ / เอ สูง จากนั้นไปต่อที่หน้า “เอสศูนย์หก, วาดกราฟ อินเทอร์แอกชัน เอง” กัน",
    "seconds": 20,
+   "enReference": "How to draw it: pick a factor pair like A and B, and calculate cell means by averaging y for every run at each A and B combination, collapsing other factors. Put B's levels on the x-axis, and draw two lines for low A and high A. Next, let us go to S06, Draw Your Own Interaction Plot.",
    "audioId": "AUD-33-02",
    "audioFile": "/audio/3-3/AUD-33-02.mp3"
   },
@@ -27,6 +29,7 @@
    "displayScriptTh": "มาลองเล่นวาดกราฟ interaction เองกัน เส้นสองเส้นขนาน = ปัจจัยสองตัวนี้แยกกันทำงาน, เส้นตัด/เบี้ยวจากกัน = มองข้ามไม่ได้ ความชันเส้นล่าง = 3.25, เส้นบน = 8.20 ขนาด interaction = 4.95 ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก 8 รันจริง แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวเลขจริงจาก 8 รัน” กัน",
    "ttsCleanTh": "มาลองเล่นวาดกราฟ อินเทอร์แอกชัน เองกัน เส้นสองเส้นขนาน เท่ากับ ปัจจัยสองตัวนี้แยกกันทำงาน, เส้นตัด/เบี้ยวจากกัน เท่ากับ มองข้ามไม่ได้ ความชันเส้นล่าง เท่ากับ สาม จุด สอง ห้า, เส้นบน เท่ากับ แปด จุด สอง ศูนย์ ขนาด อินเทอร์แอกชัน เท่ากับ สี่ จุด เก้า ห้า ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก แปด รันจริง แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวเลขจริงจาก แปด รัน” กัน",
    "seconds": 26,
+   "enReference": "Let us try drawing an interaction plot. Two parallel lines mean the factors work independently. Crossing or diverging lines mean you cannot ignore them. Lower line slope = 3.25, upper line slope = 8.20, interaction size = 4.95. These values are cell means from 8 real runs. Observe how the results change. Once you get it, go to Real Numbers from 8 Runs.",
    "audioId": "AUD-33-03",
    "audioFile": "/audio/3-3/AUD-33-03.mp3"
   },
@@ -36,6 +39,7 @@
    "displayScriptTh": "เส้น A ต่ำ: 41.80 → 45.05 (ชัน +3.25) เส้น A สูง: 49.95 → 58.15 (ชัน +8.20) ขนาด interaction = (58.15 + 41.80)/2 − (45.05 + 49.95)/2 = +2.475 N ชันไม่เท่ากัน ⇒ มี interaction แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง จากนั้นไปต่อที่หน้า “เทียบคู่ที่ไม่มี interaction” กัน",
    "ttsCleanTh": "เส้น เอ ต่ำ: สี่สิบเอ็ด จุด แปด ศูนย์ ไปยัง สี่สิบห้า จุด ศูนย์ ห้า (ชัน บวก สาม จุด สอง ห้า) เส้น เอ สูง: สี่สิบเก้า จุด เก้า ห้า ไปยัง ห้าสิบแปด จุด หนึ่ง ห้า (ชัน บวก แปด จุด สอง ศูนย์) ขนาด อินเทอร์แอกชัน เท่ากับ (ห้าสิบแปด จุด หนึ่ง ห้า บวก สี่สิบเอ็ด จุด แปด ศูนย์)/สอง ลบ (สี่สิบห้า จุด ศูนย์ ห้า บวก สี่สิบเก้า จุด เก้า ห้า)/สอง เท่ากับ บวก สอง จุด สี่ เจ็ด ห้า เอ็น ชันไม่เท่ากัน แปลว่า มี อินเทอร์แอกชัน แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง จากนั้นไปต่อที่หน้า “เทียบคู่ที่ไม่มี อินเทอร์แอกชัน” กัน",
    "seconds": 22,
+   "enReference": "Low A line goes from 41.80 to 45.05, slope +3.25. High A line goes from 49.95 to 58.15, slope +8.20. Interaction size = (58.15 + 41.80)/2 minus (45.05 + 49.95)/2 = +2.475 N. Unequal slopes mean interaction exists: pressure helps much more at high temperature. Next, let us go to Comparing Pairs Without Interaction.",
    "audioId": "AUD-33-04",
    "audioFile": "/audio/3-3/AUD-33-04.mp3"
   },
@@ -45,6 +49,7 @@
    "displayScriptTh": "เทียบคู่ที่ไม่มี interaction A×C กับ B×C เกือบขนาน ⇒ จูนแยกได้, A×B เบี้ยวชัด ⇒ ต้องจูนคู่ อ่านให้เป็น: “เบี้ยวเท่าไร” คือขนาด interaction, “เบี้ยวทางไหน” บอกว่าปัจจัยหนึ่งเสริมหรือหักอีกปัจจัย ถ้าเส้นตัดกัน (อันดับสลับ) ต้องระวังมากเป็นพิเศษ เพราะการเลือกค่าที่ดีของแต่ละตัวแยกกันจะให้ผลแย่ กับดัก: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "เทียบคู่ที่ไม่มี อินเทอร์แอกชัน เอ คูณ ซี กับ บี คูณ ซี เกือบขนาน แปลว่า จูนแยกได้, เอ คูณ บี เบี้ยวชัด แปลว่า ต้องจูนคู่ อ่านให้เป็น: “เบี้ยวเท่าไร” คือขนาด อินเทอร์แอกชัน, “เบี้ยวทางไหน” บอกว่าปัจจัยหนึ่งเสริมหรือหักอีกปัจจัย ถ้าเส้นตัดกัน (อันดับสลับ) ต้องระวังมากเป็นพิเศษ เพราะการเลือกค่าที่ดีของแต่ละตัวแยกกันจะให้ผลแย่ กับดัก: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 28,
+   "enReference": "Comparing pairs without interaction: A by C and B by C are nearly parallel, so they can be tuned separately, while A by B diverges clearly and must be tuned together. How to read it: how much they diverge is the interaction size, and which way shows whether one factor boosts or cancels the other. If lines cross, be extra careful because picking each factor's best setting alone gives a bad result. Next, go to the Exercise.",
    "audioId": "AUD-33-05",
    "audioFile": "/audio/3-3/AUD-33-05.mp3"
   },
@@ -54,6 +59,7 @@
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณ cell mean ของ B×C ด้วยมือ (4 ช่อง) แล้วเทียบกับตาราง (46.20, 45.55, 51.80, 51.40) ในตัวจำลอง เลือกโหมด Baking แล้วลาก interaction ไปที่ 0 กับ ±30 สังเกตว่าเส้นเปลี่ยนอย่างไร เขียน 2 บรรทัดอธิบายหัวหน้ากะว่า ทำไม",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณ เซลล์ เอ็ม อี เอ เอ็น ของ บี คูณ ซี ด้วยมือ (สี่ ช่อง) แล้วเทียบกับตาราง (สี่สิบหก จุด สอง ศูนย์, สี่สิบห้า จุด ห้า ห้า, ห้าสิบเอ็ด จุด แปด ศูนย์, ห้าสิบเอ็ด จุด สี่ ศูนย์) ในตัวจำลอง เลือกโหมด เบกกิง แล้วลาก อินเทอร์แอกชัน ไปที่ ศูนย์ กับ บวกลบ สามสิบ สังเกตว่าเส้นเปลี่ยนอย่างไร เขียน สอง บรรทัดอธิบายหัวหน้ากะว่า ทำไม",
    "seconds": 21,
+   "enReference": "Time for this exercise. Calculate the 4 cell means of B by C by hand and compare with the table (46.20, 45.55, 51.80, 51.40). In the simulator, pick Baking mode and drag interaction to 0 and plus/minus 30, watching how the lines shift. Write 2 lines explaining to a shift lead why this matters.",
    "audioId": "AUD-33-06",
    "audioFile": "/audio/3-3/AUD-33-06.mp3"
   },
@@ -63,6 +69,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ interaction plot คือกราฟสองเส้น: แกน x = ปัจจัยหนึ่ง สองเส้น = ระดับต่ำ/สูงของอีกปัจจัย เส้นขนาน = ไม่มี interaction, เส้นตัดหรือเบี้ยว = มี interaction ต้องจูนคู่กัน ค่าในกราฟคือค่าเฉลี่ยรายช่อง (cell mean) ไม่ใช่ค่า y ของรันเดียว ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ อินเทอร์แอกชัน พลอต คือกราฟสองเส้น: แกน เอ็กซ์ เท่ากับ ปัจจัยหนึ่ง สองเส้น เท่ากับ ระดับต่ำ/สูงของอีกปัจจัย เส้นขนาน เท่ากับ ไม่มี อินเทอร์แอกชัน, เส้นตัดหรือเบี้ยว เท่ากับ มี อินเทอร์แอกชัน ต้องจูนคู่กัน ค่าในกราฟคือค่าเฉลี่ยรายช่อง (เซลล์ เอ็ม อี เอ เอ็น) ไม่ใช่ค่า วาย ของรันเดียว ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
    "seconds": 25,
+   "enReference": "Quick recap before moving on. An interaction plot has two lines: x-axis is one factor, and the two lines are low and high levels of the other. Parallel lines mean no interaction; crossing or diverging lines mean interaction exists and they must be tuned together. Plotted values are cell means, not single-run y values. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-33-07",
    "audioFile": "/audio/3-3/AUD-33-07.mp3"
   },
@@ -72,6 +79,7 @@
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "seconds": 8,
+   "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-33-08",
    "audioFile": "/audio/3-3/AUD-33-08.mp3"
   }

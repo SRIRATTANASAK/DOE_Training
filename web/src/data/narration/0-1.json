@@ -9,6 +9,7 @@
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่หลักสูตร DOE for Manufacturing หลักสูตรนี้ไม่มีสูตรให้ท่อง แต่จะฝึกให้คุณอ่านผลการทดลองออกด้วยตาตัวเอง ด่านแรกคืออ่าน p-value ค่า t และค่า F ให้เป็น ว่าตัวเลขที่โปรแกรมคำนวณออกมาแปลว่าอะไร และแปลว่าอะไรไม่ได้",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่หลักสูตร ดีโออี ฟอร์ แมนูแฟกเจอริง หลักสูตรนี้ไม่มีสูตรให้ท่อง แต่จะฝึกให้คุณอ่านผลการทดลองออกด้วยตาตัวเอง ด่านแรกคืออ่าน พีแวลู ค่า ที และค่า เอฟ ให้เป็น ว่าตัวเลขที่โปรแกรมคำนวณออกมาแปลว่าอะไร และแปลว่าอะไรไม่ได้",
    "seconds": 19,
+   "enReference": "Welcome to DOE for Manufacturing. There are no formulas to memorize here. You will learn to read experiment results with your own eyes. First, learn to read p-value, t, and F so you know what those numbers mean and what they do not.",
    "audioId": "AUD-01-01",
    "audioFile": "/audio/0-1/AUD-01-01.mp3"
   },
@@ -18,6 +19,7 @@
    "displayScriptTh": "หลักสูตร DOE นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ≈11 ชั่วโมง แต่ DOE ใช้ทั้ง p-value, t, F และ variation ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ 30 นาที ไม่ใช่การสอน อ่านชีตสรุปด้านล่างแล้วทำ quiz 8 ข้อ เกณฑ์ผ่าน: ตอบถูก ≥ 6 จาก 8 ข้อ ⇒ จากนั้นไปต่อที่หน้า “ชีตสรุป 1 หน้า” กัน",
    "ttsCleanTh": "หลักสูตร ดีโออี นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ประมาณ สิบเอ็ด ชั่วโมง แต่ ดีโออี ใช้ทั้ง พีแวลู, ที, เอฟ และ เวริเอชัน ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ สามสิบ นาที ไม่ใช่การสอน อ่านชีตสรุปด้านล่างแล้วทำ ควิซ แปด ข้อ เกณฑ์ผ่าน: ตอบถูก มากกว่าหรือเท่ากับ หก จาก แปด ข้อ แปลว่า จากนั้นไปต่อที่หน้า “ชีตสรุป หนึ่ง หน้า” กัน",
    "seconds": 28,
+   "enReference": "This DOE course does not reteach basic statistics because the whole course is only about 11 hours. Yet DOE uses p-value, t, F, and variation all the time. If your basics are shaky, you will get lost halfway. So this module is a 30-minute check, not a lecture. Read the summary sheet below and take the 8-question quiz. Passing score is 6 out of 8. Next, let us go to the One-Page Summary.",
    "audioId": "AUD-01-02",
    "audioFile": "/audio/0-1/AUD-01-02.mp3"
   },
@@ -27,6 +29,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ชีต 1 หน้า 1) p-value คืออะไร p-value = ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า H0 เป็นจริง p เล็ก ⇒ ข้อมูลไม่น่าจะเกิดถ้า H0 จริง ⇒ มีหลักฐานค้าน H0 p ใหญ่ ⇒ ข้อมูลเกิดได้สบาย ๆ แม้ H0 จริง ⇒ ยังสรุปอะไรไม่ได้ p = 0.05 ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ชีต หนึ่ง หน้า หนึ่ง) พีแวลู คืออะไร พีแวลู เท่ากับ ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า เอชศูนย์ เป็นจริง พี เล็ก แปลว่า ข้อมูลไม่น่าจะเกิดถ้า เอชศูนย์ จริง แปลว่า มีหลักฐานค้าน เอชศูนย์ พี ใหญ่ แปลว่า ข้อมูลเกิดได้สบาย ๆ แม้ เอชศูนย์ จริง แปลว่า ยังสรุปอะไรไม่ได้ พี เท่ากับ ศูนย์ จุด ศูนย์ ห้า ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
    "seconds": 24,
+   "enReference": "Quick One-Page Summary. 1) What is a p-value? A p-value is the probability of seeing data this extreme or more, assuming H0 is true. Small p means the data is unlikely if H0 is true, so we have evidence against H0. Large p means the data could easily happen even if H0 is true, so we cannot conclude anything yet. p equals 0.05. When ready, let us move to Next Lesson.",
    "audioId": "AUD-01-03",
    "audioFile": "/audio/0-1/AUD-01-03.mp3"
   },
@@ -36,6 +39,7 @@
    "displayScriptTh": "บทถัดไป ผ่านแล้วไป D1 Why DOE เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลจริงจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
    "ttsCleanTh": "บทถัดไป ผ่านแล้วไป ดีหนึ่ง วาย ดีโออี เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลจริงจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
    "seconds": 11,
+   "enReference": "Next lesson. Once you pass, head to D1 Why DOE. We start with the question: why does changing one factor at a time fail, using real factory data. Next, let us go to the One-Page Summary.",
    "audioId": "AUD-01-04",
    "audioFile": "/audio/0-1/AUD-01-04.mp3"
   },
@@ -45,6 +49,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ p-value = ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า H0 เป็นจริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง t-test ใช้เทียบค่าเฉลี่ย 2 กลุ่ม, ANOVA (F) ใช้เทียบ 3 กลุ่มขึ้นไป p ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 8 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ พีแวลู เท่ากับ ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า เอชศูนย์ เป็นจริง ไม่ใช่ความน่าจะเป็นที่ เอชศูนย์ จริง ทีเทสต์ ใช้เทียบค่าเฉลี่ย สอง กลุ่ม, อะโนวา (เอฟ) ใช้เทียบ สาม กลุ่มขึ้นไป พี ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ แปด ข้อ” กัน",
    "seconds": 25,
+   "enReference": "Quick recap before moving on. A p-value is the probability of data this extreme or more if H0 is true, not the probability that H0 is true. A t-test compares two group means, while ANOVA F compares three or more groups. Low p means there is evidence of a difference, but it does not say how big. When ready, let us go to the 8-Question Understanding Check.",
    "audioId": "AUD-01-05",
    "audioFile": "/audio/0-1/AUD-01-05.mp3"
   },
@@ -54,6 +59,7 @@
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 8 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน แปด ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "seconds": 8,
+   "enReference": "This is an 8-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-01-06",
    "audioFile": "/audio/0-1/AUD-01-06.mp3"
   }

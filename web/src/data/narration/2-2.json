@@ -9,6 +9,7 @@
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 2.2 สามเครื่องมือที่ต้องใช้ทุกครั้งที่วางแผนทดลอง คือ Randomize, Block และ Center point บทนี้จะอธิบายว่าทำไมขาดข้อใดข้อหนึ่งแล้วผลทดลองเชื่อถือไม่ได้",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สอง จุด สอง สามเครื่องมือที่ต้องใช้ทุกครั้งที่วางแผนทดลอง คือ แรนดอมไมซ์, บล็อก และ เซนเตอร์ พอยต์ บทนี้จะอธิบายว่าทำไมขาดข้อใดข้อหนึ่งแล้วผลทดลองเชื่อถือไม่ได้",
    "seconds": 14,
+   "enReference": "Welcome to Lesson 2.2. The three tools you must use every time you plan an experiment are Randomize, Block, and Center point. This lesson explains why skipping any one of them makes your results unreliable.",
    "audioId": "AUD-22-01",
    "audioFile": "/audio/2-2/AUD-22-01.mp3"
   },
@@ -18,6 +19,7 @@
    "displayScriptTh": "เครื่องมือที่ต้องใช้ทุกครั้ง 1) Randomize สุ่มลำดับการรัน ถ้าเรียงรันเป็นชุด (low ทั้งหมดก่อน แล้วค่อย high) สิ่งที่เปลี่ยนตามเวลา (อุณหภูมิห้อง, การสึกของแม่พิมพ์, คนสลับกะ) จะกลายเป็น “ตัวแปรแอบแฝง” ที่ปนกับ effect ของเรา วิธีปฏิบัติ: จับสลาก/ใช้ฟังก์ชันสุ่มในสเปรดชีต จากนั้นไปต่อที่หน้า “ใบวางแผน A4 กรอกก่อนเริ่มทุกครั้ง” กัน",
    "ttsCleanTh": "เครื่องมือที่ต้องใช้ทุกครั้ง หนึ่ง) แรนดอมไมซ์ สุ่มลำดับการรัน ถ้าเรียงรันเป็นชุด (โลว์ ทั้งหมดก่อน แล้วค่อย ไฮ) สิ่งที่เปลี่ยนตามเวลา (อุณหภูมิห้อง, การสึกของแม่พิมพ์, คนสลับกะ) จะกลายเป็น “ตัวแปรแอบแฝง” ที่ปนกับ เอฟเฟกต์ ของเรา วิธีปฏิบัติ: จับสลาก/ใช้ฟังก์ชันสุ่มในสเปรดชีต จากนั้นไปต่อที่หน้า “ใบวางแผน เอสี่ กรอกก่อนเริ่มทุกครั้ง” กัน",
    "seconds": 28,
+   "enReference": "Tools you must use every time. 1) Randomize the run order. If you run them in blocks—all low first, then all high—things that drift over time like room temperature, mold wear, or shift changes become hidden variables mixed into your effect. How to do it: draw lots or use a random function in a spreadsheet. Next, let us go to the A4 Planning Sheet to Fill Before Every Run.",
    "audioId": "AUD-22-02",
    "audioFile": "/audio/2-2/AUD-22-02.mp3"
   },
@@ -27,6 +29,7 @@
    "displayScriptTh": "ใบวางแผนที่ดีมี 10 ช่องนี้ (ตรงกับไฟล์ data/doe_plan_template.csv ใน repo): เปิดใบวางแผน A4 (พร้อมพิมพ์) ข้อผิดพลาดที่พบบ่อย: กรอกใบวางแผนหลังทำการทดลองเสร็จ ใบที่กรอกย้อนหลังมัก “ลืม” วันที่สุ่มผิด หรือระดับที่เปลี่ยนกลางทาง และทำให้หลักฐานใช้ยืนยันไม่ได้ จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "ใบวางแผนที่ดีมี สิบ ช่องนี้ (ตรงกับไฟล์ เดตา/ดีโออี ช่องว่าง แพลน ช่องว่าง เทมเพลต.ซีเอสวี ใน รีโพ): เปิดใบวางแผน เอสี่ (พร้อมพิมพ์) ข้อผิดพลาดที่พบบ่อย: กรอกใบวางแผนหลังทำการทดลองเสร็จ ใบที่กรอกย้อนหลังมัก “ลืม” วันที่สุ่มผิด หรือระดับที่เปลี่ยนกลางทาง และทำให้หลักฐานใช้ยืนยันไม่ได้ จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 24,
+   "enReference": "A good planning sheet has these 10 fields, matching the template in the repo: open the printable A4 planning sheet. Common mistake: filling out the planning sheet after the experiment is done. Sheets filled in afterward often forget wrong randomizations or mid-run level changes, making the evidence invalid. Next, let us go to the Exercise.",
    "audioId": "AUD-22-03",
    "audioFile": "/audio/2-2/AUD-22-03.mp3"
   },
@@ -36,6 +39,7 @@
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ยกตัวอย่างตัวแปรกวน 3 อย่างในไลน์ที่คุณดูแล แล้วจัดว่าแต่ละตัวควร randomize หรือ block ออกแบบแผน 2 ปัจจัย 2 ระดับ + 3 center points สำหรับคำถามในไลน์ของคุณ (เขียน 5 บรรทัด) เขียนเกณฑ์ตัดสิน 2 ข้อที่วัดได้จริง",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ยกตัวอย่างตัวแปรกวน สาม อย่างในไลน์ที่คุณดูแล แล้วจัดว่าแต่ละตัวควร แรนดอมไมซ์ หรือ บล็อก ออกแบบแผน สอง ปัจจัย สอง ระดับ บวก สาม เซนเตอร์ พอยต์ส สำหรับคำถามในไลน์ของคุณ (เขียน ห้า บรรทัด) เขียนเกณฑ์ตัดสิน สอง ข้อที่วัดได้จริง",
    "seconds": 20,
+   "enReference": "Time for this exercise. List 3 nuisance variables on the line you manage and decide whether each should be randomized or blocked. Design a 2-factor, 2-level plan with 3 center points for a question on your line in 5 lines. Write 2 measurable decision criteria.",
    "audioId": "AUD-22-04",
    "audioFile": "/audio/2-2/AUD-22-04.mp3"
   },
@@ -45,6 +49,7 @@
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ Randomize = สุ่มลำดับการรัน เพื่อกัน bias จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา Block = จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต/กะ/เครื่อง) แล้ววิเคราะห์ผลของ block แยกออก Center point 2–3 จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ แรนดอมไมซ์ เท่ากับ สุ่มลำดับการรัน เพื่อกัน ไบแอส จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา บล็อก เท่ากับ จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต/กะ/เครื่อง) แล้ววิเคราะห์ผลของ บล็อก แยกออก เซนเตอร์ พอยต์ สอง ถึง สาม จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
    "seconds": 25,
+   "enReference": "Quick recap before moving on. Randomize means shuffling run order to prevent bias from slow time drifts. Block means grouping runs under the same condition—lot, shift, or machine—and analyzing the block effect separately. Using 2 to 3 center points gives both a curvature check and a noise estimate. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-22-05",
    "audioFile": "/audio/2-2/AUD-22-05.mp3"
   },
@@ -54,6 +59,7 @@
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "seconds": 8,
+   "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-22-06",
    "audioFile": "/audio/2-2/AUD-22-06.mp3"
   }

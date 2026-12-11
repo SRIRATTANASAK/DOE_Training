@@ -361,6 +361,15 @@ def main() -> None:
         lesson_title = re.sub(r"\s*DOE for Manufacturing.*$", "", lesson_title).strip()
         lesson_title = re.sub(r"^[\d.]+\s*", "", lesson_title).strip()
         entries = narrate(screens, code, lesson_title, lesson)
+        # The English reference script is written by hand, not generated here: keep
+        # whatever the file already holds, matched by screen index.
+        previous = OUT / f"{lesson}.json"
+        if previous.exists():
+            kept = json.loads(previous.read_text(encoding="utf-8")).get("screens", [])
+            by_index = {s.get("index"): s.get("enReference", "") for s in kept}
+            for entry in entries:
+                if by_index.get(entry["index"]):
+                    entry["enReference"] = by_index[entry["index"]]
         for entry in entries:
             entry["audioId"] = f"AUD-{code.replace('.', '')}-{entry['index'] + 1:02d}"
             entry["audioFile"] = f"/audio/{lesson}/AUD-{code.replace('.', '')}-{entry['index'] + 1:02d}.mp3"
