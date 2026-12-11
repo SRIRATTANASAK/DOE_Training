@@ -153,7 +153,7 @@ const panelModules = MODULES.map((m) => ({
               </div>
               <div class="mt-4 flex flex-wrap gap-2">
                 <a
-                  href={withBase(`/module/${m.slug}/${first.id.replace(`${m.id}-`, '')}`)}
+                  href={withBase(`/module/${m.slug}/${first.number.replace('.', '-')}/1/`)}
                   class="inline-flex min-h-11 items-center justify-center rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500"
                 >
                   เริ่มเรียน {m.code}
