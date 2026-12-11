@@ -259,6 +259,78 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
     },
   },
+  'd3-3': {
+    intro: {
+      alt: 'Interaction plot overview comparing parallel lines (no interaction) against non-parallel lines (AB = +2.475 N).',
+      caption: 'Interaction plot: เส้นขนาน = จูนแยกได้ · เส้นเบี้ยวหรือตัดกัน = ต้องจูนคู่กัน',
+    },
+    '1': {
+      alt: 'Three-step interaction plot recipe: pick factor pair, compute cell means, plot B on x-axis with A low and A high lines.',
+      caption: '3 ขั้นวาดกราฟ: เลือกคู่ปัจจัย → หาค่าเฉลี่ยรายช่อง (cell mean) → วาดสองเส้นเทียบกัน',
+    },
+    sim: {
+      alt: 'S06 Interaction Builder simulator: drag interaction strength and watch parallel lines tilt or cross.',
+      caption: 'ตัวจำลอง S06: ลองปรับค่า interaction แล้วสังเกตว่าเส้นสองเส้นเบี้ยวหรือตัดกันอย่างไร',
+    },
+    '2': {
+      alt: 'Real 8-run cell means for A x B: A low rises from 41.80 to 45.05 N (+3.25) while A high rises from 49.95 to 58.15 N (+8.20).',
+      caption: 'ตัวเลขจริง A×B: เส้น A ต่ำชัน +3.25 N แต่เส้น A สูงชัน +8.20 N (AB = +2.475 N)',
+    },
+    '3': {
+      alt: 'Comparison of A x B (non-parallel, +2.475 N) versus A x C (-0.075 N) and B x C (+0.125 N) which are nearly parallel.',
+      caption: 'เทียบ 3 คู่: A×C (−0.075) กับ B×C (+0.125) เกือบขนาน จูนแยกได้ · A×B เบี้ยวชัด',
+    },
+    '4': {
+      alt: 'Exercise guide: compute B x C cell means (46.20, 45.55, 51.80, 51.40), test Baking mode, and explain why OFAT fails.',
+      caption: 'แบบฝึกหัด: คำนวณ cell mean ของ B×C และสังเกตผลในโหมด Baking เมื่อปรับ interaction',
+    },
+    summary: {
+      alt: 'Summary of interaction plots: use cell means, parallel means independent, crossing or diverging means tune together.',
+      caption: 'สรุป: ใช้ cell mean เสมอ · เส้นขนาน = อิสระ · เส้นเบี้ยว/ตัด = ต้องจูนคู่กัน',
+    },
+    quiz: {
+      alt: '5-question understanding check covering parallel lines, cell means, A x C, OFAT trap, and crossing lines.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านเส้นขนาน เส้นตัด และค่าเฉลี่ยรายช่องให้แม่น',
+    },
+  },
+  'd4-1': {
+    intro: {
+      alt: 'Fractional factorial overview showing 2^7 = 128 runs reduced to 16 runs (Resolution IV) and 2^10 = 1,024 runs reduced to 16.',
+      caption: 'Fractional factorial: ลดรันจาก 128 เหลือ 16 (หรือ 1,024 เหลือ 16) โดยยอมให้บางพจน์ปนกันอย่างรู้ตัว',
+    },
+    '1': {
+      alt: 'Run count comparison table: 5 factors 32 to 8/16, 7 factors 128 to 16, 10 factors 1,024 to 16 (1.2M THB to 19,200 THB).',
+      caption: 'ตารางเทียบจำนวนรัน: 7 ปัจจัยลดจาก 128 เหลือ 16 · 10 ปัจจัยลดจาก 1.2 ล้านบาทเหลือ 19,200 บาท',
+    },
+    sim: {
+      alt: 'S07 Run Counter simulator: compare full factorial runs against fractional Resolution III, IV, and V.',
+      caption: 'ตัวจำลอง S07: ลองเลือกจำนวนปัจจัย k แล้วเทียบจำนวนรันและงบระหว่าง Full กับ Fractional',
+    },
+    '2': {
+      alt: 'Generator mechanism: 4 base factors A, B, C, D in 16 runs with E = A x B x C x D, creating defining relation I = ABCDE.',
+      caption: 'กลไกสร้างปัจจัยที่ 5: กำหนด E = A×B×C×D (I = ABCDE) ทำให้ E alias กับ ABCD',
+    },
+    '3': {
+      alt: 'Resolution III, IV, and V comparison showing what aliases with main effects and two-factor interactions.',
+      caption: 'Resolution III/IV/V: บอกระดับการปน — Res IV แยก main effect ออกจาก 2-factor interaction ได้',
+    },
+    '4': {
+      alt: 'Three questions before choosing a fractional design: need interactions, budget, and follow-up plan.',
+      caption: '3 คำถามก่อนเลือก: ต้องดู interaction ไหม · มีงบเท่าไร · มีแผน follow-up ต่อหรือไม่',
+    },
+    '5': {
+      alt: 'Exercise guide: compare 7-factor full vs Res IV budget, choose resolution for 9 factors, and plan screening to confirmation.',
+      caption: 'แบบฝึกหัด: คำนวณส่วนต่างงบ k = 7 และวางแผน screening 16 รัน → full factorial → ยืนยันผล',
+    },
+    summary: {
+      alt: 'Summary of fractional factorial: trade higher-order interactions for run savings, then follow up with full factorial or RSM.',
+      caption: 'สรุป: ใช้ fractional คัดปัจจัยก่อน แล้วค่อยต่อด้วย full factorial หรือ RSM กับปัจจัยที่รอด',
+    },
+    quiz: {
+      alt: '5-question understanding check covering 2^7 = 128, 2^(7-3) = 16, Resolution IV, aliasing cost, and screening sequence.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: คำนวณจำนวนรัน อ่าน Resolution IV และลำดับการคัดปัจจัย',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -1125,6 +1197,257 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.3: Interaction Plot</text>
+          <rect x="70" y="95" width="310" height="270" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="225" y="130" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">Parallel (No Interaction)</text>
+          <line x1="120" y1="290" x2="330" y2="230" stroke="#64748b" stroke-width="4" />
+          <line x1="120" y1="230" x2="330" y2="170" stroke="#2563eb" stroke-width="4" />
+          <text x="225" y="340" text-anchor="middle" font-size="17" fill="#475569">Equal slopes → Tune separately</text>
+          <rect x="420" y="95" width="310" height="270" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="575" y="130" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Non-Parallel (AB = +2.475 N)</text>
+          <line x1="470" y1="290" x2="680" y2="260" stroke="#64748b" stroke-width="4" />
+          <line x1="470" y1="240" x2="680" y2="160" stroke="#1d4ed8" stroke-width="4" />
+          <text x="575" y="340" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Different slopes → Tune together</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3-Step Interaction Plot</text>
+          <rect x="60" y="130" width="205" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+          <text x="162" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Pick Pair</text>
+          <text x="162" y="230" text-anchor="middle" font-size="18" fill="#334155">e.g. A × B</text>
+          <text x="290" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
+          <rect x="315" y="130" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="417" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Cell Means</text>
+          <text x="417" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">Average y per cell</text>
+          <text x="545" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
+          <rect x="570" y="130" width="170" height="190" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="655" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">3. Plot</text>
+          <text x="655" y="230" text-anchor="middle" font-size="18" fill="#334155">x = B, lines = A</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S06 Simulator: Interaction Builder</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Drag Interaction Slider (0 → ±30)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Watch parallel lines tilt, diverge, or cross in real time</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Real 8-Run Cell Means: A × B</text>
+          <line x1="160" y1="340" x2="640" y2="340" stroke="#64748b" stroke-width="2" />
+          <line x1="160" y1="100" x2="160" y2="340" stroke="#64748b" stroke-width="2" />
+          <text x="260" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">B = − (Low)</text>
+          <text x="540" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">B = + (High)</text>
+          <line x1="260" y1="305" x2="540" y2="275" stroke="#64748b" stroke-width="4" />
+          <circle cx="260" cy="305" r="7" fill="#64748b" />
+          <circle cx="540" cy="275" r="7" fill="#64748b" />
+          <text x="220" y="302" text-anchor="end" font-size="18" font-weight="700" fill="#475569">41.80</text>
+          <text x="560" y="280" font-size="18" font-weight="700" fill="#475569">45.05 (+3.25)</text>
+          <line x1="260" y1="225" x2="540" y2="140" stroke="#1d4ed8" stroke-width="5" />
+          <circle cx="260" cy="225" r="8" fill="#1d4ed8" />
+          <circle cx="540" cy="140" r="8" fill="#1d4ed8" />
+          <text x="220" y="228" text-anchor="end" font-size="18" font-weight="700" fill="#1e3a8a">49.95</text>
+          <text x="560" y="145" font-size="18" font-weight="700" fill="#1e3a8a">58.15 (+8.20)</text>
+          <text x="400" y="415" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">AB = +2.475 N (Pressure helps more at high Temp)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Comparing Pairs: Strong vs Near-Zero</text>
+          <rect x="60" y="105" width="215" height="250" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="167" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">A × B</text>
+          <line x1="95" y1="265" x2="235" y2="245" stroke="#64748b" stroke-width="3.5" />
+          <line x1="95" y1="225" x2="235" y2="165" stroke="#1d4ed8" stroke-width="4" />
+          <text x="167" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">+2.475 N</text>
+          <rect x="295" y="105" width="215" height="250" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="402" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">A × C</text>
+          <line x1="330" y1="245" x2="470" y2="252" stroke="#64748b" stroke-width="3.5" />
+          <line x1="330" y1="190" x2="470" y2="198" stroke="#2563eb" stroke-width="3.5" />
+          <text x="402" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">−0.075 N (Parallel)</text>
+          <rect x="530" y="105" width="215" height="250" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="637" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">B × C</text>
+          <line x1="565" y1="255" x2="705" y2="205" stroke="#64748b" stroke-width="3.5" />
+          <line x1="565" y1="210" x2="705" y2="158" stroke="#2563eb" stroke-width="3.5" />
+          <text x="637" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">+0.125 N (Parallel)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.3 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Compute B × C cell means (46.20, 45.55, 51.80, 51.40)</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. In Baking mode, drag interaction between 0 and ±30</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Explain why tuning Temp alone is not optimal</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.3 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Always plot Cell Means (never single-run y)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Parallel = Independent · Non-parallel / Crossing = Tune Together</text>
+        </svg>
+      )}
+
+      {lessonId === 'd3-3' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.3: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Parallel · Cell Mean · A×C · OFAT Trap · Crossing</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: Why Trade Runs Away (128 → 16)</text>
+          <rect x="80" y="120" width="260" height="210" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Full 2⁷ Factorial</text>
+          <text x="210" y="240" text-anchor="middle" font-size="44" font-weight="700" fill="#334155">128 runs</text>
+          <text x="210" y="290" text-anchor="middle" font-size="17" fill="#64748b">Too slow &amp; expensive</text>
+          <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
+          <rect x="460" y="120" width="260" height="210" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Fractional 2⁷⁻³ (Res IV)</text>
+          <text x="590" y="240" text-anchor="middle" font-size="44" font-weight="700" fill="#1d4ed8">16 runs</text>
+          <text x="590" y="290" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">8× fewer runs (controlled alias)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Full 2^k vs Fractional Runs</text>
+          <rect x="110" y="110" width="580" height="55" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="140" y="145" font-size="19" font-weight="700" fill="#334155">5 factors: 32 → 8 or 16 runs</text>
+          <rect x="110" y="185" width="580" height="65" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="225" font-size="20" font-weight="700" fill="#1e3a8a">7 factors: 128 → 16 runs (Res IV)</text>
+          <rect x="110" y="270" width="580" height="65" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="140" y="310" font-size="20" font-weight="700" fill="#1e3a8a">10 factors: 1,024 (1.2M THB) → 16 (19,200 THB)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S07 Simulator: Run Counter</text>
+          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Select Factors k (5–10) &amp; Resolution (III / IV / V)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Compare Full 2^k runs &amp; budget against Fractional runs</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Generator: E = A × B × C × D</text>
+          <rect x="90" y="125" width="620" height="205" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">4 Base Factors (A, B, C, D) = 16 Runs</text>
+          <text x="400" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Defining Relation: I = ABCDE</text>
+          <text x="400" y="290" text-anchor="middle" font-size="18" fill="#475569">E aliases with ABCD (trade 4-way interaction to save 16 runs)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Resolution III · IV · V</text>
+          <rect x="60" y="115" width="215" height="235" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="167" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">Res III</text>
+          <text x="167" y="215" text-anchor="middle" font-size="18" fill="#334155">Main effects</text>
+          <text x="167" y="245" text-anchor="middle" font-size="18" fill="#334155">alias with 2fi</text>
+          <text x="167" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#64748b">Screening only</text>
+          <rect x="295" y="115" width="215" height="235" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="402" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Res IV</text>
+          <text x="402" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">Main effects</text>
+          <text x="402" y="245" text-anchor="middle" font-size="18" fill="#1e3a8a">clear of 2fi</text>
+          <text x="402" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">2fi alias 2fi</text>
+          <rect x="530" y="115" width="215" height="235" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="637" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Res V</text>
+          <text x="637" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">Main &amp; 2fi</text>
+          <text x="637" y="245" text-anchor="middle" font-size="18" fill="#1e3a8a">both clear</text>
+          <text x="637" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">More runs</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3 Questions Before Choosing</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Need 2-factor interactions? → Use Res IV+</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. What is the budget? → 7 factors Res IV = 16 runs</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Follow-up plan? → Screening → Full Factorial</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1 Exercise</text>
+          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Compare k = 7 Full vs Res IV cost (1,200 THB/run)</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Pick resolution &amp; runs for 9 factors with 2fi</text>
+          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Plan: 16-run screen → 8-run full → confirm</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1 One-Page Summary</text>
+          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screening (Fractional) → Full Factorial → RSM</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Resolution III / IV / V controls what aliases with what</text>
+        </svg>
+      )}
+
+      {lessonId === 'd4-1' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2⁷ = 128 · 2⁷⁻³ = 16 · Res IV · Aliasing</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}

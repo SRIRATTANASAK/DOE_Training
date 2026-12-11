@@ -66,8 +66,11 @@ quiz:
 ---
 
 import RunCounter from '../../components/RunCounter';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## ปัญหาจริง: ปัจจัยเยอะ แต่เวลาน้อย
+
+<SlideVisual lessonId="d4-1" slideIndex={1} />
 
 | ปัจจัย | Full 2^k | แบบ fractional ที่ใช้บ่อย |
 |---|---|---|
@@ -80,9 +83,13 @@ import RunCounter from '../../components/RunCounter';
 ที่ 10 ปัจจัย full factorial = 1,024 รัน ถ้ารันละ 1,200 บาท = **1.2 ล้านบาท** และใช้เวลาเป็นเดือน
 fractional 16 รัน = 19,200 บาท — คำถามคือ “เราเสียอะไรไป”
 
+<SlideVisual lessonId="d4-1" slideIndex="sim" />
+
 <RunCounter client:load />
 
 ## กลไก: สร้างปัจจัยใหม่จากผลคูณ
+
+<SlideVisual lessonId="d4-1" slideIndex={2} />
 
 เอา 4 ปัจจัยฐาน (A, B, C, D) ทำ full factorial 16 รัน แล้ว **กำหนดปัจจัยที่ 5 จากผลคูณ**:
 
@@ -102,6 +109,8 @@ E = A × B × C × D
 
 ## Resolution: บอกว่ารุนแรงแค่ไหน
 
+<SlideVisual lessonId="d4-1" slideIndex={3} />
+
 | resolution | คำที่สั้นที่สุด | หมายถึง |
 |---|---|---|
 | III | 3 | main effect ปนกับ 2-factor interaction — ใช้คัดปัจจัยเท่านั้น |
@@ -109,6 +118,8 @@ E = A × B × C × D
 | V | 5 | main effect และ 2fi แยกกันได้ |
 
 ## 3 คำถามก่อนเลือก
+
+<SlideVisual lessonId="d4-1" slideIndex={4} />
 
 1. **ต้องรู้ interaction ไหม** — ถ้าใช่ ต้อง res IV ขึ้นไป
 2. **มีงบเท่าไร** — res IV ที่ 7 ปัจจัย = 16 รัน (ถูกมาก)
@@ -120,6 +131,8 @@ E = A × B × C × D
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d4-1" slideIndex={5} />
 
 1. ใช้ตัวจำลองด้านบน เลือก k = 7 เทียบ full กับ res IV แล้วคำนวณส่วนต่างงบ (รันละ 1,200 บาท)
 2. ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน

@@ -68,8 +68,11 @@ quiz:
 import FigInteraction from '../../components/figures/FigInteraction.astro';
 
 import InteractionBuilder from '../../components/InteractionBuilder';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## กราฟที่ต้องดูทุกครั้งที่มีปัจจัยตั้งแต่ 2 ตัว
+
+<SlideVisual lessonId="d3-3" slideIndex={1} />
 
 หลักการวาด:
 
@@ -77,9 +80,13 @@ import InteractionBuilder from '../../components/InteractionBuilder';
 2. คำนวณ **ค่าเฉลี่ยรายช่อง** — เฉลี่ย y ของทุกวันที่ A อยู่ระดับนั้นและ B อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม)
 3. วาดแกน x = ระดับของ B สองเส้น = A ต่ำ / A สูง
 
+<SlideVisual lessonId="d3-3" slideIndex="sim" />
+
 <InteractionBuilder client:load />
 
 ## ตัวเลขจริงจาก 8 รัน
+
+<SlideVisual lessonId="d3-3" slideIndex={2} />
 
 <FigInteraction />
 
@@ -97,6 +104,8 @@ import InteractionBuilder from '../../components/InteractionBuilder';
 ชันไม่เท่ากัน ⇒ มี interaction — แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง
 
 ## เทียบคู่ที่ไม่มี interaction
+
+<SlideVisual lessonId="d3-3" slideIndex={3} />
 
 | คู่ | ความชัน A ต่ำ | ความชัน A สูง | effect |
 |---|---|---|---|
@@ -117,6 +126,8 @@ A×C กับ B×C เกือบขนาน ⇒ จูนแยกได้ 
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d3-3" slideIndex={4} />
 
 1. คำนวณ cell mean ของ B×C ด้วยมือ (4 ช่อง) แล้วเทียบกับตาราง (46.20 · 45.55 · 51.80 · 51.40)
 2. ในตัวจำลอง เลือกโหมด Baking แล้วลาก interaction ไปที่ 0 กับ ±30 สังเกตว่าเส้นเปลี่ยนอย่างไร
