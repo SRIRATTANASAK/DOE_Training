@@ -18,7 +18,7 @@
       "title": "contour plot คืออะไร",
       "displayScriptTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด = เปลี่ยนเร็ว, ห่าง = เปลี่ยนช้า ในเคส warpage: มุมล่างซ้าย (x₁ −1, x₂ −1) คือบริเวณแย่สุด ≈ 16.6 mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ 11.8 mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ = 0.62) จากนั้นไปต่อที่หน้า “S11, Contour Explorer (พื้นผิว)” กัน",
       "ttsCleanTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด เท่ากับ เปลี่ยนเร็ว, ห่าง เท่ากับ เปลี่ยนช้า ในเคส วาร์ปเพจ: มุมล่างซ้าย (เอ็กซ์หนึ่ง ลบ หนึ่ง, เอ็กซ์สอง ลบ หนึ่ง) คือบริเวณแย่สุด ประมาณ สิบหก จุด หก mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ประมาณ สิบเอ็ด จุด แปด mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี อินเทอร์แอกชัน เอ็กซ์หนึ่งเอ็กซ์สอง เท่ากับ ศูนย์ จุด หก สอง ) จากนั้นไปต่อที่หน้า “S11, คอนทัวร์ เอ็กซ์พลอเรอร์ (พื้นผิว)” กัน",
-      "seconds": 29,
+      "seconds": 30,
       "audioId": "AUD-52-02",
       "audioFile": "/audio/5-2/AUD-52-02.mp3",
       "enReference": "Each line is an isoline of equal response, like elevation lines on a map. Line spacing shows slope: tight lines mean fast change, wide lines mean slow change. In the warpage case, the bottom-left corner (x1 -1, x2 -1) is worst at about 16.6 mm, while the upper-right middle has a minimum valley near 11.8 mm. The steepest descent runs diagonally due to the x1-x2 interaction. Next, go to S11, Contour Explorer."

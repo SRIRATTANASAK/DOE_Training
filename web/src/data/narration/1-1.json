@@ -88,7 +88,7 @@
       "title": "สรุปหนึ่งหน้า",
       "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ trial & error ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” DOE วางจุดทดลองให้กระจายเป็นโครง (factorial) จึงแยกอิทธิพลของแต่ละปัจจัยและ interaction ออกได้ 2 ปัจจัย 2 ระดับ = 4 รัน, 3 ปัจจัย 2 ระดับ = 8 รัน, 3 ปัจจัย 3 ระดับ = 27 รัน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
       "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ ไทรแอนด์เออร์เรอร์ ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” ดีโออี วางจุดทดลองให้กระจายเป็นโครง (แฟกทอเรียล) จึงแยกอิทธิพลของแต่ละปัจจัยและ อินเทอร์แอกชัน ออกได้ สอง ปัจจัย สอง ระดับ เท่ากับ สี่ รัน, สาม ปัจจัย สอง ระดับ เท่ากับ แปด รัน, สาม ปัจจัย สาม ระดับ เท่ากับ ยี่สิบเจ็ด รัน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
-      "seconds": 26,
+      "seconds": 27,
       "audioId": "AUD-11-09",
       "audioFile": "/audio/1-1/AUD-11-09.mp3",
       "enReference": "Quick recap before moving on. Trial and error gives you a point that worked once, but not a model showing where to go next. DOE spreads test points in a factorial grid so you can separate each factor's effect and interaction. Two factors at 2 levels take 4 runs, 3 factors at 2 levels take 8 runs, and 3 factors at 3 levels take more. When ready, go to the 5-Question Understanding Check."

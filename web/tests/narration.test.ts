@@ -44,10 +44,10 @@ describe('บทบรรยายโทน SPC', () => {
     }
   });
 
-  it('ความยาวบทอยู่ในช่วงที่อ่านออกเสียงได้ (80–560 ตัวอักษร)', () => {
+  /* ปะป๊าสั่ง 11 ธ.ค. 2026: ความยาวบทพูดไม่จำกัด ให้พิจารณาตามเนื้อหาจริง
+     จึงตรวจเพียงว่าบทไม่ว่างและยาวพอที่จะอ่านออกเสียงได้ */
+  it('บทพูดมีความยาวพอที่จะอ่านออกเสียงได้ (ไม่จำกัดความยาวสูงสุด)', () => {
     const short = all.filter(({ screen }) => screen.displayScriptTh.length < 80);
-    const long = all.filter(({ screen }) => screen.displayScriptTh.length > 560);
-    expect(long).toHaveLength(0);
     expect(short.map(({ lesson, screen }) => `${lesson}#${screen.index + 1}`)).toHaveLength(0);
   });
 

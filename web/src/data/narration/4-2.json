@@ -28,7 +28,7 @@
       "title": "วิธีหา alias ทุกตัวใน 3 ขั้น",
       "displayScriptTh": "วิธีหา alias ทุกตัวใน 3 ขั้น เขียน generator เช่น D = ABC คูณทั้งสองข้างด้วย D ⇒ I = ABCD (นี่คือ defining relation) คูณพจน์ที่สนใจด้วยทุกคำใน relation เช่น A × ABCD = BCD ⇒ A = BCD ตัวอย่าง 2⁴⁻¹ (16 รัน, res IV): จะเห็นว่า ไม่มี main effect ตัวไหนปนกับ 2fi จึงเรียกว่า resolution IV และ 2fi ปนกันเป็นคู่ ๆ จากนั้นไปต่อที่หน้า “S08, Alias Explorer” กัน",
       "ttsCleanTh": "วิธีหา อะเลียส ทุกตัวใน สาม ขั้น เขียน เจเนอเรเตอร์ เช่น D เท่ากับ ABC คูณทั้งสองข้างด้วย D แปลว่า I เท่ากับ ABCD (นี่คือ ดีไฟน์นิง รีเลชัน) คูณพจน์ที่สนใจด้วยทุกคำใน รีเลชัน เช่น A คูณ ABCD เท่ากับ BCD แปลว่า A เท่ากับ BCD ตัวอย่าง สอง กำลังสี่ กำลังลบ ¹ (สิบหก รัน, เรโซลูชัน สี่): จะเห็นว่า ไม่มี เมนเอฟเฟกต์ ตัวไหนปนกับ อินเทอร์แอกชันสองปัจจัย จึงเรียกว่า เรโซลูชัน สี่ และ อินเทอร์แอกชันสองปัจจัย ปนกันเป็นคู่ ๆ จากนั้นไปต่อที่หน้า “S08, อะเลียส เอ็กซ์พลอเรอร์” กัน",
-      "seconds": 28,
+      "seconds": 29,
       "audioId": "AUD-42-03",
       "audioFile": "/audio/4-2/AUD-42-03.mp3",
       "enReference": "How to find every alias in 3 steps: write the generator, such as D = ABC; multiply both sides by D to get I = ABCD, which is the defining relation; multiply any term by every word in the relation, such as A times ABCD = BCD, so A = BCD. In a 2-to-the-4-minus-1 design (16 runs, resolution IV), no main effect aliases with a 2-factor interaction. Next, go to S08, Alias Explorer."

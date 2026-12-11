@@ -68,7 +68,7 @@
       "title": "สรุปหนึ่งหน้า",
       "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่ เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.0400) รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
       "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด พีพีเค ใหม่จากชุดข้อมูลใหม่ เคสนี้: พีพีเค จาก ศูนย์ จุด แปด ห้า เจ็ด เป็น หนึ่ง จุด หก หก เก้า (มีน จาก สิบ จุด หนึ่ง ศูนย์ ศูนย์ ศูนย์ เป็น สิบ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์, เอสดี จาก ศูนย์ จุด ศูนย์ สาม แปด เก้า เป็น ศูนย์ จุด ศูนย์ สี่ ศูนย์ ศูนย์) รายงาน ดีโออี ที่ดีมี แปด หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-      "seconds": 25,
+      "seconds": 24,
       "audioId": "AUD-63-07",
       "audioFile": "/audio/6-3/AUD-63-07.mp3",
       "enReference": "Quick recap before moving on. After optimizing, run a real confirmation at that point and measure new Ppk from fresh data. In this case, Ppk rose from 0.857 to 1.669 (mean 10.1000 to 10.0000, SD 0.0389 to 0.0400). A good DOE report has 8 sections from problem, design, and data to limitations. When ready, go to the 6-Question Understanding Check."

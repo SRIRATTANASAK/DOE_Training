@@ -46,7 +46,7 @@ const CHARS_PER_SECOND = 12;
 const MIN_SLIDE_SECONDS = 6;
 const MAX_SLIDE_SECONDS = 150;
 
-const SPEEDS = [1, 1.25, 1.5, 0.75];
+const SPEEDS = [1, 1.25, 1.5, 2];
 
 function textOf(el: Element | null): string {
   return (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -202,32 +202,39 @@ export async function initDeck() {
     </div>
 
     <div class="lp-controls">
-      <div class="lp-inner">
-        <button type="button" class="lp-play" data-lp-play aria-label="เล่นเสียงบรรยาย">
-          <span data-lp-icon>▶</span>
-        </button>
-        <span class="lp-dur" data-lp-dur>(0:06)</span>
-        <span class="lp-sep" aria-hidden="true"></span>
-        <button type="button" class="lp-mini" data-lp-back aria-label="ถอยหลัง 10 วินาที">«10</button>
-        <button type="button" class="lp-mini" data-lp-fwd aria-label="ไปข้างหน้า 10 วินาที">10»</button>
-        <button type="button" class="lp-mini" data-lp-restart aria-label="เริ่มใหม่">⟲</button>
-        <button type="button" class="lp-mini lp-mute" data-lp-mute aria-label="ปิดเสียง">🔊</button>
-        <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="100" aria-label="ระดับเสียง" />
-        <span class="lp-volnum" data-lp-volnum>100%</span>
-        <div class="lp-spacer"></div>
-        <button type="button" class="lp-btn" data-lp-auto aria-pressed="true">AUTO ON</button>
-        <button type="button" class="lp-btn" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
-        <button type="button" class="lp-btn" data-lp-lang aria-pressed="false" aria-label="สลับภาษาคำบรรยาย">TH</button>
-        <button type="button" class="lp-btn" data-lp-cc aria-pressed="true">CC ON</button>
+      <div class="lp-inner lp-controls-inner">
+        <div class="lp-left-group">
+          <button type="button" class="lp-play" data-lp-play aria-label="เล่นเสียงบรรยาย">
+            <span data-lp-icon>▶</span>
+          </button>
+          <span class="lp-listen-chip">
+            <span class="lp-listen-label">ฟัง</span>
+            <span class="lp-dur" data-lp-dur>(6 sec)</span>
+          </span>
+          <span class="lp-divider" aria-hidden="true"></span>
+          <div class="lp-vol-box">
+            <button type="button" class="lp-mute" data-lp-mute aria-label="ปิดเสียง">🔊</button>
+            <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="100" aria-label="ระดับเสียง" />
+            <span class="lp-volnum" data-lp-volnum>100%</span>
+          </div>
+        </div>
+        <span class="lp-divider lp-divider-mid" aria-hidden="true"></span>
+        <div class="lp-right-group">
+          <button type="button" class="lp-pill lp-pill-auto" data-lp-auto aria-pressed="true">Auto ON</button>
+          <button type="button" class="lp-pill" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
+          <button type="button" class="lp-pill lp-pill-lang" data-lp-lang aria-pressed="false" aria-label="สลับภาษาคำบรรยาย">TH</button>
+          <button type="button" class="lp-pill lp-pill-cc" data-lp-cc aria-pressed="true">CC ON</button>
+        </div>
       </div>
     </div>
 
     <div class="lp-seek">
-      <div class="lp-inner">
-        <button type="button" class="lp-mini" data-lp-prev aria-label="หน้าก่อนหน้า">‹</button>
+      <div class="lp-inner lp-seek-inner">
+        <button type="button" class="lp-mini" data-lp-back aria-label="ถอยหลัง 10 วินาที">-10s</button>
         <input type="range" class="lp-range" data-lp-range min="0" max="1000" value="0" aria-label="ตำแหน่งการบรรยาย" />
-        <button type="button" class="lp-mini" data-lp-next aria-label="หน้าถัดไป">›</button>
+        <button type="button" class="lp-mini" data-lp-fwd aria-label="เดินหน้า 10 วินาที">+10s</button>
         <span class="lp-time" data-lp-time>0:00 / 0:06</span>
+        <button type="button" class="lp-mini lp-restart" data-lp-restart aria-label="เริ่มใหม่">↺ เริ่มใหม่</button>
       </div>
     </div>
 
@@ -320,8 +327,6 @@ export async function initDeck() {
   const backBtn = $<HTMLButtonElement>('[data-lp-back]');
   const fwdBtn = $<HTMLButtonElement>('[data-lp-fwd]');
   const restartBtn = $<HTMLButtonElement>('[data-lp-restart]');
-  const prevBtn = $<HTMLButtonElement>('[data-lp-prev]');
-  const nextBtn = $<HTMLButtonElement>('[data-lp-next]');
   const range = $<HTMLInputElement>('[data-lp-range]');
   const timeEl = $<HTMLElement>('[data-lp-time]');
   const ccBox = $<HTMLElement>('[data-lp-ccbox]');
@@ -374,7 +379,7 @@ export async function initDeck() {
     icon.textContent = playing ? '❚❚' : '▶';
     playButton.setAttribute('aria-label', playing ? 'หยุดเสียงบรรยาย' : 'เล่นเสียงบรรยาย');
     playButton.classList.toggle('is-playing', playing);
-    durEl.textContent = `(${clock(total)})`;
+    durEl.textContent = `(${Math.round(total)} sec)`;
     range.value = String(Math.round((elapsed / total) * 1000));
     timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
     titleEl.textContent = groups[index]?.title ?? lessonTitle;
@@ -384,7 +389,7 @@ export async function initDeck() {
     volNum.textContent = `${muted ? 0 : volume}%`;
     volRange.value = String(muted ? 0 : volume);
     muteBtn.textContent = muted || volume === 0 ? '🔇' : '🔊';
-    autoBtn.textContent = auto ? 'AUTO ON' : 'AUTO OFF';
+    autoBtn.textContent = auto ? 'Auto ON' : 'Auto OFF';
     autoBtn.setAttribute('aria-pressed', String(auto));
     speedBtn.textContent = `${speed}x`;
     const enCaption = groups[index]?.captionEn?.trim() ?? '';
@@ -401,8 +406,6 @@ export async function initDeck() {
     ccBox.hidden = !cc;
     const activeCaption = captionLang === 'en' && enCaption ? enCaption : (groups[index]?.caption ?? '');
     ccText.textContent = activeCaption;
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === groups.length - 1;
     ccText.parentElement?.parentElement?.classList.toggle('lp-cc-empty', !activeCaption);
     [...tocList.children].forEach((li, i) => {
       li.classList.toggle('is-current', i === index);
@@ -574,8 +577,6 @@ export async function initDeck() {
     persist();
     paintControls();
   });
-  prevBtn.addEventListener('click', () => go(index - 1));
-  nextBtn.addEventListener('click', () => go(index + 1));
   tocBtn.addEventListener('click', () => setPanel(tocPanel.hidden ? 'toc' : null));
   resBtn.addEventListener('click', () => setPanel(resPanel.hidden ? 'res' : null));
 
