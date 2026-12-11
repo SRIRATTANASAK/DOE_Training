@@ -1,70 +1,77 @@
 {
- "lesson": "6-2",
- "code": "6.2",
- "title": "เฟส 1–2: screen 10 ปัจจัย → full factorial",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.2 เฟส 1 ถึง 2 ของโครงงาน คัด 10 ปัจจัยด้วย 16 รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สอง เฟส หนึ่ง ถึง สอง ของโครงงาน คัด สิบ ปัจจัยด้วย สิบหก รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
-   "seconds": 11,
-   "audioId": "AUD-62-01",
-   "audioFile": "/audio/6-2/AUD-62-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "เฟส 1: คัด 10 ปัจจัยด้วย 16 รัน",
-   "displayScriptTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.3): ค่าใช้จ่ายเฟส 1: 16 รัน × 1, 200 บาท = 19, 200 บาท, เวลาราว 2 วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)” กัน",
-   "ttsCleanTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.สาม): ค่าใช้จ่ายเฟส หนึ่ง: สิบหก รัน คูณ หนึ่งพันสองร้อย บาท เท่ากับ หนึ่งหมื่นเก้าพันสองร้อย บาท, เวลาราว สอง วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส สอง: full factorial กับ A, F, G ( บวก J ถ้าจะแยก)” กัน",
-   "seconds": 26,
-   "audioId": "AUD-62-02",
-   "audioFile": "/audio/6-2/AUD-62-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)",
-   "displayScriptTh": "เฟส 2: full factorial กับ A, F, G 2³ full factorial = 8 รัน + 3 center = 11 รัน (13, 200 บาท) ถ้าต้องการแยก J ออกจาก C×E ด้วย: เพิ่ม foldover 16 รัน หรือ full factorial 2³ อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส 2: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
-   "ttsCleanTh": "เฟส สอง: full factorial กับ A, F, G สอง กำลังสาม full factorial เท่ากับ แปด รัน บวก สาม center เท่ากับ สิบเอ็ด รัน (หนึ่งหมื่นสามพันสองร้อย บาท) ถ้าต้องการแยก J ออกจาก C คูณ E ด้วย: เพิ่ม foldover สิบหก รัน หรือ full factorial สอง กำลังสาม อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส สอง: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
-   "seconds": 26,
-   "audioId": "AUD-62-03",
-   "audioFile": "/audio/6-2/AUD-62-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "ตัวแปรกวนที่ต้องจัดการ",
-   "displayScriptTh": "กับดัก: ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "กับดัก: ทำเฟส หนึ่ง แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 11,
-   "audioId": "AUD-62-04",
-   "audioFile": "/audio/6-2/AUD-62-04.mp3"
-  },
-  {
-   "index": 4,
-   "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส 1 + เฟส 2 (16 + 11 รัน) ที่ 1, 200 บาท/รัน เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2 จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: 6.3 เฟส 3–4",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส หนึ่ง บวก เฟส สอง (สิบหก บวก สิบเอ็ด รัน) ที่ หนึ่งพันสองร้อย บาท/รัน เขียนแผน สี่ บรรทัด: ถ้า J ยังสงสัยหลังเฟส สอง จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน สอง อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: หก จุด สาม เฟส สาม ถึง สี่",
-   "seconds": 20,
-   "audioId": "AUD-62-05",
-   "audioFile": "/audio/6-2/AUD-62-05.mp3"
-  },
-  {
-   "index": 5,
-   "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส 1 ใช้ 16 รันคัด 10 ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส 2 ทำ full factorial กับ 2–3 ปัจจัยที่รอด (8–11 รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส หนึ่ง ใช้ สิบหก รันคัด สิบ ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส สอง ทำ full factorial กับ สอง ถึง สาม ปัจจัยที่รอด (แปด ถึง สิบเอ็ด รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 26,
-   "audioId": "AUD-62-06",
-   "audioFile": "/audio/6-2/AUD-62-06.mp3"
-  },
-  {
-   "index": 6,
-   "title": "เช็กความเข้าใจ 6 ข้อ",
-   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
-   "audioId": "AUD-62-07",
-   "audioFile": "/audio/6-2/AUD-62-07.mp3"
-  }
- ]
+  "lesson": "6-2",
+  "code": "6.2",
+  "title": "เฟส 1–2: screen 10 ปัจจัย → full factorial",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.2 เฟส 1 ถึง 2 ของโครงงาน คัด 10 ปัจจัยด้วย 16 รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สอง เฟส หนึ่ง ถึง สอง ของโครงงาน คัด สิบ ปัจจัยด้วย สิบหก รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
+      "seconds": 11,
+      "audioId": "AUD-62-01",
+      "audioFile": "/audio/6-2/AUD-62-01.mp3",
+      "enReference": "Welcome to Lesson 6.2. Phases 1 to 2 of the project: screen 10 factors in 16 runs, then follow up with a full factorial to gather clean data for analysis."
+    },
+    {
+      "index": 1,
+      "title": "เฟส 1: คัด 10 ปัจจัยด้วย 16 รัน",
+      "displayScriptTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.3): ค่าใช้จ่ายเฟส 1: 16 รัน × 1, 200 บาท = 19, 200 บาท, เวลาราว 2 วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)” กัน",
+      "ttsCleanTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.สาม): ค่าใช้จ่ายเฟส หนึ่ง: สิบหก รัน คูณ หนึ่งพันสองร้อย บาท เท่ากับ หนึ่งหมื่นเก้าพันสองร้อย บาท, เวลาราว สอง วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส สอง: full factorial กับ A, F, G ( บวก J ถ้าจะแยก)” กัน",
+      "seconds": 26,
+      "audioId": "AUD-62-02",
+      "audioFile": "/audio/6-2/AUD-62-02.mp3",
+      "enReference": "Numbers for the decision from D4.3: Phase 1 cost is 16 runs times 1,200 baht = 19,200 baht, taking about 2 days. Right decision: keep A, F, and G, and keep J as a suspect rather than dropping it, because if J is real, dropping it aims at the wrong target. Next, go to Phase 2: Full Factorial with A, F, G (plus J if separating)."
+    },
+    {
+      "index": 2,
+      "title": "เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)",
+      "displayScriptTh": "เฟส 2: full factorial กับ A, F, G 2³ full factorial = 8 รัน + 3 center = 11 รัน (13, 200 บาท) ถ้าต้องการแยก J ออกจาก C×E ด้วย: เพิ่ม foldover 16 รัน หรือ full factorial 2³ อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส 2: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
+      "ttsCleanTh": "เฟส สอง: full factorial กับ A, F, G สอง กำลังสาม full factorial เท่ากับ แปด รัน บวก สาม center เท่ากับ สิบเอ็ด รัน (หนึ่งหมื่นสามพันสองร้อย บาท) ถ้าต้องการแยก J ออกจาก C คูณ E ด้วย: เพิ่ม foldover สิบหก รัน หรือ full factorial สอง กำลังสาม อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส สอง: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
+      "seconds": 26,
+      "audioId": "AUD-62-03",
+      "audioFile": "/audio/6-2/AUD-62-03.mp3",
+      "enReference": "Phase 2: full factorial with A, F, and G. A 2-cubed full factorial is 8 runs plus 3 center points = 11 runs (13,200 baht). To also separate J from C times E, add a 16-run foldover or another 2-cubed full factorial with C, E, and J. Phase 2 gives unconfounded effects and interactions for real decisions. Next, go to Nuisance Variables to Manage."
+    },
+    {
+      "index": 3,
+      "title": "ตัวแปรกวนที่ต้องจัดการ",
+      "displayScriptTh": "กับดัก: ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "ttsCleanTh": "กับดัก: ทำเฟส หนึ่ง แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "seconds": 11,
+      "audioId": "AUD-62-04",
+      "audioFile": "/audio/6-2/AUD-62-04.mp3",
+      "enReference": "Trap: running Phase 1 and jumping straight to adjusting the line. The job is not done; screening gives suspects, not a verdict. Next, go to the Exercise."
+    },
+    {
+      "index": 4,
+      "title": "แบบฝึกหัด",
+      "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส 1 + เฟส 2 (16 + 11 รัน) ที่ 1, 200 บาท/รัน เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2 จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: 6.3 เฟส 3–4",
+      "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส หนึ่ง บวก เฟส สอง (สิบหก บวก สิบเอ็ด รัน) ที่ หนึ่งพันสองร้อย บาท/รัน เขียนแผน สี่ บรรทัด: ถ้า J ยังสงสัยหลังเฟส สอง จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน สอง อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: หก จุด สาม เฟส สาม ถึง สี่",
+      "seconds": 20,
+      "audioId": "AUD-62-05",
+      "audioFile": "/audio/6-2/AUD-62-05.mp3",
+      "enReference": "Time for this exercise. Calculate total budget for Phase 1 plus Phase 2 (16 + 11 runs) at 1,200 baht per run. Write a 4-line plan: if J is still suspect after Phase 2, how will you confirm it and in how many runs? Name 2 nuisance variables on your line and state whether to block or hold them constant. Next lesson: 6.3 Phases 3-4."
+    },
+    {
+      "index": 5,
+      "title": "สรุปหนึ่งหน้า",
+      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส 1 ใช้ 16 รันคัด 10 ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส 2 ทำ full factorial กับ 2–3 ปัจจัยที่รอด (8–11 รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส หนึ่ง ใช้ สิบหก รันคัด สิบ ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส สอง ทำ full factorial กับ สอง ถึง สาม ปัจจัยที่รอด (แปด ถึง สิบเอ็ด รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+      "seconds": 26,
+      "audioId": "AUD-62-06",
+      "audioFile": "/audio/6-2/AUD-62-06.mp3",
+      "enReference": "Quick recap before moving on. Phase 1 uses 16 runs (resolution III) to narrow 10 factors, not to conclude. Phase 2 runs a full factorial on the 2 to 3 surviving factors (8 to 11 runs) to see true effects and interactions. Every phase needs decision criteria and budget written down before starting. Key term: screening. When ready, go to the 6-Question Understanding Check."
+    },
+    {
+      "index": 6,
+      "title": "เช็กความเข้าใจ 6 ข้อ",
+      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "seconds": 8,
+      "audioId": "AUD-62-07",
+      "audioFile": "/audio/6-2/AUD-62-07.mp3",
+      "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
+    }
+  ]
 }

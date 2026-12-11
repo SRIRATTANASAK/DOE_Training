@@ -1,70 +1,77 @@
 {
- "lesson": "5-2",
- "code": "5.2",
- "title": "Contour plot และ response surface",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.2 บทนี้พาคุณอ่าน contour plot และ response surface เพื่อหาว่าคำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด สอง บทนี้พาคุณอ่าน contour plot และ response surface เพื่อหาว่าคำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง",
-   "seconds": 11,
-   "audioId": "AUD-52-01",
-   "audioFile": "/audio/5-2/AUD-52-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "contour plot คืออะไร",
-   "displayScriptTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด = เปลี่ยนเร็ว, ห่าง = เปลี่ยนช้า ในเคส warpage: มุมล่างซ้าย (x₁ −1, x₂ −1) คือบริเวณแย่สุด ≈ 16.6 mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ 11.8 mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ = จากนั้นไปต่อที่หน้า “S11, Contour Explorer (พื้นผิว",
-   "ttsCleanTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด เท่ากับ เปลี่ยนเร็ว, ห่าง เท่ากับ เปลี่ยนช้า ในเคส warpage: มุมล่างซ้าย (x₁ ลบ หนึ่ง, x₂ ลบ หนึ่ง) คือบริเวณแย่สุด ≈ สิบหก จุด หก mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ สิบเอ็ด จุด แปด mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ เท่ากับ จากนั้นไปต่อที่หน้า “S11, Contour Explorer (พื้นผิว",
-   "seconds": 29,
-   "audioId": "AUD-52-02",
-   "audioFile": "/audio/5-2/AUD-52-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "S11 · Contour Explorer (พื้นผิว warpage)",
-   "displayScriptTh": "มาลองเล่น Contour Explorer กัน คลิกบนแผนที่เพื่อเลือกจุด, เขียว = warpage ต่ำ (ดี), ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ 0.550, x₂ 0.450 จุดที่เลือก x₁ 0.550, x₂ 0.450 11.827 mm mold temp ≈ 211 °C, pressure ≈ 87 แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ค่าต่ำสุดบน grid” กัน",
-   "ttsCleanTh": "มาลองเล่น Contour Explorer กัน คลิกบนแผนที่เพื่อเลือกจุด, เขียว เท่ากับ warpage ต่ำ (ดี), ค่าต่ำสุดบน grid สี่สิบเอ็ด คูณ สี่สิบเอ็ด คือ สิบเอ็ด จุด แปด สอง เจ็ด mm ที่ x₁ ศูนย์ จุด ห้า ห้า ศูนย์, x₂ ศูนย์ จุด สี่ ห้า ศูนย์ จุดที่เลือก x₁ ศูนย์ จุด ห้า ห้า ศูนย์, x₂ ศูนย์ จุด สี่ ห้า ศูนย์ สิบเอ็ด จุด แปด สอง เจ็ด mm mold temp ≈ สองร้อยสิบเอ็ด °C, pressure ≈ แปดสิบเจ็ด แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ค่าต่ำสุดบน grid” กัน",
-   "seconds": 26,
-   "audioId": "AUD-52-03",
-   "audioFile": "/audio/5-2/AUD-52-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "ค่าต่ำสุดบน grid",
-   "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียง 11.9–12.1 mm (เช่น x₁ 0.4–0.7) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียง สิบเอ็ด จุด เก้า ถึง สิบสอง จุด หนึ่ง mm (เช่น x₁ ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 26,
-   "audioId": "AUD-52-04",
-   "audioFile": "/audio/5-2/AUD-52-04.mp3"
-  },
-  {
-   "index": 4,
-   "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คลิก 3 จุดบนแผนที่ (ใกล้ขอบ, กลาง, ใกล้จุดต่ำสุด) แล้วบันทึกค่า warpage ที่ได้ เลือกจุดที่ให้ warpage ≤ 12.0 mm แล้วแปลงเป็นหน่วยจริง 2 ค่า อธิบายให้หัวหน้ากะฟัง 2 บรรทัดว่า ทำไมต้องเลือกเป็น “ช่วง” ไม่ใช่ “จุด”",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คลิก สาม จุดบนแผนที่ (ใกล้ขอบ, กลาง, ใกล้จุดต่ำสุด) แล้วบันทึกค่า warpage ที่ได้ เลือกจุดที่ให้ warpage น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm แล้วแปลงเป็นหน่วยจริง สอง ค่า อธิบายให้หัวหน้ากะฟัง สอง บรรทัดว่า ทำไมต้องเลือกเป็น “ช่วง” ไม่ใช่ “จุด”",
-   "seconds": 20,
-   "audioId": "AUD-52-05",
-   "audioFile": "/audio/5-2/AUD-52-05.mp3"
-  },
-  {
-   "index": 5,
-   "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ = 0.550, x₂ = 0.450 จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: contour plot response surface grid search ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน grid สี่สิบเอ็ด คูณ สี่สิบเอ็ด คือ สิบเอ็ด จุด แปด สอง เจ็ด mm ที่ x₁ เท่ากับ ศูนย์ จุด ห้า ห้า ศูนย์, x₂ เท่ากับ ศูนย์ จุด สี่ ห้า ศูนย์ จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: contour plot response surface grid search ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 26,
-   "audioId": "AUD-52-06",
-   "audioFile": "/audio/5-2/AUD-52-06.mp3"
-  },
-  {
-   "index": 6,
-   "title": "เช็กความเข้าใจ 6 ข้อ",
-   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
-   "audioId": "AUD-52-07",
-   "audioFile": "/audio/5-2/AUD-52-07.mp3"
-  }
- ]
+  "lesson": "5-2",
+  "code": "5.2",
+  "title": "Contour plot และ response surface",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.2 บทนี้พาคุณอ่าน contour plot และ response surface เพื่อหาว่าคำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด สอง บทนี้พาคุณอ่าน contour plot และ response surface เพื่อหาว่าคำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง",
+      "seconds": 11,
+      "audioId": "AUD-52-01",
+      "audioFile": "/audio/5-2/AUD-52-01.mp3",
+      "enReference": "Welcome to Lesson 5.2. This lesson walks you through reading a contour plot and response surface to pinpoint where the best answer sits in the experiment space."
+    },
+    {
+      "index": 1,
+      "title": "contour plot คืออะไร",
+      "displayScriptTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด = เปลี่ยนเร็ว, ห่าง = เปลี่ยนช้า ในเคส warpage: มุมล่างซ้าย (x₁ −1, x₂ −1) คือบริเวณแย่สุด ≈ 16.6 mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ 11.8 mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ = จากนั้นไปต่อที่หน้า “S11, Contour Explorer (พื้นผิว",
+      "ttsCleanTh": "เส้นแต่ละเส้นคือ ค่าผลตอบเท่ากัน (isoline) เหมือนเส้นความสูงในแผนที่ ระยะห่างของเส้นบอกความชัน: ชิด เท่ากับ เปลี่ยนเร็ว, ห่าง เท่ากับ เปลี่ยนช้า ในเคส warpage: มุมล่างซ้าย (เอ็กซ์หนึ่ง ลบ หนึ่ง, เอ็กซ์สอง ลบ หนึ่ง) คือบริเวณแย่สุด ประมาณ สิบหก จุด หก mm บริเวณกลางขวาบนมีแอ่งต่ำสุด ประมาณ สิบเอ็ด จุด แปด mm แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction เอ็กซ์หนึ่งเอ็กซ์สอง เท่ากับ จากนั้นไปต่อที่หน้า “S11, Contour Explorer (พื้นผิว",
+      "seconds": 29,
+      "audioId": "AUD-52-02",
+      "audioFile": "/audio/5-2/AUD-52-02.mp3",
+      "enReference": "Each line is an isoline of equal response, like elevation lines on a map. Line spacing shows slope: tight lines mean fast change, wide lines mean slow change. In the warpage case, the bottom-left corner (x1 -1, x2 -1) is worst at about 16.6 mm, while the upper-right middle has a minimum valley near 11.8 mm. The steepest descent runs diagonally due to the x1-x2 interaction. Next, go to S11, Contour Explorer."
+    },
+    {
+      "index": 2,
+      "title": "S11 · Contour Explorer (พื้นผิว warpage)",
+      "displayScriptTh": "มาลองเล่น Contour Explorer กัน คลิกบนแผนที่เพื่อเลือกจุด, เขียว = warpage ต่ำ (ดี), ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ 0.550, x₂ 0.450 จุดที่เลือก x₁ 0.550, x₂ 0.450 11.827 mm mold temp ≈ 211 °C, pressure ≈ 87 แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ค่าต่ำสุดบน grid” กัน",
+      "ttsCleanTh": "มาลองเล่น Contour Explorer กัน คลิกบนแผนที่เพื่อเลือกจุด, เขียว เท่ากับ warpage ต่ำ (ดี), ค่าต่ำสุดบน grid สี่สิบเอ็ด คูณ สี่สิบเอ็ด คือ สิบเอ็ด จุด แปด สอง เจ็ด mm ที่ เอ็กซ์หนึ่ง ศูนย์ จุด ห้า ห้า ศูนย์, เอ็กซ์สอง ศูนย์ จุด สี่ ห้า ศูนย์ จุดที่เลือก เอ็กซ์หนึ่ง ศูนย์ จุด ห้า ห้า ศูนย์, เอ็กซ์สอง ศูนย์ จุด สี่ ห้า ศูนย์ สิบเอ็ด จุด แปด สอง เจ็ด mm mold temp ประมาณ สองร้อยสิบเอ็ด องศาเซลเซียส, pressure ประมาณ แปดสิบเจ็ด แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ค่าต่ำสุดบน grid” กัน",
+      "seconds": 26,
+      "audioId": "AUD-52-03",
+      "audioFile": "/audio/5-2/AUD-52-03.mp3",
+      "enReference": "Let us try the Contour Explorer. Click on the map to pick a point; green means low warpage, which is good. The minimum on the 41-by-41 grid is 11.827 mm at x1 0.550, x2 0.450. Selected point: x1 0.550, x2 0.450, 11.827 mm, mold temp about 211 °C, pressure about 87. Observe how the results change. Once you get it, go to Minimum on the Grid."
+    },
+    {
+      "index": 3,
+      "title": "ค่าต่ำสุดบน grid",
+      "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียง 11.9–12.1 mm (เช่น x₁ 0.4–0.7) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียง สิบเอ็ด จุด เก้า ถึง สิบสอง จุด หนึ่ง mm (เช่น เอ็กซ์หนึ่ง ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "seconds": 26,
+      "audioId": "AUD-52-04",
+      "audioFile": "/audio/5-2/AUD-52-04.mp3",
+      "enReference": "Convert back to real units: pick a window, not a single point. In practice, machines cannot hold exact decimals and will drift. Choosing a window that keeps warpage around 11.9 to 12.1 mm, such as x1 from 0.4 to 0.7, is far more robust than aiming for 11.827. Trap: assuming green on a contour always means good without checking the scale. Next, go to the Exercise."
+    },
+    {
+      "index": 4,
+      "title": "แบบฝึกหัด",
+      "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คลิก 3 จุดบนแผนที่ (ใกล้ขอบ, กลาง, ใกล้จุดต่ำสุด) แล้วบันทึกค่า warpage ที่ได้ เลือกจุดที่ให้ warpage ≤ 12.0 mm แล้วแปลงเป็นหน่วยจริง 2 ค่า อธิบายให้หัวหน้ากะฟัง 2 บรรทัดว่า ทำไมต้องเลือกเป็น “ช่วง” ไม่ใช่ “จุด”",
+      "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คลิก สาม จุดบนแผนที่ (ใกล้ขอบ, กลาง, ใกล้จุดต่ำสุด) แล้วบันทึกค่า warpage ที่ได้ เลือกจุดที่ให้ warpage น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm แล้วแปลงเป็นหน่วยจริง สอง ค่า อธิบายให้หัวหน้ากะฟัง สอง บรรทัดว่า ทำไมต้องเลือกเป็น “ช่วง” ไม่ใช่ “จุด”",
+      "seconds": 20,
+      "audioId": "AUD-52-05",
+      "audioFile": "/audio/5-2/AUD-52-05.mp3",
+      "enReference": "Time for this exercise. Click 3 points on the map—near the edge, middle, and near the minimum—and record the warpage. Pick a point giving warpage at most 12.0 mm and convert it to 2 real units. Explain to a shift lead in 2 lines why we choose a window instead of a single point."
+    },
+    {
+      "index": 5,
+      "title": "สรุปหนึ่งหน้า",
+      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ = 0.550, x₂ = 0.450 จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: contour plot response surface grid search ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน grid สี่สิบเอ็ด คูณ สี่สิบเอ็ด คือ สิบเอ็ด จุด แปด สอง เจ็ด mm ที่ เอ็กซ์หนึ่ง เท่ากับ ศูนย์ จุด ห้า ห้า ศูนย์, เอ็กซ์สอง เท่ากับ ศูนย์ จุด สี่ ห้า ศูนย์ จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: contour plot response surface grid search ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+      "seconds": 26,
+      "audioId": "AUD-52-06",
+      "audioFile": "/audio/5-2/AUD-52-06.mp3",
+      "enReference": "Quick recap before moving on. A contour is a line of equal response everywhere along it, and spacing shows slope. The minimum on the 41-by-41 grid is 11.827 mm at x1 = 0.550, x2 = 0.450. Optimal points must be converted back to real units before setting the machine. Key terms: contour plot, response surface, grid search. When ready, go to the 6-Question Understanding Check."
+    },
+    {
+      "index": 6,
+      "title": "เช็กความเข้าใจ 6 ข้อ",
+      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "seconds": 8,
+      "audioId": "AUD-52-07",
+      "audioFile": "/audio/5-2/AUD-52-07.mp3",
+      "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
+    }
+  ]
 }

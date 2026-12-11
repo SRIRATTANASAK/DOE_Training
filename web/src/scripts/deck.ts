@@ -16,6 +16,7 @@ type Group = {
   elements: HTMLElement[];
   title: string;
   caption: string;
+  captionEn?: string;
   /** Length of the recorded narration for this screen, when a script exists. */
   seconds?: number;
   audio?: string;
@@ -25,6 +26,7 @@ type NarrationEntry = {
   index: number;
   title: string;
   displayScriptTh: string;
+  enReference?: string;
   ttsCleanTh: string;
   seconds: number;
   audioFile: string;
@@ -160,6 +162,7 @@ export async function initDeck() {
           const group = groups[i];
           if (!group) return;
           group.caption = entry.displayScriptTh;
+          group.captionEn = entry.enReference ?? '';
           group.seconds = entry.seconds;
           group.audio = entry.audioFile;
         });
@@ -211,6 +214,7 @@ export async function initDeck() {
         <div class="lp-spacer"></div>
         <button type="button" class="lp-btn" data-lp-auto aria-pressed="true">AUTO ON</button>
         <button type="button" class="lp-btn" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
+        <button type="button" class="lp-btn" data-lp-lang aria-pressed="false" aria-label="สลับภาษาคำบรรยาย">TH</button>
         <button type="button" class="lp-btn" data-lp-cc aria-pressed="true">CC ON</button>
       </div>
     </div>
@@ -308,6 +312,7 @@ export async function initDeck() {
   const volNum = $<HTMLElement>('[data-lp-volnum]');
   const autoBtn = $<HTMLButtonElement>('[data-lp-auto]');
   const speedBtn = $<HTMLButtonElement>('[data-lp-speed]');
+  const langBtn = $<HTMLButtonElement>('[data-lp-lang]');
   const ccBtn = $<HTMLButtonElement>('[data-lp-cc]');
   const backBtn = $<HTMLButtonElement>('[data-lp-back]');
   const fwdBtn = $<HTMLButtonElement>('[data-lp-fwd]');
@@ -325,6 +330,7 @@ export async function initDeck() {
     muted?: boolean;
     auto?: boolean;
     speed?: number;
+    captionLang?: 'th' | 'en';
     cc?: boolean;
   };
 
@@ -332,14 +338,21 @@ export async function initDeck() {
   let muted = saved.muted === true;
   let auto = saved.auto !== false;
   let speed = typeof saved.speed === 'number' ? saved.speed : 1;
+  let captionLang: 'th' | 'en' = saved.captionLang === 'en' ? 'en' : 'th';
   let cc = saved.cc !== false;
   let playing = false;
   let elapsed = 0;
 
+  const pathMatch = location.pathname.match(/\/(\d+)\/?$/);
+  const pathSlide = pathMatch ? Number(pathMatch[1]) : NaN;
   const stored = Number(localStorage.getItem(POS_KEY(lessonId)) ?? '');
-  let index = Number.isFinite(stored) && stored >= 1 && stored <= groups.length ? stored - 1 : 0;
-  const hash = Number(location.hash.replace('#s', ''));
-  if (Number.isFinite(hash) && hash >= 1 && hash <= groups.length) index = hash - 1;
+  let index = 0;
+  if (Number.isFinite(pathSlide)) {
+    index = pathSlide >= 1 && pathSlide <= groups.length ? pathSlide - 1 : 0;
+  } else {
+    const hash = Number(location.hash.replace('#s', ''));
+    if (Number.isFinite(hash) && hash >= 1 && hash <= groups.length) index = hash - 1;
+  }
 
   const duration = () => secondsFor(groups[index]!);
 
@@ -348,7 +361,7 @@ export async function initDeck() {
   function persist() {
     localStorage.setItem(
       PLAYER_KEY,
-      JSON.stringify({ volume, muted, auto, speed, cc }),
+      JSON.stringify({ volume, muted, auto, speed, captionLang, cc }),
     );
   }
 
@@ -371,13 +384,23 @@ export async function initDeck() {
     autoBtn.textContent = auto ? 'AUTO ON' : 'AUTO OFF';
     autoBtn.setAttribute('aria-pressed', String(auto));
     speedBtn.textContent = `${speed}x`;
+    const enCaption = groups[index]?.captionEn?.trim() ?? '';
+    langBtn.textContent = captionLang.toUpperCase();
+    langBtn.setAttribute('aria-pressed', String(captionLang === 'en'));
+    langBtn.title =
+      captionLang === 'en' && !enCaption
+        ? 'ยังไม่มีบทอังกฤษของหน้านี้'
+        : captionLang === 'en'
+          ? 'กำลังแสดงคำบรรยายภาษาอังกฤษ'
+          : 'สลับเป็นคำบรรยายภาษาอังกฤษ';
     ccBtn.textContent = cc ? 'CC ON' : 'CC OFF';
     ccBtn.setAttribute('aria-pressed', String(cc));
     ccBox.hidden = !cc;
-    ccText.textContent = groups[index]?.caption ?? '';
+    const activeCaption = captionLang === 'en' && enCaption ? enCaption : (groups[index]?.caption ?? '');
+    ccText.textContent = activeCaption;
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === groups.length - 1;
-    ccText.parentElement?.parentElement?.classList.toggle('lp-cc-empty', !groups[index]?.caption);
+    ccText.parentElement?.parentElement?.classList.toggle('lp-cc-empty', !activeCaption);
     [...tocList.children].forEach((li, i) => {
       li.classList.toggle('is-current', i === index);
       const btn = li.querySelector('button');
@@ -446,14 +469,22 @@ export async function initDeck() {
     paintControls();
   }
 
-  function go(next: number, options: { keepPlaying?: boolean } = {}) {
+  function slideUrlFor(slideNum: number): string {
+    const p = location.pathname;
+    if (/\/\d+\/?$/.test(p)) return p.replace(/\/\d+\/?$/, `/${slideNum}/`);
+    return `${p.endsWith('/') ? p : `${p}/`}${slideNum}/`;
+  }
+
+  function go(next: number, options: { keepPlaying?: boolean; fromPopState?: boolean } = {}) {
     const clamped = Math.max(0, Math.min(groups.length - 1, next));
     if (clamped === index) return;
     index = clamped;
     slidesRead = recordSlidesRead(lessonId, index, groups.length);
     elapsed = 0;
     localStorage.setItem(POS_KEY(lessonId), String(index + 1));
-    history.replaceState(null, '', `#s${index + 1}`);
+    if (!options.fromPopState) {
+      history.pushState({ slide: index + 1 }, '', slideUrlFor(index + 1));
+    }
     paint();
     window.scrollTo({
       top: 0,
@@ -530,6 +561,11 @@ export async function initDeck() {
     persist();
     paintControls();
   });
+  langBtn.addEventListener('click', () => {
+    captionLang = captionLang === 'th' ? 'en' : 'th';
+    persist();
+    paintControls();
+  });
   ccBtn.addEventListener('click', () => {
     cc = !cc;
     persist();
@@ -561,6 +597,13 @@ export async function initDeck() {
       event.preventDefault();
       go(groups.length - 1);
     }
+  });
+
+  window.addEventListener('popstate', () => {
+    const m = location.pathname.match(/\/(\d+)\/?$/);
+    const target = m ? Number(m[1]) : 1;
+    const nextIdx = target >= 1 && target <= groups.length ? target - 1 : 0;
+    go(nextIdx, { fromPopState: true });
   });
 
   let resizeTimer = 0;

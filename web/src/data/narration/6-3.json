@@ -1,79 +1,87 @@
 {
- "lesson": "6-3",
- "code": "6.3",
- "title": "เฟส 3–4: optimize → confirm → เขียนรายงาน",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Ppk ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ Ppk ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
-   "seconds": 12,
-   "audioId": "AUD-63-01",
-   "audioFile": "/audio/6-3/AUD-63-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "เฟส 3: เลือกจุดตั้ง",
-   "displayScriptTh": "จาก S12 (น้ำหนัก warpage 0.7) จุดที่แนะนำคือ (x₁, x₂) ≈ (0.30, 0.23) warpage ทำนาย 11.96 mm (สเปก ≤ 12.0), เวลารอบ 31.4 s (เพดาน 33) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น x₁ 0.25–0.35 (205–207 °C) เพื่อให้ตั้งเครื่องได้จริงและทน drift จากนั้นไปต่อที่หน้า “เฟส 4: confirm run + Ppk” กัน",
-   "ttsCleanTh": "จาก S12 (น้ำหนัก warpage ศูนย์ จุด เจ็ด) จุดที่แนะนำคือ (x₁, x₂) ≈ (ศูนย์ จุด สาม ศูนย์, ศูนย์ จุด สอง สาม) warpage ทำนาย สิบเอ็ด จุด เก้า หก mm (สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์), เวลารอบ สามสิบเอ็ด จุด สี่ s (เพดาน สามสิบสาม) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น x₁ ศูนย์ จุด สอง ห้า ถึง ศูนย์ จุด สาม ห้า (สองร้อยห้า ถึง สองร้อยเจ็ด °C) เพื่อให้ตั้งเครื่องได้จริงและทน drift จากนั้นไปต่อที่หน้า “เฟส สี่: confirm run บวก Ppk” กัน",
-   "seconds": 23,
-   "audioId": "AUD-63-02",
-   "audioFile": "/audio/6-3/AUD-63-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "เฟส 4: confirm run + Ppk",
-   "displayScriptTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.0400) ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด) จากนั้นไปต่อที่หน้า “S13, จากผล DOE สู่ Ppk” กัน",
-   "ttsCleanTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean สิบ จุด หนึ่ง ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์) ไม่ได้ลดการกระจายตัวเลย (SD ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สี่ ศูนย์ ศูนย์) ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด) จากนั้นไปต่อที่หน้า “S13, จากผล DOE สู่ Ppk” กัน",
-   "seconds": 22,
-   "audioId": "AUD-63-03",
-   "audioFile": "/audio/6-3/AUD-63-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "S13 · จากผล DOE สู่ Ppk",
-   "displayScriptTh": "มาลองเล่นจากผล DOE สู่ Ppk กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน DOE 8 หัวข้อ” กัน",
-   "ttsCleanTh": "มาลองเล่นจากผล DOE สู่ Ppk กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน DOE แปด หัวข้อ” กัน",
-   "seconds": 13,
-   "audioId": "AUD-63-04",
-   "audioFile": "/audio/6-3/AUD-63-04.mp3"
-  },
-  {
-   "index": 4,
-   "title": "รายงาน DOE 8 หัวข้อ",
-   "displayScriptTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา 10 ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
-   "ttsCleanTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา สิบ ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
-   "seconds": 28,
-   "audioId": "AUD-63-05",
-   "audioFile": "/audio/6-3/AUD-63-05.mp3"
-  },
-  {
-   "index": 5,
-   "title": "สรุปหลักสูตร",
-   "displayScriptTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม 4 เฟสนี้ เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ 2 ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม สี่ เฟสนี้ เขียนรายงาน DOE แปด หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ สอง ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
-   "seconds": 24,
-   "audioId": "AUD-63-06",
-   "audioFile": "/audio/6-3/AUD-63-06.mp3"
-  },
-  {
-   "index": 6,
-   "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่ เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.0400) รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด คำสำคัญ: ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่ เคสนี้: Ppk ศูนย์ จุด แปด ห้า เจ็ด ไปยัง หนึ่ง จุด หก หก เก้า (mean สิบ จุด หนึ่ง ศูนย์ ศูนย์ ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์, SD ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สี่ ศูนย์ ศูนย์) รายงาน DOE ที่ดีมี แปด หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด คำสำคัญ: ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 25,
-   "audioId": "AUD-63-07",
-   "audioFile": "/audio/6-3/AUD-63-07.mp3"
-  },
-  {
-   "index": 7,
-   "title": "เช็กความเข้าใจ 6 ข้อ",
-   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
-   "audioId": "AUD-63-08",
-   "audioFile": "/audio/6-3/AUD-63-08.mp3"
-  }
- ]
+  "lesson": "6-3",
+  "code": "6.3",
+  "title": "เฟส 3–4: optimize → confirm → เขียนรายงาน",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Ppk ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ Ppk ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
+      "seconds": 12,
+      "audioId": "AUD-63-01",
+      "audioFile": "/audio/6-3/AUD-63-01.mp3",
+      "enReference": "Welcome to Lesson 6.3. Phases 3 to 4 of the project: pick a setting that passes Ppk criteria, confirm it with real runs, and write a report anyone can replicate."
+    },
+    {
+      "index": 1,
+      "title": "เฟส 3: เลือกจุดตั้ง",
+      "displayScriptTh": "จาก S12 (น้ำหนัก warpage 0.7) จุดที่แนะนำคือ (x₁, x₂) ≈ (0.30, 0.23) warpage ทำนาย 11.96 mm (สเปก ≤ 12.0), เวลารอบ 31.4 s (เพดาน 33) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น x₁ 0.25–0.35 (205–207 °C) เพื่อให้ตั้งเครื่องได้จริงและทน drift จากนั้นไปต่อที่หน้า “เฟส 4: confirm run + Ppk” กัน",
+      "ttsCleanTh": "จาก S12 (น้ำหนัก warpage ศูนย์ จุด เจ็ด) จุดที่แนะนำคือ (เอ็กซ์หนึ่ง เอ็กซ์สอง) ประมาณ (ศูนย์ จุด สาม ศูนย์, ศูนย์ จุด สอง สาม) warpage ทำนาย สิบเอ็ด จุด เก้า หก mm (สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์), เวลารอบ สามสิบเอ็ด จุด สี่ s (เพดาน สามสิบสาม) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น เอ็กซ์หนึ่ง ศูนย์ จุด สอง ห้า ถึง ศูนย์ จุด สาม ห้า (สองร้อยห้า ถึง สองร้อยเจ็ด องศาเซลเซียส) เพื่อให้ตั้งเครื่องได้จริงและทน drift จากนั้นไปต่อที่หน้า “เฟส สี่: confirm run บวก Ppk” กัน",
+      "seconds": 23,
+      "audioId": "AUD-63-02",
+      "audioFile": "/audio/6-3/AUD-63-02.mp3",
+      "enReference": "From S12 (warpage weight 0.7), the recommended point is (x1, x2) about (0.30, 0.23), predicting 11.96 mm warpage (spec at most 12.0) and 31.4 s cycle time (ceiling 33). Report it as a window, such as x1 0.25 to 0.35 (205 to 207 °C), so operators can set the machine and tolerate drift. Next, go to Phase 4: Confirm Run plus Ppk."
+    },
+    {
+      "index": 2,
+      "title": "เฟส 4: confirm run + Ppk",
+      "displayScriptTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.0400) ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด) จากนั้นไปต่อที่หน้า “S13, จากผล DOE สู่ Ppk” กัน",
+      "ttsCleanTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean สิบ จุด หนึ่ง ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์) ไม่ได้ลดการกระจายตัวเลย (SD ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สี่ ศูนย์ ศูนย์) ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด) จากนั้นไปต่อที่หน้า “S13, จากผล DOE สู่ Ppk” กัน",
+      "seconds": 22,
+      "audioId": "AUD-63-03",
+      "audioFile": "/audio/6-3/AUD-63-03.mp3",
+      "enReference": "Important observation: this adjustment fixed off-center mean (10.10 to 10.00), but did not reduce spread at all (SD 0.0389 to 0.0400). To push Ppk even higher, you must reduce variation, which is a separate project on machine, material, or measurement. Next, go to S13, From DOE Results to Ppk."
+    },
+    {
+      "index": 3,
+      "title": "S13 · จากผล DOE สู่ Ppk",
+      "displayScriptTh": "มาลองเล่นจากผล DOE สู่ Ppk กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน DOE 8 หัวข้อ” กัน",
+      "ttsCleanTh": "มาลองเล่นจากผล DOE สู่ Ppk กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน DOE แปด หัวข้อ” กัน",
+      "seconds": 13,
+      "audioId": "AUD-63-04",
+      "audioFile": "/audio/6-3/AUD-63-04.mp3",
+      "enReference": "Let us try From DOE Results to Ppk. Adjust the settings as suggested on screen and observe how the results change. Once you understand it, go to The 8-Section DOE Report."
+    },
+    {
+      "index": 4,
+      "title": "รายงาน DOE 8 หัวข้อ",
+      "displayScriptTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา 10 ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
+      "ttsCleanTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา สิบ ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
+      "seconds": 28,
+      "audioId": "AUD-63-05",
+      "audioFile": "/audio/6-3/AUD-63-05.mp3",
+      "enReference": "Problem and impact: what the customer saw and what it cost. Baseline: mean, SD, Ppk, sample size, and measurement method. Factors considered: all 10 with units and ranges. Design used: type, run count, randomization, blocking, and center points. Results: effects, interactions, contour plots, and chosen point. Confirm run: run count, actual values vs prediction interval, and business impact. Next, go to Course Summary."
+    },
+    {
+      "index": 5,
+      "title": "สรุปหลักสูตร",
+      "displayScriptTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม 4 เฟสนี้ เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ 2 ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม สี่ เฟสนี้ เขียนรายงาน DOE แปด หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ สอง ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+      "seconds": 24,
+      "audioId": "AUD-63-06",
+      "audioFile": "/audio/6-3/AUD-63-06.mp3",
+      "enReference": "Quick course summary. Your next step: pick one problem on your own line, measure the baseline, and follow these 4 phases. Write an 8-section DOE report from this case using the real numbers in the lesson. List 2 limitations of this case and their impact on deployment, and propose the next project to cut variation. When ready, go to the One-Page Summary."
+    },
+    {
+      "index": 6,
+      "title": "สรุปหนึ่งหน้า",
+      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่ เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.0400) รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด คำสำคัญ: ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่ เคสนี้: Ppk ศูนย์ จุด แปด ห้า เจ็ด ไปยัง หนึ่ง จุด หก หก เก้า (mean สิบ จุด หนึ่ง ศูนย์ ศูนย์ ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์, SD ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สี่ ศูนย์ ศูนย์) รายงาน DOE ที่ดีมี แปด หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด คำสำคัญ: ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+      "seconds": 25,
+      "audioId": "AUD-63-07",
+      "audioFile": "/audio/6-3/AUD-63-07.mp3",
+      "enReference": "Quick recap before moving on. After optimizing, run a real confirmation at that point and measure new Ppk from fresh data. In this case, Ppk rose from 0.857 to 1.669 (mean 10.1000 to 10.0000, SD 0.0389 to 0.0400). A good DOE report has 8 sections from problem, design, and data to limitations. When ready, go to the 6-Question Understanding Check."
+    },
+    {
+      "index": 7,
+      "title": "เช็กความเข้าใจ 6 ข้อ",
+      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "seconds": 8,
+      "audioId": "AUD-63-08",
+      "audioFile": "/audio/6-3/AUD-63-08.mp3",
+      "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
+    }
+  ]
 }

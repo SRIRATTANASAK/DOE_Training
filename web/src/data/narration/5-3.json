@@ -1,79 +1,87 @@
 {
- "lesson": "5-3",
- "code": "5.3",
- "title": "Optimizer, desirability, confirm run",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.3 บทนี้พาคุณตั้งเป้าหมายหลายข้อพร้อมกัน ใช้ desirability รวมเป็นคะแนนเดียว แล้วปิดด้วยการทดลองยืนยัน (confirm run) ก่อนเชื่อผล",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด สาม บทนี้พาคุณตั้งเป้าหมายหลายข้อพร้อมกัน ใช้ desirability รวมเป็นคะแนนเดียว แล้วปิดด้วยการทดลองยืนยัน (confirm run) ก่อนเชื่อผล",
-   "seconds": 13,
-   "audioId": "AUD-53-01",
-   "audioFile": "/audio/5-3/AUD-53-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "เป้าหมายเดียว → หลายเป้าหมาย",
-   "displayScriptTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: warpage ต่ำ สเปก ≤ 12.0 mm (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน ≤ 33 s สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “desirability รวมเป็นคะแนนเดียว” กัน",
-   "ttsCleanTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: warpage ต่ำ สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน น้อยกว่าหรือเท่ากับ สามสิบสาม s สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “desirability รวมเป็นคะแนนเดียว” กัน",
-   "seconds": 21,
-   "audioId": "AUD-53-02",
-   "audioFile": "/audio/5-3/AUD-53-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "desirability รวมเป็นคะแนนเดียว",
-   "displayScriptTh": "desirability รวมเป็นคะแนนเดียว score แปลงแต่ละเป้าเป็น 0–1 (ยิ่งดี = ใกล้ 1) w คือ “น้ำหนักความสำคัญ” ที่ทีมตกลงกัน ก่อน เห็นผล ทั้งสามจุดยังผ่านสเปก (≤12.0 mm, ≤33 s) แต่จุดที่ “แบนที่สุด” แลกมาด้วยเวลารอบที่ยาวขึ้น หลักคิด: optimizer ไม่ได้ “ตัดสินใจแทนคน” มันแค่หา จากนั้นไปต่อที่หน้า “S12, Optimizer Challenge” กัน",
-   "ttsCleanTh": "desirability รวมเป็นคะแนนเดียว score แปลงแต่ละเป้าเป็น ศูนย์ ถึง หนึ่ง (ยิ่งดี เท่ากับ ใกล้ หนึ่ง) w คือ “น้ำหนักความสำคัญ” ที่ทีมตกลงกัน ก่อน เห็นผล ทั้งสามจุดยังผ่านสเปก ( น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm, น้อยกว่าหรือเท่ากับ สามสิบสาม s) แต่จุดที่ “แบนที่สุด” แลกมาด้วยเวลารอบที่ยาวขึ้น หลักคิด: optimizer ไม่ได้ “ตัดสินใจแทนคน” มันแค่หา จากนั้นไปต่อที่หน้า “S12, Optimizer Challenge” กัน",
-   "seconds": 26,
-   "audioId": "AUD-53-03",
-   "audioFile": "/audio/5-3/AUD-53-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "S12 · Optimizer Challenge",
-   "displayScriptTh": "มาลองเล่น Optimizer Challenge กัน เป้าหมายคู่: warpage ต่ำ (≤ 12 mm) และเวลารอบ ≤ 33 s หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย warpage ทำนาย 12.277 mm (ช่วง ±2SD 12.177 ถึง 12.377 ), เวลารอบ 31.2 s, warpage ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “confirm run: ขั้นที่คนมักข้าม” กัน",
-   "ttsCleanTh": "มาลองเล่น Optimizer Challenge กัน เป้าหมายคู่: warpage ต่ำ ( น้อยกว่าหรือเท่ากับ สิบสอง mm) และเวลารอบ น้อยกว่าหรือเท่ากับ สามสิบสาม s หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย warpage ทำนาย สิบสอง จุด สอง เจ็ด เจ็ด mm (ช่วง บวกลบ 2SD สิบสอง จุด หนึ่ง เจ็ด เจ็ด ถึง สิบสอง จุด สาม เจ็ด เจ็ด ), เวลารอบ สามสิบเอ็ด จุด สอง s, warpage ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “confirm run: ขั้นที่คนมักข้าม” กัน",
-   "seconds": 27,
-   "audioId": "AUD-53-04",
-   "audioFile": "/audio/5-3/AUD-53-04.mp3"
-  },
-  {
-   "index": 4,
-   "title": "confirm run: ขั้นที่คนมักข้าม",
-   "displayScriptTh": "ก่อนปรับไลน์จริง ต้องทำ 3 อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ 3–5 ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย ±2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "ก่อนปรับไลน์จริง ต้องทำ สาม อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ สาม ถึง ห้า ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย บวกลบ 2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 26,
-   "audioId": "AUD-53-05",
-   "audioFile": "/audio/5-3/AUD-53-05.mp3"
-  },
-  {
-   "index": 5,
-   "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ลองปรับน้ำหนักเป็น 0.9 และ 0.4 แล้วบันทึกว่าจุดที่แนะนำขยับไปทางไหน เขียน checklist 5 ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป อธิบาย 2 บรรทัดว่า ถ้า warpage ทำนาย 11.85 mm แต่ช่วงทำนายคือ 11.75–11.95 mm จะสรุปอย่างไร",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ลองปรับน้ำหนักเป็น ศูนย์ จุด เก้า และ ศูนย์ จุด สี่ แล้วบันทึกว่าจุดที่แนะนำขยับไปทางไหน เขียน checklist ห้า ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป อธิบาย สอง บรรทัดว่า ถ้า warpage ทำนาย สิบเอ็ด จุด แปด ห้า mm แต่ช่วงทำนายคือ สิบเอ็ด จุด เจ็ด ห้า ถึง สิบเอ็ด จุด เก้า ห้า mm จะสรุปอย่างไร",
-   "seconds": 21,
-   "audioId": "AUD-53-06",
-   "audioFile": "/audio/5-3/AUD-53-06.mp3"
-  },
-  {
-   "index": 6,
-   "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ desirability แปลงแต่ละเป้าหมายเป็นคะแนน 0–1 แล้วถ่วงน้ำหนักรวมเป็นคะแนนเดียว จุดที่ดีที่สุดสำหรับน้ำหนักหนึ่ง อาจไม่ใช่จุดที่ดีที่สุดของอีกน้ำหนักหนึ่ง ก่อนปรับไลน์ต้องรันยืนยันที่จุดนั้นจริง และเทียบกับช่วงทำนาย คำสำคัญ: desirability ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ desirability แปลงแต่ละเป้าหมายเป็นคะแนน ศูนย์ ถึง หนึ่ง แล้วถ่วงน้ำหนักรวมเป็นคะแนนเดียว จุดที่ดีที่สุดสำหรับน้ำหนักหนึ่ง อาจไม่ใช่จุดที่ดีที่สุดของอีกน้ำหนักหนึ่ง ก่อนปรับไลน์ต้องรันยืนยันที่จุดนั้นจริง และเทียบกับช่วงทำนาย คำสำคัญ: desirability ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 26,
-   "audioId": "AUD-53-07",
-   "audioFile": "/audio/5-3/AUD-53-07.mp3"
-  },
-  {
-   "index": 7,
-   "title": "เช็กความเข้าใจ 6 ข้อ",
-   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
-   "audioId": "AUD-53-08",
-   "audioFile": "/audio/5-3/AUD-53-08.mp3"
-  }
- ]
+  "lesson": "5-3",
+  "code": "5.3",
+  "title": "Optimizer, desirability, confirm run",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.3 บทนี้พาคุณตั้งเป้าหมายหลายข้อพร้อมกัน ใช้ desirability รวมเป็นคะแนนเดียว แล้วปิดด้วยการทดลองยืนยัน (confirm run) ก่อนเชื่อผล",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด สาม บทนี้พาคุณตั้งเป้าหมายหลายข้อพร้อมกัน ใช้ desirability รวมเป็นคะแนนเดียว แล้วปิดด้วยการทดลองยืนยัน (confirm run) ก่อนเชื่อผล",
+      "seconds": 13,
+      "audioId": "AUD-53-01",
+      "audioFile": "/audio/5-3/AUD-53-01.mp3",
+      "enReference": "Welcome to Lesson 5.3. This lesson teaches you to balance multiple goals at once using desirability to combine them into one score, then close with a confirmation run before trusting the result."
+    },
+    {
+      "index": 1,
+      "title": "เป้าหมายเดียว → หลายเป้าหมาย",
+      "displayScriptTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: warpage ต่ำ สเปก ≤ 12.0 mm (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน ≤ 33 s สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “desirability รวมเป็นคะแนนเดียว” กัน",
+      "ttsCleanTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: warpage ต่ำ สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน น้อยกว่าหรือเท่ากับ สามสิบสาม s สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “desirability รวมเป็นคะแนนเดียว” กัน",
+      "seconds": 21,
+      "audioId": "AUD-53-02",
+      "audioFile": "/audio/5-3/AUD-53-02.mp3",
+      "enReference": "Here we want two things at once: low warpage with spec at most 12.0 mm (lower is better), and short cycle time with a ceiling of 33 s. These two conflict: raising mold temperature cuts warpage, but requires longer cooling, which lengthens cycle time. Next, let us go to Desirability Combined into One Score."
+    },
+    {
+      "index": 2,
+      "title": "desirability รวมเป็นคะแนนเดียว",
+      "displayScriptTh": "desirability รวมเป็นคะแนนเดียว score แปลงแต่ละเป้าเป็น 0–1 (ยิ่งดี = ใกล้ 1) w คือ “น้ำหนักความสำคัญ” ที่ทีมตกลงกัน ก่อน เห็นผล ทั้งสามจุดยังผ่านสเปก (≤12.0 mm, ≤33 s) แต่จุดที่ “แบนที่สุด” แลกมาด้วยเวลารอบที่ยาวขึ้น หลักคิด: optimizer ไม่ได้ “ตัดสินใจแทนคน” มันแค่หา จากนั้นไปต่อที่หน้า “S12, Optimizer Challenge” กัน",
+      "ttsCleanTh": "desirability รวมเป็นคะแนนเดียว score แปลงแต่ละเป้าเป็น ศูนย์ ถึง หนึ่ง (ยิ่งดี เท่ากับ ใกล้ หนึ่ง) w คือ “น้ำหนักความสำคัญ” ที่ทีมตกลงกัน ก่อน เห็นผล ทั้งสามจุดยังผ่านสเปก ( น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ mm, น้อยกว่าหรือเท่ากับ สามสิบสาม s) แต่จุดที่ “แบนที่สุด” แลกมาด้วยเวลารอบที่ยาวขึ้น หลักคิด: optimizer ไม่ได้ “ตัดสินใจแทนคน” มันแค่หา จากนั้นไปต่อที่หน้า “S12, Optimizer Challenge” กัน",
+      "seconds": 26,
+      "audioId": "AUD-53-03",
+      "audioFile": "/audio/5-3/AUD-53-03.mp3",
+      "enReference": "Desirability combines goals into a single score from 0 to 1, where closer to 1 is better. Weight w is the importance the team agrees on before seeing results. All three points still pass spec (at most 12.0 mm and 33 s), but the flattest point trades off longer cycle time. Key idea: the optimizer does not decide for people, it just searches. Next, go to S12, Optimizer Challenge."
+    },
+    {
+      "index": 3,
+      "title": "S12 · Optimizer Challenge",
+      "displayScriptTh": "มาลองเล่น Optimizer Challenge กัน เป้าหมายคู่: warpage ต่ำ (≤ 12 mm) และเวลารอบ ≤ 33 s หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย warpage ทำนาย 12.277 mm (ช่วง ±2SD 12.177 ถึง 12.377 ), เวลารอบ 31.2 s, warpage ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “confirm run: ขั้นที่คนมักข้าม” กัน",
+      "ttsCleanTh": "มาลองเล่น Optimizer Challenge กัน เป้าหมายคู่: warpage ต่ำ ( น้อยกว่าหรือเท่ากับ สิบสอง mm) และเวลารอบ น้อยกว่าหรือเท่ากับ สามสิบสาม s หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย warpage ทำนาย สิบสอง จุด สอง เจ็ด เจ็ด mm (ช่วง บวกลบ 2SD สิบสอง จุด หนึ่ง เจ็ด เจ็ด ถึง สิบสอง จุด สาม เจ็ด เจ็ด ), เวลารอบ สามสิบเอ็ด จุด สอง s, warpage ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “confirm run: ขั้นที่คนมักข้าม” กัน",
+      "seconds": 27,
+      "audioId": "AUD-53-04",
+      "audioFile": "/audio/5-3/AUD-53-04.mp3",
+      "enReference": "Let us try the Optimizer Challenge. Dual goal: low warpage (at most 12 mm) and cycle time at most 33 s. Find a point that passes both. Not passing yet: predicted warpage 12.277 mm (plus/minus 2SD interval 12.177 to 12.377), cycle time 31.2 s, warpage still over target. Observe how the results change. Once you get it, go to Confirm Run: The Step People Skip."
+    },
+    {
+      "index": 4,
+      "title": "confirm run: ขั้นที่คนมักข้าม",
+      "displayScriptTh": "ก่อนปรับไลน์จริง ต้องทำ 3 อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ 3–5 ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย ±2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "ttsCleanTh": "ก่อนปรับไลน์จริง ต้องทำ สาม อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ สาม ถึง ห้า ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย บวกลบ 2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "seconds": 26,
+      "audioId": "AUD-53-05",
+      "audioFile": "/audio/5-3/AUD-53-05.mp3",
+      "enReference": "Before adjusting the real line, do 3 things: set the machine to the chosen point and record actual settings (rarely exact decimals); run 3 to 5 new trials at that point, not reusing old data; compare against the plus/minus 2SD prediction interval. If inside, the model is valid, and you can measure long-term Ppk in D6. Next, go to the Exercise."
+    },
+    {
+      "index": 5,
+      "title": "แบบฝึกหัด",
+      "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ลองปรับน้ำหนักเป็น 0.9 และ 0.4 แล้วบันทึกว่าจุดที่แนะนำขยับไปทางไหน เขียน checklist 5 ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป อธิบาย 2 บรรทัดว่า ถ้า warpage ทำนาย 11.85 mm แต่ช่วงทำนายคือ 11.75–11.95 mm จะสรุปอย่างไร",
+      "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ลองปรับน้ำหนักเป็น ศูนย์ จุด เก้า และ ศูนย์ จุด สี่ แล้วบันทึกว่าจุดที่แนะนำขยับไปทางไหน เขียน checklist ห้า ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป อธิบาย สอง บรรทัดว่า ถ้า warpage ทำนาย สิบเอ็ด จุด แปด ห้า mm แต่ช่วงทำนายคือ สิบเอ็ด จุด เจ็ด ห้า ถึง สิบเอ็ด จุด เก้า ห้า mm จะสรุปอย่างไร",
+      "seconds": 21,
+      "audioId": "AUD-53-06",
+      "audioFile": "/audio/5-3/AUD-53-06.mp3",
+      "enReference": "Time for this exercise. Try setting weights to 0.9 and 0.4 and record which way the recommended point shifts. Write your team's own 5-item checklist before the next line adjustment. Explain in 2 lines what you conclude if predicted warpage is 11.85 mm with a 11.75 to 11.95 mm interval."
+    },
+    {
+      "index": 6,
+      "title": "สรุปหนึ่งหน้า",
+      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ desirability แปลงแต่ละเป้าหมายเป็นคะแนน 0–1 แล้วถ่วงน้ำหนักรวมเป็นคะแนนเดียว จุดที่ดีที่สุดสำหรับน้ำหนักหนึ่ง อาจไม่ใช่จุดที่ดีที่สุดของอีกน้ำหนักหนึ่ง ก่อนปรับไลน์ต้องรันยืนยันที่จุดนั้นจริง และเทียบกับช่วงทำนาย คำสำคัญ: desirability ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ desirability แปลงแต่ละเป้าหมายเป็นคะแนน ศูนย์ ถึง หนึ่ง แล้วถ่วงน้ำหนักรวมเป็นคะแนนเดียว จุดที่ดีที่สุดสำหรับน้ำหนักหนึ่ง อาจไม่ใช่จุดที่ดีที่สุดของอีกน้ำหนักหนึ่ง ก่อนปรับไลน์ต้องรันยืนยันที่จุดนั้นจริง และเทียบกับช่วงทำนาย คำสำคัญ: desirability ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+      "seconds": 26,
+      "audioId": "AUD-53-07",
+      "audioFile": "/audio/5-3/AUD-53-07.mp3",
+      "enReference": "Quick recap before moving on. Desirability converts each goal to a 0-to-1 score and weights them into one combined score. The best point for one weight may not be best for another. Before adjusting the line, run a real confirmation at that point and compare with the prediction interval. Key term: desirability. When ready, go to the 6-Question Understanding Check."
+    },
+    {
+      "index": 7,
+      "title": "เช็กความเข้าใจ 6 ข้อ",
+      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "seconds": 8,
+      "audioId": "AUD-53-08",
+      "audioFile": "/audio/5-3/AUD-53-08.mp3",
+      "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
+    }
+  ]
 }

@@ -1,88 +1,97 @@
 {
- "lesson": "2-1",
- "code": "2.1",
- "title": "Screening → Optimization → Confirmation",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 2.1 โครงการ DOE ที่สำเร็จแบ่งงานเป็นสามระยะ คือ Screening, Optimization และ Confirmation บทนี้จะทำให้คุณรู้ว่าตอนนี้อยู่ระยะไหน และต้องส่งอะไรต่อให้ระยะถัดไป",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สอง จุด หนึ่ง โครงการ DOE ที่สำเร็จแบ่งงานเป็นสามระยะ คือ Screening, Optimization และ Confirmation บทนี้จะทำให้คุณรู้ว่าตอนนี้อยู่ระยะไหน และต้องส่งอะไรต่อให้ระยะถัดไป",
-   "seconds": 15,
-   "audioId": "AUD-21-01",
-   "audioFile": "/audio/2-1/AUD-21-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "ทำไมต้องแบ่งเป็นระยะ",
-   "displayScriptTh": "การทดลองหนึ่งครั้งกินทั้งเงินและเวลาเครื่อง ถ้าถามคำถามผิดรอบ จะต้องทำใหม่ทั้งชุด การแบ่ง 3 ระยะทำให้แต่ละรอบ “ตอบคำถามเดียว” และตัดสินใจได้ก่อนจ่ายรอบถัดไป หลักคิดเรื่องงบ: อย่าถาม “มีงบกี่รัน” แต่ถามว่า “คำถามนี้ต้องใช้ข้อมูลแบบไหน” บางครั้ง 8 รันแบบ screening ให้คำตอบที่คุ้มกว่าการทำ 36 รันแบบ จากนั้นไปต่อที่หน้า “คำนวณแผนด้วยตัวเอง” กัน",
-   "ttsCleanTh": "การทดลองหนึ่งครั้งกินทั้งเงินและเวลาเครื่อง ถ้าถามคำถามผิดรอบ จะต้องทำใหม่ทั้งชุด การแบ่ง สาม ระยะทำให้แต่ละรอบ “ตอบคำถามเดียว” และตัดสินใจได้ก่อนจ่ายรอบถัดไป หลักคิดเรื่องงบ: อย่าถาม “มีงบกี่รัน” แต่ถามว่า “คำถามนี้ต้องใช้ข้อมูลแบบไหน” บางครั้ง แปด รันแบบ screening ให้คำตอบที่คุ้มกว่าการทำ สามสิบหก รันแบบ จากนั้นไปต่อที่หน้า “คำนวณแผนด้วยตัวเอง” กัน",
-   "seconds": 28,
-   "audioId": "AUD-21-02",
-   "audioFile": "/audio/2-1/AUD-21-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "คำนวณแผนด้วยตัวเอง",
-   "displayScriptTh": "คำนวณแผนด้วยตัวเอง ลองทำตามขั้นตอนบนหน้าจอทีละขั้น แล้วตรวจคำตอบของตัวเองก่อนไปต่อ",
-   "ttsCleanTh": "คำนวณแผนด้วยตัวเอง ลองทำตามขั้นตอนบนหน้าจอทีละขั้น แล้วตรวจคำตอบของตัวเองก่อนไปต่อ",
-   "seconds": 7,
-   "audioId": "AUD-21-03",
-   "audioFile": "/audio/2-1/AUD-21-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "หน้า 4",
-   "displayScriptTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
-   "ttsCleanTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
-   "seconds": 13,
-   "audioId": "AUD-21-04",
-   "audioFile": "/audio/2-1/AUD-21-04.mp3"
-  },
-  {
-   "index": 4,
-   "title": "จำนวนรันเป็นตัวคูณตรงของงบ",
-   "displayScriptTh": "ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน จะเห็นว่า จำนวนรันเป็นตัวคูณตรงของงบ และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้ ตัวอย่างที่ใช้บ่อยในหลักสูตรนี้: สังเกตแถวสุดท้าย: 16 รัน สำหรับ 7 ปัจจัย เทียบกับ full factorial 128 รัน ประหยัด 8 เท่า จากนั้นไปต่อที่หน้า “การยอมแลกของ screening” กัน",
-   "ttsCleanTh": "ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน จะเห็นว่า จำนวนรันเป็นตัวคูณตรงของงบ และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้ ตัวอย่างที่ใช้บ่อยในหลักสูตรนี้: สังเกตแถวสุดท้าย: สิบหก รัน สำหรับ เจ็ด ปัจจัย เทียบกับ full factorial หนึ่งร้อยยี่สิบแปด รัน ประหยัด แปด เท่า จากนั้นไปต่อที่หน้า “การยอมแลกของ screening” กัน",
-   "seconds": 28,
-   "audioId": "AUD-21-05",
-   "audioFile": "/audio/2-1/AUD-21-05.mp3"
-  },
-  {
-   "index": 5,
-   "title": "การยอมแลกของ screening",
-   "displayScriptTh": "เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ 2^k อีกต่อไป ผลคือบางพจน์ ปนกัน (alias) เช่น main effect A อาจปนกับ interaction BCD ถ้าใช้ resolution III ⇒ main effect ปนกับ 2-factor interaction → ใช้คัดปัจจัยเท่านั้น ถ้าใช้ resolution IV ⇒ main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง → จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ สอง^k อีกต่อไป ผลคือบางพจน์ ปนกัน (alias) เช่น main effect A อาจปนกับ interaction BCD ถ้าใช้ resolution III แปลว่า main effect ปนกับ สอง-factor interaction ไปยัง ใช้คัดปัจจัยเท่านั้น ถ้าใช้ resolution IV แปลว่า main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง ไปยัง จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 27,
-   "audioId": "AUD-21-06",
-   "audioFile": "/audio/2-1/AUD-21-06.mp3"
-  },
-  {
-   "index": 6,
-   "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res IV แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง ห้า ปัจจัย, full factorial, หนึ่ง ซ้ำ, สาม center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res IV แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
-   "seconds": 21,
-   "audioId": "AUD-21-07",
-   "audioFile": "/audio/2-1/AUD-21-07.mp3"
-  },
-  {
-   "index": 7,
-   "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ งาน DOE เกือบทั้งหมดเดิน 3 ระยะ: screening (คัดปัจจัย) → optimization (หาช่วงดี) → confirmation (ยืนยัน) screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction 2⁴ full factorial 2 ซ้ำ + 4 center ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ งาน DOE เกือบทั้งหมดเดิน สาม ระยะ: screening (คัดปัจจัย) ไปยัง optimization (หาช่วงดี) ไปยัง confirmation (ยืนยัน) screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction สอง กำลังสี่ full factorial สอง ซ้ำ บวก สี่ center ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
-   "seconds": 26,
-   "audioId": "AUD-21-08",
-   "audioFile": "/audio/2-1/AUD-21-08.mp3"
-  },
-  {
-   "index": 8,
-   "title": "เช็กความเข้าใจ 5 ข้อ",
-   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
-   "audioId": "AUD-21-09",
-   "audioFile": "/audio/2-1/AUD-21-09.mp3"
-  }
- ]
+  "lesson": "2-1",
+  "code": "2.1",
+  "title": "Screening → Optimization → Confirmation",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 2.1 โครงการ DOE ที่สำเร็จแบ่งงานเป็นสามระยะ คือ Screening, Optimization และ Confirmation บทนี้จะทำให้คุณรู้ว่าตอนนี้อยู่ระยะไหน และต้องส่งอะไรต่อให้ระยะถัดไป",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สอง จุด หนึ่ง โครงการ DOE ที่สำเร็จแบ่งงานเป็นสามระยะ คือ Screening, Optimization และ Confirmation บทนี้จะทำให้คุณรู้ว่าตอนนี้อยู่ระยะไหน และต้องส่งอะไรต่อให้ระยะถัดไป",
+      "seconds": 15,
+      "audioId": "AUD-21-01",
+      "audioFile": "/audio/2-1/AUD-21-01.mp3",
+      "enReference": "Welcome to Lesson 2.1. A successful DOE project splits work into three stages: Screening, Optimization, and Confirmation. This lesson helps you know which stage you are in and what to hand off to the next stage."
+    },
+    {
+      "index": 1,
+      "title": "ทำไมต้องแบ่งเป็นระยะ",
+      "displayScriptTh": "การทดลองหนึ่งครั้งกินทั้งเงินและเวลาเครื่อง ถ้าถามคำถามผิดรอบ จะต้องทำใหม่ทั้งชุด การแบ่ง 3 ระยะทำให้แต่ละรอบ “ตอบคำถามเดียว” และตัดสินใจได้ก่อนจ่ายรอบถัดไป หลักคิดเรื่องงบ: อย่าถาม “มีงบกี่รัน” แต่ถามว่า “คำถามนี้ต้องใช้ข้อมูลแบบไหน” บางครั้ง 8 รันแบบ screening ให้คำตอบที่คุ้มกว่าการทำ 36 รันแบบ จากนั้นไปต่อที่หน้า “คำนวณแผนด้วยตัวเอง” กัน",
+      "ttsCleanTh": "การทดลองหนึ่งครั้งกินทั้งเงินและเวลาเครื่อง ถ้าถามคำถามผิดรอบ จะต้องทำใหม่ทั้งชุด การแบ่ง สาม ระยะทำให้แต่ละรอบ “ตอบคำถามเดียว” และตัดสินใจได้ก่อนจ่ายรอบถัดไป หลักคิดเรื่องงบ: อย่าถาม “มีงบกี่รัน” แต่ถามว่า “คำถามนี้ต้องใช้ข้อมูลแบบไหน” บางครั้ง แปด รันแบบ screening ให้คำตอบที่คุ้มกว่าการทำ สามสิบหก รันแบบ จากนั้นไปต่อที่หน้า “คำนวณแผนด้วยตัวเอง” กัน",
+      "seconds": 28,
+      "audioId": "AUD-21-02",
+      "audioFile": "/audio/2-1/AUD-21-02.mp3",
+      "enReference": "Each experiment run costs money and machine time. If you ask the wrong question in a round, you have to redo the whole set. Splitting into 3 stages lets each round answer one question and decide before paying for the next round. Budget mindset: do not ask how many runs you can afford, ask what data this question needs. Sometimes an 8-run screening gives a better answer than 36 runs. Next, let us go to Calculate the Plan Yourself."
+    },
+    {
+      "index": 2,
+      "title": "คำนวณแผนด้วยตัวเอง",
+      "displayScriptTh": "คำนวณแผนด้วยตัวเอง ลองทำตามขั้นตอนบนหน้าจอทีละขั้น แล้วตรวจคำตอบของตัวเองก่อนไปต่อ",
+      "ttsCleanTh": "คำนวณแผนด้วยตัวเอง ลองทำตามขั้นตอนบนหน้าจอทีละขั้น แล้วตรวจคำตอบของตัวเองก่อนไปต่อ",
+      "seconds": 7,
+      "audioId": "AUD-21-03",
+      "audioFile": "/audio/2-1/AUD-21-03.mp3",
+      "enReference": "Calculate the plan yourself. Follow the steps on screen one by one and check your answers before moving on."
+    },
+    {
+      "index": 3,
+      "title": "หน้า 4",
+      "displayScriptTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
+      "ttsCleanTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
+      "seconds": 13,
+      "audioId": "AUD-21-04",
+      "audioFile": "/audio/2-1/AUD-21-04.mp3",
+      "enReference": "Let us try the simulator on this page. Adjust the settings as suggested on screen and observe how the results change. Once you understand it, let us move to Run Count as a Direct Budget Multiplier."
+    },
+    {
+      "index": 4,
+      "title": "จำนวนรันเป็นตัวคูณตรงของงบ",
+      "displayScriptTh": "ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน จะเห็นว่า จำนวนรันเป็นตัวคูณตรงของงบ และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้ ตัวอย่างที่ใช้บ่อยในหลักสูตรนี้: สังเกตแถวสุดท้าย: 16 รัน สำหรับ 7 ปัจจัย เทียบกับ full factorial 128 รัน ประหยัด 8 เท่า จากนั้นไปต่อที่หน้า “การยอมแลกของ screening” กัน",
+      "ttsCleanTh": "ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน จะเห็นว่า จำนวนรันเป็นตัวคูณตรงของงบ และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้ ตัวอย่างที่ใช้บ่อยในหลักสูตรนี้: สังเกตแถวสุดท้าย: สิบหก รัน สำหรับ เจ็ด ปัจจัย เทียบกับ full factorial หนึ่งร้อยยี่สิบแปด รัน ประหยัด แปด เท่า จากนั้นไปต่อที่หน้า “การยอมแลกของ screening” กัน",
+      "seconds": 28,
+      "audioId": "AUD-21-05",
+      "audioFile": "/audio/2-1/AUD-21-05.mp3",
+      "enReference": "Try adjusting the numbers in the simulator: number of factors, design type, replicates, center points, and cost per run. You will see that run count directly multiplies the budget, and the simulator warns you when a chosen plan cannot answer the question. Common example in this course: look at the last row, 16 runs for 7 factors compared to 128 runs for a full factorial, saving 8 times the cost. Next, let us go to The Screening Trade-off."
+    },
+    {
+      "index": 5,
+      "title": "การยอมแลกของ screening",
+      "displayScriptTh": "เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ 2^k อีกต่อไป ผลคือบางพจน์ ปนกัน (alias) เช่น main effect A อาจปนกับ interaction BCD ถ้าใช้ resolution III ⇒ main effect ปนกับ 2-factor interaction → ใช้คัดปัจจัยเท่านั้น ถ้าใช้ resolution IV ⇒ main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง → จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "ttsCleanTh": "เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ สอง^k อีกต่อไป ผลคือบางพจน์ ปนกัน (alias) เช่น main effect A อาจปนกับ interaction BCD ถ้าใช้ resolution III แปลว่า main effect ปนกับ สอง-factor interaction ไปยัง ใช้คัดปัจจัยเท่านั้น ถ้าใช้ resolution IV แปลว่า main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง ไปยัง จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+      "seconds": 27,
+      "audioId": "AUD-21-06",
+      "audioFile": "/audio/2-1/AUD-21-06.mp3",
+      "enReference": "When running a fractional factorial, we no longer test every corner of 2 to the k. As a result, some terms alias with each other, for example main effect A may alias with interaction BCD. With resolution III, main effects alias with 2-factor interactions, so use it only for screening factors. With resolution IV, main effects do not alias with 2-factor interactions, though 2-factor interactions alias with each other. Next, let us go to the Exercise."
+    },
+    {
+      "index": 6,
+      "title": "แบบฝึกหัด",
+      "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res IV แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
+      "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง ห้า ปัจจัย, full factorial, หนึ่ง ซ้ำ, สาม center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res IV แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
+      "seconds": 21,
+      "audioId": "AUD-21-07",
+      "audioFile": "/audio/2-1/AUD-21-07.mp3",
+      "enReference": "Time for this exercise. Use S03 and set 5 factors, full factorial, 1 replicate, and 3 center points, then note the run count and budget. Switch to resolution IV and compare the budget. If you save half the cost but get weaker conclusions, which one would you choose and why? Write one sentence explaining your choice to the plant manager."
+    },
+    {
+      "index": 7,
+      "title": "สรุปหนึ่งหน้า",
+      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ งาน DOE เกือบทั้งหมดเดิน 3 ระยะ: screening (คัดปัจจัย) → optimization (หาช่วงดี) → confirmation (ยืนยัน) screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction 2⁴ full factorial 2 ซ้ำ + 4 center ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
+      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ งาน DOE เกือบทั้งหมดเดิน สาม ระยะ: screening (คัดปัจจัย) ไปยัง optimization (หาช่วงดี) ไปยัง confirmation (ยืนยัน) screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction สอง กำลังสี่ full factorial สอง ซ้ำ บวก สี่ center ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
+      "seconds": 26,
+      "audioId": "AUD-21-08",
+      "audioFile": "/audio/2-1/AUD-21-08.mp3",
+      "enReference": "Quick recap before moving on. Almost all DOE work follows 3 stages: screening to filter factors, optimization to find the sweet spot, and confirmation to verify. Screening uses fractional resolution III to save runs, accepting that main effects alias with interactions. A 2-to-the-4th full factorial with 2 replicates and 4 center points is for deeper study. When ready, go to the 5-Question Understanding Check."
+    },
+    {
+      "index": 8,
+      "title": "เช็กความเข้าใจ 5 ข้อ",
+      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+      "seconds": 8,
+      "audioId": "AUD-21-09",
+      "audioFile": "/audio/2-1/AUD-21-09.mp3",
+      "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
+    }
+  ]
 }
