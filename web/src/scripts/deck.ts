@@ -11,6 +11,7 @@
  */
 
 import { getSlidesRead, recordSlidesRead } from '../lib/progress';
+import { withBase } from '../lib/urls';
 
 type Group = {
   elements: HTMLElement[];
@@ -290,6 +291,11 @@ export async function initDeck() {
   frame.className = 'deck-frame';
   const stage = document.createElement('div');
   stage.className = 'deck-stage';
+  const audio = document.createElement('audio');
+  audio.setAttribute('data-slide-audio', '1');
+  audio.preload = 'metadata';
+  audio.hidden = true;
+  player.appendChild(audio);
   stage.append(player);
   if (mainEl) stage.append(mainEl);
   frame.append(stage);
@@ -350,6 +356,9 @@ export async function initDeck() {
   let cc = saved.cc !== false;
   let playing = false;
   let elapsed = 0;
+  let loadedAudio = '';
+  let audioFailed = false;
+  let advancing = false;
 
   const pathMatch = location.pathname.match(/\/(\d+)\/?$/);
   const pathSlide = pathMatch ? Number(pathMatch[1]) : NaN;
@@ -362,7 +371,46 @@ export async function initDeck() {
     if (Number.isFinite(hash) && hash >= 1 && hash <= groups.length) index = hash - 1;
   }
 
-  const duration = () => secondsFor(groups[index]!);
+  function hasAudioForCurrent(): boolean {
+    return Boolean(groups[index]?.audio?.trim()) && !audioFailed;
+  }
+
+  function hasLoadedAudioDuration(): boolean {
+    return hasAudioForCurrent() && Number.isFinite(audio.duration) && audio.duration > 0;
+  }
+
+  function applyAudioSettings() {
+    audio.volume = Math.max(0, Math.min(1, volume / 100));
+    audio.muted = muted;
+    audio.playbackRate = speed;
+  }
+
+  function syncAudioSource() {
+    const raw = groups[index]?.audio?.trim() ?? '';
+    if (!raw) {
+      if (loadedAudio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        loadedAudio = '';
+      }
+      audioFailed = false;
+      return;
+    }
+    const targetSrc = withBase(raw);
+    if (loadedAudio !== targetSrc) {
+      loadedAudio = targetSrc;
+      audioFailed = false;
+      audio.pause();
+      audio.src = targetSrc;
+      audio.currentTime = 0;
+      elapsed = 0;
+      applyAudioSettings();
+      audio.load();
+    }
+  }
+
+  const duration = () => (hasLoadedAudioDuration() ? audio.duration : secondsFor(groups[index]!));
 
   let slidesRead = Math.min(groups.length, getSlidesRead(lessonId));
 
@@ -376,6 +424,9 @@ export async function initDeck() {
   /* --------------------------------------------------------------- render */
   function paintControls() {
     const total = duration();
+    const hasScreenAudio = Boolean(groups[index]?.audio?.trim());
+    noSound.hidden = hasScreenAudio;
+    if (!hasScreenAudio) noSound.textContent = 'ยังไม่มีไฟล์เสียง';
     icon.textContent = playing ? '❚❚' : '▶';
     playButton.setAttribute('aria-label', playing ? 'หยุดเสียงบรรยาย' : 'เล่นเสียงบรรยาย');
     playButton.classList.toggle('is-playing', playing);
@@ -433,6 +484,7 @@ export async function initDeck() {
   }
 
   function paint() {
+    syncAudioSource();
     paintSlides();
     paintControls();
     fitStage();
@@ -443,17 +495,38 @@ export async function initDeck() {
   let raf = 0;
   let last = 0;
 
+  function finishScreen() {
+    if (advancing) return;
+    advancing = true;
+    if (auto && index < groups.length - 1) {
+      go(index + 1, { keepPlaying: true });
+    } else {
+      stop();
+    }
+  }
+
   function tick(now: number) {
     if (!playing) return;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
-    elapsed = Math.min(duration(), elapsed + dt * speed);
+    const total = duration();
+    const useAudioClock = hasLoadedAudioDuration() && !audio.paused;
+    if (useAudioClock) {
+      elapsed = Math.min(total, audio.currentTime);
+    } else if (!hasAudioForCurrent() || audioFailed) {
+      elapsed = Math.min(total, elapsed + dt * speed);
+    } else if (audio.currentTime > 0) {
+      elapsed = Math.min(total, audio.currentTime);
+    }
     paintControls();
-    if (elapsed >= duration()) {
-      if (auto && index < groups.length - 1) {
-        go(index + 1, { keepPlaying: true });
-      } else {
-        stop();
+    if (useAudioClock) {
+      if (audio.ended) {
+        finishScreen();
+        return;
+      }
+    } else if (!hasAudioForCurrent() || audioFailed) {
+      if (elapsed >= total) {
+        finishScreen();
         return;
       }
     }
@@ -462,9 +535,36 @@ export async function initDeck() {
 
   function start() {
     if (playing) return;
-    if (elapsed >= duration()) elapsed = 0;
+    advancing = false;
+    if (elapsed >= duration()) {
+      elapsed = 0;
+      if (hasAudioForCurrent() && audio.readyState >= 1) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          /* ignore */
+        }
+      }
+    }
     playing = true;
     last = 0;
+    if (hasAudioForCurrent()) {
+      applyAudioSettings();
+      if (audio.readyState >= 1 && Math.abs(audio.currentTime - elapsed) > 0.25) {
+        try {
+          audio.currentTime = elapsed;
+        } catch {
+          /* ignore */
+        }
+      }
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (!playing) return;
+          audioFailed = true;
+        });
+      }
+    }
     paintControls();
     raf = requestAnimationFrame(tick);
   }
@@ -472,6 +572,21 @@ export async function initDeck() {
   function stop() {
     playing = false;
     cancelAnimationFrame(raf);
+    if (!audio.paused) audio.pause();
+    paintControls();
+  }
+
+  function seekTo(seconds: number) {
+    const total = duration();
+    const clamped = Math.max(0, Math.min(total, seconds));
+    elapsed = clamped;
+    if (hasAudioForCurrent() && audio.readyState >= 1) {
+      try {
+        audio.currentTime = clamped;
+      } catch {
+        /* ignore */
+      }
+    }
     paintControls();
   }
 
@@ -484,6 +599,11 @@ export async function initDeck() {
   function go(next: number, options: { keepPlaying?: boolean; fromPopState?: boolean } = {}) {
     const clamped = Math.max(0, Math.min(groups.length - 1, next));
     if (clamped === index) return;
+    const shouldContinue = Boolean(options.keepPlaying);
+    cancelAnimationFrame(raf);
+    audio.pause();
+    playing = false;
+    advancing = false;
     index = clamped;
     slidesRead = recordSlidesRead(lessonId, index, groups.length);
     elapsed = 0;
@@ -496,7 +616,8 @@ export async function initDeck() {
       top: 0,
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
-    if (!options.keepPlaying) stop();
+    if (shouldContinue) start();
+    else paintControls();
   }
 
   function setPanel(which: 'toc' | 'res' | null) {
@@ -527,33 +648,49 @@ export async function initDeck() {
   });
 
   /* --------------------------------------------------------------- events */
+  audio.addEventListener('loadedmetadata', () => paintControls());
+  audio.addEventListener('durationchange', () => paintControls());
+  audio.addEventListener('ended', () => {
+    if (!playing) return;
+    elapsed = duration();
+    paintControls();
+    finishScreen();
+  });
+  audio.addEventListener('error', () => {
+    if (!loadedAudio) return;
+    audioFailed = true;
+  });
+
   playButton.addEventListener('click', () => (playing ? stop() : start()));
   backBtn.addEventListener('click', () => {
-    elapsed = Math.max(0, elapsed - 10);
-    paintControls();
+    seekTo(elapsed - 10);
   });
   fwdBtn.addEventListener('click', () => {
-    elapsed = Math.min(duration(), elapsed + 10);
-    paintControls();
+    seekTo(elapsed + 10);
   });
   restartBtn.addEventListener('click', () => {
-    elapsed = 0;
-    paintControls();
+    seekTo(0);
     if (!playing) start();
+    else if (hasAudioForCurrent() && audio.paused) {
+      audio.play().catch(() => {
+        if (playing) audioFailed = true;
+      });
+    }
   });
   range.addEventListener('input', () => {
-    elapsed = (Number(range.value) / 1000) * duration();
-    paintControls();
+    seekTo((Number(range.value) / 1000) * duration());
   });
   volRange.addEventListener('input', () => {
     volume = Number(volRange.value);
     muted = volume === 0;
+    applyAudioSettings();
     persist();
     paintControls();
   });
   muteBtn.addEventListener('click', () => {
     muted = !muted;
     if (!muted && volume === 0) volume = 60;
+    applyAudioSettings();
     persist();
     paintControls();
   });
@@ -564,6 +701,7 @@ export async function initDeck() {
   });
   speedBtn.addEventListener('click', () => {
     speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? 1;
+    applyAudioSettings();
     persist();
     paintControls();
   });
@@ -618,7 +756,6 @@ export async function initDeck() {
 
   paint();
   setPanel(null);
-  if (deck.querySelector('audio[data-slide-audio]')) noSound.hidden = true;
 }
 
 if (document.readyState === 'loading') {
