@@ -392,6 +392,12 @@ def main() -> None:
     (ROOT / "narration" / "DOE_narration_index.csv").write_text("\ufeff" + "\n".join(csv_lines) + "\n", encoding="utf-8")
     print(f"total screens: {total} · files: {len(manifest)}")
 
+    # The spoken string must be Thai-only: a plain rebuild would otherwise
+    # bring the English terms, Latin codes and digits straight back.
+    import narration_apply_fixes
+
+    narration_apply_fixes.main()
+
 
 if __name__ == "__main__":
     main()

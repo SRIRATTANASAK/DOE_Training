@@ -1,97 +1,88 @@
 {
-  "lesson": "4-2",
-  "code": "4.2",
-  "title": "Alias, confounding, resolution III/IV/V",
-  "screens": [
-    {
-      "index": 0,
-      "title": "เริ่มบทเรียน",
-      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 4.2 บทนี้อธิบายคำว่า Alias และ confounding ด้วยภาษาคนทำงาน พร้อมบอกว่า resolution III, IV และ V ให้อะไรได้ และห้ามสรุปอะไร",
-      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สี่ จุด สอง บทนี้อธิบายคำว่า อะเลียส และ confounding ด้วยภาษาคนทำงาน พร้อมบอกว่า เรโซลูชัน สาม, IV และ V ให้อะไรได้ และห้ามสรุปอะไร",
-      "seconds": 12,
-      "audioId": "AUD-42-01",
-      "audioFile": "/audio/4-2/AUD-42-01.mp3",
-      "enReference": "Welcome to Lesson 4.2. This lesson explains alias and confounding in plain shop-floor language, and shows what resolution III, IV, and V can tell you and what you must never conclude."
-    },
-    {
-      "index": 1,
-      "title": "Alias คืออะไร (ในภาษาคนทำงาน)",
-      "displayScriptTh": "Alias คืออะไร สองพจน์ alias กัน = คอลัมน์ของมันเหมือนกันทุกแถว ⇒ คำนวณ effect ออกมาได้ค่าเดียวกันเสมอ ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” แยกจากข้อมูลชุดนี้ไม่ได้เลย จากนั้นไปต่อที่หน้า “วิธีหา alias ทุกตัวใน 3 ขั้น” กัน",
-      "ttsCleanTh": "อะเลียส คืออะไร สองพจน์ อะเลียส กัน เท่ากับ คอลัมน์ของมันเหมือนกันทุกแถว แปลว่า คำนวณ เอฟเฟกต์ ออกมาได้ค่าเดียวกันเสมอ ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” แยกจากข้อมูลชุดนี้ไม่ได้เลย จากนั้นไปต่อที่หน้า “วิธีหา อะเลียส ทุกตัวใน สาม ขั้น” กัน",
-      "seconds": 19,
-      "audioId": "AUD-42-02",
-      "audioFile": "/audio/4-2/AUD-42-02.mp3",
-      "enReference": "What is an alias? Two terms alias when their columns are identical in every row, so their calculated effects are always the exact same number. Not just close, literally the same number, impossible to separate from this dataset alone. Next, let us go to How to Find Every Alias in 3 Steps."
-    },
-    {
-      "index": 2,
-      "title": "วิธีหา alias ทุกตัวใน 3 ขั้น",
-      "displayScriptTh": "วิธีหา alias ทุกตัวใน 3 ขั้น เขียน generator เช่น D = ABC คูณทั้งสองข้างด้วย D ⇒ I = ABCD (นี่คือ defining relation) คูณพจน์ที่สนใจด้วยทุกคำใน relation เช่น A × ABCD = BCD ⇒ A = BCD ตัวอย่าง 2⁴⁻¹ (16 รัน, res IV): จะเห็นว่า ไม่มี main effect ตัวไหนปนกับ 2fi จึงเรียกว่า resolution IV และ 2fi ปนกันเป็นคู่ ๆ จากนั้นไปต่อที่หน้า “S08, Alias Explorer” กัน",
-      "ttsCleanTh": "วิธีหา อะเลียส ทุกตัวใน สาม ขั้น เขียน เจเนอเรเตอร์ เช่น D เท่ากับ ABC คูณทั้งสองข้างด้วย D แปลว่า I เท่ากับ ABCD (นี่คือ ดีไฟน์นิง รีเลชัน) คูณพจน์ที่สนใจด้วยทุกคำใน รีเลชัน เช่น A คูณ ABCD เท่ากับ BCD แปลว่า A เท่ากับ BCD ตัวอย่าง สอง กำลังสี่ กำลังลบ ¹ (สิบหก รัน, เรโซลูชัน สี่): จะเห็นว่า ไม่มี เมนเอฟเฟกต์ ตัวไหนปนกับ อินเทอร์แอกชันสองปัจจัย จึงเรียกว่า เรโซลูชัน สี่ และ อินเทอร์แอกชันสองปัจจัย ปนกันเป็นคู่ ๆ จากนั้นไปต่อที่หน้า “S08, อะเลียส เอ็กซ์พลอเรอร์” กัน",
-      "seconds": 29,
-      "audioId": "AUD-42-03",
-      "audioFile": "/audio/4-2/AUD-42-03.mp3",
-      "enReference": "How to find every alias in 3 steps: write the generator, such as D = ABC; multiply both sides by D to get I = ABCD, which is the defining relation; multiply any term by every word in the relation, such as A times ABCD = BCD, so A = BCD. In a 2-to-the-4-minus-1 design (16 runs, resolution IV), no main effect aliases with a 2-factor interaction. Next, go to S08, Alias Explorer."
-    },
-    {
-      "index": 3,
-      "title": "S08 · Alias Explorer",
-      "displayScriptTh": "มาลองเล่น Alias Explorer กัน เลือกดีไซน์ แล้วดูว่า “main effect ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก generator จริง ไม่ใช่ตารางสำเร็จรูป defining relation: I = ABCD resolution 4 resolution IV main แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง res III ที่ต้องระวัง” กัน",
-      "ttsCleanTh": "มาลองเล่น อะเลียส เอ็กซ์พลอเรอร์ กัน เลือกดีไซน์ แล้วดูว่า “เมนเอฟเฟกต์ ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก เจเนอเรเตอร์ จริง ไม่ใช่ตารางสำเร็จรูป ดีไฟน์นิง รีเลชัน: I เท่ากับ ABCD เรโซลูชัน สี่ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง เรโซลูชัน สาม ที่ต้องระวัง” กัน",
-      "seconds": 27,
-      "audioId": "AUD-42-04",
-      "audioFile": "/audio/4-2/AUD-42-04.mp3",
-      "enReference": "Let us try the Alias Explorer. Pick a design and see what the main effect you read is actually a sum of, calculated from the real generator rather than a lookup table. Defining relation: I = ABCD, resolution 4, resolution IV. Observe how the results change. Once you get it, go to A Resolution III Example to Watch Out For."
-    },
-    {
-      "index": 4,
-      "title": "ตัวอย่าง res III ที่ต้องระวัง",
-      "displayScriptTh": "ตัวอย่าง res III ที่ต้องระวัง ดีไซน์ 2⁵⁻² ด้วย D = AB และ E = AC: defining relation: I = ABD = ACE = BCDE คำที่สั้นที่สุดยาว 3 ⇒ resolution III main effect A ปนกับ BD และ CE ถ้า B×D มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง resolution สูง ยิ่งต้องใช้รันมาก จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้” กัน",
-      "ttsCleanTh": "ตัวอย่าง เรโซลูชัน สาม ที่ต้องระวัง ดีไซน์ สอง กำลังห้า กำลังลบ กำลังสอง ด้วย D เท่ากับ AB และ E เท่ากับ AC: ดีไฟน์นิง รีเลชัน: I เท่ากับ ABD เท่ากับ ACE เท่ากับ BCDE คำที่สั้นที่สุดยาว สาม แปลว่า เรโซลูชัน สาม เมนเอฟเฟกต์ A ปนกับ BD และ CE ถ้า B คูณ D มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง เรโซลูชัน สูง ยิ่งต้องใช้รันมาก จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ อะเลียส ทำให้ตัดสินใจไม่ได้” กัน",
-      "seconds": 31,
-      "audioId": "AUD-42-05",
-      "audioFile": "/audio/4-2/AUD-42-05.mp3",
-      "enReference": "A resolution III example to watch out for: a 2-to-the-5-minus-2 design with D = AB and E = AC has defining relation I = ABD = ACE = BCDE. The shortest word has length 3, so it is resolution III. Main effect A aliases with BD and CE. If B times D is real, say pressure and speed, you will see A look large even if A has zero effect. Next, go to Fixes When Aliasing Blocks Decisions."
-    },
-    {
-      "index": 5,
-      "title": "ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้",
-      "displayScriptTh": "กับดัก: ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน alias set ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-      "ttsCleanTh": "กับดัก: ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน อะเลียส set ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-      "seconds": 15,
-      "audioId": "AUD-42-06",
-      "audioFile": "/audio/4-2/AUD-42-06.mp3",
-      "enReference": "Trap: some software only prints the largest term's name in an alias set. If you read just that one name and assume it is the root cause, you may fix the wrong factor. Next, go to the Exercise."
-    },
-    {
-      "index": 6,
-      "title": "แบบฝึกหัด",
-      "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน design matrix 8 รันของ C = AB ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว จาก I = ABCD หา alias ของ AB และของ CD ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน 2 บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน",
-      "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน design matrix แปด รันของ C เท่ากับ AB ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A คูณ B ทุกแถว จาก I เท่ากับ ABCD หา อะเลียส ของ AB และของ CD ทำไมจึงสรุปได้ว่า เรโซลูชัน สี่ แยก เมนเอฟเฟกต์ ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน สอง บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน",
-      "seconds": 23,
-      "audioId": "AUD-42-07",
-      "audioFile": "/audio/4-2/AUD-42-07.mp3",
-      "enReference": "Time for this exercise. Write out the 8-run design matrix for C = AB by hand and verify that column C matches A times B in every row. From I = ABCD, find the aliases of AB and CD. Why can resolution IV separate main effects? Pick a design in the simulator and write 2 lines."
-    },
-    {
-      "index": 7,
-      "title": "สรุปหนึ่งหน้า",
-      "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ alias = effect สองพจน์คำนวณได้ค่าเดียวกันเสมอ เพราะคอลัมน์ของมันเหมือนกันทุกแถว defining relation คือรายการคำที่เท่ากับ I (identity) ใช้ตรวจทุก alias ได้ resolution = ความยาวของคำที่สั้นที่สุดใน defining relation foldover ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-      "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ อะเลียส เท่ากับ เอฟเฟกต์ สองพจน์คำนวณได้ค่าเดียวกันเสมอ เพราะคอลัมน์ของมันเหมือนกันทุกแถว ดีไฟน์นิง รีเลชัน คือรายการคำที่เท่ากับ I (identity) ใช้ตรวจทุก อะเลียส ได้ เรโซลูชัน เท่ากับ ความยาวของคำที่สั้นที่สุดใน ดีไฟน์นิง รีเลชัน โฟลโดเวอร์ ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-      "seconds": 24,
-      "audioId": "AUD-42-08",
-      "audioFile": "/audio/4-2/AUD-42-08.mp3",
-      "enReference": "Quick recap before moving on. Alias means two effects always compute to the exact same value because their columns are identical. The defining relation is the list of words equal to I (identity) used to find all aliases. Resolution is the length of the shortest word in the defining relation. Foldover helps break aliases. When ready, go to the 6-Question Understanding Check."
-    },
-    {
-      "index": 8,
-      "title": "เช็กความเข้าใจ 6 ข้อ",
-      "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-      "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-      "seconds": 8,
-      "audioId": "AUD-42-09",
-      "audioFile": "/audio/4-2/AUD-42-09.mp3",
-      "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer."
-    }
-  ]
+ "lesson": "4-2",
+ "code": "4.2",
+ "title": "Alias, confounding, resolution III/IV/V",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 4.2 บทนี้อธิบายคำว่า Alias และ confounding ด้วยภาษาคนทำงาน พร้อมบอกว่า resolution III, IV และ V ให้อะไรได้ และห้ามสรุปอะไร",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สี่ จุด สอง บทนี้อธิบายคำว่า อะเลียส และ คอนฟาวนดิง ด้วยภาษาคนทำงาน พร้อมบอกว่า เรโซลูชัน สาม, สี่ และ ห้า ให้อะไรได้ และห้ามสรุปอะไร",
+   "seconds": 12,
+   "audioId": "AUD-42-01",
+   "audioFile": "/audio/4-2/AUD-42-01.mp3"
+  },
+  {
+   "index": 1,
+   "title": "Alias คืออะไร (ในภาษาคนทำงาน)",
+   "displayScriptTh": "Alias คืออะไร สองพจน์ alias กัน = คอลัมน์ของมันเหมือนกันทุกแถว ⇒ คำนวณ effect ออกมาได้ค่าเดียวกันเสมอ ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” แยกจากข้อมูลชุดนี้ไม่ได้เลย จากนั้นไปต่อที่หน้า “วิธีหา alias ทุกตัวใน 3 ขั้น” กัน",
+   "ttsCleanTh": "อะเลียส คืออะไร สองพจน์ อะเลียส กัน เท่ากับ คอลัมน์ของมันเหมือนกันทุกแถว แปลว่า คำนวณ เอฟเฟกต์ ออกมาได้ค่าเดียวกันเสมอ ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” แยกจากข้อมูลชุดนี้ไม่ได้เลย จากนั้นไปต่อที่หน้า “วิธีหา อะเลียส ทุกตัวใน สาม ขั้น” กัน",
+   "seconds": 19,
+   "audioId": "AUD-42-02",
+   "audioFile": "/audio/4-2/AUD-42-02.mp3"
+  },
+  {
+   "index": 2,
+   "title": "วิธีหา alias ทุกตัวใน 3 ขั้น",
+   "displayScriptTh": "วิธีหา alias ทุกตัวใน 3 ขั้น เขียน generator เช่น D = ABC คูณทั้งสองข้างด้วย D ⇒ I = ABCD (นี่คือ defining relation) คูณพจน์ที่สนใจด้วยทุกคำใน relation เช่น A × ABCD = BCD ⇒ A = BCD ตัวอย่าง 2⁴⁻¹ (16 รัน, res IV): จะเห็นว่า ไม่มี main effect ตัวไหนปนกับ 2fi จึงเรียกว่า resolution IV และ 2fi จากนั้นไปต่อที่หน้า “S08, Alias Explorer” กัน",
+   "ttsCleanTh": "วิธีหา อะเลียส ทุกตัวใน สาม ขั้น เขียน เจเนอเรเตอร์ เช่น ดี เท่ากับ เอ บี ซี คูณทั้งสองข้างด้วย ดี แปลว่า ไอ เท่ากับ เอ บี ซี ดี (นี่คือ ดีไฟน์นิง รีเลชัน) คูณพจน์ที่สนใจด้วยทุกคำใน รีเลชัน เช่น เอ คูณ เอ บี ซี ดี เท่ากับ บีซีดี แปลว่า เอ เท่ากับ บีซีดี ตัวอย่าง สอง กำลังสี่ กำลังลบ หนึ่ง (สิบหก รัน, เรส สี่): จะเห็นว่า ไม่มี เมน เอฟเฟกต์ ตัวไหนปนกับ สองเอฟไอ จึงเรียกว่า เรโซลูชัน สี่ และ สองเอฟไอ จากนั้นไปต่อที่หน้า “เอสศูนย์แปด, อะเลียส เอ็กซ์พลอเรอร์” กัน",
+   "seconds": 28,
+   "audioId": "AUD-42-03",
+   "audioFile": "/audio/4-2/AUD-42-03.mp3"
+  },
+  {
+   "index": 3,
+   "title": "S08 · Alias Explorer",
+   "displayScriptTh": "มาลองเล่น Alias Explorer กัน เลือกดีไซน์ แล้วดูว่า “main effect ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก generator จริง ไม่ใช่ตารางสำเร็จรูป defining relation: I = ABCD resolution 4 resolution IV main แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง res III ที่ต้องระวัง” กัน",
+   "ttsCleanTh": "มาลองเล่น อะเลียส เอ็กซ์พลอเรอร์ กัน เลือกดีไซน์ แล้วดูว่า “เมน เอฟเฟกต์ ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก เจเนอเรเตอร์ จริง ไม่ใช่ตารางสำเร็จรูป ดีไฟน์นิง รีเลชัน: ไอ เท่ากับ เอ บี ซี ดี เรโซลูชัน สี่ เรโซลูชัน สี่ เมน แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง เรส สาม ที่ต้องระวัง” กัน",
+   "seconds": 27,
+   "audioId": "AUD-42-04",
+   "audioFile": "/audio/4-2/AUD-42-04.mp3"
+  },
+  {
+   "index": 4,
+   "title": "ตัวอย่าง res III ที่ต้องระวัง",
+   "displayScriptTh": "ตัวอย่าง res III ที่ต้องระวัง ดีไซน์ 2⁵⁻² ด้วย D = AB และ E = AC: defining relation: I = ABD = ACE = BCDE คำที่สั้นที่สุดยาว 3 ⇒ resolution III main effect A ปนกับ BD และ CE ถ้า B×D มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง resolution สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้” กัน",
+   "ttsCleanTh": "ตัวอย่าง เรส สาม ที่ต้องระวัง ดีไซน์ สอง กำลังห้า กำลังลบ กำลังสอง ด้วย ดี เท่ากับ เอ บี และ อี เท่ากับ เอ ซี: ดีไฟน์นิง รีเลชัน: ไอ เท่ากับ เอ บี ดี เท่ากับ เอ ซี อี เท่ากับ บี ซี ดี อี คำที่สั้นที่สุดยาว สาม แปลว่า เรโซลูชัน สาม เมน เอฟเฟกต์ เอ ปนกับ บี ดี และ ซี อี ถ้า บี คูณ ดี มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น เอ ใหญ่ทั้งที่ เอ ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง เรโซลูชัน สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ อะเลียส ทำให้ตัดสินใจไม่ได้” กัน",
+   "seconds": 29,
+   "audioId": "AUD-42-05",
+   "audioFile": "/audio/4-2/AUD-42-05.mp3"
+  },
+  {
+   "index": 5,
+   "title": "ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้",
+   "displayScriptTh": "กับดัก: ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน alias set ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "กับดัก: ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน อะเลียส เซต ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "seconds": 15,
+   "audioId": "AUD-42-06",
+   "audioFile": "/audio/4-2/AUD-42-06.mp3"
+  },
+  {
+   "index": 6,
+   "title": "แบบฝึกหัด",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน design matrix 8 รันของ C = AB ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว จาก I = ABCD หา alias ของ AB และของ CD ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน 2",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน ดีไซน์ แมทริกซ์ แปด รันของ ซี เท่ากับ เอ บี ด้วยมือ แล้วตรวจว่าคอลัมน์ ซี ตรงกับ เอ คูณ บี ทุกแถว จาก ไอ เท่ากับ เอ บี ซี ดี หา อะเลียส ของ เอ บี และของ ซี ดี ทำไมจึงสรุปได้ว่า เรส สี่ แยก เมน เอฟเฟกต์ ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน สอง",
+   "seconds": 19,
+   "audioId": "AUD-42-07",
+   "audioFile": "/audio/4-2/AUD-42-07.mp3"
+  },
+  {
+   "index": 7,
+   "title": "สรุปหนึ่งหน้า",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ alias = effect สองพจน์คำนวณได้ค่าเดียวกันเสมอ เพราะคอลัมน์ของมันเหมือนกันทุกแถว defining relation คือรายการคำที่เท่ากับ I (identity) ใช้ตรวจทุก alias ได้ resolution = ความยาวของคำที่สั้นที่สุดใน defining relation foldover ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ อะเลียส เท่ากับ เอฟเฟกต์ สองพจน์คำนวณได้ค่าเดียวกันเสมอ เพราะคอลัมน์ของมันเหมือนกันทุกแถว ดีไฟน์นิง รีเลชัน คือรายการคำที่เท่ากับ ไอ (ไอเดนทิที) ใช้ตรวจทุก อะเลียส ได้ เรโซลูชัน เท่ากับ ความยาวของคำที่สั้นที่สุดใน ดีไฟน์นิง รีเลชัน โฟลโดเวอร์ ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+   "seconds": 24,
+   "audioId": "AUD-42-08",
+   "audioFile": "/audio/4-2/AUD-42-08.mp3"
+  },
+  {
+   "index": 8,
+   "title": "เช็กความเข้าใจ 6 ข้อ",
+   "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+   "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
+   "seconds": 8,
+   "audioId": "AUD-42-09",
+   "audioFile": "/audio/4-2/AUD-42-09.mp3"
+  }
+ ]
 }
