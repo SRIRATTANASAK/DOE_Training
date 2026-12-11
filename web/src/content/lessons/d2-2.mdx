@@ -67,7 +67,11 @@ quiz:
     why: 'ใบวางแผนคือเอกสาร “ก่อนทำการทดลอง” ไม่ใช่รายงานผล — ตารางวิเคราะห์เป็นของขั้นถัดไป'
 ---
 
+import SlideVisual from '../../components/SlideVisual.astro';
+
 ## 3 เครื่องมือที่ต้องใช้ทุกครั้ง
+
+<SlideVisual lessonId="d2-2" slideIndex={1} />
 
 ### 1) Randomize — สุ่มลำดับการรัน
 
@@ -101,6 +105,8 @@ quiz:
 
 ## ใบวางแผน A4 — กรอกก่อนเริ่มทุกครั้ง
 
+<SlideVisual lessonId="d2-2" slideIndex={2} />
+
 ใบวางแผนที่ดีมี 10 ช่องนี้ (ตรงกับไฟล์ <code>data/doe_plan_template.csv</code> ใน repo):
 
 | # | หัวข้อ | ตัวอย่าง |
@@ -124,6 +130,8 @@ quiz:
 </div>
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d2-2" slideIndex={3} />
 
 1. ยกตัวอย่างตัวแปรกวน 3 อย่างในไลน์ที่คุณดูแล แล้วจัดว่าแต่ละตัวควร randomize หรือ block
 2. ออกแบบแผน 2 ปัจจัย 2 ระดับ + 3 center points สำหรับคำถามในไลน์ของคุณ (เขียน 5 บรรทัด)

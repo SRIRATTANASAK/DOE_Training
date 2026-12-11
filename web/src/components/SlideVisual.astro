@@ -115,6 +115,70 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
     },
   },
+  'd2-1': {
+    intro: {
+      alt: 'Three stages of a DOE project: Screening, Optimization, and Confirmation.',
+      caption: '3 ระยะของโครงการ DOE: Screening → Optimization → Confirmation',
+    },
+    '1': {
+      alt: 'Stage-gate budget mindset: each round answers one question before spending on the next.',
+      caption: 'แบ่ง 3 ระยะเพื่อให้แต่ละรอบตอบคำถามเดียวและคุมงบได้',
+    },
+    '2': {
+      alt: 'Step-by-step plan calculation workflow before running experiments.',
+      caption: 'คำนวณแผนด้วยตัวเองทีละขั้นและตรวจคำตอบก่อนไปต่อ',
+    },
+    '3': {
+      alt: 'Simulator S03 Budget Planner showing factor count, design type, replicates, and cost.',
+      caption: 'ตัวจำลอง S03: ปรับจำนวนปัจจัย ดีไซน์ และจำนวนซ้ำเพื่อดูงบประมาณ',
+    },
+    '4': {
+      alt: 'Run count as a direct budget multiplier: 16 runs for 7 factors versus 128 full factorial runs.',
+      caption: 'จำนวนรันเป็นตัวคูณตรงของงบ: 7 ปัจจัยลดจาก 128 เหลือ 16 รัน (ประหยัด 8 เท่า)',
+    },
+    '5': {
+      alt: 'Screening trade-off: Resolution III aliases main effects with 2-factor interactions, Resolution IV keeps main effects clear.',
+      caption: 'การยอมแลกของ screening: Res III ปนกับ 2fi · Res IV แยก main effect ออกจาก 2fi ได้',
+    },
+    '6': {
+      alt: 'Exercise comparing 5-factor full factorial versus Resolution IV budget and writing a 1-sentence justification.',
+      caption: 'แบบฝึกหัด S03: เทียบงบ Full Factorial กับ Res IV สำหรับ 5 ปัจจัย',
+    },
+    summary: {
+      alt: 'Summary of the 3 DOE stages and resolution choices from screening to confirmation.',
+      caption: 'สรุป: Screening (Res III) → Optimization → Confirmation',
+    },
+    quiz: {
+      alt: '5-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
+  'd2-2': {
+    intro: {
+      alt: 'Three essential DOE tools: Randomize, Block, and Center Point.',
+      caption: '3 เครื่องมือที่ต้องใช้ทุกครั้ง: Randomize, Block และ Center Point',
+    },
+    '1': {
+      alt: 'Randomize run order to prevent time-drifting nuisance variables from biasing effects.',
+      caption: 'Randomize: สุ่มลำดับรันเพื่อกันตัวแปรแอบแฝงที่เปลี่ยนตามเวลา',
+    },
+    '2': {
+      alt: 'A4 planning sheet with 10 fields to fill before starting any experiment.',
+      caption: 'ใบวางแผน A4 (10 ช่อง): ต้องกรอกให้ครบก่อนเริ่มรันจริงทุกครั้ง',
+    },
+    '3': {
+      alt: 'Exercise: classify 3 nuisance variables as randomize or block and design a 2-factor plan.',
+      caption: 'แบบฝึกหัด: จัดกลุ่มตัวแปรกวน 3 ตัว และออกแบบแผน 2 ปัจจัย + 3 center',
+    },
+    summary: {
+      alt: 'Summary of Randomize, Block, and Center Point roles in reliable experiments.',
+      caption: 'สรุป: Randomize กัน bias · Block แยกกลุ่ม · Center Point ตรวจความโค้งและ noise',
+    },
+    quiz: {
+      alt: '5-question understanding check covering definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+    },
+  },
 };
 
 const spec = visuals[lessonId]?.[key];
@@ -513,6 +577,204 @@ const spec = visuals[lessonId]?.[key];
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2: 6-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1: Three Stages of a DOE Project</text>
+          <rect x="65" y="130" width="200" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="165" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Screening</text>
+          <text x="165" y="220" text-anchor="middle" font-size="18" fill="#334155">Filter key factors</text>
+          <line x1="265" y1="205" x2="300" y2="205" stroke="#64748b" stroke-width="3" />
+          <rect x="300" y="130" width="200" height="150" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Optimization</text>
+          <text x="400" y="220" text-anchor="middle" font-size="18" fill="#334155">Find sweet spot</text>
+          <line x1="500" y1="205" x2="535" y2="205" stroke="#64748b" stroke-width="3" />
+          <rect x="535" y="130" width="200" height="150" rx="14" fill="#1d4ed8" />
+          <text x="635" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3. Confirmation</text>
+          <text x="635" y="220" text-anchor="middle" font-size="18" fill="#dbeafe">Verify on line</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Ask the Right Question Per Round</text>
+          <rect x="100" y="120" width="600" height="100" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Each Stage Answers One Clear Question</text>
+          <text x="400" y="198" text-anchor="middle" font-size="18" fill="#334155">Decide before paying for the next round</text>
+          <rect x="100" y="255" width="600" height="100" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="400" y="300" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">8-Run Screening &gt; 36-Run Blind Test</text>
+          <text x="400" y="332" text-anchor="middle" font-size="18" fill="#475569">Match the design to the question, not just the budget</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Calculate the Plan Yourself</text>
+          <rect x="120" y="125" width="560" height="210" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Follow Each Step on Screen</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Check your run count &amp; cost answers before moving on</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S03 Simulator: Budget Planner</text>
+          <rect x="110" y="125" width="580" height="200" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Adjust Factors · Design · Replicates · Center Points</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Watch run count and total budget update live below</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Run Count Multiplies Budget Directly</text>
+          <rect x="90" y="130" width="270" height="190" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="225" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">7 Factors Full</text>
+          <text x="225" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">128 Runs</text>
+          <rect x="440" y="130" width="270" height="190" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+          <text x="575" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">7 Factors Fractional</text>
+          <text x="575" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">16 Runs (1/8)</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">The Screening Trade-off (Aliasing)</text>
+          <rect x="75" y="120" width="300" height="210" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="225" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Resolution III</text>
+          <text x="225" y="220" text-anchor="middle" font-size="18" fill="#334155">Main effects alias with 2fi</text>
+          <text x="225" y="260" text-anchor="middle" font-size="18" fill="#475569">Use for screening only</text>
+          <rect x="425" y="120" width="300" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="575" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Resolution IV</text>
+          <text x="575" y="220" text-anchor="middle" font-size="18" fill="#1e3a8a">Main effects clear of 2fi</text>
+          <text x="575" y="260" text-anchor="middle" font-size="18" fill="#1d4ed8">2fi alias with each other</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === '6' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S03 Exercise: 5-Factor Plan</text>
+          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Set 5 factors, Full Factorial, 1 rep, 3 center</text>
+          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Switch to Resolution IV &amp; compare budget</text>
+          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Write 1 sentence justifying your choice</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1 One-Page Summary</text>
+          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screening (Res III) → Optimization → Confirmation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Save runs early, then confirm key factors with full factorial</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-1' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1: 5-Question Check</text>
+          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.2: Three Must-Use Planning Tools</text>
+          <rect x="65" y="130" width="205" height="160" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="167" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Randomize</text>
+          <text x="167" y="235" text-anchor="middle" font-size="18" fill="#334155">Prevent time bias</text>
+          <rect x="297" y="130" width="205" height="160" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+          <text x="400" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Block</text>
+          <text x="400" y="235" text-anchor="middle" font-size="18" fill="#334155">Group lot/shift</text>
+          <rect x="530" y="130" width="205" height="160" rx="14" fill="#1d4ed8" />
+          <text x="632" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3. Center Point</text>
+          <text x="632" y="235" text-anchor="middle" font-size="18" fill="#dbeafe">Check curvature</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why Randomize Run Order?</text>
+          <rect x="75" y="125" width="300" height="200" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+          <text x="225" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Unrandomized</text>
+          <text x="225" y="225" text-anchor="middle" font-size="18" fill="#334155">All Low → All High</text>
+          <text x="225" y="260" text-anchor="middle" font-size="18" fill="#475569">Time drift mixes in</text>
+          <rect x="425" y="125" width="300" height="200" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="575" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Randomized</text>
+          <text x="575" y="225" text-anchor="middle" font-size="18" fill="#1e3a8a">Shuffled run order</text>
+          <text x="575" y="260" text-anchor="middle" font-size="18" fill="#1d4ed8">Breaks time bias</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">A4 Planning Sheet (10 Fields)</text>
+          <rect x="110" y="120" width="580" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Fill Before Starting Any Run</text>
+          <text x="400" y="235" text-anchor="middle" font-size="18" fill="#334155">Never fill out after the experiment —</text>
+          <text x="400" y="270" text-anchor="middle" font-size="18" fill="#475569">retroactive sheets miss randomizations &amp; changes</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Planning Exercise</text>
+          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. List 3 nuisance variables → Randomize or Block</text>
+          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Design 2-factor, 2-level + 3 center points</text>
+          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Write 2 measurable decision criteria</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.2 One-Page Summary</text>
+          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Randomize · Block · 2–3 Center Points</text>
+          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Protects against drift, separates noise, and checks curvature</text>
+        </svg>
+      )}
+
+      {lessonId === 'd2-2' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.2: 5-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>

@@ -69,8 +69,11 @@ quiz:
 import FigThreePhases from '../../components/figures/FigThreePhases.astro';
 
 import BudgetPlannerSim from '../../components/BudgetPlannerSim';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## ทำไมต้องแบ่งเป็นระยะ
+
+<SlideVisual lessonId="d2-1" slideIndex={1} />
 
 <FigThreePhases />
 
@@ -90,7 +93,13 @@ import BudgetPlannerSim from '../../components/BudgetPlannerSim';
 
 ## คำนวณแผนด้วยตัวเอง
 
+<SlideVisual lessonId="d2-1" slideIndex={2} />
+
+<SlideVisual lessonId="d2-1" slideIndex={3} />
+
 <BudgetPlannerSim client:load />
+
+<SlideVisual lessonId="d2-1" slideIndex={4} />
 
 ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน
 จะเห็นว่า **จำนวนรันเป็นตัวคูณตรงของงบ** และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้
@@ -108,6 +117,8 @@ import BudgetPlannerSim from '../../components/BudgetPlannerSim';
 
 ## การยอมแลกของ screening
 
+<SlideVisual lessonId="d2-1" slideIndex={5} />
+
 เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ 2^k อีกต่อไป
 ผลคือบางพจน์ **ปนกัน (alias)** เช่น main effect A อาจปนกับ interaction BCD
 
@@ -116,6 +127,8 @@ import BudgetPlannerSim from '../../components/BudgetPlannerSim';
 - **resolution V** ขึ้นไป ⇒ main effect ไม่ปนกับ 3fi → ใกล้เคียง full factorial มาก
 
 ## แบบฝึกหัด
+
+<SlideVisual lessonId="d2-1" slideIndex={6} />
 
 1. ใช้ S03 ตั้ง 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points แล้วจดจำนวนรันและงบ
 2. เปลี่ยนเป็น res IV แล้วเทียบงบ — ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร
