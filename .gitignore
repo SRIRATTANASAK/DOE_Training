@@ -38,3 +38,8 @@ ENV/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+node_modules/
+.vitest-cache/
+dist/
+.astro/
