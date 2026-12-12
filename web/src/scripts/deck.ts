@@ -48,6 +48,15 @@ const MIN_SLIDE_SECONDS = 6;
 const MAX_SLIDE_SECONDS = 150;
 
 const SPEEDS = [1, 1.25, 1.5, 2];
+const MIN_VALID_EN_DURATION_SEC = 1.5;
+
+function deriveAudioPath(basePath: string, lang: 'th' | 'en'): string {
+  if (!basePath) return '';
+  if (lang === 'en' && /\.mp3$/i.test(basePath)) {
+    return basePath.replace(/\.mp3$/i, '.en.mp3');
+  }
+  return basePath;
+}
 
 function textOf(el: Element | null): string {
   return (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -359,6 +368,9 @@ export async function initDeck() {
   let loadedAudio = '';
   let audioFailed = false;
   let advancing = false;
+  let enFallback = false;
+  let playIntent = 0;
+  let pendingResumePlay = false;
 
   const pathMatch = location.pathname.match(/\/(\d+)\/?$/);
   const pathSlide = pathMatch ? Number(pathMatch[1]) : NaN;
@@ -369,6 +381,10 @@ export async function initDeck() {
   } else {
     const hash = Number(location.hash.replace('#s', ''));
     if (Number.isFinite(hash) && hash >= 1 && hash <= groups.length) index = hash - 1;
+  }
+
+  function effectiveAudioLang(): 'th' | 'en' {
+    return captionLang === 'en' && !enFallback ? 'en' : 'th';
   }
 
   function hasAudioForCurrent(): boolean {
@@ -385,10 +401,37 @@ export async function initDeck() {
     audio.playbackRate = speed;
   }
 
-  function syncAudioSource() {
+  function playCurrentAudio() {
+    if (!hasAudioForCurrent()) return;
+    applyAudioSettings();
+    if (audio.readyState >= 1 && Math.abs(audio.currentTime - elapsed) > 0.25) {
+      try {
+        audio.currentTime = elapsed;
+      } catch {
+        /* ignore */
+      }
+    }
+    const intent = ++playIntent;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err: unknown) => {
+        if (playIntent !== intent || !playing) return;
+        if (err instanceof Error && err.name === 'AbortError') return;
+        if (err instanceof Error && err.name === 'NotAllowedError') {
+          stop();
+          return;
+        }
+        audioFailed = true;
+      });
+    }
+  }
+
+  function syncAudioSource(options: { keepPlaying?: boolean; forceReload?: boolean } = {}) {
     const raw = groups[index]?.audio?.trim() ?? '';
     if (!raw) {
       if (loadedAudio) {
+        playIntent++;
+        pendingResumePlay = false;
         audio.pause();
         audio.removeAttribute('src');
         audio.load();
@@ -397,10 +440,12 @@ export async function initDeck() {
       audioFailed = false;
       return;
     }
-    const targetSrc = withBase(raw);
-    if (loadedAudio !== targetSrc) {
+    const targetSrc = withBase(deriveAudioPath(raw, effectiveAudioLang()));
+    if (loadedAudio !== targetSrc || options.forceReload) {
+      playIntent++;
       loadedAudio = targetSrc;
       audioFailed = false;
+      pendingResumePlay = Boolean(options.keepPlaying);
       audio.pause();
       audio.src = targetSrc;
       audio.currentTime = 0;
@@ -549,29 +594,19 @@ export async function initDeck() {
     playing = true;
     last = 0;
     if (hasAudioForCurrent()) {
-      applyAudioSettings();
-      if (audio.readyState >= 1 && Math.abs(audio.currentTime - elapsed) > 0.25) {
-        try {
-          audio.currentTime = elapsed;
-        } catch {
-          /* ignore */
-        }
-      }
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (!playing) return;
-          audioFailed = true;
-        });
-      }
+      pendingResumePlay = false;
+      playCurrentAudio();
     }
     paintControls();
     raf = requestAnimationFrame(tick);
   }
 
   function stop() {
+    playIntent++;
+    pendingResumePlay = false;
     playing = false;
     cancelAnimationFrame(raf);
+    raf = 0;
     if (!audio.paused) audio.pause();
     paintControls();
   }
@@ -600,7 +635,11 @@ export async function initDeck() {
     const clamped = Math.max(0, Math.min(groups.length - 1, next));
     if (clamped === index) return;
     const shouldContinue = Boolean(options.keepPlaying);
+    playIntent++;
+    pendingResumePlay = false;
+    enFallback = false;
     cancelAnimationFrame(raf);
+    raf = 0;
     audio.pause();
     playing = false;
     advancing = false;
@@ -648,7 +687,25 @@ export async function initDeck() {
   });
 
   /* --------------------------------------------------------------- events */
-  audio.addEventListener('loadedmetadata', () => paintControls());
+  audio.addEventListener('loadedmetadata', () => {
+    if (
+      captionLang === 'en' &&
+      !enFallback &&
+      Number.isFinite(audio.duration) &&
+      audio.duration > 0 &&
+      audio.duration < MIN_VALID_EN_DURATION_SEC
+    ) {
+      enFallback = true;
+      syncAudioSource({ keepPlaying: playing || pendingResumePlay });
+      paintControls();
+      return;
+    }
+    if (pendingResumePlay && playing && audio.paused) {
+      pendingResumePlay = false;
+      playCurrentAudio();
+    }
+    paintControls();
+  });
   audio.addEventListener('durationchange', () => paintControls());
   audio.addEventListener('ended', () => {
     if (!playing) return;
@@ -658,6 +715,14 @@ export async function initDeck() {
   });
   audio.addEventListener('error', () => {
     if (!loadedAudio) return;
+    const raw = groups[index]?.audio?.trim() ?? '';
+    if (captionLang === 'en' && !enFallback && raw) {
+      enFallback = true;
+      syncAudioSource({ keepPlaying: playing || pendingResumePlay });
+      paintControls();
+      return;
+    }
+    pendingResumePlay = false;
     audioFailed = true;
   });
 
@@ -672,9 +737,7 @@ export async function initDeck() {
     seekTo(0);
     if (!playing) start();
     else if (hasAudioForCurrent() && audio.paused) {
-      audio.play().catch(() => {
-        if (playing) audioFailed = true;
-      });
+      playCurrentAudio();
     }
   });
   range.addEventListener('input', () => {
@@ -706,8 +769,15 @@ export async function initDeck() {
     paintControls();
   });
   langBtn.addEventListener('click', () => {
+    const wasPlaying = playing;
     captionLang = captionLang === 'th' ? 'en' : 'th';
+    enFallback = false;
     persist();
+    syncAudioSource({ keepPlaying: wasPlaying, forceReload: true });
+    if (wasPlaying && !raf) {
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    }
     paintControls();
   });
   ccBtn.addEventListener('click', () => {
