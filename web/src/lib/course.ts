@@ -17,6 +17,7 @@ export interface Module {
   code: string;
   title: string;
   goal: string;
+  goalEn?: string;
   minutes: number;
   lessons: Lesson[];
 }
@@ -28,6 +29,7 @@ export const MODULES: Module[] = [
     code: 'D0',
     title: 'Prerequisite check — อ่าน p-value / t / F ออกไหม',
     goal: 'ตรวจพื้นฐานสถิติ 30 นาที: ถ้ายังไม่แน่ใจ ให้ไปเรียนหลักสูตร Hypothesis Testing ก่อน',
+    goalEn: 'Statistic fundamentals check in 30 min: if you are not sure, take the Hypothesis Testing course first',
     minutes: 30,
     lessons: [
       {
@@ -47,6 +49,7 @@ export const MODULES: Module[] = [
     code: 'D1',
     title: 'Why DOE — ทำไมลองทีละตัวถึงพลาด',
     goal: 'เห็นว่าการลองทีละตัว (OFAT) มองไม่เห็น interaction และ DOE ให้ข้อมูลมากกว่าด้วยจำนวนรันใกล้กัน',
+    goalEn: 'See why one-factor-at-a-time (OFAT) trials miss interactions, and why DOE gives more information with a similar number of runs',
     minutes: 40,
     lessons: [
       {
@@ -75,6 +78,7 @@ export const MODULES: Module[] = [
     code: 'D2',
     title: 'Design Strategy — วางแผนก่อนเสียเงิน',
     goal: 'เลือกดีไซน์ จำนวนรัน การสุ่ม และ blocking ภายในงบประมาณจริง พร้อมใบวางแผน A4',
+    goalEn: 'Choose the design, the number of runs, randomization and blocking within the real budget, with an A4 planning sheet',
     minutes: 50,
     lessons: [
       {
@@ -103,6 +107,7 @@ export const MODULES: Module[] = [
     code: 'D3',
     title: 'Full Factorial — 2^k และการคำนวณ effect',
     goal: 'ออกแบบ 2^k full factorial คำนวณ effect จาก contrast และอ่าน interaction plot ได้',
+    goalEn: 'Design a 2^k full factorial, compute effects from contrasts, and read an interaction plot',
     minutes: 90,
     lessons: [
       {
@@ -140,6 +145,7 @@ export const MODULES: Module[] = [
     code: 'D4',
     title: 'Fractional Factorial — ยอมแลกเพื่อลดรัน',
     goal: 'เลือก fraction พร้อมอ่าน alias/resolution จาก generator จริง และเข้าใจราคาที่ต้องแลก',
+    goalEn: 'Choose a fraction, read alias/resolution from a real generator, and understand the price you pay',
     minutes: 90,
     lessons: [
       {
@@ -177,6 +183,7 @@ export const MODULES: Module[] = [
     code: 'D5',
     title: 'Optimization & RSM — หาช่วงที่เหมาะที่สุด',
     goal: 'อ่าน dashboard, contour และใช้ optimizer หา optimal window แล้ววางแผน confirm run',
+    goalEn: 'Read a dashboard and contours, use the optimizer to find the optimal window, then plan the confirm run',
     minutes: 90,
     lessons: [
       {
@@ -214,6 +221,7 @@ export const MODULES: Module[] = [
     code: 'D6',
     title: 'Capstone — ทำโครงการ DOE จบวงจร',
     goal: 'ทำโครงการเดียวจบ: screen 10 ปัจจัย → full factorial → optimize → confirm → Ppk ≥ 1.67',
+    goalEn: 'One project end to end: screen 10 factors → full factorial → optimize → confirm → Ppk ≥ 1.67',
     minutes: 150,
     lessons: [
       {

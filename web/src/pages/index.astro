@@ -157,6 +157,7 @@ const panelModules = MODULES.map((m) => ({
                 </div>
                 <h3 class="mt-2 text-base font-bold leading-snug text-slate-900">{m.title}</h3>
                 <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{m.goal}</p>
+                {m.goalEn && <p class="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-500">{m.goalEn}</p>}
               </div>
               <div class="mt-4 flex flex-wrap gap-2">
                 <a
