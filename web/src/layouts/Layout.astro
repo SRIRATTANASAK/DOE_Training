@@ -10,9 +10,10 @@ interface Props {
   title: string;
   description?: string;
   descriptionEn?: string;
+  metaDescription?: string;
 }
 
-const { title, description, descriptionEn } = Astro.props;
+const { title, description, descriptionEn, metaDescription } = Astro.props;
 const THAI_DEFAULT = 'หลักสูตร DOE สำหรับวิศวกรโรงงาน: screening → full factorial → fractional factorial → RSM → capstone';
 const EN_DEFAULT = 'DOE course for manufacturing engineers: screening → full factorial → RSM → capstone';
 const seoDescription = description ?? `${THAI_DEFAULT} · ${descriptionEn ?? EN_DEFAULT}`;
@@ -32,7 +33,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · DOE for Manufacturing Engineers</title>
-    <meta name="description" content={seoDescription} />
+    <meta name="description" content={metaDescription ?? seoDescription} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
     <meta property="og:title" content={`${title} · DOE for Manufacturing Engineers`} />
     <meta property="og:description" content={seoDescription} />
