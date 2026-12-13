@@ -30,6 +30,7 @@ const existing = new Set(entries.map((e) => e.id));
     {mod.code} — {mod.title}
   </h1>
   <p class="mt-2 max-w-2xl text-slate-600">{mod.goal}</p>
+  {mod.goalEn && <p class="mt-1 max-w-2xl text-sm text-slate-500">{mod.goalEn}</p>}
 
   {
     mod.lessons.some((l) => existing.has(l.id)) ? (

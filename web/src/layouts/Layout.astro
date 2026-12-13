@@ -9,9 +9,13 @@ import { withBase } from '../lib/urls';
 interface Props {
   title: string;
   description?: string;
+  descriptionEn?: string;
 }
 
-const { title, description = 'หลักสูตร DOE สำหรับวิศวกรโรงงาน: screening → full factorial → fractional factorial → RSM → capstone' } = Astro.props;
+const { title, description, descriptionEn } = Astro.props;
+const THAI_DEFAULT = 'หลักสูตร DOE สำหรับวิศวกรโรงงาน: screening → full factorial → fractional factorial → RSM → capstone';
+const EN_DEFAULT = 'DOE course for manufacturing engineers: screening → full factorial → RSM → capstone';
+const seoDescription = description ?? `${THAI_DEFAULT} · ${descriptionEn ?? EN_DEFAULT}`;
 
 const nav = [
   { href: withBase('/'), label: 'หน้าแรก' },
@@ -28,10 +32,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · DOE for Manufacturing Engineers</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={seoDescription} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
     <meta property="og:title" content={`${title} · DOE for Manufacturing Engineers`} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={seoDescription} />
     <meta property="og:type" content="website" />
   </head>
   <body class="min-h-screen">
@@ -77,13 +81,21 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     <footer class="no-print mt-12 border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-500">
         <p>หลักสูตร DOE 7 โมดูล (D0–D6) · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม · ไม่มีค่าใช้จ่าย</p>
+        <p class="mt-1 text-xs text-slate-400">DOE course: 7 modules (D0–D6) · runs in the browser, no installation, free of charge</p>
         <p class="mt-1">
           เนื้อหาสถิติพื้นฐานอยู่ในหลักสูตรแยก:
           <a class="text-sky-700 underline" href="https://github.com/SRIRATTANASAK/Hypothesis_Testing">
             Hypothesis Testing
           </a>
         </p>
+        <p class="mt-1 text-xs text-slate-400">
+          Basic statistics content lives in a separate course:
+          <a class="text-sky-700 underline" href="https://github.com/SRIRATTANASAK/Hypothesis_Testing">
+            Hypothesis Testing
+          </a>
+        </p>
         <p class="mt-1">สถานะ: ครบทั้ง 17 บท (D0–D6) · ตัวจำลอง 13 ตัว · ไม่มีค่าใช้จ่าย</p>
+        <p class="mt-1 text-xs text-slate-400">Status: all 17 lessons open (D0–D6) · 13 simulators · free of charge</p>
       </div>
     </footer>
   </body>

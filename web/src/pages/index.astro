@@ -11,21 +11,32 @@ const demoQuestions = [
   {
     id: 'q-pvalue',
     question: 'p-value = 0.03 หมายถึงอะไร',
+    questionEn: 'What does p-value = 0.03 mean?',
     choices: [
       'ความน่าจะเป็นที่สมมติฐานว่าง (H0) เป็นจริง เท่ากับ 3%',
       'ถ้า H0 เป็นจริง ความน่าจะเป็นการเห็นข้อมูลสุดขั้วเท่านี้หรือกว่านี้ ≈ 3%',
       'มีตัวอย่างผิด 3% ในชุดข้อมูล',
       'ขนาด effect คือ 3% ของค่าเฉลี่ย',
     ],
+    choicesEn: [
+      'The probability that the null hypothesis (H0) is true equals 3%',
+      'If H0 is true, the probability of seeing data this extreme or more is ≈ 3%',
+      '3% of the sample is wrong',
+      'The effect size is 3% of the mean',
+    ],
     answer: 1,
     why: 'p-value คือความน่าจะเป็นของข้อมูล (หรือข้อมูลที่สุดขั้วกว่า) ภายใต้สมมติฐานว่า H0 จริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง และไม่ใช่ขนาด effect',
+    whyEn: 'A p-value is the probability of the data (or more extreme data) given that H0 is true. It is not the probability that H0 is true, and it is not the effect size.',
   },
   {
     id: 'q-runs',
     question: 'full factorial 3 ปัจจัย 2 ระดับมี 8 รัน — ถ้าเปลี่ยนเป็น 3 ระดับทุกปัจจัย จะเป็นกี่รัน',
+    questionEn: 'A 3-factor 2-level full factorial has 8 runs — if every factor becomes 3 levels, how many runs?',
     choices: ['12 รัน', '18 รัน', '27 รัน', '36 รัน'],
+    choicesEn: ['12 runs', '18 runs', '27 runs', '36 runs'],
     answer: 2,
     why: 'จำนวนรัน = levels^factors = 3^3 = 27 รัน (เพิ่มจาก 8 เป็น 27) นี่คือราคาที่ต้องจ่ายถ้าอยากเห็นความโค้งด้วย full factorial',
+    whyEn: 'Runs = levels^factors = 3^3 = 27 runs (up from 8). That is the price of seeing curvature with a full factorial.',
   },
 ];
 
@@ -224,7 +235,7 @@ const panelModules = MODULES.map((m) => ({
       <span class="mt-0.5 block text-xs text-slate-500">The quiz system is live — scores are saved locally on your device (2 sample questions).</span>
     </p>
     <div class="mt-3">
-      <Quiz client:load lessonId="demo" questions={demoQuestions} />
+      <Quiz client:load lessonId="demo" questions={demoQuestions} bilingual />
     </div>
   </section>
 
