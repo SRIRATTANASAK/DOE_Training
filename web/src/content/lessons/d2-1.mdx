@@ -21,11 +21,11 @@ keywords:
   - budget
 summary:
   - 'งาน DOE เกือบทั้งหมดเดิน 3 ระยะ: screening (คัดปัจจัย) → optimization (หาช่วงดี) → confirmation (ยืนยัน)'
-  - 'screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction'
+  - 'screening ใช้ fractional resolution IV เพราะประหยัดรัน และ main effect ไม่ปนกับ interaction 2 ตัว (แต่ interaction 2 ตัวปนกันเอง)'
   - '2⁴ full factorial 2 ซ้ำ + 4 center points = 36 รัน · ที่ 1,200 บาท/รัน = 43,200 บาท · 40 นาที/รัน = 24 ชม.'
 summaryEn:
   - 'Almost all DOE projects run 3 phases: screening → optimization → confirmation.'
-  - 'screening uses fractional resolution III to save runs, trading main effects mixing with interactions.'
+  - 'screening uses fractional resolution IV: runs are saved and main effects stay clear of 2-factor interactions (though 2-factor interactions alias each other).'
   - '2⁴ full factorial, 2 replicates + 4 center points = 36 runs · at 1,200 THB/run = 43,200 THB · 40 min/run = 24 h.'
 quiz:
   - id: d2-q1
@@ -93,8 +93,8 @@ quiz:
     why: '36 × 1,200 = 43,200 บาท · 36 × 40 นาที = 1,440 นาที = 24 ชม.'
     whyEn: '36 × 1,200 = 43,200 THB · 36 × 40 min = 1,440 min = 24 h.'
   - id: d2-q5
-    question: 'ข้อใด “ไม่ใช่” เหตุผลที่ต้องมี center point อย่างน้อย 2–3 จุด'
-    questionEn: 'Which is NOT a reason to include at least 2–3 center points?'
+    question: 'ข้อใด “ไม่ใช่” เหตุผลที่ต้องมี center point อย่างน้อย 3 จุด'
+    questionEn: 'Which is NOT a reason to include at least 3 center points?'
     choices:
       - 'ตรวจว่าพื้นผิวมีความโค้งหรือไม่'
       - 'ให้ค่าประมาณสัญญาณรบกวน (pure error)'

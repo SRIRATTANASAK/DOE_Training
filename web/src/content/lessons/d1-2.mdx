@@ -30,7 +30,7 @@ summaryEn:
   - 'With strong interaction, OFAT test order changes the answer — that is why factorial is needed.'
 quiz:
   - id: d1-q1
-    question: 'จากตาราง OFAT (5 รันแรก) effect ของเวลาแข่สาร (B) เท่ากับเท่าไร'
+    question: 'จากตาราง OFAT (5 รันแรก) effect ของเวลาแช่สาร (B) เท่ากับเท่าไร'
     questionEn: 'From the OFAT table (first 5 runs), what is the effect of soak time (B)?'
     choices:
       - '+1.0 HV'
@@ -91,8 +91,8 @@ quiz:
       - '190 °C + 30 s = 51.2 HV'
       - '170 °C + 30 s = 32.6 HV'
     answer: 1
-    why: '170 °C + 60 s ให้ 65.0 HV สูงที่สุด — เป็นมุมตรงข้ามกับที่ OFAT แนะนำ'
-    whyEn: '170 °C + 60 s gives 65.0 HV, the highest — the opposite corner from what OFAT recommended.'
+    why: '170 °C + 60 s ให้ 65.0 HV สูงที่สุด — เป็นมุมข้างเคียงกับที่ OFAT แนะนำ (เวลา 60 s เท่ากัน ต่างที่อุณหภูมิ)'
+    whyEn: '170 °C + 60 s gives 65.0 HV, the highest — the adjacent corner to what OFAT recommended (same 60 s soak, different temperature).'
   - id: d1-q5
     question: 'ถ้าทีมยึด OFAT ต่อไปและลองซ้ำมากขึ้นเรื่อย ๆ ข้อใดถูกที่สุด'
     questionEn: 'If the team sticks to OFAT and runs more trials, which is most accurate?'
@@ -138,7 +138,7 @@ import En from '../../components/En.astro';
 <SlideVisual lessonId="d1-2" slideIndex={1} />
 
 ข้อมูลชุดนี้มาจากการทดลองจริงในรูปแบบจำลอง (seed คงที่): ปัจจัย A = อุณหภูมิอบ (170/180/190 °C),
-ปัจจัย B = เวลาแข่สาร (30/45/60 s), ผลตอบ = ความแข็งผิว (HV) ยิ่งสูงยิ่งดี
+ปัจจัย B = เวลาแช่สาร (30/45/60 s), ผลตอบ = ความแข็งผิว (HV) ยิ่งสูงยิ่งดี
 
 <En>Simulated real experiment (fixed seed): factor A = oven temp (170/180/190 °C), factor B = soak time (30/45/60 s), response = surface hardness (HV), higher is better.</En>
 

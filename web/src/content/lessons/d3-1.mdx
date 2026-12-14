@@ -22,11 +22,11 @@ keywords:
 summary:
   - '2^k full factorial วางการทดลองไว้ที่มุมของกล่อง k มิติ ปัจจัยละ 2 ระดับ (low/high)'
   - 'ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ effect ของทุกปัจจัยและ interaction ได้พร้อมกัน'
-  - 'center point 2–3 จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน'
+  - 'center point 3–5 จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน'
 summaryEn:
   - '2^k full factorial places runs at the corners of a k-dimensional box, 2 levels per factor (low/high).'
   - 'Every corner gives equal weight, letting you compute all factor effects and interactions at once.'
-  - '2–3 center points check whether the surface curves and estimate noise.'
+  - '3–5 center points check whether the surface curves and estimate noise.'
 quiz:
   - id: d3-q1
     question: 'การทดลอง 2³ full factorial ใช้กี่รัน (ยังไม่นับซ้ำ)'
@@ -244,10 +244,10 @@ import En from '../../components/En.astro';
 
 <div class="warn">
 <strong>ข้อผิดพลาดที่พบบ่อย:</strong> ทำ center point จุดเดียวแล้วสรุปว่ามี/ไม่มีความโค้ง
-จุดเดียวแยก “ความโค้งจริง” ออกจาก “ค่าที่วัดเพี้ยน” ไม่ได้ — ควรมี 2–3 จุดขึ้นไป
+จุดเดียวแยก “ความโค้งจริง” ออกจาก “ค่าที่วัดเพี้ยน” ไม่ได้ — ควรมี 3 จุดขึ้นไป
 </div>
 
-<En>Common mistake: running 1 center point to judge curvature. One point cannot separate real curvature from measurement noise — use 2–3+ points.</En>
+<En>Common mistake: running 1 center point to judge curvature. One point cannot separate real curvature from measurement noise — use at least 3 points.</En>
 
 ## แบบฝึกหัด
 

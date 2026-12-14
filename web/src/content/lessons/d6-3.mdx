@@ -21,11 +21,11 @@ keywords:
   - standardization
 summary:
   - 'หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่'
-  - 'เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.0400)'
+  - 'เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
   - 'รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด'
 summaryEn:
   - 'After optimizing, run a confirm run at that setting and measure a new Ppk from fresh data'
-  - 'This case: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.0400)'
+  - 'This case: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
   - 'A solid DOE report has 8 sections, from problem and design to data and limitations'
 quiz:
   - id: d6-q1
@@ -42,8 +42,8 @@ quiz:
       - '1.669'
       - '2.000'
     answer: 2
-    why: 'mean 10.0000 · SD 0.0400 ⇒ min(0.20, 0.20) ÷ (3×0.0400) = 1.669'
-    whyEn: 'mean 10.0000 · SD 0.0400 ⇒ min(0.20, 0.20) ÷ (3×0.0400) = 1.669'
+    why: 'mean 10.0000 · SD 0.03995 ⇒ min(0.20, 0.20) ÷ (3×0.03995) = 1.669'
+    whyEn: 'mean 10.0000 · SD 0.03995 ⇒ min(0.20, 0.20) ÷ (3×0.03995) = 1.669'
   - id: d6-q2
     question: 'การปรับในเคสนี้แก้ปัญหาอะไรเป็นหลัก'
     questionEn: 'What did the adjustment in this case primarily fix?'
@@ -58,8 +58,8 @@ quiz:
       - 'Measurement gauge'
       - 'Customer spec'
     answer: 1
-    why: 'SD แทบเท่าเดิม (0.0389 → 0.0400) แต่ค่าเฉลี่ยกลับมาอยู่กลางสเปก จึงได้ Ppk เพิ่มขึ้นมาก'
-    whyEn: 'SD barely changed (0.0389 → 0.0400), but centering the mean on target raised Ppk sharply.'
+    why: 'SD แทบเท่าเดิม (0.0389 → 0.03995) แต่ค่าเฉลี่ยกลับมาอยู่กลางสเปก จึงได้ Ppk เพิ่มขึ้นมาก'
+    whyEn: 'SD barely changed (0.0389 → 0.03995), but centering the mean on target raised Ppk sharply.'
   - id: d6-q3
     question: 'ถ้า Ppk หลังปรับยังไม่ถึง 1.67 แต่ดีขึ้นจาก 0.857 ควรทำอย่างไร'
     questionEn: 'If post-adjustment Ppk improves from 0.857 but still misses 1.67, what should you do?'
@@ -181,11 +181,11 @@ From S12 (warpage weight 0.7), the recommended point is (x₁, x₂) ≈ (0.30, 
 </En>
 
 <div class="callout">
-<strong>ข้อสังเกตที่สำคัญ:</strong> การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.0400)
+<strong>ข้อสังเกตที่สำคัญ:</strong> การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.03995)
 ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด)
 </div>
 
-<En><strong>Key note:</strong> This adjustment fixed centering (mean 10.10 → 10.00) without reducing spread (SD 0.0389 → 0.0400). Raising Ppk further requires reducing variation in a separate project (machine, material, or measurement).</En>
+<En><strong>Key note:</strong> This adjustment fixed centering (mean 10.10 → 10.00) without reducing spread (SD 0.0389 → 0.03995). Raising Ppk further requires reducing variation in a separate project (machine, material, or measurement).</En>
 
 <SlideVisual lessonId="d6-3" slideIndex="sim" />
 

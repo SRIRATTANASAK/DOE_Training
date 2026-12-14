@@ -90,7 +90,7 @@ quiz:
       - '189 °C'
       - '220 °C'
     answer: 1
-    why: '200 + 20 × 0.550 = 211 °C — แปลงโค้ดกลับเป็นหน่วยจริง: center 200 บาท/องศา บวก ครึ่งช่วง 20 คูณค่าโค้ด 0.550 ถ้าลืมแปลงกลับ จะตั้งเครื่องผิดไป 11 องศา'
+    why: '200 + 20 × 0.550 = 211 °C — แปลงโค้ดกลับเป็นหน่วยจริง: center 200 °C บวก ครึ่งช่วง 20 คูณค่าโค้ด 0.550 ถ้าลืมแปลงกลับ จะตั้งเครื่องผิดไป 11 องศา'
     whyEn: '200 + 20 × 0.550 = 211 °C — converting coded back to actual units: center 200 plus half-range 20 times coded 0.550; forgetting to convert sets the machine off by 11 °C.'
   - id: d5-q5
     question: '“optimal window” ต่างจาก “optimal point” อย่างไร'
@@ -185,10 +185,10 @@ Convert back to actual units:
 
 <div class="callout">
 <strong>เลือก window ไม่ใช่จุดเดียว:</strong> ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift
-การเลือกช่วงที่ให้ warpage ใกล้เคียง 11.9–12.1 mm (เช่น x₁ 0.4–0.7) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827
+การเลือกช่วงที่ให้ warpage ใกล้เคียงค่าต่ำสุด (11.83–11.85 mm เช่น x₁ 0.4–0.7 ที่ x₂ 0.450) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827
 </div>
 
-<En><strong>Pick an optimal window, not a single point:</strong> In practice, machines cannot hold exact decimals and have drift. Choosing a window giving warpage around 11.9–12.1 mm (e.g., x₁ 0.4–0.7) is more robust than aiming at 11.827.</En>
+<En><strong>Pick an optimal window, not a single point:</strong> In practice, machines cannot hold exact decimals and have drift. Choosing a window that stays near the minimum, 11.83–11.85 mm (e.g. x₁ 0.4–0.7 at x₂ 0.450) is more robust than aiming at 11.827.</En>
 
 <div class="warn">
 <strong>กับดัก:</strong> อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล
