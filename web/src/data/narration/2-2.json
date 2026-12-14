@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ Randomize = สุ่มลำดับการรัน เพื่อกัน bias จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา Block = จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต/กะ/เครื่อง) แล้ววิเคราะห์ผลของ block แยกออก Center point 2–3 จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ แรนดอมไมซ์ เท่ากับ สุ่มลำดับการรัน เพื่อกัน ไบแอส จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา บล็อก เท่ากับ จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต หรือ กะ หรือ เครื่อง) แล้ววิเคราะห์ผลของ บล็อก แยกออก เซนเตอร์ พอยต์ สอง ถึง สาม จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ Randomize = สุ่มลำดับการรัน เพื่อกัน bias จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา Block = จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต/กะ/เครื่อง) แล้ววิเคราะห์ผลของ block แยกออก Center point 3–5 จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ แรนดอมไมซ์ เท่ากับ สุ่มลำดับการรัน เพื่อกัน ไบแอส จากสิ่งที่ค่อย ๆ เปลี่ยนตามเวลา บล็อก เท่ากับ จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต หรือ กะ หรือ เครื่อง) แล้ววิเคราะห์ผลของ บล็อก แยกออก เซนเตอร์ พอยต์ สาม ถึง ห้า จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
    "seconds": 25,
-   "enReference": "Quick recap before moving on. Randomize means shuffling run order to prevent bias from slow time drifts. Block means grouping runs under the same condition—lot, shift, or machine—and analyzing the block effect separately. Using 2 to 3 center points gives both a curvature check and a noise estimate. When ready, go to the 5-Question Understanding Check.",
+   "enReference": "Quick recap before moving on. Randomize means shuffling run order to prevent bias from slow time drifts. Block means grouping runs under the same condition—lot, shift, or machine—and analyzing the block effect separately. Using 3 to 5 center points gives both a curvature check and a noise estimate. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-22-05",
    "audioFile": "/audio/2-2/AUD-22-05.mp3"
   },

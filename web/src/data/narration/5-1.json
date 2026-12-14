@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "ข้อมูลจริง: warpage ของชิ้นงานฉีดพลาสติก",
-   "displayScriptTh": "จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 สูงกว่ามุมทั้งสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
-   "ttsCleanTh": "จุด แอกเซียล ให้ข้อมูลที่มุมให้ไม่ได้: จาก เซนเตอร์ (สิบสอง จุด สี่) ขยับ เอ็กซ์ หนึ่ง ออกไปทางลบแค่ ลบ หนึ่ง จุด สี่ หนึ่ง สี่ ค่า ดับเบิลยู เอ อาร์ พี เอ จี อี พุ่งขึ้นเป็น สิบหก จุด สอง สูงกว่ามุมทั้งสี่มุม แปลว่า เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
+   "displayScriptTh": "จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 สูงกว่าสามในสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
+   "ttsCleanTh": "จุด แอกเซียล ให้ข้อมูลที่มุมให้ไม่ได้: จาก เซนเตอร์ (สิบสอง จุด สี่) ขยับ เอ็กซ์ หนึ่ง ออกไปทางลบแค่ ลบ หนึ่ง จุด สี่ หนึ่ง สี่ ค่า ดับเบิลยู เอ อาร์ พี เอ จี อี พุ่งขึ้นเป็น สิบหก จุด สอง สูงกว่าสามในสี่มุม แปลว่า เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
    "seconds": 17,
-   "enReference": "Axial points give information corners cannot: from the center at 12.4, moving x1 negatively to -1.414 jumps warpage up to 16.2, higher than all four corners. So the line must curve, not stay straight. Next, let us go to The Resulting Model.",
+   "enReference": "Axial points give information corners cannot: from the center at 12.4, moving x1 negatively to -1.414 jumps warpage up to 16.2, higher than three of the four corners. So the line must curve, not stay straight. Next, let us go to The Resulting Model.",
    "audioId": "AUD-51-05",
    "audioFile": "/audio/5-1/AUD-51-05.mp3"
   },
@@ -76,10 +76,10 @@
   {
    "index": 7,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี center point แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด axial เพื่อ fit แบบจำลองกำลังสอง CCD = 2^k factorial + 2k axial (±1.414) + center 3–5 จุด รวม 13 รันสำหรับ 2 ปัจจัย ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ คำสำคัญ: RSM ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี เซนเตอร์ พอยต์ แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด แอกเซียล เพื่อ ฟิต แบบจำลองกำลังสอง ซีซีดี เท่ากับ สอง กำลัง เค แฟกทอเรียล บวก สองเค แอกเซียล ( บวกลบ หนึ่ง จุด สี่ หนึ่ง สี่) บวก เซนเตอร์ สาม ถึง ห้า จุด รวม สิบสาม รันสำหรับ สอง ปัจจัย ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน ( บวกลบ สองเอสดี) เสมอ คำสำคัญ: อาร์เอสเอ็ม ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
-   "seconds": 25,
-   "enReference": "Quick recap before moving on. When center points reveal a curved surface, add axial points to fit a quadratic model. CCD equals 2-to-the-k factorial plus 2k axial points at plus/minus 1.414 plus 3 to 5 center points, totaling 13 runs for 2 factors. Predictions must always include an uncertainty interval of plus/minus 2SD. Key term: RSM. When ready, go to the 5-Question Understanding Check.",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี center point แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด axial เพื่อ fit แบบจำลองกำลังสอง CCD = 2^k factorial + 2k axial (±1.414) + center 5 จุด รวม 13 รันสำหรับ 2 ปัจจัย (3 ปัจจัย = 8 + 6 + 5 = 19 รัน) ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ คำสำคัญ: RSM ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี เซนเตอร์ พอยต์ แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด แอกเซียล เพื่อ ฟิต แบบจำลองกำลังสอง ซีซีดี เท่ากับ สอง กำลัง เค แฟกทอเรียล บวก สองเค แอกเซียล ( บวกลบ หนึ่ง จุด สี่ หนึ่ง สี่) บวก เซนเตอร์ ห้า จุด รวม สิบสาม รันสำหรับ สอง ปัจจัย (สาม ปัจจัย เท่ากับ แปด บวก หก บวก ห้า เท่ากับ สิบเก้า รัน) ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน ( บวกลบ สองเอสดี) เสมอ คำสำคัญ: อาร์เอสเอ็ม ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
+   "seconds": 28,
+   "enReference": "Quick recap before moving on. When center points reveal a curved surface, add axial points to fit a quadratic model. CCD equals 2-to-the-k factorial plus 2k axial points at plus/minus 1.414 plus 5 center points, totaling 13 runs for 2 factors (3 factors take 8 plus 6 plus 5, so 19 runs). Predictions must always include an uncertainty interval of plus/minus 2SD. Key term: RSM. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-51-08",
    "audioFile": "/audio/5-1/AUD-51-08.mp3"
   },

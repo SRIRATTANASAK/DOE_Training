@@ -201,9 +201,9 @@ import En from '../../components/En.astro';
 
 - defining relation: `I = ABD = ACE = BCDE`
 - คำที่สั้นที่สุดยาว 3 ⇒ **resolution III**
-- main effect A ปนกับ BD และ CE — ถ้า `B×D` มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล
+- main effect A ปนกับ BD และ CE — ถ้า `B×D` มีจริง (เช่น ถ้า B คือแรงกด และ D คือความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล
 
-<En>Design 2⁵⁻² with D = AB and E = AC: defining relation I = ABD = ACE = BCDE. Shortest word = 3 ⇒ resolution III. Main effect A aliases BD and CE.</En>
+<En>Design 2⁵⁻² with D = AB and E = AC: defining relation I = ABD = ACE = BCDE. Shortest word = 3 ⇒ resolution III. Main effect A aliases BD and CE. If the B×D interaction is real (for example, if B is pressure and D is speed), A looks large even though A has no effect.</En>
 
 <div class="callout">
 <strong>ข้อสังเกตที่ช่วยจำ:</strong> ยิ่ง resolution สูง ยิ่งต้องใช้รันมาก
@@ -220,13 +220,13 @@ res III = คัดปัจจัย · res IV = ดู main effect ได้ �
 
 | วิธี | ต้นทุน | ได้อะไร |
 |---|---|---|
-| foldover (รันชุดกลับเครื่องหมาย) | +16 รัน | แยก main effect ออกจาก 2fi |
+| foldover (รันชุดกลับเครื่องหมาย) | +16 รัน (ชุดแรก 16 รัน) | แยก main effect ออกจาก 2fi |
 | full factorial เฉพาะปัจจัยที่สงสัย | 8–16 รัน | ตัดสินใจได้เด็ดขาด |
 | ยืนยันที่จุดที่คาดว่าจะดี | 3–5 รัน | ตรวจว่าได้ผลจริงในไลน์ |
 
 | Method | Cost | Outcome |
 |---|---|---|
-| foldover (sign-flipped runs) | +16 runs | Separates main effects from 2fi |
+| foldover (sign-flipped runs) | +16 runs (base design 16 runs) | Separates main effects from 2fi |
 | full factorial on suspect factors | 8–16 runs | Decisive resolution |
 | confirm run at predicted optimum | 3–5 runs | Verifies real line performance |
 

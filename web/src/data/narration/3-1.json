@@ -76,10 +76,10 @@
   {
    "index": 7,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ 2^k full factorial วางการทดลองไว้ที่มุมของกล่อง k มิติ ปัจจัยละ 2 ระดับ (low/high) ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ effect ของทุกปัจจัยและ interaction ได้พร้อมกัน center point 2–3 จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ สอง กำลัง เค ฟูล แฟกทอเรียล วางการทดลองไว้ที่มุมของกล่อง เค มิติ ปัจจัยละ สอง ระดับ (โลว์ หรือ ไฮ) ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ เอฟเฟกต์ ของทุกปัจจัยและ อินเทอร์แอกชัน ได้พร้อมกัน เซนเตอร์ พอยต์ สอง ถึง สาม จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ 2^k full factorial วางการทดลองไว้ที่มุมของกล่อง k มิติ ปัจจัยละ 2 ระดับ (low/high) ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ effect ของทุกปัจจัยและ interaction ได้พร้อมกัน center point 3–5 จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ สอง กำลัง เค ฟูล แฟกทอเรียล วางการทดลองไว้ที่มุมของกล่อง เค มิติ ปัจจัยละ สอง ระดับ (โลว์ หรือ ไฮ) ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ เอฟเฟกต์ ของทุกปัจจัยและ อินเทอร์แอกชัน ได้พร้อมกัน เซนเตอร์ พอยต์ สาม ถึง ห้า จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
    "seconds": 26,
-   "enReference": "Quick recap before moving on. A 2-to-the-k full factorial places runs at the corners of a k-dimensional box with 2 levels per factor. Every corner gives equal information, letting you calculate all main effects and interactions at once. Using 2 to 3 center points checks for surface curvature and estimates noise. When ready, go to the 6-Question Understanding Check.",
+   "enReference": "Quick recap before moving on. A 2-to-the-k full factorial places runs at the corners of a k-dimensional box with 2 levels per factor. Every corner gives equal information, letting you calculate all main effects and interactions at once. Using 3 to 5 center points checks for surface curvature and estimates noise. When ready, go to the 6-Question Understanding Check.",
    "audioId": "AUD-31-08",
    "audioFile": "/audio/3-1/AUD-31-08.mp3"
   },

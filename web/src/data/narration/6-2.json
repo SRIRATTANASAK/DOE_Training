@@ -56,10 +56,10 @@
   {
    "index": 5,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส 1 ใช้ 16 รันคัด 10 ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส 2 ทำ full factorial กับ 2–3 ปัจจัยที่รอด (8–11 รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส หนึ่ง ใช้ สิบหก รันคัด สิบ ปัจจัย (เรโซลูชัน สาม) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส สอง ทำ ฟูล แฟกทอเรียล กับ สอง ถึง สาม ปัจจัยที่รอด (แปด ถึง สิบเอ็ด รัน) เพื่อดู เอฟเฟกต์ และ อินเทอร์แอกชัน จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: สกรีนนิง ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส 1 ใช้ 16 รันคัด 10 ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส 2 ทำ full factorial กับ 3 ปัจจัยที่รอด (8–11 รัน) เพื่อดู effect และ interaction จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: screening ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เฟส หนึ่ง ใช้ สิบหก รันคัด สิบ ปัจจัย (เรโซลูชัน สาม) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป เฟส สอง ทำ ฟูล แฟกทอเรียล กับ สาม ปัจจัยที่รอด (แปด ถึง สิบเอ็ด รัน) เพื่อดู เอฟเฟกต์ และ อินเทอร์แอกชัน จริง ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม คำสำคัญ: สกรีนนิง ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
    "seconds": 26,
-   "enReference": "Quick recap before moving on. Phase 1 uses 16 runs (resolution III) to narrow 10 factors, not to conclude. Phase 2 runs a full factorial on the 2 to 3 surviving factors (8 to 11 runs) to see true effects and interactions. Every phase needs decision criteria and budget written down before starting. Key term: screening. When ready, go to the 6-Question Understanding Check.",
+   "enReference": "Quick recap before moving on. Phase 1 uses 16 runs (resolution III) to narrow 10 factors, not to conclude. Phase 2 runs a full factorial on the 3 surviving factors (8 to 11 runs) to see true effects and interactions. Every phase needs decision criteria and budget written down before starting. Key term: screening. When ready, go to the 6-Question Understanding Check.",
    "audioId": "AUD-62-06",
    "audioFile": "/audio/6-2/AUD-62-06.mp3"
   },

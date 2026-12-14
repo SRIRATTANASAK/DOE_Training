@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "ค่าต่ำสุดบน grid",
-   "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียง 11.9–12.1 mm (เช่น x₁ 0.4–0.7) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: เลือก วินโดว์ ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี ดริฟต์ การเลือกช่วงที่ให้ ดับเบิลยู เอ อาร์ พี เอ จี อี ใกล้เคียง สิบเอ็ด จุด เก้า ถึง สิบสอง จุด หนึ่ง มิลลิเมตร (เช่น เอ็กซ์ หนึ่ง ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน คอนทัวร์ แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 26,
-   "enReference": "Convert back to real units: pick a window, not a single point. In practice, machines cannot hold exact decimals and will drift. Choosing a window that keeps warpage around 11.9 to 12.1 mm, such as x1 from 0.4 to 0.7, is far more robust than aiming for 11.827. Trap: assuming green on a contour always means good without checking the scale. Next, go to the Exercise.",
+   "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียงค่าต่ำสุด 11.83–11.85 mm (เช่น x₁ 0.4–0.7 ที่ x₂ 0.450) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: เลือก วินโดว์ ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี ดริฟต์ การเลือกช่วงที่ให้ ดับเบิลยู เอ อาร์ พี เอ จี อี ใกล้เคียงค่าต่ำสุด สิบเอ็ด จุด แปด สาม ถึง สิบเอ็ด จุด แปด ห้า มิลลิเมตร (เช่น เอ็กซ์ หนึ่ง ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด ที่ เอ็กซ์ สอง ศูนย์ จุด สี่ ห้า ศูนย์) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน คอนทัวร์ แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "seconds": 28,
+   "enReference": "Convert back to real units: pick a window, not a single point. In practice, machines cannot hold exact decimals and will drift. Choosing a window that keeps warpage near the minimum, 11.83 to 11.85 mm, such as x1 from 0.4 to 0.7 at x2 0.450, is far more robust than aiming for 11.827. Trap: assuming green on a contour always means good without checking the scale. Next, go to the Exercise.",
    "audioId": "AUD-52-04",
    "audioFile": "/audio/5-2/AUD-52-04.mp3"
   },

@@ -201,8 +201,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'ผลจริง: เฉลี่ยมุม 48.74 N · center 50.74 N · ความโค้ง +2.00 N (เทียบ SD 0.21 N)',
     },
     '5': {
-      alt: 'Center points detect curvature: 2 to 3 center points separate real curvature from noise.',
-      caption: 'ต้องใช้ 2–3 center points เพื่อแยกความโค้งจริงออกจาก noise',
+      alt: 'Center points detect curvature: 3 to 5 center points separate real curvature from noise.',
+      caption: 'ต้องใช้ 3–5 center points เพื่อแยกความโค้งจริงออกจาก noise',
     },
     '6': {
       alt: 'Exercise: find highest tensile corner, compute runs for 4 factors (16), and explain 8 corners.',
@@ -2169,7 +2169,7 @@ const spec = visuals[lessonId]?.[key];
           <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
           <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Min = 11.8272 mm at (x₁ = 0.550, x₂ = 0.450)</text>
           <text x="400" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Mold Temp = 211 °C  ·  Pressure = 86.8 MPa</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#1e3a8a">Pick a robust window (11.9–12.1 mm) rather than a single point</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#1e3a8a">Pick a robust window (11.83–11.85 mm) rather than a single point</text>
         </svg>
       )}
 

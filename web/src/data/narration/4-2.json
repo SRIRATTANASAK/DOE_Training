@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "ตัวอย่าง res III ที่ต้องระวัง",
-   "displayScriptTh": "ตัวอย่าง res III ที่ต้องระวัง ดีไซน์ 2⁵⁻² ด้วย D = AB และ E = AC: defining relation: I = ABD = ACE = BCDE คำที่สั้นที่สุดยาว 3 ⇒ resolution III main effect A ปนกับ BD และ CE ถ้า B×D มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง resolution สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้” กัน",
-   "ttsCleanTh": "ตัวอย่าง เรส สาม ที่ต้องระวัง ดีไซน์ สอง กำลังห้า กำลังลบ กำลังสอง ด้วย ดี เท่ากับ เอ บี และ อี เท่ากับ เอ ซี: ดีไฟน์นิง รีเลชัน: ไอ เท่ากับ เอ บี ดี เท่ากับ เอ ซี อี เท่ากับ บี ซี ดี อี คำที่สั้นที่สุดยาว สาม แปลว่า เรโซลูชัน สาม เมน เอฟเฟกต์ เอ ปนกับ บี ดี และ ซี อี ถ้า บี คูณ ดี มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น เอ ใหญ่ทั้งที่ เอ ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง เรโซลูชัน สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ อะเลียส ทำให้ตัดสินใจไม่ได้” กัน",
-   "seconds": 29,
-   "enReference": "A resolution III example to watch out for: a 2-to-the-5-minus-2 design with D = AB and E = AC has defining relation I = ABD = ACE = BCDE. The shortest word has length 3, so it is resolution III. Main effect A aliases with BD and CE. If B times D is real, say pressure and speed, you will see A look large even if A has zero effect. Next, go to Fixes When Aliasing Blocks Decisions.",
+   "displayScriptTh": "ตัวอย่าง res III ที่ต้องระวัง ดีไซน์ 2⁵⁻² ด้วย D = AB และ E = AC: defining relation: I = ABD = ACE = BCDE คำที่สั้นที่สุดยาว 3 ⇒ resolution III main effect A ปนกับ BD และ CE ถ้า B×D มีจริง (เช่น ถ้า B คือแรงกด และ D คือความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง resolution สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้” กัน",
+   "ttsCleanTh": "ตัวอย่าง เรส สาม ที่ต้องระวัง ดีไซน์ สอง กำลังห้า กำลังลบ กำลังสอง ด้วย ดี เท่ากับ เอ บี และ อี เท่ากับ เอ ซี: ดีไฟน์นิง รีเลชัน: ไอ เท่ากับ เอ บี ดี เท่ากับ เอ ซี อี เท่ากับ บี ซี ดี อี คำที่สั้นที่สุดยาว สาม แปลว่า เรโซลูชัน สาม เมน เอฟเฟกต์ เอ ปนกับ บี ดี และ ซี อี ถ้า บี คูณ ดี มีจริง (เช่น ถ้า บี คือแรงกด และ ดี คือความเร็ว) คุณจะเห็น เอ ใหญ่ทั้งที่ เอ ไม่มีผล ข้อสังเกตที่ช่วยจำ: ยิ่ง เรโซลูชัน สูง จากนั้นไปต่อที่หน้า “ทางแก้เมื่อ อะเลียส ทำให้ตัดสินใจไม่ได้” กัน",
+   "seconds": 30,
+   "enReference": "A resolution III example to watch out for: a 2-to-the-5-minus-2 design with D = AB and E = AC has defining relation I = ABD = ACE = BCDE. The shortest word has length 3, so it is resolution III. Main effect A aliases with BD and CE. If B times D is real (for example, if B is pressure and D is speed), A looks large even though A has zero effect. Next, go to Fixes When Aliasing Blocks Decisions.",
    "audioId": "AUD-42-05",
    "audioFile": "/audio/4-2/AUD-42-05.mp3"
   },
