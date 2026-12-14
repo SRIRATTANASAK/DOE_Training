@@ -4,10 +4,15 @@ number: '5.3'
 title: 'Optimizer, desirability, confirm run'
 minutes: 30
 hook: 'งานจริงไม่เคยมีเป้าหมายเดียว — อยากให้ชิ้นงานแบนที่สุด แต่ก็อยากให้เครื่องผลิตเร็วที่สุด สองอย่างนี้มักขัดกัน'
+hookEn: 'Real production never has a single goal: you want the flattest part and the fastest cycle time, and those two often conflict.'
 objectives:
   - 'รวมเป้าหมายหลายข้อเป็นค่าความพึงพอใจ (desirability) ได้'
   - 'อธิบายได้ว่าทำไมจุดที่แนะนำเปลี่ยนเมื่อเปลี่ยนน้ำหนักความสำคัญ'
   - 'วางแผน confirm run และเกณฑ์ตัดสินก่อนปรับไลน์ได้'
+objectivesEn:
+  - 'Combine multiple responses into a desirability score'
+  - 'Explain why the recommended point shifts when importance weights change'
+  - 'Plan a confirm run and decision criteria before adjusting the production line'
 keywords:
   - desirability
   - multi-response
@@ -18,67 +23,116 @@ summary:
   - 'desirability แปลงแต่ละเป้าหมายเป็นคะแนน 0–1 แล้วถ่วงน้ำหนักรวมเป็นคะแนนเดียว'
   - 'จุดที่ดีที่สุดสำหรับน้ำหนักหนึ่ง อาจไม่ใช่จุดที่ดีที่สุดของอีกน้ำหนักหนึ่ง'
   - 'ก่อนปรับไลน์ต้องรันยืนยันที่จุดนั้นจริง และเทียบกับช่วงทำนาย'
+summaryEn:
+  - 'Desirability converts each goal to a 0–1 score and weights them into one combined score'
+  - 'The best point for one weight may not be the best point for another weight'
+  - 'Before adjusting the line, run a confirm run at that setting and compare with the prediction interval'
 quiz:
   - id: d5-q1
     question: 'desirability ใช้แก้ปัญหาอะไร'
+    questionEn: 'What problem does desirability solve?'
     choices:
       - 'รวมหลายเป้าหมายที่หน่วยต่างกันให้เป็นคะแนนเดียว'
       - 'เพิ่มจำนวนรัน'
       - 'ลด noise ของเครื่องวัด'
       - 'ทำให้ Ppk สูงขึ้นอัตโนมัติ'
+    choicesEn:
+      - 'Combines multiple goals with different units into a single score'
+      - 'Increases the run count'
+      - 'Reduces measurement gauge noise'
+      - 'Automatically raises Ppk'
     answer: 0
     why: 'warpage หน่วย mm กับเวลารอบหน่วยวินาทีเทียบกันตรง ๆ ไม่ได้ desirability แปลงเป็น 0–1 ก่อน'
+    whyEn: 'Warpage in mm and cycle time in seconds cannot be compared directly; desirability converts each to 0–1 first.'
   - id: d5-q2
     question: 'ถ้าเพิ่มน้ำหนักให้เวลารอบมากขึ้น จุดที่แนะนำจะเป็นอย่างไร'
+    questionEn: 'If you give more weight to cycle time, what happens to the recommended point?'
     choices:
       - 'เหมือนเดิมเสมอ'
       - 'อาจขยับไปทางที่เวลารอบสั้นลง แม้ warpage จะแย่ลงเล็กน้อย'
       - 'ไม่มีคำตอบ'
       - 'ทำให้ warpage ลดลงด้วย'
+    choicesEn:
+      - 'Always stays the same'
+      - 'It may shift toward shorter cycle time even if warpage worsens slightly'
+      - 'No answer'
+      - 'It also reduces warpage'
     answer: 1
     why: 'นี่คือการแลก (trade-off) — optimizer หาจุดที่คะแนนรวมดีที่สุดภายใต้น้ำหนักที่ตั้ง'
+    whyEn: 'This is a trade-off: the optimizer finds the point with the best combined score under the chosen weights.'
   - id: d5-q3
     question: 'confirm run ต่างจากรันที่ใช้สร้างแบบจำลองอย่างไร'
+    questionEn: 'How does a confirm run differ from the runs used to build the model?'
     choices:
       - 'ไม่มีต่าง'
       - 'เป็นรันใหม่ที่จุดที่เลือก เพื่อตรวจว่าแบบจำลองทำนายได้จริง'
       - 'ใช้เครื่องมือวัดคนละตัวเสมอ'
       - 'ต้องทำ 20 ครั้ง'
+    choicesEn:
+      - 'No difference'
+      - 'It is a new run at the chosen setting to verify that the model predicts reality'
+      - 'It always uses a different gauge'
+      - 'It must be repeated 20 times'
     answer: 1
     why: 'แบบจำลองมาจากข้อมูลชุดเดิม การยืนยันต้องใช้ข้อมูลใหม่ที่จุดนั้น'
+    whyEn: 'The model comes from existing data; confirmation requires new data at that setting.'
   - id: d5-q4
     question: 'ถ้าผล confirm run อยู่ในช่วงทำนาย แต่ยังไม่ถึงเป้าที่ลูกค้าต้องการ ควรทำอะไร'
+    questionEn: 'If the confirm run result is inside the prediction interval but still misses the customer target, what should you do?'
     choices:
       - 'ปรับไลน์แล้วรายงานว่าผ่าน'
       - 'ทบทวนเป้าหมาย/ขอบเขต หรือปรับปัจจัยเพิ่ม แล้ววางแผนรอบใหม่'
       - 'ลบค่านั้น'
       - 'เพิ่ม center point'
+    choicesEn:
+      - 'Adjust the line and report pass'
+      - 'Review the target/bounds or adjust additional factors and plan a new round'
+      - 'Delete that value'
+      - 'Add center points'
     answer: 1
     why: 'แบบจำลองทำนายถูก แต่ความสามารถของกระบวนการยังไม่พอ — ต้องขยายขอบเขตหรือเปลี่ยนแนวทาง'
+    whyEn: 'The model predicted accurately, but process capability is still insufficient; expand the range or change the approach.'
   - id: d5-q5
     question: 'ข้อใดควรอยู่ใน checklist ก่อนปรับไลน์'
+    questionEn: 'Which item belongs in the checklist before adjusting the production line?'
     choices:
       - 'บันทึกค่าตั้งจริงที่เครื่องทำได้'
       - 'รันยืนยันซ้ำ 3–5 ครั้ง'
       - 'ตกลงเกณฑ์ตัดสินล่วงหน้า'
       - 'ทั้งหมดข้างต้น'
+    choicesEn:
+      - 'Record the actual settings the machine can achieve'
+      - 'Run 3–5 confirm runs'
+      - 'Agree on decision criteria in advance'
+      - 'All of the above'
     answer: 3
     why: 'ครบทั้งสามข้อ: ตั้งได้จริงไหม ยืนยันแล้วหรือยัง และเกณฑ์ที่ตกลงกันก่อนเห็นผล'
+    whyEn: 'All three: whether it can be set in practice, whether it is confirmed, and the criteria agreed upon before seeing results.'
   - id: d5-q6
     question: 'ทำไมต้องเลือก “ช่วง” ของค่าตั้ง ไม่ใช่ค่าเดียว'
+    questionEn: 'Why should you choose a "window" of settings rather than a single value?'
     choices:
       - 'เพื่อให้พนักงานตั้งเครื่องได้ง่ายและทนต่อ drift'
       - 'เพราะแบบจำลองไม่มีความหมาย'
       - 'เพื่อลดจำนวนรัน'
       - 'เพราะกฎหมายกำหนด'
+    choicesEn:
+      - 'So operators can set the machine easily and tolerate drift'
+      - 'Because the model has no meaning'
+      - 'To reduce the run count'
+      - 'Because the law requires it'
     answer: 0
     why: 'การตั้งเครื่องมีความคลาดเคลื่อนตามธรรมชาติ ช่วงที่ยอมรับได้ช่วยให้ผลยังอยู่ในเป้า'
+    whyEn: 'Machine setup has natural variation; an acceptable window keeps the output on target.'
 ---
 
 import OptimizerChallenge from '../../components/OptimizerChallenge';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## เป้าหมายเดียว → หลายเป้าหมาย
+
+<En>Single goal → multiple goals</En>
 
 <SlideVisual lessonId="d5-3" slideIndex={1} />
 
@@ -89,7 +143,17 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว)
 
+<En>
+In this case we want two things at once:
+1. **Low warpage** — spec ≤ 12.0 mm (lower is better).
+2. **Short cycle time** — ceiling ≤ 33 s.
+
+These two genuinely conflict: raising mold temperature reduces warpage, but requires longer cooling (longer cycle time).
+</En>
+
 ## desirability รวมเป็นคะแนนเดียว
+
+<En>Desirability combines goals into one score</En>
 
 <SlideVisual lessonId="d5-3" slideIndex={2} />
 
@@ -108,16 +172,33 @@ score = w × score(warpage) + (1 − w) × score(cycle time)
 
 ทั้งสามจุดยังผ่านสเปก (≤12.0 mm, ≤33 s) แต่จุดที่ “แบนที่สุด” แลกมาด้วยเวลารอบที่ยาวขึ้น
 
+<En>
+- `score(...)` converts each goal to 0–1 (better = closer to 1).
+- `w` is the importance weight the team agrees on **before** seeing results.
+
+| warpage weight | Recommended point (x₁, x₂) | warpage | Cycle time |
+|---|---|---|---|
+| 0.9 | 0.50, 0.40 | 11.835 mm | 32.3 s |
+| 0.7 (default) | 0.30, 0.23 | 11.959 mm | 31.4 s |
+| 0.5 | 0.27, 0.18 | 11.999 mm | 31.2 s |
+
+All three points pass spec (≤12.0 mm, ≤33 s), but the "flattest" point trades off a longer cycle time.
+</En>
+
 <div class="callout">
 <strong>หลักคิด:</strong> optimizer ไม่ได้ “ตัดสินใจแทนคน” — มันแค่หา จุดที่ดีที่สุดภายใต้น้ำหนักที่คนกำหนด
 ดังนั้นการเถียงกันเรื่องน้ำหนักจึงต้องเกิดก่อน ไม่ใช่หลังเห็นผล
 </div>
+
+<En><strong>Key idea:</strong> The optimizer does not decide for people; it only finds the best point under the weights people set. So the debate over weights must happen before, not after, seeing the results.</En>
 
 <SlideVisual lessonId="d5-3" slideIndex="sim" />
 
 <OptimizerChallenge client:load />
 
 ## confirm run: ขั้นที่คนมักข้าม
+
+<En>Confirm run: the step people often skip</En>
 
 <SlideVisual lessonId="d5-3" slideIndex={3} />
 
@@ -129,12 +210,25 @@ score = w × score(warpage) + (1 − w) × score(cycle time)
 
 จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6)
 
+<En>
+Before adjusting the actual line, do 3 things:
+1. **Set the machine to the chosen point** and record the actual achievable settings (often not exact decimals).
+2. **Run 3–5 new runs** at that setting (do not reuse old data).
+3. **Compare with the ±2SD prediction interval** — if within bounds, the model is usable.
+
+Then measure long-term performance with Ppk (next module, D6).
+</En>
+
 <div class="warn">
 <strong>กับดักที่แพงที่สุด:</strong> เอาแบบจำลองไปปรับไลน์โดยไม่รันยืนยัน
 ถ้าค่าจริงหลุดช่วงทำนาย คุณจะไม่รู้ว่าพลาดเพราะแบบจำลองหรือเพราะเครื่อง — และเสียงบทั้งรอบ
 </div>
 
+<En><strong>Most expensive trap:</strong> Adjusting the line from a model without a confirm run. If actual results fall outside the prediction interval, you will not know whether the model or the machine failed, wasting the whole budget.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercises</En>
 
 <SlideVisual lessonId="d5-3" slideIndex={4} />
 
@@ -142,4 +236,12 @@ score = w × score(warpage) + (1 − w) × score(cycle time)
 2. เขียน checklist 5 ข้อของทีมคุณเอง ก่อนปรับไลน์ครั้งถัดไป
 3. อธิบาย 2 บรรทัดว่า ถ้า warpage ทำนาย 11.85 mm แต่ช่วงทำนายคือ 11.75–11.95 mm จะสรุปอย่างไร
 
+<En>
+1. Try setting the weight to 0.9 and 0.4 and record how the recommended point shifts.
+2. Write your team's own 5-item checklist before the next line adjustment.
+3. Explain in 2 lines what you conclude if predicted warpage is 11.85 mm with a prediction interval of 11.75–11.95 mm.
+</En>
+
 **บทถัดไป:** D6 Capstone — ทำโครงการ DOE จบวงจรตั้งแต่ baseline Ppk 0.857 ถึง ≥ 1.67
+
+<En><strong>Next lesson:</strong> D6 Capstone — run a full-cycle DOE project from baseline Ppk 0.857 to ≥ 1.67</En>

@@ -4,10 +4,15 @@ number: '5.2'
 title: 'Contour plot และ response surface'
 minutes: 30
 hook: 'ตัวเลขในตารางบอกได้ทีละจุด แต่ contour บอกได้ทั้งพื้นผิวในภาพเดียว — และชี้ให้เห็นว่า “จุดที่ดีที่สุด” อยู่ตรงไหน'
+hookEn: 'Table numbers show one point at a time, while a contour plot shows the entire response surface in one view and points to where the best setting lies.'
 objectives:
   - 'อ่าน contour plot และ heat map ของพื้นผิวผลตอบได้'
   - 'อธิบายได้ว่าทำไมค่าต่ำสุดต้องค้นบน grid และทำไมต้องบอกวิธีค้น'
   - 'แปลงจุด optimal ในหน่วย coded กลับเป็นหน่วยจริงได้'
+objectivesEn:
+  - 'Read contour plots and heat maps of a response surface'
+  - 'Explain why the minimum is searched on a grid and why the search method must be stated'
+  - 'Convert an optimal point from coded units back to actual units'
 keywords:
   - contour plot
   - response surface
@@ -18,67 +23,116 @@ summary:
   - 'contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด — ระยะห่างของเส้นบอกความชัน'
   - 'ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ = 0.550, x₂ = 0.450'
   - 'จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง'
+summaryEn:
+  - 'A contour is a line of equal response; line spacing shows slope'
+  - 'The minimum on the 41×41 grid is 11.827 mm at x₁ = 0.550, x₂ = 0.450'
+  - 'Convert the optimal point back to actual units before setting the machine'
 quiz:
   - id: d5-q1
     question: 'เส้น contour ที่ชิดกันมากหมายถึงอะไร'
+    questionEn: 'What do closely spaced contour lines mean?'
     choices:
       - 'ค่าผลตอบเปลี่ยนเร็วเมื่อขยับตำแหน่ง (ความชันสูง)'
       - 'ค่าผลตอบคงที่'
       - 'ไม่มีข้อมูล'
       - 'วัดผิด'
+    choicesEn:
+      - 'The response changes rapidly with position (steep slope)'
+      - 'The response is constant'
+      - 'No data'
+      - 'Measurement error'
     answer: 0
     why: 'ระยะห่างระหว่างเส้นที่ระดับค่าต่างกันคงที่ — เส้นชิด = เปลี่ยนเร็ว'
+    whyEn: 'Spacing between constant-step level lines: closer lines mean faster change.'
   - id: d5-q2
     question: 'ค่าต่ำสุดบน grid 41×41 ของแบบจำลองนี้อยู่ที่ใด'
+    questionEn: 'Where is the minimum on the 41×41 grid for this model?'
     choices:
+      - 'x₁ = 0, x₂ = 0'
+      - 'x₁ = 0.550, x₂ = 0.450'
+      - 'x₁ = 1, x₂ = 1'
+      - 'x₁ = −1, x₂ = −1'
+    choicesEn:
       - 'x₁ = 0, x₂ = 0'
       - 'x₁ = 0.550, x₂ = 0.450'
       - 'x₁ = 1, x₂ = 1'
       - 'x₁ = −1, x₂ = −1'
     answer: 1
     why: '11.827 mm ที่ (0.550, 0.450) — เป็นค่าต่ำสุดบน grid ไม่ใช่สูตร analytic'
+    whyEn: '11.827 mm at (0.550, 0.450) — this is the grid minimum, not an analytic formula.'
   - id: d5-q3
     question: 'ทำไมต้องบอกว่า “ค่าต่ำสุดบน grid” ไม่ใช่ “จุดต่ำสุดที่แท้จริง”'
+    questionEn: 'Why must we say "minimum on the grid" rather than "the true minimum"?'
     choices:
       - 'เพราะ grid search ให้ค่าประมาณ ความละเอียดขึ้นกับจำนวนจุดที่ค้น'
       - 'เพราะแบบจำลองผิด'
       - 'เพราะข้อมูลมี noise'
       - 'เพราะต้องใช้ Excel'
+    choicesEn:
+      - 'Because grid search gives an approximation whose resolution depends on the number of grid points'
+      - 'Because the model is wrong'
+      - 'Because the data has noise'
+      - 'Because Excel is required'
     answer: 0
     why: 'grid 41×41 ให้ค่าประมาณที่ละเอียดระดับหนึ่ง ถ้าใช้ 81×81 หรือแก้สมการวิเคราะห์ จุดอาจขยับเล็กน้อย'
+    whyEn: 'A 41×41 grid gives one level of approximation; an 81×81 grid or analytic solution may shift the point slightly.'
   - id: d5-q4
     question: 'ถ้าจุด optimal คือ x₁ = 0.550 และ mold temperature ตั้งช่วง 180–220 °C (center 200, half 20) ค่าจริงคือเท่าไร'
+    questionEn: 'If the optimal point is x₁ = 0.550 and mold temperature spans 180–220 °C (center 200, half 20), what is the actual value?'
     choices:
+      - '200 °C'
+      - '211 °C'
+      - '189 °C'
+      - '220 °C'
+    choicesEn:
       - '200 °C'
       - '211 °C'
       - '189 °C'
       - '220 °C'
     answer: 1
     why: '200 + 20 × 0.550 = 211 °C — แปลงโค้ดกลับเป็นหน่วยจริง: center 200 บาท/องศา บวก ครึ่งช่วง 20 คูณค่าโค้ด 0.550 ถ้าลืมแปลงกลับ จะตั้งเครื่องผิดไป 11 องศา'
+    whyEn: '200 + 20 × 0.550 = 211 °C — converting coded back to actual units: center 200 plus half-range 20 times coded 0.550; forgetting to convert sets the machine off by 11 °C.'
   - id: d5-q5
     question: '“optimal window” ต่างจาก “optimal point” อย่างไร'
+    questionEn: 'How does an "optimal window" differ from an "optimal point"?'
     choices:
       - 'ไม่ต่างกัน'
       - 'window คือช่วงค่าที่ให้ผลใกล้เคียงจุดที่ดีที่สุด ทนต่อความคลาดเคลื่อนได้มากกว่า'
       - 'window ใช้กับ 3 ปัจจัยเท่านั้น'
       - 'window คือค่าที่แย่ที่สุด'
+    choicesEn:
+      - 'No difference'
+      - 'A window is a range of settings giving near-best results and more tolerance to variation'
+      - 'A window is used only for 3 factors'
+      - 'A window is the worst value'
     answer: 1
     why: 'การตั้งเครื่องจริงไม่เป๊ะถึงทศนิยม การเลือกช่วงที่ให้ผลดีใกล้เคียงกันจึงปลอดภัยกว่าจุดเดียว'
+    whyEn: 'Real machine settings are not exact to decimals; picking a range with similarly good results is safer than a single point.'
   - id: d5-q6
     question: 'ข้อใดคือความเสี่ยงของการเลือกจุด optimal ที่อยู่ติดขอบเขตการทดลอง'
+    questionEn: 'What is the risk of choosing an optimal point right on the boundary of the experimental region?'
     choices:
       - 'แบบจำลองแม่นที่สุดตรงขอบ'
       - 'ไม่มีข้อมูลเลยด้านนอกขอบ — ถ้าจุดจริงอยู่นอกช่วงจะไม่รู้ตัว'
       - 'ทำให้จำนวนรันเพิ่ม'
       - 'ทำให้ Ppk ลดลง'
+    choicesEn:
+      - 'The model is most accurate at the boundary'
+      - 'There is no data outside the boundary — if the true optimum lies outside, you will not know'
+      - 'It increases the run count'
+      - 'It lowers Ppk'
     answer: 1
     why: 'ขอบเขตการทดลองคือขอบของความรู้ การเลือกจุดติดขอบควรขยายช่วงทดลองเพิ่มก่อน'
+    whyEn: 'The experimental boundary is the edge of your knowledge; if the optimum sits on the boundary, expand the test range first.'
 ---
 
 import ContourExplorer from '../../components/ContourExplorer';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## contour plot คืออะไร
+
+<En>What is a contour plot?</En>
 
 <SlideVisual lessonId="d5-2" slideIndex={1} />
 
@@ -90,11 +144,22 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - บริเวณกลางขวาบนมีแอ่งต่ำสุด ≈ 11.8 mm
 - แนวที่ลาดลงเร็วที่สุดคือแนวทแยง (เพราะมี interaction x₁x₂ = 0.62)
 
+<En>
+Each line is a **constant-response line** (isoline), like elevation lines on a map. Spacing shows slope: close = fast change, wide = slow change.
+
+In the warpage case:
+- Bottom-left corner (x₁ −1, x₂ −1) is the worst area, ≈ 16.6 mm.
+- Upper-center-right has the lowest basin, ≈ 11.8 mm.
+- The steepest descent runs diagonally (because interaction x₁x₂ = 0.62).
+</En>
+
 <SlideVisual lessonId="d5-2" slideIndex="sim" />
 
 <ContourExplorer client:load />
 
 ## ค่าต่ำสุดบน grid
+
+<En>Minimum on the grid</En>
 
 <SlideVisual lessonId="d5-2" slideIndex={2} />
 
@@ -109,17 +174,32 @@ grid 41×41 → min = 11.8272 mm ที่ x₁ = 0.550, x₂ = 0.450
 | mold temperature | 200 + 20 × x₁ | 200 + 11.0 = **211 °C** |
 | injection pressure | 80 + 15 × x₂ | 80 + 6.75 = **86.8 MPa** |
 
+<En>
+Convert back to actual units:
+
+| Factor | Formula | Value |
+|---|---|---|
+| mold temperature | 200 + 20 × x₁ | 200 + 11.0 = **211 °C** |
+| injection pressure | 80 + 15 × x₂ | 80 + 6.75 = **86.8 MPa** |
+</En>
+
 <div class="callout">
 <strong>เลือก window ไม่ใช่จุดเดียว:</strong> ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift
 การเลือกช่วงที่ให้ warpage ใกล้เคียง 11.9–12.1 mm (เช่น x₁ 0.4–0.7) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827
 </div>
+
+<En><strong>Pick an optimal window, not a single point:</strong> In practice, machines cannot hold exact decimals and have drift. Choosing a window giving warpage around 11.9–12.1 mm (e.g., x₁ 0.4–0.7) is more robust than aiming at 11.827.</En>
 
 <div class="warn">
 <strong>กับดัก:</strong> อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล
 ถ้าช่วงค่าทั้งพื้นผิวแคบ (เช่น 11.8–12.0) ความต่าง insignificant ในทางปฏิบัติ แม้สีจะต่างกันชัด
 </div>
 
+<En><strong>Trap:</strong> Reading a contour plot as "green means good" without checking the scale. If the whole surface spans a narrow range (e.g., 11.8–12.0), the difference is practically insignificant even when colors look distinct.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercises</En>
 
 <SlideVisual lessonId="d5-2" slideIndex={3} />
 
@@ -127,4 +207,12 @@ grid 41×41 → min = 11.8272 mm ที่ x₁ = 0.550, x₂ = 0.450
 2. เลือกจุดที่ให้ warpage ≤ 12.0 mm แล้วแปลงเป็นหน่วยจริง 2 ค่า
 3. อธิบายให้หัวหน้ากะฟัง 2 บรรทัดว่า ทำไมต้องเลือกเป็น “ช่วง” ไม่ใช่ “จุด”
 
+<En>
+1. Click 3 points on the map (near the edge, center, and near the minimum) and record the warpage values.
+2. Pick a point giving warpage ≤ 12.0 mm and convert both coordinates to actual units.
+3. Explain to a shift supervisor in 2 lines why you should choose a "window" rather than a single "point".
+</En>
+
 **บทถัดไป:** 5.3 Optimizer — เมื่อมีเป้าหมายสองข้อที่ขัดกัน (warpage กับเวลารอบ)
+
+<En><strong>Next lesson:</strong> 5.3 Optimizer — when two goals conflict (warpage vs cycle time)</En>

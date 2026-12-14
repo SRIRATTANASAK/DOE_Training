@@ -4,10 +4,15 @@ number: '5.1'
 title: 'Main effect / interaction dashboard'
 minutes: 30
 hook: 'factorial บอกว่า “ปัจจัยไหนสำคัญ” — แต่บอกไม่ได้ว่า “ตั้งค่าเท่าไรจึงดีที่สุด” เพราะเส้นที่ควรจะเป็นเส้นโค้งกลับถูกวาดเป็นเส้นตรง'
+hookEn: 'Factorial tells you which factors matter, but not what settings are best, because a curve gets drawn as a straight line.'
 objectives:
   - 'อธิบายได้ว่าเมื่อไรต้องเปลี่ยนจากแบบจำลองเส้นตรงเป็นกำลังสอง'
   - 'อ่าน main effect plot และ interaction plot ของพื้นผิวโค้งได้'
   - 'บอกได้ว่า CCD (central composite design) มีอะไรที่ factorial ธรรมดาไม่มี'
+objectivesEn:
+  - 'Explain when to switch from a linear model to a quadratic model'
+  - 'Read main effect plots and interaction plots of a curved response surface'
+  - 'State what a CCD (central composite design) has that a standard factorial lacks'
 keywords:
   - RSM
   - central composite design
@@ -18,58 +23,100 @@ summary:
   - 'เมื่อมี center point แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด axial เพื่อ fit แบบจำลองกำลังสอง'
   - 'CCD = 2^k factorial + 2k axial (±1.414) + center 3–5 จุด รวม 13 รันสำหรับ 2 ปัจจัย'
   - 'ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ'
+summaryEn:
+  - 'When center points show a curved surface, add axial points to fit a quadratic model'
+  - 'CCD = 2^k factorial + 2k axial (±1.414) + 3–5 center points, totaling 13 runs for 2 factors'
+  - 'Predictions must always come with an uncertainty interval (±2SD)'
 quiz:
   - id: d5-q1
     question: 'สัญญาณอะไรบอกว่าต้องเปลี่ยนไปใช้แบบจำลองกำลังสอง'
+    questionEn: 'What signal tells you to switch to a quadratic model?'
     choices:
       - 'มี center point แล้วค่าเฉลี่ย center ต่างจากค่าเฉลี่ยมุมชัดเจน'
       - 'จำนวนรันเกิน 8'
       - 'มีปัจจัยมากกว่า 3 ตัว'
       - 'ผู้บริหารขอ'
+    choicesEn:
+      - 'Center points are present and the center mean clearly differs from the corner mean'
+      - 'The run count exceeds 8'
+      - 'There are more than 3 factors'
+      - 'Management asks for it'
     answer: 0
     why: 'ความโค้งเห็นได้เฉพาะจากจุดที่ไม่อยู่บนระนาบของมุม — center point คือจุดวัดแรกที่บอกเรื่องนี้'
+    whyEn: 'Curvature is visible only from points off the corner plane; center points are the first measurements that reveal it.'
   - id: d5-q2
     question: 'จุด axial ใน CCD มีไว้ทำอะไร'
+    questionEn: 'What are axial points in a CCD used for?'
     choices:
       - 'เพิ่มความสวยงามของกราฟ'
       - 'ให้ข้อมูลสำหรับประมาณค่าพจน์กำลังสอง (x₁², x₂²) และตรวจความโค้งตามแกน'
       - 'ทดแทน center point'
       - 'ลดจำนวนรัน'
+    choicesEn:
+      - 'To make the plot look nicer'
+      - 'To provide data for estimating quadratic terms (x₁², x₂²) and checking curvature along the axes'
+      - 'To replace center points'
+      - 'To reduce the run count'
     answer: 1
     why: 'ถ้ามีแค่ factorial + center จะ fit กำลังสองได้ไม่ครบ — จุด axial ให้ข้อมูลตามแนวแกนทั้งสอง'
+    whyEn: 'With only factorial + center points, a full quadratic model cannot be fitted; axial points supply information along both axes.'
   - id: d5-q3
     question: 'CCD 2 ปัจจัย (factorial 4 + axial 4 + center 5) ใช้กี่รัน'
+    questionEn: 'How many runs does a 2-factor CCD (4 factorial + 4 axial + 5 center) use?'
     choices:
+      - '9'
+      - '12'
+      - '13'
+      - '16'
+    choicesEn:
       - '9'
       - '12'
       - '13'
       - '16'
     answer: 2
     why: '4 + 4 + 5 = 13 รัน — factorial 4 รันของมุม 2 ปัจจัย, axial 4 รันของจุดตามแนวแกน, center 5 รันสำหรับตรวจความโค้งและประมาณ noise'
+    whyEn: '4 + 4 + 5 = 13 runs: 4 factorial corner runs for 2 factors, 4 axial runs along the axes, and 5 center runs to check curvature and estimate noise.'
   - id: d5-q4
     question: 'ทำไมต้องรายงานช่วงทำนาย (±2SD) ควบคู่กับค่าทำนาย'
+    questionEn: 'Why must a prediction interval (±2SD) be reported alongside a predicted value?'
     choices:
       - 'เพราะค่าทำนายจากแบบจำลองไม่เคยแม่นเท่าค่าจริง'
       - 'เพื่อให้กราฟดูน่าเชื่อถือ'
       - 'เพราะกฎหมายกำหนด'
       - 'เพื่อเพิ่มจำนวนรัน'
+    choicesEn:
+      - 'Because a model prediction is never as exact as a measured value'
+      - 'To make the chart look credible'
+      - 'Because the law requires it'
+      - 'To increase the run count'
     answer: 0
     why: 'แบบจำลองเป็นค่าประมาณจากข้อมูลจำกัด การตัดสินใจบนจุดเดียวโดยไม่ดูช่วงเสี่ยงเกินไป'
+    whyEn: 'A model is an estimate from limited data; deciding on a single point without checking the interval is too risky.'
   - id: d5-q5
     question: 'ถ้าค่าจริงที่รันยืนยันหลุดช่วงทำนาย ±2SD ควรทำอะไร'
+    questionEn: 'If the actual confirm run falls outside the ±2SD prediction interval, what should you do?'
     choices:
       - 'ปรับไลน์ตามค่าทำนายต่อไป'
       - 'หยุดและหาสาเหตุ (ตัวแปรที่ไม่ได้ควบคุม/เครื่องมือวัด/แบบจำลองไม่พอ)'
       - 'ลบค่านั้นออก'
       - 'เพิ่ม center point'
+    choicesEn:
+      - 'Keep adjusting the line to the predicted value'
+      - 'Stop and investigate the cause (uncontrolled variables, measurement gauge, or inadequate model)'
+      - 'Delete that value'
+      - 'Add center points'
     answer: 1
     why: 'หลุดช่วงทำนาย = มีอะไรที่แบบจำลองไม่รู้ — ต้องเข้าใจก่อน ไม่ใช่ฝืนเดินต่อ'
+    whyEn: 'Falling outside the prediction interval means something is missing from the model; understand it first instead of forcing ahead.'
 ---
 
 import EffectDashboard from '../../components/EffectDashboard';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## จาก “ปัจจัยไหนสำคัญ” สู่ “ตั้งเท่าไร”
+
+<En>From "which factors matter" to "what settings to use"</En>
 
 <SlideVisual lessonId="d5-1" slideIndex={1} />
 
@@ -78,7 +125,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 สัญญาณที่บอกว่าต้องเปลี่ยน: center point สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง +2.00 N)
 
+<En>After D3–D4 we know A and B matter and interact, but not yet where the best point is, because a 2-level factorial gives only a plane (straight lines), not a curved response surface. The signal to switch: center points clearly above or below the corner mean (in the tensile case, curvature +2.00 N).</En>
+
 ## CCD: ดีไซน์สำหรับ fit กำลังสอง
+
+<En>CCD: a design for fitting a quadratic model</En>
 
 <SlideVisual lessonId="d5-1" slideIndex={2} />
 
@@ -90,11 +141,23 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 รวม **13 รัน** สำหรับ 2 ปัจจัย — ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน
 
+<En>
+| Point group | Count | Location | Information provided |
+|---|---|---|---|
+| factorial | 4 (2²) | ±1 corners | main effect + interaction |
+| axial | 4 | (±1.414, 0) and (0, ±1.414) | quadratic terms along axes |
+| center | 5 | (0, 0) | curvature + pure error |
+
+Total **13 runs** for 2 factors (for 3 factors: 8 + 6 + 5 = 19 runs).
+</En>
+
 <SlideVisual lessonId="d5-1" slideIndex="sim" />
 
 <EffectDashboard client:load />
 
 ## ข้อมูลจริง: warpage ของชิ้นงานฉีดพลาสติก
+
+<En>Real data: injection-molded part warpage</En>
 
 <SlideVisual lessonId="d5-1" slideIndex={3} />
 
@@ -112,7 +175,25 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 — สูงกว่ามุมทั้งสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง
 
+<En>
+| Run | Type | x₁ (mold temp) | x₂ (pressure) | warpage (mm) |
+|---|---|---|---|---|
+| 1 | factorial | −1 (180 °C) | −1 (65 MPa) | 16.642 |
+| 2 | factorial | +1 (220 °C) | −1 (65 MPa) | 12.808 |
+| 3 | factorial | −1 (180 °C) | +1 (95 MPa) | 13.767 |
+| 4 | factorial | +1 (220 °C) | +1 (95 MPa) | 12.295 |
+| 5 | axial | +1.414 (228 °C) | 0 (80 MPa) | 12.327 |
+| 6 | axial | −1.414 (172 °C) | 0 (80 MPa) | 16.215 |
+| 7 | axial | 0 (200 °C) | +1.414 (101 MPa) | 12.302 |
+| 8 | axial | 0 (200 °C) | −1.414 (59 MPa) | 14.695 |
+| 9–13 | center ×5 | 0 (200 °C) | 0 (80 MPa) | 12.405–12.446 |
+
+Axial points give information corners cannot: moving x₁ from center (12.4) to −1.414 pushes warpage up to 16.2, higher than the four corners, so the curve is nonlinear.
+</En>
+
 ## แบบจำลองที่ได้
+
+<En>The fitted model</En>
 
 <SlideVisual lessonId="d5-1" slideIndex={4} />
 
@@ -124,17 +205,29 @@ warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 
 - สัมประสิทธิ์ x₁², x₂² เป็นบวก ⇒ พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง
 - พจน์ x₁x₂ บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง
 
+<En>
+- Negative x₁, x₂ coefficients: increasing them reduces warpage.
+- Positive x₁², x₂² coefficients: the response surface curves upward away from the center.
+- The x₁x₂ term shows the two factors differ in effect at opposite corners.
+</En>
+
 <div class="callout">
 <strong>อ่านให้เป็น:</strong> สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต
 นี่คือจุดที่ S11 จะหาให้เห็นเป็นภาพ และ S12 จะเอาไปใช้กับเป้าหมายที่สอง (เวลารอบ)
 </div>
+
+<En><strong>How to read it:</strong> Both quadratic coefficients are positive, so a minimum exists inside the region. S11 visualizes this point, and S12 pairs it with the second goal (cycle time).</En>
 
 <div class="warn">
 <strong>กับดัก:</strong> ใช้แบบจำลองกำลังสองทำนายนอกช่วงที่ทดลอง (extrapolate) เช่น x₁ = 2
 แบบจำลองกำลังสองจะให้ค่าที่ “ดูดี” แต่อาจไม่มีอยู่จริง — ต้องอยู่ในช่วงที่ทดลองเท่านั้น
 </div>
 
+<En><strong>Trap:</strong> Extrapolating a quadratic model outside the tested range (e.g., x₁ = 2) can predict "good" values that do not exist in reality; stay inside the tested range.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercises</En>
 
 <SlideVisual lessonId="d5-1" slideIndex={5} />
 
@@ -142,4 +235,12 @@ warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 
 2. คำนวณ warpage ที่ (x₁, x₂) = (0.55, 0.45) จากสมการด้วยมือ แล้วเทียบกับตัวเลขบนหน้าจอ
 3. เขียน 2 บรรทัดว่าทำไมต้องมีช่วงทำนาย ±2SD ก่อนตัดสินใจปรับไลน์
 
+<En>
+1. Using the simulator above, move x₁ from −1 to +1 and see where warpage is lowest (at x₂ = 0).
+2. Calculate warpage at (x₁, x₂) = (0.55, 0.45) by hand from the equation and compare with the screen.
+3. Write 2 lines on why a ±2SD prediction interval is needed before adjusting the production line.
+</En>
+
 **บทถัดไป:** 5.2 Contour plot — เห็นพื้นผิวทั้งใบในภาพเดียว
+
+<En><strong>Next lesson:</strong> 5.2 Contour plot — see the whole response surface in one view</En>
