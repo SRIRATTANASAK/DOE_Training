@@ -4,10 +4,15 @@ number: '6.2'
 title: 'เฟส 1–2: screen 10 ปัจจัย → full factorial'
 minutes: 50
 hook: 'สิบปัจจัยในไลน์เดียว ไม่มีใครมีเวลาลองทีละตัว — แต่การคัดผิดตัวก็ทำให้ทั้งโครงการเสียเปล่า'
+hookEn: 'Ten factors on one line: nobody has time to test them one by one, yet dropping the wrong factor wastes the whole project.'
 objectives:
   - 'วางแผน screening 10 ปัจจัยให้อยู่ในงบและเวลาได้'
   - 'แยกได้ว่าผล screening ข้อใด “เชื่อได้” และข้อใดต้องยืนยัน'
   - 'ออกแบบ full factorial สำหรับปัจจัยที่รอดได้ พร้อมจำนวนรันและงบ'
+objectivesEn:
+  - 'Plan a 10-factor screening within budget and time'
+  - 'Distinguish which screening results are reliable and which need confirmation'
+  - 'Design a full factorial for surviving factors with run count and budget'
 keywords:
   - screening phase
   - follow-up design
@@ -17,66 +22,115 @@ summary:
   - 'เฟส 1 ใช้ 16 รันคัด 10 ปัจจัย (resolution III) เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป'
   - 'เฟส 2 ทำ full factorial กับ 2–3 ปัจจัยที่รอด (8–11 รัน) เพื่อดู effect และ interaction จริง'
   - 'ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม'
+summaryEn:
+  - 'Phase 1 uses 16 runs to screen 10 factors (resolution III) to narrow the scope, not to conclude'
+  - 'Phase 2 runs a full factorial on 2–3 surviving factors (8–11 runs) to see true effects and interactions'
+  - 'Every phase must have decision criteria and budget written before starting'
 quiz:
   - id: d6-q1
     question: 'เฟส 1 ของ capstone ควรใช้ดีไซน์ใด'
+    questionEn: 'Which design should Phase 1 of the capstone use?'
     choices:
       - 'full factorial 10 ปัจจัย (1,024 รัน)'
       - 'screening 16 รัน (resolution III)'
       - 'RSM 13 รัน'
       - 'OFAT 10 ปัจจัย'
+    choicesEn:
+      - '10-factor full factorial (1,024 runs)'
+      - '16-run screening (resolution III)'
+      - '13-run RSM'
+      - '10-factor OFAT'
     answer: 1
     why: '10 ปัจจัย full factorial ทำไม่ได้จริง — screening 16 รันคือจุดเริ่มที่สมเหตุสมผล'
+    whyEn: 'A 10-factor full factorial is impractical; 16-run screening is the sensible starting point.'
   - id: d6-q2
     question: 'ผลจากเฟส 1 ใช้ตัดสินใจอะไรได้'
+    questionEn: 'What can Phase 1 results be used to decide?'
     choices:
       - 'สรุปว่าปัจจัยใดมีผลแน่นอน'
       - 'เลือกปัจจัย 2–3 ตัวที่ควรลงทุนทดลองต่อ'
       - 'บอกค่า optimum ได้ทันที'
       - 'คำนวณ Ppk ได้'
+    choicesEn:
+      - 'Conclude which factors definitely have an effect'
+      - 'Select 2–3 factors worth investing further runs in'
+      - 'Find the optimum immediately'
+      - 'Calculate Ppk'
     answer: 1
     why: 'resolution III ยังปนกันอยู่ ใช้คัดขอบเขตเท่านั้น'
+    whyEn: 'Resolution III still has aliasing; use it only to narrow the scope.'
   - id: d6-q3
     question: 'full factorial 3 ปัจจัย 1 ซ้ำ + 3 center point ใช้กี่รัน'
+    questionEn: 'How many runs does a 3-factor full factorial (1 replicate) + 3 center points use?'
     choices:
+      - '8'
+      - '11'
+      - '16'
+      - '19'
+    choicesEn:
       - '8'
       - '11'
       - '16'
       - '19'
     answer: 1
     why: '8 + 3 = 11 รัน — full factorial 3 ปัจจัย 1 ซ้ำ คือ 2³ = 8 รัน บวก center point อีก 3 รัน ซึ่งใช้ตรวจความโค้งและประมาณ noise โดยไม่ต้องเพิ่มปัจจัยใหม่'
+    whyEn: '8 + 3 = 11 runs: 2³ = 8 corner runs plus 3 center points to check curvature and estimate noise without adding new factors.'
   - id: d6-q4
     question: 'ถ้าเฟส 1 ชี้ว่าปัจจัย J น่าสนใจ แต่สงสัยว่าเป็น alias ควรทำอะไร'
+    questionEn: 'If Phase 1 flags factor J as interesting but suspected of aliasing, what should you do?'
     choices:
       - 'ตัด J ทิ้ง'
       - 'ใส่ J เข้า full factorial หรือทำ foldover เพื่อแยก'
       - 'เพิ่ม center point ที่ J'
       - 'เปลี่ยนเครื่องวัด'
+    choicesEn:
+      - 'Drop J'
+      - 'Include J in a full factorial or run a foldover to de-alias it'
+      - 'Add center points at J'
+      - 'Change the gauge'
     answer: 1
     why: 'ทางที่ตรงที่สุดคือทำให้ J ไม่อยู่ในสภาพ alias — full factorial เล็ก ๆ หรือ foldover'
+    whyEn: 'The most direct way is to break the alias on J with a small full factorial or a foldover.'
   - id: d6-q5
     question: 'ทำไมต้องคำนวณงบของทั้งสองเฟสก่อนเริ่ม'
+    questionEn: 'Why calculate the budget for both phases before starting?'
     choices:
       - 'เพื่อขออนุมัติและกันการหยุดกลางทาง'
       - 'เพราะตัวเลขสวย'
       - 'เพื่อให้ DOE ดูยาก'
       - 'ไม่จำเป็น'
+    choicesEn:
+      - 'To get approval and prevent stopping mid-project'
+      - 'Because the numbers look nice'
+      - 'To make DOE look hard'
+      - 'Not necessary'
     answer: 0
     why: 'โครงการที่หยุดกลางทางเพราะงบหมด ให้ข้อมูลที่ไม่พอสรุป — ต้องเห็นภาพรวมก่อนเริ่ม'
+    whyEn: 'A project that stops mid-way out of budget leaves incomplete data; see the full picture before starting.'
   - id: d6-q6
     question: 'ตัวแปรกวนที่สำคัญในเฟส 2 และวิธีจัดการที่ถูกคือ'
+    questionEn: 'What is a key nuisance variable in Phase 2 and how should it be handled?'
     choices:
       - 'ปล่อยไปเพราะไม่เกี่ยวกับ DOE'
       - 'block หรือทำให้คงที่ และบันทึกไว้ในใบวางแผน'
       - 'ลบออกจากรายงาน'
       - 'เพิ่มเป็นปัจจัยที่ 4'
+    choicesEn:
+      - 'Ignore it because it is not part of DOE'
+      - 'Block or hold it constant, and record it on the plan sheet'
+      - 'Delete it from the report'
+      - 'Add it as a 4th factor'
     answer: 1
     why: 'ล็อตวัตถุดิบ/กะ/เครื่อง ต้องถูกจัดการอย่างชัดเจน ไม่งั้นผลจะปน'
+    whyEn: 'Material lots, shifts, and machines must be handled explicitly or results will be confounded.'
 ---
 
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## เฟส 1: คัด 10 ปัจจัยด้วย 16 รัน
+
+<En>Phase 1: screen 10 factors in 16 runs</En>
 
 <SlideVisual lessonId="d6-2" slideIndex={1} />
 
@@ -92,12 +146,30 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 **ค่าใช้จ่ายเฟส 1:** 16 รัน × 1,200 บาท = 19,200 บาท · เวลาราว 2 วัน
 
+<En>
+Decision numbers (from D4.3):
+
+| Factor | effect (µm Ra) | Conclusion |
+|---|---|---|
+| A | −0.654 | Promising (improves surface) |
+| F | −0.512 | Promising |
+| G | +0.381 | Promising (worsens surface) |
+| J | +0.458 | **Needs confirmation** — aliased with C×E |
+| Others | ±0.03 | Can be dropped |
+
+**Phase 1 cost:** 16 runs × 1,200 THB = 19,200 THB · ~2 days.
+</En>
+
 <div class="callout">
 <strong>การตัดสินใจที่ถูก:</strong> เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง
 เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด
 </div>
 
+<En><strong>Right decision:</strong> Keep A, F, G and keep J as a suspect rather than dropping it, because if J is real, dropping it misses the root cause.</En>
+
 ## เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)
+
+<En>Phase 2: full factorial on A, F, G (+ J if de-aliasing)</En>
 
 <SlideVisual lessonId="d6-2" slideIndex={2} />
 
@@ -112,7 +184,14 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | G เพิ่มความขรุขระ | ตั้งค่าไปทางที่ลดผลของ G |
 | interaction A×F | ต้องจูนคู่ ไม่ใช่ทีละตัว |
 
+<En>
+- 2³ full factorial = 8 runs + 3 center = **11 runs** (13,200 THB); to also separate J from C×E, add a 16-run foldover or another 2³ on C, E, J.
+- Phase 2 yields unconfounded effects and interactions (A, F reduce roughness; G increases it; A×F interaction requires tuning together).
+</En>
+
 ## ตัวแปรกวนที่ต้องจัดการ
+
+<En>Nuisance variables to control</En>
 
 <SlideVisual lessonId="d6-2" slideIndex={3} />
 
@@ -122,12 +201,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | กะเช้า/กะดึก | ทำให้คงที่ (ทำในกะเดียว) หรือ block |
 | อุณหภูมิห้อง | randomize ลำดับรัน |
 
+<En>Table: block across the 2 raw-material lots, hold shift constant (single shift) or block, and randomize run order for room temperature.</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย
 งานยังไม่จบ — screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน”
 </div>
 
+<En><strong>Trap:</strong> Jumping straight from Phase 1 to adjusting the line. Screening gives suspects, not a verdict.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercises</En>
 
 <SlideVisual lessonId="d6-2" slideIndex={4} />
 
@@ -135,4 +220,12 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2 จะยืนยันอย่างไร ใช้กี่รัน
 3. ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่
 
+<En>
+1. Calculate the combined budget for Phase 1 + Phase 2 (16 + 11 runs) at 1,200 THB/run.
+2. Write a 4-line plan: if J is still suspected after Phase 2, how will you confirm it and in how many runs?
+3. Name 2 nuisance variables on your line and state whether you will block or hold them constant.
+</En>
+
 **บทถัดไป:** 6.3 เฟส 3–4 — optimize → confirm → เขียนรายงาน
+
+<En><strong>Next lesson:</strong> 6.3 Phases 3–4 — optimize → confirm → write the report</En>

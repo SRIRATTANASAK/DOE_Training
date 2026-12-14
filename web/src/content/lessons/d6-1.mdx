@@ -4,10 +4,15 @@ number: '6.1'
 title: 'ตั้งปัญหา + baseline Ppk 0.85'
 minutes: 50
 hook: 'ลูกค้าบอกชิ้นงานมีปัญหา “ระยะห่างไม่คงที่” แต่ตัวอย่าง 20 ชิ้นที่วัดล่าสุดไม่มีชิ้นไหนหลุดสเปกเลย — แล้วปัญหาอยู่ตรงไหน'
+hookEn: 'The customer reports inconsistent gap dimensions, yet none of the 20 latest parts are out of spec — so where is the problem?'
 objectives:
   - 'คำนวณ Ppk จากข้อมูลตัวอย่างได้ และแปลความหมายได้ถูกต้อง'
   - 'อธิบายได้ว่าทำไม “ไม่เจอของเสียในตัวอย่าง” ไม่ได้แปลว่ากระบวนการดี'
   - 'ตั้งโจทย์ capstone ที่มีเกณฑ์ผ่านชัดเจนก่อนเริ่มทดลองได้'
+objectivesEn:
+  - 'Calculate Ppk from sample data and interpret it correctly'
+  - 'Explain why "zero defects in a sample" does not mean the process is capable'
+  - 'Define a capstone problem with clear pass criteria before starting experiments'
 keywords:
   - Ppk
   - baseline
@@ -18,69 +23,118 @@ summary:
   - 'Ppk = min(USL − x̄, x̄ − LSL) ÷ (3·SD) — ยิ่งมากยิ่งดี เกณฑ์โรงงาน AIAG ≥ 1.67'
   - 'baseline ของเคสนี้: mean 10.1000 · SD 0.0389 ⇒ Ppk 0.857 (ยังไม่ผ่าน)'
   - 'ของเสียคาดการณ์คำนวณจาก Ppk/พื้นที่ใต้กราฟ ไม่ใช่จากการนับชิ้นที่หลุดในตัวอย่าง'
+summaryEn:
+  - 'Ppk = min(USL − x̄, x̄ − LSL) ÷ (3·SD) — higher is better; plant target AIAG ≥ 1.67'
+  - 'Baseline for this case: mean 10.1000 · SD 0.0389 ⇒ Ppk 0.857 (not passing yet)'
+  - 'Expected defects are calculated from Ppk / area under the curve, not by counting out-of-spec parts in a sample'
 quiz:
   - id: d6-q1
     question: 'baseline ของเคสนี้มี Ppk เท่าไร'
+    questionEn: 'What is the baseline Ppk in this case?'
     choices:
+      - '0.857'
+      - '1.000'
+      - '1.669'
+      - '0.500'
+    choicesEn:
       - '0.857'
       - '1.000'
       - '1.669'
       - '0.500'
     answer: 0
     why: 'mean 10.1000 · SD 0.0389 · สเปก 9.80–10.20 ⇒ min(0.100, 0.300) ÷ (3×0.0389) = 0.857'
+    whyEn: 'mean 10.1000 · SD 0.0389 · spec 9.80–10.20 ⇒ min(0.100, 0.300) ÷ (3×0.0389) = 0.857'
   - id: d6-q2
     question: 'ถ้าตัวอย่าง 20 ชิ้นไม่มีชิ้นใดหลุดสเปก ข้อสรุปที่ถูกต้องคือ'
+    questionEn: 'If none of 20 sampled parts are out of spec, what is the right conclusion?'
     choices:
       - 'กระบวนการดีพอแล้ว'
       - 'ยังสรุปไม่ได้ เพราะโอกาสเจอของเสียในการวัด 20 ชิ้นอาจต่ำมาก'
       - 'สเปกกว้างเกินไป'
       - 'ต้องวัดเพิ่มเป็น 30 ชิ้นแล้วจึงสรุปได้'
+    choicesEn:
+      - 'The process is good enough'
+      - 'Cannot conclude yet, because the chance of catching a defect in 20 parts can be very low'
+      - 'The spec is too wide'
+      - 'Measure 30 parts and then conclude'
     answer: 1
     why: 'ที่ Ppk 0.857 ของเสียคาดการณ์เพียงไม่กี่ส่วนในล้าน — 20 ชิ้นมีโอกาสเจอเกือบศูนย์'
+    whyEn: 'At Ppk 0.857, expected defects are small enough that 20 parts have almost zero chance of catching one.'
   - id: d6-q3
     question: 'ถ้าค่าเฉลี่ยอยู่กลางสเปกพอดี แต่ SD ใหญ่ Ppk จะเป็นอย่างไร'
+    questionEn: 'If the mean is centered on spec but SD is large, what happens to Ppk?'
     choices:
       - 'สูงขึ้น'
       - 'ต่ำลง เพราะตัวหาร 3·SD ใหญ่ขึ้น'
       - 'เท่าเดิม'
       - 'ติดลบ'
+    choicesEn:
+      - 'Increases'
+      - 'Decreases, because the denominator 3·SD is larger'
+      - 'Stays the same'
+      - 'Becomes negative'
     answer: 1
     why: 'Ppk ลงโทษทั้งการเยื้องศูนย์และการกระจายตัว'
+    whyEn: 'Ppk penalizes both off-center mean and large spread.'
   - id: d6-q4
     question: 'เกณฑ์โรงงานที่หลักสูตรนี้ใช้คือข้อใด'
+    questionEn: 'Which plant criteria does this course use?'
     choices:
       - 'Ppk ≥ 1.33 ทุกอุตสาหกรรม'
       - 'AIAG ≥ 1.67 · JEDEC ≥ 1.50'
       - 'Ppk ≥ 2.00'
       - 'ไม่มีเกณฑ์'
+    choicesEn:
+      - 'Ppk ≥ 1.33 for all industries'
+      - 'AIAG ≥ 1.67 · JEDEC ≥ 1.50'
+      - 'Ppk ≥ 2.00'
+      - 'No criteria'
     answer: 1
     why: 'ใช้เกณฑ์โรงงานตามที่หลักสูตร SPC ขององค์กรกำหนด และปัดทศนิยม 2 ตำแหน่งก่อนเทียบ'
+    whyEn: 'Uses the plant criteria set by the organization SPC course, rounded to 2 decimal places before comparison.'
   - id: d6-q5
     question: 'ข้อใดเป็นเกณฑ์ผ่าน capstone ที่ดี'
+    questionEn: 'Which is a good capstone pass criterion?'
     choices:
       - '“ดีขึ้นกว่าเดิม”'
       - '“Ppk ≥ 1.67 วัดจาก 20 ชิ้นที่รันหลังปรับ และค่าเฉลี่ยอยู่ใน ±0.10 ของเป้า”'
       - '“ลูกค้าพอใจ”'
       - '“ปรับแล้วดูดี”'
+    choicesEn:
+      - '"Better than before"'
+      - '"Ppk ≥ 1.67 from 20 post-adjustment parts, and mean within ±0.10 of target"'
+      - '"Customer is happy"'
+      - '"Looks good after tuning"'
     answer: 1
     why: 'เกณฑ์ที่ดีต้องวัดได้ มีจำนวนตัวอย่าง และระบุจุดอ้างอิงชัด — ตกลงก่อนเริ่มทดลอง'
+    whyEn: 'Good criteria are measurable, specify sample size, and state a clear reference — agreed before experimenting.'
   - id: d6-q6
     question: 'ทำไมต้องวัด baseline ก่อนเริ่ม DOE'
+    questionEn: 'Why measure a baseline before starting DOE?'
     choices:
       - 'เพื่อให้รายงานยาวขึ้น'
       - 'เพื่อรู้ว่าปัญหาจริงคือการเยื้องศูนย์หรือการกระจายตัว และมีตัวเลขเทียบผลหลังปรับ'
       - 'เพราะกฎหมายกำหนด'
       - 'เพื่อเลือกเครื่องมือวัด'
+    choicesEn:
+      - 'To make the report longer'
+      - 'To know whether the real issue is centering or spread, and have numbers to compare after adjustment'
+      - 'Because the law requires it'
+      - 'To choose a measurement gauge'
     answer: 1
     why: 'ถ้าไม่รู้ baseline จะบอกไม่ได้ว่า DOE ช่วยจริงหรือเปล่า และแก้ผิดจุด (เยื้องศูนย์ vs กระจาย)'
+    whyEn: 'Without a baseline, you cannot tell if DOE helped and may fix the wrong problem (centering vs spread).'
 ---
 
 import FigPpkShift from '../../components/figures/FigPpkShift.astro';
 
 import PpkCalculator from '../../components/PpkCalculator';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## เคส capstone: ระยะห่าง (gap) ของชิ้นงานประกอบ
+
+<En>Capstone case: assembly gap dimension</En>
 
 <SlideVisual lessonId="d6-1" slideIndex={1} />
 
@@ -88,7 +142,15 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - ลูกค้าบ่นว่า “ระยะไม่คงที่” ทำให้ประกอบยาก
 - วัดล่าสุด 20 ชิ้น: **ไม่มีชิ้นใดหลุดสเปก** แต่ค่าเฉลี่ยอยู่ที่ 10.10 mm
 
+<En>
+- Spec: **10.00 ± 0.20 mm** (LSL 9.80 · USL 10.20).
+- Customer reports inconsistent gap causing assembly difficulty.
+- Latest 20 parts: **none out of spec**, but the mean sits at 10.10 mm.
+</En>
+
 ## คำนวณ baseline
+
+<En>Calculating the baseline</En>
 
 <SlideVisual lessonId="d6-1" slideIndex={2} />
 
@@ -103,11 +165,15 @@ Ppk  = min(10.20 − 10.10, 10.10 − 9.80) ÷ (3 × 0.0389)
 
 เทียบเกณฑ์โรงงาน (ปัดทศนิยม 2 ตำแหน่ง): AIAG ≥ 1.67 · JEDEC ≥ 1.50 ⇒ **ยังไม่ผ่านทั้งสองเกณฑ์**
 
+<En>Compared to plant criteria (rounded to 2 decimal places): AIAG ≥ 1.67 · JEDEC ≥ 1.50 ⇒ **fails both criteria**.</En>
+
 <SlideVisual lessonId="d6-1" slideIndex="sim" />
 
 <PpkCalculator client:load />
 
 ## ทำไม “ไม่เจอของเสีย” ยังไม่พอ
+
+<En>Why "zero defects found" is not enough</En>
 
 <SlideVisual lessonId="d6-1" slideIndex={3} />
 
@@ -119,7 +185,11 @@ Ppk  = min(10.20 − 10.10, 10.10 − 9.80) ÷ (3 × 0.0389)
 Ppk ต่ำแปลว่า “มีของเสียสะสมอยู่” แม้ตัวอย่างวันนี้จะไม่มีก็ตาม
 </div>
 
+<En>At Ppk 0.857, expected defects are around **0.5% (≈5,000 ppm)** — measuring 20 parts has only about a 10% chance of catching one. Concluding "no defects = good process" misses the entire problem. **Key takeaway:** defects are calculated from the normal-curve area outside spec, not by counting defects in a sample.</En>
+
 ## โจทย์ capstone 4 เฟส
+
+<En>4-phase capstone plan</En>
 
 <SlideVisual lessonId="d6-1" slideIndex={4} />
 
@@ -136,12 +206,31 @@ Ppk ต่ำแปลว่า “มีของเสียสะสมอย
 2. ค่าเฉลี่ยอยู่ใน 10.00 ± 0.10 mm
 3. ไม่มีชิ้นใดหลุดสเปกในตัวอย่างยืนยัน
 
+<En>
+| Phase | Action | Outcome |
+|---|---|---|
+| 0 | Measure baseline, confirm issue | Ppk 0.857, mean shifted +0.10 |
+| 1 | Screen 10 factors (16 runs) | Narrow down to 3 candidate factors |
+| 2 | Full factorial on those 3 factors | Identify main effects + interactions |
+| 3 | Optimize + confirm run | Settings that pass spec |
+| 4 | Measure 20 parts, calculate Ppk | Ppk ≥ 1.67 |
+
+**Pass criteria agreed before starting:**
+1. Post-adjustment Ppk ≥ 1.67 (from 20 post-adjustment parts).
+2. Mean within 10.00 ± 0.10 mm.
+3. Zero out-of-spec parts in the confirmation sample.
+</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> ตั้งเกณฑ์หลังเห็นผล (เช่น “ก็ดีขึ้นกว่าเดิม 0.2 แล้ว”) ทำให้ตัดสินใจไม่ได้จริง
 ต้องเขียนเกณฑ์ลงใบวางแผนก่อนเริ่มทุกครั้ง
 </div>
 
+<En><strong>Trap:</strong> Setting criteria after seeing results (e.g., "it improved by 0.2") prevents real decisions; always write pass criteria into the plan sheet before starting.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercises</En>
 
 <SlideVisual lessonId="d6-1" slideIndex={5} />
 
@@ -149,4 +238,12 @@ Ppk ต่ำแปลว่า “มีของเสียสะสมอย
 2. ถ้า SD ลดจาก 0.0389 เป็น 0.030 โดย mean ยัง 10.10 Ppk จะเป็นเท่าไร (คำนวณมือ)
 3. เขียนเกณฑ์ผ่าน capstone 3 ข้อของทีมคุณเอง พร้อมวิธีวัด
 
+<En>
+1. Using the simulator above, toggle between baseline and post-adjustment and record both Ppk values.
+2. If SD drops from 0.0389 to 0.030 while mean stays 10.10, what is Ppk? (Calculate by hand.)
+3. Write 3 capstone pass criteria for your own team, including how each is measured.
+</En>
+
 **บทถัดไป:** 6.2 เฟส 1–2 — screen 10 ปัจจัย แล้วยืนยันด้วย full factorial
+
+<En><strong>Next lesson:</strong> 6.2 Phases 1–2 — screen 10 factors, then confirm with full factorial</En>
