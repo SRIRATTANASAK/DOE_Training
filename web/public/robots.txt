@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srirattanasak.github.io/DOE_Training/sitemap.xml

@@ -38,6 +38,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     <meta property="og:title" content={`${title} · DOE for Manufacturing Engineers`} />
     <meta property="og:description" content={seoDescription} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} · DOE for Manufacturing Engineers`} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
   </head>
   <body class="min-h-screen">
     <a
