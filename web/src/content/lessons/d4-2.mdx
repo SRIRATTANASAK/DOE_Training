@@ -4,10 +4,15 @@ number: '4.2'
 title: 'Alias, confounding, resolution III/IV/V'
 minutes: 30
 hook: 'ในดีไซน์ fractional ทุกคอลัมน์ยังมีตัวเลขครบ — แต่ “ชื่อ” ของมันไม่ตรงกับความจริงอีกต่อไป: E กับ ABCD คือตัวเดียวกัน'
+hookEn: 'In a fractional design every column still has numbers — but its "name" no longer tells the whole truth: E and ABCD are identical.'
 objectives:
   - 'สร้าง design matrix จาก generator ได้ด้วยมือ'
   - 'คำนวณ defining relation และหาคำที่สั้นที่สุดเพื่อบอก resolution'
   - 'บอกได้ว่า main effect ตัวที่สนใจปนกับอะไร และจะแก้ด้วย foldover อย่างไร'
+objectivesEn:
+  - 'Build a design matrix from a generator by hand.'
+  - 'Compute the defining relation and find its shortest word for resolution.'
+  - 'Identify what aliases a target main effect and how foldover separates them.'
 keywords:
   - alias
   - confounding
@@ -19,69 +24,119 @@ summary:
   - 'defining relation คือรายการคำที่เท่ากับ I (identity) ใช้ตรวจทุก alias ได้'
   - 'resolution = ความยาวของคำที่สั้นที่สุดใน defining relation'
   - 'foldover (รันชุดกลับเครื่องหมาย) ใช้แยก main effect ออกจาก 2-factor interaction'
+summaryEn:
+  - 'alias = two terms that always yield the same effect because their columns match in every row.'
+  - 'defining relation is the list of words equal to I (identity) used to find every alias.'
+  - 'resolution = length of the shortest word in the defining relation.'
+  - 'foldover (sign-flipped runs) separates main effects from 2-factor interactions.'
 quiz:
   - id: d4-q1
     question: 'defining relation ของดีไซน์ 2⁴⁻¹ ที่ใช้ D = ABC คือข้อใด'
+    questionEn: 'What is the defining relation of a 2⁴⁻¹ design using D = ABC?'
     choices:
+      - 'I = ABCD'
+      - 'I = ABD'
+      - 'I = ABC'
+      - 'I = D'
+    choicesEn:
       - 'I = ABCD'
       - 'I = ABD'
       - 'I = ABC'
       - 'I = D'
     answer: 0
     why: 'คูณทั้งสองข้างของ D = ABC ด้วย D จะได้ D² = ABCD และ D² = I จึงได้ I = ABCD'
+    whyEn: 'Multiply both sides of D = ABC by D to get D² = ABCD, and since D² = I, I = ABCD.'
   - id: d4-q2
     question: 'จาก I = ABCD (res IV) main effect A ปนกับข้อใด'
+    questionEn: 'From I = ABCD (res IV), what does main effect A alias with?'
     choices:
+      - 'BCD'
+      - 'BC'
+      - 'CD'
+      - 'B'
+    choicesEn:
       - 'BCD'
       - 'BC'
       - 'CD'
       - 'B'
     answer: 0
     why: 'คูณ A ด้วยคำใน relation: A × ABCD = BCD'
+    whyEn: 'Multiply A by the relation word: A × ABCD = BCD.'
   - id: d4-q3
     question: 'ดีไซน์ที่มี I = ABC (หรือ generator C = AB) มี resolution เท่าไร'
+    questionEn: 'What resolution does a design with I = ABC (or generator C = AB) have?'
     choices:
+      - 'resolution II'
+      - 'resolution III'
+      - 'resolution IV'
+      - 'resolution V'
+    choicesEn:
       - 'resolution II'
       - 'resolution III'
       - 'resolution IV'
       - 'resolution V'
     answer: 1
     why: 'คำที่สั้นที่สุดยาว 3 ตัวอักษร ⇒ resolution III — main effect ปนกับ 2-factor interaction'
+    whyEn: 'Shortest word has 3 letters ⇒ resolution III — main effects alias 2-factor interactions.'
   - id: d4-q4
     question: 'foldover ช่วยเรื่องอะไร'
+    questionEn: 'What does foldover help with?'
     choices:
       - 'เพิ่มจำนวนรันโดยไม่จำเป็น'
       - 'แยก main effect ออกจาก interaction 2 ปัจจัยที่ปนอยู่'
       - 'ทำให้ดีไซน์เป็น full factorial'
       - 'ลบ interaction ออก'
+    choicesEn:
+      - 'Adds unnecessary runs.'
+      - 'Separates main effects from aliased 2-factor interactions.'
+      - 'Turns the design into full factorial.'
+      - 'Deletes interactions.'
     answer: 1
     why: 'เมื่อรันชุดกลับเครื่องหมายแล้วนำมารวมกัน คำที่ปนกันจะกลับเครื่องหมายและหักล้างกัน เหลือ main effect กับ 3-factor interaction'
+    whyEn: 'Combining sign-flipped runs cancels aliased 2fi terms, leaving main effects with 3-factor interactions.'
   - id: d4-q5
     question: 'ข้อใดเป็น alias ที่ “อันตราย” ที่สุดในงานจริง'
+    questionEn: 'Which alias is most "dangerous" in practice?'
     choices:
       - 'main effect ปนกับ interaction 3 ปัจจัย'
       - 'main effect ปนกับ interaction 2 ปัจจัย'
       - '2fi ปนกับ 3fi'
       - 'main effect ปนกับ 4fi'
+    choicesEn:
+      - 'main effect aliased with 3-factor interaction'
+      - 'main effect aliased with 2-factor interaction'
+      - '2fi aliased with 3fi'
+      - 'main effect aliased with 4fi'
     answer: 1
     why: 'interaction 2 ปัจจัยเกิดได้บ่อยในงานจริง จึงมีโอกาสสูงที่จะหลอกว่าเป็น main effect'
+    whyEn: '2-factor interactions occur often in practice, so they easily masquerade as main effects.'
   - id: d4-q6
     question: 'ถ้าพบว่า effect ของ E ใหญ่ผิดปกติในดีไซน์ res III ควรทำอะไรต่อ'
+    questionEn: 'If E shows an unusually large effect in a res III design, what should you do next?'
     choices:
       - 'สรุปว่า E เป็นปัจจัยสำคัญทันที'
       - 'ตรวจว่า E ปนกับ interaction คู่ใด แล้วทำ foldover หรือ full factorial ยืนยัน'
       - 'ลบ E ออก'
       - 'เพิ่ม center point'
+    choicesEn:
+      - 'Conclude E is active immediately.'
+      - 'Check which 2fi aliases E, then confirm with foldover or full factorial.'
+      - 'Remove E.'
+      - 'Add center points.'
     answer: 1
     why: 'ใน res III main effect ทุกตัวปนกับ 2fi — ต้องยืนยันก่อนลงทุนปรับไลน์'
+    whyEn: 'In res III every main effect aliases 2fi — confirm before changing the line.'
 ---
 
 import FigAlias from '../../components/figures/FigAlias.astro';
 
 import AliasExplorer from '../../components/AliasExplorer';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## Alias คืออะไร (ในภาษาคนทำงาน)
+
+<En>What Alias means (in plain terms)</En>
 
 <SlideVisual lessonId="d4-2" slideIndex={1} />
 
@@ -90,7 +145,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 สองพจน์ alias กัน = **คอลัมน์ของมันเหมือนกันทุกแถว** ⇒ คำนวณ effect ออกมาได้ค่าเดียวกันเสมอ
 ไม่ใช่ “ใกล้กัน” แต่เป็น “ตัวเลขชุดเดียวกัน” — แยกจากข้อมูลชุดนี้ไม่ได้เลย
 
+<En>Two aliased terms have identical columns in every row ⇒ they yield the exact same effect value and cannot be separated from this dataset.</En>
+
 ## วิธีหา alias ทุกตัวใน 3 ขั้น
+
+<En>How to find every alias in 3 steps</En>
 
 <SlideVisual lessonId="d4-2" slideIndex={2} />
 
@@ -98,7 +157,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. คูณทั้งสองข้างด้วย D ⇒ `I = ABCD` (นี่คือ defining relation)
 3. คูณพจน์ที่สนใจด้วยทุกคำใน relation เช่น `A × ABCD = BCD` ⇒ **A = BCD**
 
+<En>1. Write generator, e.g. D = ABC. 2. Multiply both sides by D ⇒ I = ABCD (defining relation). 3. Multiply target term by each word: A × ABCD = BCD ⇒ A = BCD.</En>
+
 ตัวอย่าง 2⁴⁻¹ (8 รัน, res IV):
+
+<En>Example 2⁴⁻¹ (8 runs, res IV):</En>
 
 | พจน์ | alias |
 |---|---|
@@ -110,13 +173,27 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | AC | BD |
 | AD | BC |
 
+| Term | alias |
+|---|---|
+| A | BCD |
+| B | ACD |
+| C | ABD |
+| D | ABC |
+| AB | CD |
+| AC | BD |
+| AD | BC |
+
 จะเห็นว่า **ไม่มี main effect ตัวไหนปนกับ 2fi** — จึงเรียกว่า resolution IV และ 2fi ปนกันเป็นคู่ ๆ
+
+<En>No main effect aliases a 2fi — hence resolution IV, while 2fi alias each other in pairs.</En>
 
 <SlideVisual lessonId="d4-2" slideIndex="sim" />
 
 <AliasExplorer client:load />
 
 ## ตัวอย่าง res III ที่ต้องระวัง
+
+<En>A res III example to watch out for</En>
 
 <SlideVisual lessonId="d4-2" slideIndex={3} />
 
@@ -126,12 +203,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - คำที่สั้นที่สุดยาว 3 ⇒ **resolution III**
 - main effect A ปนกับ BD และ CE — ถ้า `B×D` มีจริง (เช่น แรงกดกับความเร็ว) คุณจะเห็น A ใหญ่ทั้งที่ A ไม่มีผล
 
+<En>Design 2⁵⁻² with D = AB and E = AC: defining relation I = ABD = ACE = BCDE. Shortest word = 3 ⇒ resolution III. Main effect A aliases BD and CE.</En>
+
 <div class="callout">
 <strong>ข้อสังเกตที่ช่วยจำ:</strong> ยิ่ง resolution สูง ยิ่งต้องใช้รันมาก
 res III = คัดปัจจัย · res IV = ดู main effect ได้ · res V = ดู interaction 2 ปัจจัยได้
 </div>
 
+<En>Rule of thumb: higher resolution needs more runs. res III = screening · res IV = clear main effects · res V = clear 2-factor interactions.</En>
+
 ## ทางแก้เมื่อ alias ทำให้ตัดสินใจไม่ได้
+
+<En>Fixes when aliasing blocks decisions</En>
 
 <SlideVisual lessonId="d4-2" slideIndex={4} />
 
@@ -141,12 +224,22 @@ res III = คัดปัจจัย · res IV = ดู main effect ได้ �
 | full factorial เฉพาะปัจจัยที่สงสัย | 8–16 รัน | ตัดสินใจได้เด็ดขาด |
 | ยืนยันที่จุดที่คาดว่าจะดี | 3–5 รัน | ตรวจว่าได้ผลจริงในไลน์ |
 
+| Method | Cost | Outcome |
+|---|---|---|
+| foldover (sign-flipped runs) | +16 runs | Separates main effects from 2fi |
+| full factorial on suspect factors | 8–16 runs | Decisive resolution |
+| confirm run at predicted optimum | 3–5 runs | Verifies real line performance |
+
 <div class="warn">
 <strong>กับดัก:</strong> ซอฟต์แวร์บางตัวรายงานเฉพาะ “ชื่อพจน์ที่ใหญ่ที่สุด” ใน alias set
 ถ้าอ่านชื่อเดียวแล้วสรุปว่าเป็นสาเหตุของปัญหา คุณอาจกำลังแก้ผิดปัจจัย
 </div>
 
+<En>Trap: some software prints only the "largest term" in an alias set. Treating that one name as the root cause risks fixing the wrong factor.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d4-2" slideIndex={5} />
 
@@ -154,4 +247,8 @@ res III = คัดปัจจัย · res IV = ดู main effect ได้ �
 2. จาก `I = ABCD` หา alias ของ AB และของ CD — ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้
 3. เลือกดีไซน์ในตัวจำลอง แล้วเขียน 2 บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน
 
+<En>1. Write the 8-run matrix for C = AB by hand and verify C = A×B in every row. 2. From I = ABCD, find aliases of AB and CD. 3. Pick a design in the simulator and write 2 lines on how to confirm before investing.</En>
+
 **บทถัดไป:** 4.3 Screening game — ลองหาปัจจัยจริง 3 ตัวจาก 10 ตัวด้วย 16 รัน
+
+<En>Next lesson: 4.3 Screening game — find 3 active factors out of 10 in 16 runs.</En>

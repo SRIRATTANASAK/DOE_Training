@@ -4,10 +4,15 @@ number: '4.3'
 title: 'Screening game 10 ปัจจัย'
 minutes: 30
 hook: 'สิบปัจจัย 16 รัน งบ 19,200 บาท — และในสิบตัวนั้นมีตัวจริงอยู่แค่สามตัว ที่เหลือคือเสียงรบกวนที่ทำให้คุณเสียเดือนถ้าไล่ทีละตัว'
+hookEn: '10 factors, 16 runs, 19,200 THB — only 3 are truly active; the rest is noise that wastes months if tested one at a time.'
 objectives:
   - 'อ่านผล screening 10 ปัจจัย 16 รัน และเลือกปัจจัยที่ควรลงทุนต่อได้'
   - 'แยกแยะได้ว่า effect ใหญ่ตัวใดอาจเป็นตัวลวงจาก alias'
   - 'วางแผนยืนยันผล (follow-up) ก่อนสรุปว่าปัจจัยใดสำคัญ'
+objectivesEn:
+  - 'Read 10-factor 16-run screening results and pick factors for follow-up.'
+  - 'Spot which large effect may be a decoy from aliasing.'
+  - 'Plan a confirmation follow-up before concluding which factors are active.'
 keywords:
   - screening
   - resolution III
@@ -18,72 +23,123 @@ summary:
   - 'ดีไซน์ 2^(10-6) 16 รันเป็น resolution III — main effect ทุกตัวปนกับ interaction 2 ปัจจัย'
   - 'ในข้อมูลชุดนี้มีปัจจัยจริง 3 ตัว (A, F, G) และมีตัวลวง 1 ตัวที่ดูใหญ่เพราะ interaction ของปัจจัยอื่นปนเข้ามา'
   - 'Screening ใช้ “คัด” ไม่ใช่ “สรุป” — ต้องมีแผนยืนยันก่อนปรับไลน์'
+summaryEn:
+  - 'The 2^(10-6) 16-run design is resolution III — every main effect aliases 2-factor interactions.'
+  - 'This dataset has 3 active factors (A, F, G) and 1 decoy inflated by another interaction.'
+  - 'Screening is for filtering, not concluding — always confirm before adjusting the line.'
 quiz:
   - id: d4-q1
     question: 'ดีไซน์ screening 10 ปัจจัย 16 รันนี้มี resolution เท่าไร'
+    questionEn: 'What resolution does this 10-factor 16-run screening design have?'
     choices:
+      - 'III'
+      - 'IV'
+      - 'V'
+      - 'full factorial'
+    choicesEn:
       - 'III'
       - 'IV'
       - 'V'
       - 'full factorial'
     answer: 0
     why: 'คำที่สั้นที่สุดใน defining relation มี 3 ตัวอักษร (เช่น ABJ) ⇒ resolution III'
+    whyEn: 'The shortest word in the defining relation has 3 letters (e.g., ABJ) ⇒ resolution III.'
   - id: d4-q2
     question: 'สาเหตุที่ main effect ในดีไซน์ res III อาจหลอกเราได้คือข้อใด'
+    questionEn: 'Why can a main effect in a res III design mislead us?'
     choices:
       - 'คำนวณ effect ไม่ได้'
       - 'main effect ปนกับ interaction 2 ปัจจัย ซึ่งอาจมีค่ามากกว่าตัว main effect เอง'
       - 'ข้อมูลมีน้อยเกินไป'
       - 'ไม่มี center point'
+    choicesEn:
+      - 'Cannot calculate effects.'
+      - 'Main effects alias 2-factor interactions, which can exceed the main effect itself.'
+      - 'Too little data.'
+      - 'No center points.'
     answer: 1
     why: 'effect ที่อ่านได้คือผลรวมของ main effect + 2fi ที่ปนอยู่ ถ้า 2fi แรง จะเห็น main effect ใหญ่ทั้งที่ตัวหลักไม่มีผล'
+    whyEn: 'The observed effect is main effect + aliased 2fi; a strong 2fi makes an inactive factor look large.'
   - id: d4-q3
     question: 'ในข้อมูลชุดนี้ ปัจจัยใดเป็นตัวลวงที่ดูเหมือนมีผล'
+    questionEn: 'In this dataset, which factor is the decoy that looks active?'
     choices:
+      - 'A'
+      - 'F'
+      - 'G'
+      - 'J'
+    choicesEn:
       - 'A'
       - 'F'
       - 'G'
       - 'J'
     answer: 3
     why: 'คอลัมน์ J = AB จึง alias กับ C×E ซึ่งมี interaction จริงอยู่ ⇒ J ดูมีผล'
+    whyEn: 'Column J = AB, which aliases C×E where a real interaction exists ⇒ J looks active.'
   - id: d4-q4
     question: 'หลัง screening แล้ว ขั้นตอนที่ถูกต้องคือข้อใด'
+    questionEn: 'After screening, what is the right next step?'
     choices:
       - 'ปรับเครื่องจักรตามผล screening ทันที'
       - 'ยืนยันปัจจัยที่คัดได้ด้วย full factorial หรือ foldover ก่อน'
       - 'หยุดเพราะได้คำตอบแล้ว'
       - 'เพิ่มปัจจัยเข้าไปอีก'
+    choicesEn:
+      - 'Adjust machines immediately from screening results.'
+      - 'Confirm selected factors with full factorial or foldover first.'
+      - 'Stop because the answer is final.'
+      - 'Add more factors.'
     answer: 1
     why: 'screening มีไว้คัด เพราะผลยังปนกันอยู่ ต้องยืนยันก่อนลงทุนจริง'
+    whyEn: 'Screening only filters because effects are aliased; confirm before investing.'
   - id: d4-q5
     question: 'ถ้าต้องแยก main effect ออกจาก 2fi ในดีไซน์ res III วิธีที่นึกถึงเป็นอันดับแรกคือ'
+    questionEn: 'To separate main effects from 2fi in a res III design, what is the first method to consider?'
     choices:
       - 'ทำ foldover (รันชุดกลับเครื่องหมาย)'
       - 'เพิ่ม center point'
       - 'ลบปัจจัยที่ไม่สำคัญออก'
       - 'เปลี่ยนหน่วยวัด'
+    choicesEn:
+      - 'Run a foldover (sign-flipped runs)'
+      - 'Add center points'
+      - 'Drop inactive factors'
+      - 'Change units'
     answer: 0
     why: 'การกลับเครื่องหมายทำให้คำที่ปนกันกลับทิศและหักล้างกันเมื่อนำสองชุดมารวม'
+    whyEn: 'Flipping signs reverses aliased terms so they cancel when both sets are combined.'
   - id: d4-q6
     question: 'ถ้าเลือกปัจจัย A, F, G ถูกทั้งสามตัว แต่ยังเลือก J เพิ่มด้วย ผลที่ได้คือ'
+    questionEn: 'If you pick A, F, G correctly but also include J, what happens?'
     choices:
       - 'ถูกทั้งหมด'
       - 'ได้ตัวจริงครบแต่มีตัวเกิน ซึ่งจะทำให้เสียงบลงทุนผิดที่'
       - 'ผิดทั้งหมด'
       - 'ไม่มีผลอะไร'
+    choicesEn:
+      - 'All correct'
+      - 'All active factors found plus an extra false one, wasting budget'
+      - 'All wrong'
+      - 'No impact'
     answer: 1
     why: 'การเลือกผิดเกินมา (false positive) ทำให้ต้องลงทุนทดลองกับปัจจัยที่ไม่มีผล — เสียเวลาและงบ'
+    whyEn: 'A false positive wastes time and budget testing an inactive factor.'
 ---
 
 import ScreeningMiner from '../../components/ScreeningMiner';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## สถานการณ์: ไลน์ชุบผิวมีปัญหา Ra สูง
+
+<En>Scenario: plating line has high Ra</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={1} />
 
 ทีมสงสัย 10 ปัจจัย — อุณหภูมิ baths, ความเข้มข้น, เวลา, การกวน, pH, สารเติมแต่ง ฯลฯ
 งบประมาณจำกัด จึงใช้ดีไซน์ **2^(10−6) = 16 รัน** (resolution III)
+
+<En>The team suspects 10 factors (bath temp, concentration, time, agitation, pH, additives, etc.). Budget is tight, so they use a 2^(10−6) = 16-run design (resolution III).</En>
 
 | generator | ความหมาย |
 |---|---|
@@ -94,11 +150,22 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | I = ABCD | ปัจจัยที่ 9 |
 | J = AB | ปัจจัยที่ 10 → ทำให้เกิดคำสั้น ABJ (res III) |
 
+| generator | Meaning |
+|---|---|
+| E = ABC | Factor 5 from product of first 3 |
+| F = BCD | Factor 6 |
+| G = ACD | Factor 7 |
+| H = ABD | Factor 8 |
+| I = ABCD | Factor 9 |
+| J = AB | Factor 10 → creates short word ABJ (res III) |
+
 <SlideVisual lessonId="d4-3" slideIndex="sim" />
 
 <ScreeningMiner client:load />
 
 ## ผลที่คำนวณได้จาก 16 รัน
+
+<En>Results calculated from 16 runs</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={2} />
 
@@ -110,14 +177,28 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | J | +0.458 | ดูใหญ่ แต่… |
 | B, C, D, E, H, I | ±0.03 | ระดับ noise |
 
+| Factor | effect (µm) | Interpretation |
+|---|---|---|
+| A | **−0.654** | Clearly smoother surface |
+| F | **−0.512** | Smoother surface |
+| G | **+0.381** | Rougher surface |
+| J | +0.458 | Looks large, but… |
+| B, C, D, E, H, I | ±0.03 | Noise level |
+
 ## เรียงตามขนาด effect ได้ A, F, J — แต่คำตอบจริงคือ A, F, G
+
+<En>Ranked by effect size: A, F, J — but the true answer is A, F, G</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={3} />
 
 นี่คือจุดที่ต้องระวังที่สุดของ screening: effect ที่ใหญ่เป็นอันดับ 3 คือ **J** ไม่ใช่ **G**
 ถ้าเชื่อขนาด effect อย่างเดียว จะลงทุนผิดตัว — และคำตอบที่ถูกต้องรู้ได้จากการทดลองยืนยันภายหลังเท่านั้น
 
+<En>The 3rd largest effect is J, not G. Relying on effect size alone invests in the wrong factor — only follow-up confirmation reveals the truth.</En>
+
 ## ตัวลวง: J ใหญ่ทั้งที่ไม่มีผล
+
+<En>The decoy: J looks large despite zero effect</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={4} />
 
@@ -125,12 +206,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - ในกระบวนการนี้มี interaction **C×E = +0.44 µm** จริง (สารสองตัวทำปฏิกิริยากัน)
 - ดังนั้น effect ที่อ่านได้ของ J = ผลของ C×E (ไม่ใช่ของ J)
 
+<En>Column J = A × B ⇒ J aliases C×E. Real interaction C×E = +0.44 µm exists, so J's apparent effect is actually C×E.</En>
+
 <div class="callout">
 <strong>บทเรียน:</strong> “effect ใหญ่” ใน res III ไม่ได้แปลว่า “ปัจจัยนั้นมีผล”
 มันแปลว่า “มีอะไรบางอย่างในกลุ่ม alias ของปัจจัยนั้นมีผล” — และเรายังไม่รู้ว่าคือตัวไหน
 </div>
 
+<En>Lesson: a "large effect" in res III does not mean that factor is active — it means something in its alias group is active, and we do not know which yet.</En>
+
 ## แผนที่ควรทำต่อ (3 ขั้น)
+
+<En>3-step follow-up plan</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={5} />
 
@@ -138,12 +225,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. **แยกตัวลวง:** foldover 16 รันของชุดเดิม หรือ full factorial เล็ก ๆ กับ C, E, J
 3. **หาจุดที่เหมาะสม:** เมื่อเหลือปัจจัย 2–3 ตัว ใช้ RSM (D5) เพื่อหาจุดที่ดีที่สุดจริง
 
+<En>1. Confirm: 2³ full factorial on A, F, G (8 runs). 2. Separate decoy: 16-run foldover or small full factorial on C, E, J. 3. Optimize: use RSM (D5) on the remaining 2–3 factors.</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> ใช้ผล screening สรุปว่า “J ต้องแก้” แล้วไปปรับปัจจัย J ในไลน์
 นี่คือความผิดพลาดที่แพงที่สุดของ screening — และเป็นเหตุผลที่ต้องมีแผนยืนยันก่อนลงมือทุกครั้ง
 </div>
 
+<En>Trap: concluding "fix J" from screening and tuning J on the line is the costliest mistake — always run a confirmation plan first.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d4-3" slideIndex={6} />
 
@@ -151,4 +244,8 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. คำนวณด้วยมือ: effect ของ J = เฉลี่ยฝั่ง J+ ลบ เฉลี่ยฝั่ง J− (ใช้ตาราง 16 รัน) เทียบกับ +0.458
 3. เขียนแผนยืนยันผล 5 บรรทัด: จำนวนรัน งบ เวลา และเกณฑ์ตัดสินก่อนเริ่ม
 
+<En>1. Play the game above to score 3/3 without picking the decoy and note your criteria. 2. Compute J's effect by hand from the 16-run table and compare to +0.458. 3. Write a 5-line confirmation plan (runs, budget, time, criteria).</En>
+
 **จบโมดูล D4** — ถัดไปคือ D5 RSM: จาก “ปัจจัยไหนสำคัญ” ไปสู่ “ตั้งค่าเท่าไรจึงดีที่สุด”
+
+<En>End of module D4 — next is D5 RSM: from "which factors matter" to "what settings are best."</En>

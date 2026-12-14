@@ -4,10 +4,15 @@ number: '4.1'
 title: 'ทำไมต้องยอมแลก (128 → 16 รัน)'
 minutes: 30
 hook: 'สิบปัจจัย full factorial = 1,024 รัน ซึ่งไม่มีโรงงานไหนทำได้ — ทางออกคือยอม “ปนกันบางส่วน” อย่างรู้ตัว'
+hookEn: '10-factor full factorial = 1,024 runs, which no factory can afford — the solution is accepting partial confounding knowingly.'
 objectives:
   - 'คำนวณจำนวนรันของ full factorial และ fractional factorial ได้'
   - 'อธิบายได้ว่าเสียอะไรไปเมื่อลดรัน และได้อะไรกลับมา'
   - 'เลือก resolution ให้เหมาะกับคำถามของงานได้'
+objectivesEn:
+  - 'Calculate run counts for full factorial and fractional factorial.'
+  - 'Explain what is traded away when cutting runs and what is gained.'
+  - 'Choose the right resolution for the question.'
 keywords:
   - fractional factorial
   - resolution
@@ -17,58 +22,100 @@ summary:
   - 'fractional factorial คือการเลือก “ครึ่ง/เสี้ยว” ของมุมทั้งชุด โดยกำหนดปัจจัยใหม่จากผลคูณของปัจจัยฐาน'
   - 'ยิ่งลดรันมาก ยิ่งปนกันมาก — resolution III/IV/V บอกระดับการปน'
   - 'ใช้ fractional เพื่อ “คัดปัจจัย” ก่อน แล้วค่อยทำ full factorial หรือ RSM กับปัจจัยที่รอด'
+summaryEn:
+  - 'fractional factorial picks a half or quarter of all corners, defining new factors as products of base factors.'
+  - 'Fewer runs mean more aliasing — resolution III/IV/V measures the level of mixing.'
+  - 'Use fractional for screening first, then full factorial or RSM on the surviving factors.'
 quiz:
   - id: d4-q1
     question: '2⁷ full factorial ใช้กี่รัน'
+    questionEn: 'How many runs does a 2⁷ full factorial use?'
     choices:
+      - '14'
+      - '49'
+      - '128'
+      - '256'
+    choicesEn:
       - '14'
       - '49'
       - '128'
       - '256'
     answer: 2
     why: '2⁷ = 128 รัน คือจำนวนมุมทั้งหมดเมื่อมี 7 ปัจจัยสองระดับ สูตรคือ 2 ยกกำลังจำนวนปัจจัย — ยิ่งเพิ่มปัจจัยทีละตัว จำนวนรันจะเพิ่มเป็นสองเท่าทุกครั้ง จึงทดลองครบทุกมุมไม่ไหวเมื่อปัจจัยเยอะ'
+    whyEn: '2⁷ = 128 runs is all corners for 7 two-level factors (2 to the power of factors) — each extra factor doubles runs, making full testing impractical.'
   - id: d4-q2
     question: '2⁷⁻³ ใช้กี่รัน'
+    questionEn: 'How many runs does 2⁷⁻³ use?'
     choices:
+      - '8'
+      - '16'
+      - '32'
+      - '64'
+    choicesEn:
       - '8'
       - '16'
       - '32'
       - '64'
     answer: 1
     why: '2^(7−3) = 2⁴ = 16 รัน — ประหยัด 8 เท่าเมื่อเทียบกับ 128'
+    whyEn: '2^(7−3) = 2⁴ = 16 runs — an 8× saving compared to 128.'
   - id: d4-q3
     question: 'resolution IV หมายความว่าอย่างไร'
+    questionEn: 'What does resolution IV mean?'
     choices:
       - 'main effect ไม่ปนกับ interaction 2 ปัจจัย แต่ interaction 2 ปัจจัยปนกันเอง'
       - 'ทุกอย่างปนกันหมด'
       - 'main effect ปนกับ interaction 2 ปัจจัย'
       - 'ไม่มี interaction เลย'
+    choicesEn:
+      - 'Main effects do not alias 2-factor interactions, but 2-factor interactions alias each other.'
+      - 'Everything aliases everything.'
+      - 'Main effects alias 2-factor interactions.'
+      - 'No interactions exist.'
     answer: 0
     why: 'คำที่สั้นที่สุดใน defining relation ยาว 4 ตัวอักษร ⇒ main effect (1 ตัว) ไม่มีทางเท่ากับผลคูณ 3 ตัว'
+    whyEn: 'The shortest word in the defining relation has 4 letters ⇒ a main effect (1 letter) never equals a 3-letter product.'
   - id: d4-q4
     question: 'ข้อใดคือ “ราคาที่ต้องจ่าย” เมื่อใช้ fractional factorial'
+    questionEn: 'What is the "price to pay" when using a fractional factorial?'
     choices:
       - 'จำนวนรันเพิ่มขึ้น'
       - 'ผลบางส่วนปนกัน (alias) จนแยกไม่ได้ว่าอะไรทำให้เกิดผล'
       - 'ต้องใช้เครื่องมือวัดแพงขึ้น'
       - 'คำนวณ effect ไม่ได้'
+    choicesEn:
+      - 'Run count increases.'
+      - 'Some effects alias together so you cannot tell which caused the result.'
+      - 'Requires pricier gauges.'
+      - 'Cannot calculate effects.'
     answer: 1
     why: 'เรายังคำนวณ effect ได้ แต่บาง effect เป็นผลรวมของหลายอย่างปนกัน'
+    whyEn: 'We can still compute effects, but some effects are sums of aliased terms.'
   - id: d4-q5
     question: 'ลำดับการใช้งานที่สมเหตุสมผลที่สุดคือข้อใด'
+    questionEn: 'Which workflow sequence is most sensible?'
     choices:
       - 'ทำ RSM ทันทีโดยไม่ต้อง screening'
       - 'screening ด้วย fractional → full factorial กับปัจจัยที่รอด → RSM หาจุด optimum'
       - 'ทำ full factorial กับทุกปัจจัยเสมอ'
       - 'สุ่มทดลองไปเรื่อย ๆ'
+    choicesEn:
+      - 'Run RSM immediately without screening.'
+      - 'Screening with fractional → full factorial on survivors → RSM for optimum.'
+      - 'Always run full factorial on all factors.'
+      - 'Try random runs.'
     answer: 1
     why: 'คัดปัจจัยถูก ๆ ก่อน แล้วลงทุนกับปัจจัยที่สำคัญจริง — เป็นลำดับที่ประหยัดและเร็วที่สุด'
+    whyEn: 'Screen cheaply first, then invest in the truly active factors — fastest and cheapest.'
 ---
 
 import RunCounter from '../../components/RunCounter';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## ปัญหาจริง: ปัจจัยเยอะ แต่เวลาน้อย
+
+<En>Real problem: many factors, little time</En>
 
 <SlideVisual lessonId="d4-1" slideIndex={1} />
 
@@ -80,14 +127,26 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 8 | 256 | 16 หรือ 32 |
 | 10 | 1,024 | 16 (res III) หรือ 32 (res IV) |
 
+| Factors | Full 2^k | Common fractional |
+|---|---|---|
+| 5 | 32 | 8 (res III) or 16 (res IV) |
+| 6 | 64 | 8 or 16 |
+| 7 | **128** | **16** (res IV) |
+| 8 | 256 | 16 or 32 |
+| 10 | 1,024 | 16 (res III) or 32 (res IV) |
+
 ที่ 10 ปัจจัย full factorial = 1,024 รัน ถ้ารันละ 1,200 บาท = **1.2 ล้านบาท** และใช้เวลาเป็นเดือน
 fractional 16 รัน = 19,200 บาท — คำถามคือ “เราเสียอะไรไป”
+
+<En>At 10 factors, full factorial = 1,024 runs (1.2M THB at 1,200 THB/run, months of work). Fractional 16 runs = 19,200 THB — the question is "what do we trade away?"</En>
 
 <SlideVisual lessonId="d4-1" slideIndex="sim" />
 
 <RunCounter client:load />
 
 ## กลไก: สร้างปัจจัยใหม่จากผลคูณ
+
+<En>Mechanism: build new factors from products</En>
 
 <SlideVisual lessonId="d4-1" slideIndex={2} />
 
@@ -102,12 +161,18 @@ E = A × B × C × D
 
 ผลที่ตามมา: effect ของ E กับ ABCD คำนวณได้ค่าเดียวกันเสมอ → **alias กัน**
 
+<En>Take 4 base factors (A, B, C, D) in 16 runs and set E = A × B × C × D. This creates the defining relation I = ABCDE, so E and ABCD always alias each other.</En>
+
 <div class="callout">
 <strong>นี่คือการแลก:</strong> เราได้ลดรันจาก 32 (2⁵) เหลือ 16 แต่ยอมให้ E ปนกับ ABCD
 ถ้าเชื่อว่า interaction 4 ปัจจัยไม่มีอยู่จริง (ส่วนใหญ่จริง) การแลกนี้คุ้มมาก
 </div>
 
+<En>The trade-off: runs drop from 32 (2⁵) to 16, aliasing E with ABCD. Assuming 4-factor interactions are negligible, this trade is worth it.</En>
+
 ## Resolution: บอกว่ารุนแรงแค่ไหน
+
+<En>Resolution: how severe the aliasing is</En>
 
 <SlideVisual lessonId="d4-1" slideIndex={3} />
 
@@ -117,7 +182,15 @@ E = A × B × C × D
 | IV | 4 | main effect ปลอด 2fi แต่ 2fi ปนกันเอง |
 | V | 5 | main effect และ 2fi แยกกันได้ |
 
+| resolution | Shortest word | Meaning |
+|---|---|---|
+| III | 3 | main effects alias 2-factor interactions — screening only |
+| IV | 4 | main effects clear of 2fi, but 2fi alias each other |
+| V | 5 | main effects and 2fi are separable |
+
 ## 3 คำถามก่อนเลือก
+
+<En>3 questions before choosing</En>
 
 <SlideVisual lessonId="d4-1" slideIndex={4} />
 
@@ -125,12 +198,18 @@ E = A × B × C × D
 2. **มีงบเท่าไร** — res IV ที่ 7 ปัจจัย = 16 รัน (ถูกมาก)
 3. **จะทำต่อหรือไม่** — screening แล้วต้องมีแผน follow-up กับปัจจัยที่รอด ไม่ใช่สรุปจบที่ screening
 
+<En>1. Need interactions? If yes, use res IV+. 2. Budget? res IV at 7 factors = 16 runs. 3. Follow-up plan? Always plan follow-up on surviving factors after screening.</En>
+
 <div class="warn">
 <strong>กับดักที่แพงที่สุด:</strong> ใช้ res III แล้วสรุปว่า “ปัจจัยนี้มีผล” ทั้งที่สิ่งที่เห็นอาจเป็น interaction ของสองปัจจัยอื่น
 ทางแก้คือ foldover (รันชุดกลับเครื่องหมาย) หรือทำ full factorial กับปัจจัยที่สงสัย
 </div>
 
+<En>Costliest trap: using res III and concluding "this factor is active" when it may be a 2fi of others. Fix: foldover (sign-flipped runs) or full factorial on suspects.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d4-1" slideIndex={5} />
 
@@ -138,4 +217,8 @@ E = A × B × C × D
 2. ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน
 3. เขียนแผน 3 บรรทัด: screening 16 รัน → full factorial 8 รัน → ยืนยันผล
 
+<En>1. In the simulator, set k = 7, compare full vs. res IV, and compute budget savings (1,200 THB/run). 2. To see 2fi at 9 factors, which resolution and how many runs? 3. Write a 3-line plan: 16-run screening → 8-run full factorial → confirm.</En>
+
 **บทถัดไป:** 4.2 Alias, confounding, resolution — อ่านว่าใครปนกับใคร
+
+<En>Next lesson: 4.2 Alias, confounding, resolution — reading what mixes with what.</En>
