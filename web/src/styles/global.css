@@ -44,6 +44,9 @@ body {
 .prose-doe li {
   @apply text-[15px] leading-7;
 }
+.en-line {
+  @apply mt-1 text-[13px] leading-5 text-slate-500;
+}
 .prose-doe ul,
 .prose-doe ol {
   @apply list-disc pl-6;

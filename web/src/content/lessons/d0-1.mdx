@@ -4,10 +4,15 @@ number: '0.1'
 title: 'อ่าน p-value / t / F ออกไหม (ด่านตรวจ)'
 minutes: 30
 hook: 'หลักสูตรนี้ไม่สอนสถิติพื้นฐานซ้ำ — บทนี้จึงเป็นด่านตรวจ 30 นาที ถ้าคุณอ่าน p-value กับ F ออก ผ่านได้เลย แล้วไปเริ่ม D1'
+hookEn: 'This course does not re-teach basic statistics — this lesson is a 30-minute checkpoint. If you can read p-value and F, you pass and can start D1.'
 objectives:
   - 'บอกได้ว่า p-value คืออะไร และไม่ใช่อะไร'
   - 'แยกได้ว่าเมื่อไรใช้ t-test และเมื่อไรใช้ ANOVA (F)'
   - 'ตัดสินใจได้เองว่าควรเรียนหลักสูตร Hypothesis Testing ก่อนหรือไม่'
+objectivesEn:
+  - 'State what a p-value is and what it is not.'
+  - 'Distinguish when to use a t-test and when to use ANOVA (F).'
+  - 'Decide for yourself whether to take the Hypothesis Testing course first.'
 keywords:
   - p-value
   - t-test
@@ -19,90 +24,156 @@ summary:
   - 't-test ใช้เทียบค่าเฉลี่ย 2 กลุ่ม · ANOVA (F) ใช้เทียบ 3 กลุ่มขึ้นไป'
   - 'p ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า “ความต่างใหญ่พอจะคุ้ม” — ต้องดู effect size ด้วย'
   - 'ได้น้อยกว่า 6 จาก 8 ข้อ ⇒ ไปเรียน H3–H6 ของหลักสูตร Hypothesis Testing ก่อน แล้วกลับมา'
+summaryEn:
+  - 'p-value = probability of data "this extreme or more" if H0 is true — not the probability that H0 is true.'
+  - 't-test compares 2 group means · ANOVA (F) compares 3 or more groups.'
+  - 'Low p says "there is evidence of a difference," not "the difference is big enough to matter" — check effect size too.'
+  - 'Score below 6 of 8 ⇒ take H3–H6 of the Hypothesis Testing course first, then return.'
 quiz:
   - id: d0-q1
     question: 'p-value = 0.03 หมายถึงอะไร'
+    questionEn: 'What does p-value = 0.03 mean?'
     choices:
       - 'ความน่าจะเป็นที่สมมติฐานว่าง (H0) เป็นจริง เท่ากับ 3%'
       - 'ถ้า H0 เป็นจริง ความน่าจะเป็นการเห็นข้อมูลสุดขั้วเท่านี้หรือกว่านี้ ≈ 3%'
       - 'มีตัวอย่างผิด 3% ในชุดข้อมูล'
       - 'ขนาด effect คือ 3% ของค่าเฉลี่ย'
+    choicesEn:
+      - 'The probability that the null hypothesis (H0) is true is 3%.'
+      - 'If H0 is true, the probability of seeing data this extreme or more is ≈ 3%.'
+      - '3% of samples in the dataset are wrong.'
+      - 'The effect size is 3% of the mean.'
     answer: 1
     why: 'p-value คือความน่าจะเป็นของ “ข้อมูล” ภายใต้สมมติฐานว่า H0 จริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง และไม่ใช่ขนาด effect'
+    whyEn: 'p-value is the probability of the "data" assuming H0 is true, not the probability that H0 is true, and not the effect size.'
   - id: d0-q2
     question: 'ผลทดสอบได้ p-value = 0.28 ควรสรุปอย่างไร'
+    questionEn: 'A test gives p-value = 0.28. What should you conclude?'
     choices:
       - 'H0 เป็นจริงแน่นอน'
       - 'ยังไม่มีหลักฐานพอที่จะบอกว่ามีความต่าง (ไม่ได้พิสูจน์ว่าต่างเป็นศูนย์)'
       - 'ต้องเก็บข้อมูลใหม่จนกว่า p จะต่ำกว่า 0.05'
       - 'แสดงว่าการทดลองล้มเหลว'
+    choicesEn:
+      - 'H0 is definitely true.'
+      - 'Not enough evidence yet to claim a difference (does not prove zero difference).'
+      - 'Must collect new data until p is below 0.05.'
+      - 'Shows the experiment failed.'
     answer: 1
     why: 'การไม่ปฏิเสธ H0 แปลว่า “หลักฐานยังไม่พอ” ไม่ได้แปลว่า “ยืนยันว่าไม่มีความต่าง” และห้ามเก็บข้อมูลเพิ่มเพื่อไล่ p'
+    whyEn: 'Failing to reject H0 means "insufficient evidence," not "confirmed no difference," and never collect more data to chase p.'
   - id: d0-q3
     question: 'เปรียบเทียบแรงดึงเฉลี่ยของรอยเชื่อม 3 สูตรการเชื่อม ควรใช้การทดสอบใด'
+    questionEn: 'To compare mean tensile strength of 3 weld formulas, which test should you use?'
     choices:
       - 't-test สองกลุ่มอิสระ'
       - 'ANOVA แล้วตามด้วยการเปรียบเทียบเชิงพหุ (F = MS_between / MS_within)'
       - 'paired t-test'
       - 'chi-square test'
+    choicesEn:
+      - 'Two-sample independent t-test'
+      - 'ANOVA followed by multiple comparisons (F = MS_between / MS_within)'
+      - 'paired t-test'
+      - 'chi-square test'
     answer: 1
     why: 'เทียบค่าเฉลี่ย 3 กลุ่มขึ้นไปใช้ ANOVA (สถิติ F) ถ้าทำ t-test ซ้ำหลายคู่จะทำให้ความผิดพลาดแบบที่ 1 (Type I) บวม'
+    whyEn: 'To compare 3 or more group means, use ANOVA (F statistic). Repeating pairwise t-tests inflates Type I error.'
   - id: d0-q4
     question: 'ช่วงความเชื่อมั่น 95% ของผลต่าง (A − B) คือ 1.2 ถึง 4.8 ข้อใดถูก'
+    questionEn: 'The 95% confidence interval for (A − B) is 1.2 to 4.8. Which is correct?'
     choices:
       - 'ที่ระดับ 95% ผลต่างไม่เป็นศูนย์ และ A มากกว่า B'
       - 'ที่ระดับ 95% ผลต่างเป็นศูนย์'
       - 'A เท่ากับ B เพราะช่วงไม่ครอส 10'
       - 'ต้องมีตัวอย่างอย่างน้อย 100 ชิ้น'
+    choicesEn:
+      - 'At 95% confidence, the difference is non-zero and A is greater than B.'
+      - 'At 95% confidence, the difference is zero.'
+      - 'A equals B because the interval does not cross 10.'
+      - 'At least 100 samples are required.'
     answer: 0
     why: 'ช่วงความเชื่อมั่นไม่ครอสศูนย์และเป็นบวกทั้งหมด ⇒ ที่ระดับ 95% ผลต่างเป็นบวก สอดคล้องกับ p < 0.05'
+    whyEn: 'The confidence interval does not cross zero and is all positive ⇒ at 95%, the difference is positive, consistent with p < 0.05.'
   - id: d0-q5
     question: 'ทดลอง 2,000 ชิ้น พบว่าค่าเฉลี่ยต่างกัน 0.02 มม. และ p = 0.001 ข้อใดถูกที่สุด'
+    questionEn: 'Testing 2,000 parts shows a 0.02 mm mean difference and p = 0.001. Which is most accurate?'
     choices:
       - 'ผลต่างมีนัยสำคัญทางสถิติ แต่ขนาดเล็กมากจนอาจไม่คุ้มต่อการเปลี่ยนแปลงกระบวนการ'
       - 'ต้องเปลี่ยนกระบวนการทันที'
       - 'p ต่ำจึงรับประกันว่าผลต่างใหญ่'
       - 'ผลนี้เกิดจากความบังเอิญ'
+    choicesEn:
+      - 'Statistically significant, but so small it may not justify changing the process.'
+      - 'Must change the process immediately.'
+      - 'Low p guarantees a large difference.'
+      - 'This result is due to chance.'
     answer: 0
     why: 'p-value บอกเรื่อง “หลักฐานว่ามีความต่าง” ไม่ได้บอกขนาด ต้องดู effect size และต้นทุนจริงประกอบ'
+    whyEn: 'p-value shows "evidence of a difference," not its size; check effect size and real cost too.'
   - id: d0-q6
     question: 'ทำไมการเพิ่มขนาดตัวอย่างจึงมักทำให้ p-value เล็กลง แม้ผลต่างจริงเท่าเดิม'
+    questionEn: 'Why does increasing sample size usually make p-value smaller even when the true difference is unchanged?'
     choices:
       - 'เพราะ effect size เพิ่มขึ้น'
       - 'เพราะความคลาดเคลื่อนมาตรฐานของค่าเฉลี่ย (SE) เล็กลง'
       - 'เพราะ H0 เปลี่ยน'
       - 'เพราะข้อมูลแม่นขึ้นจนไม่มีสัญญาณรบกวน'
+    choicesEn:
+      - 'Because effect size increases.'
+      - 'Because the standard error of the mean (SE) gets smaller.'
+      - 'Because H0 changes.'
+      - 'Because data becomes so accurate there is no noise.'
     answer: 1
     why: 'SE = s/√n ⇒ n มากขึ้น SE เล็กลง ค่า t จึงโตขึ้น สังเกตได้ง่ายขึ้น แต่ไม่ได้ทำให้ผลต่างจริงใหญ่ขึ้น'
+    whyEn: 'SE = s/√n ⇒ larger n makes SE smaller, so t grows and is easier to detect, without making the true difference larger.'
   - id: d0-q7
     question: 'ข้อใด “ผิด”'
+    questionEn: 'Which statement is "false"?'
     choices:
       - 'ANOVA ใช้สถิติ F ซึ่งเป็นอัตราส่วนของความแปรปรวนระหว่างกลุ่มต่อภายในกลุ่ม'
       - 'paired t-test ใช้เมื่อวัดคนเดียวกันก่อนและหลัง'
       - 'p-value คือความน่าจะเป็นที่ H0 เป็นจริง'
       - 'effect size ช่วยบอกว่าผลต่างใหญ่พอในทางปฏิบัติหรือไม่'
+    choicesEn:
+      - 'ANOVA uses the F statistic, the ratio of between-group to within-group variance.'
+      - 'paired t-test is used when measuring the same person before and after.'
+      - 'p-value is the probability that H0 is true.'
+      - 'effect size helps tell if a difference is large enough in practice.'
     answer: 2
     why: 'ข้อ 3 ผิดชัดเจน — p-value ไม่ใช่ความน่าจะเป็นของ H0 (นี่คือความเข้าใจผิดที่พบบ่อยที่สุด)'
+    whyEn: 'Choice 3 is clearly false — p-value is not the probability of H0 (the most common misconception).'
   - id: d0-q8
     question: 'ก่อนเริ่ม DOE ผู้เรียนควรเข้าใจเรื่องใดน้อยที่สุด'
+    questionEn: 'Before starting DOE, which topic is least essential to understand?'
     choices:
       - 'ความแปรปรวน (variation) และสัญญาณรบกวน'
       - 'การทดสอบสมมติฐานและ p-value'
       - 'การออกแบบฐานข้อมูลของโรงงาน'
       - 'ความสัมพันธ์ระหว่างขนาดตัวอย่างกับความเชื่อมั่น'
+    choicesEn:
+      - 'Variation and noise'
+      - 'Hypothesis testing and p-value'
+      - 'Factory database design'
+      - 'Relationship between sample size and confidence'
     answer: 2
     why: 'DOE ใช้ variation, hypothesis test และขนาดตัวอย่างเป็นพื้นฐาน ส่วนการออกแบบฐานข้อมูลไม่เกี่ยวกับการวิเคราะห์การทดลอง'
+    whyEn: 'DOE relies on variation, hypothesis testing, and sample size; database design is unrelated to experiment analysis.'
 ---
 
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## ทำไมต้องมีบทนี้
+
+<En>Why this lesson exists</En>
 
 <SlideVisual lessonId="d0-1" slideIndex={1} />
 
 หลักสูตร DOE นี้ **ไม่สอนสถิติพื้นฐานซ้ำ** เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ≈11 ชั่วโมง
 แต่ DOE ใช้ทั้ง *p-value*, *t*, *F* และ *variation* ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง
 บทนี้จึงเป็นการ **ตรวจ 30 นาที** ไม่ใช่การสอน — อ่านชีตสรุปด้านล่างแล้วทำ quiz 8 ข้อ
+
+<En>This DOE course does not re-teach basic statistics (total ≈11 hours), yet uses p-value, t, F, and variation throughout. This is a 30-minute checkpoint: read the cheat sheet below and take the 8-question quiz.</En>
 
 <div class="callout">
 <strong>เกณฑ์ผ่าน:</strong> ตอบถูก ≥ 6 จาก 8 ข้อ ⇒ ไปเรียน D1 ได้เลย<br />
@@ -111,26 +182,42 @@ import SlideVisual from '../../components/SlideVisual.astro';
 (ใช้เวลา ≈3 ชั่วโมง) แล้วกลับมาทำ D0 ซ้ำ
 </div>
 
+<En>Pass criteria: ≥ 6 of 8 correct ⇒ proceed to D1. Fewer than 6 ⇒ take H3–H6 of Hypothesis_Testing (≈3 hours) first, then retake D0.</En>
+
 ## ชีตสรุป 1 หน้า
+
+<En>1-Page Cheat Sheet</En>
 
 <SlideVisual lessonId="d0-1" slideIndex={2} />
 
 ### 1) p-value คืออะไร
 
+<En>1) What is p-value?</En>
+
 p-value = ความน่าจะเป็นที่จะเห็นข้อมูล **สุดขั้วเท่านี้หรือกว่านี้** ถ้า H0 เป็นจริง
 
+<En>p-value = probability of seeing data this extreme or more if H0 is true.</En>
+
 <div class="formula">p = P(ข้อมูลสุดขั้วเท่านี้ | H0 จริง)</div>
+
+<En>p = P(data this extreme | H0 is true)</En>
 
 - p เล็ก ⇒ ข้อมูลไม่น่าจะเกิดถ้า H0 จริง ⇒ **มีหลักฐานค้าน H0**
 - p ใหญ่ ⇒ ข้อมูลเกิดได้สบาย ๆ แม้ H0 จริง ⇒ **ยังสรุปอะไรไม่ได้**
 - p = 0.05 ไม่ใช่เส้นแบ่งเวทมนตร์ เป็นเพียงธรรมเนียมที่ตกลงกันไว้
+
+<En>Small p ⇒ unlikely under H0 ⇒ evidence against H0. Large p ⇒ data easily occurs under H0 ⇒ inconclusive. p = 0.05 is a convention, not a magic cutoff.</En>
 
 <div class="warn">
 <strong>กับดักที่พบบ่อย:</strong> p-value ไม่ใช่ “ความน่าจะเป็นที่ H0 ถูก” และไม่ใช่ “โอกาสที่ผลจะเกิดซ้ำ”
 และห้ามเก็บข้อมูลเพิ่มเรื่อย ๆ จนกว่า p จะต่ำกว่า 0.05 (p-hacking)
 </div>
 
+<En>Common trap: p-value is not the probability that H0 is true or that results will repeat. Never keep adding data until p drops below 0.05 (p-hacking).</En>
+
 ### 2) t กับ F ต่างกันอย่างไร
+
+<En>2) How do t and F differ?</En>
 
 | สถิติ | ใช้เมื่อ | สูตรย่อ |
 |---|---|---|
@@ -138,21 +225,41 @@ p-value = ความน่าจะเป็นที่จะเห็นข�
 | F | เทียบค่าเฉลี่ย **3 กลุ่มขึ้นไป** (ANOVA) | F = MS ระหว่างกลุ่ม / MS ภายในกลุ่ม |
 | F (อีกแบบ) | เทียบ **ความแปรปรวน** 2 กลุ่ม | F = s₁² / s₂² |
 
+| Statistic | Used when | Short formula |
+|---|---|---|
+| t | Compare **2 group** means | t = (x̄₁ − x̄₂) / SE |
+| F | Compare **3+ group** means (ANOVA) | F = MS between / MS within |
+| F (alt) | Compare **variances** of 2 groups | F = s₁² / s₂² |
+
 ทั้งสองตัวมีหลักคิดเดียวกัน: **สัญญาณ ÷ สัญญาณรบกวน** ถ้าสัญญาณใหญ่กว่าสัญญาณรบกวนชัด ๆ ค่า t/F จะโต และ p จะเล็ก
 
+<En>Both share the same idea: signal ÷ noise. When signal clearly exceeds noise, t/F grows and p becomes small.</En>
+
 ### 3) effect size — ตัวที่คนลืมดู
+
+<En>3) effect size — the one people forget</En>
 
 p-value บอกว่า “มีความต่างไหม” แต่ไม่บอกว่า “ต่างแค่ไหน”
 ในงานโรงงานค่าที่ใช้คู่กันคือผลต่างจริง (เช่น 0.4 N, 2 °C) และในหลักสูตรนี้จะเจอ *Ppk* ซึ่งแปลงทั้งค่าเฉลี่ยและ variation เป็นตัวเลขเดียวที่ตัดสินใจได้
 
+<En>p-value tells whether a difference exists, not how big it is. Factories pair it with real differences (e.g., 0.4 N, 2 °C) and Ppk, which combines mean and variation into one decision number.</En>
+
 ### 4) ก่อนไปต่อ ตรวจ 3 ข้อนี้กับตัวเอง
+
+<En>4) Before continuing, check these 3 items</En>
 
 1. อธิบายให้เพื่อนฟังได้ไหมว่า ทำไม p = 0.03 ยังไม่แปลว่า “มีสิทธิ์ผิด 3%”
 2. เห็นตาราง ANOVA แล้วชี้ได้ไหมว่า MS คือคอลัมน์ไหน
 3. ถ้าผลทดสอบ p = 0.001 แต่ผลต่าง 0.02 มม. คุณจะเสนอให้เปลี่ยนกระบวนการไหม เพราะอะไร
 
+<En>1. Can you explain why p = 0.03 does not mean "3% chance of being wrong"? 2. Can you point out the MS column in an ANOVA table? 3. If p = 0.001 but the difference is 0.02 mm, would you change the process, and why?</En>
+
 ## บทถัดไป
+
+<En>Next Lesson</En>
 
 <SlideVisual lessonId="d0-1" slideIndex={3} />
 
 ผ่านแล้วไป **D1 Why DOE** — เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลจริงจากโรงงาน
+
+<En>Once you pass, go to D1 Why DOE — starting with "Why changing one factor at a time fails" using real factory data.</En>
