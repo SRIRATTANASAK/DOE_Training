@@ -4,10 +4,15 @@ number: '2.2'
 title: 'Randomize / Block / Center point + ใบวางแผน A4'
 minutes: 25
 hook: 'แผนที่คิดดีแต่ไม่ได้สุ่มลำดับ ก็พังได้ — เพราะของจริงมีอุณหภูมิห้องที่ค่อย ๆ เปลี่ยน มีล็อตวัตถุดิบใหม่ และมีคนสลับกะกลางการทดลอง'
+hookEn: 'Even a well-designed plan fails without randomization — in reality, room temperature drifts, raw material lots change, and operators switch shifts.'
 objectives:
   - 'อธิบายได้ว่าการสุ่มลำดับ (randomization) และการแบ่งบล็อก (blocking) ต่างกันอย่างไร'
   - 'ตัดสินใจได้ว่าตัวแปรกวนใดต้อง block และตัวแปรใดต้องทำให้คงที่'
   - 'กรอกใบวางแผน A4 ได้ครบ และกำหนดเกณฑ์ตัดสินก่อนเก็บข้อมูล'
+objectivesEn:
+  - 'Explain how randomization and blocking differ.'
+  - 'Decide which nuisance factors to block and which to hold constant.'
+  - 'Complete the A4 planning sheet and set acceptance criteria before collecting data.'
 keywords:
   - randomization
   - blocking
@@ -19,68 +24,119 @@ summary:
   - 'Block = จัดกลุ่มรันให้อยู่ในสภาวะเดียวกัน (ล็อต/กะ/เครื่อง) แล้ววิเคราะห์ผลของ block แยกออก'
   - 'Center point 2–3 จุดให้ทั้งการตรวจความโค้งและค่าประมาณสัญญาณรบกวน'
   - 'ต้องเขียนเกณฑ์ตัดสิน (accept criteria) ก่อนเห็นข้อมูล ไม่งั้นจะเถียงกันไม่จบหลังเก็บข้อมูล'
+summaryEn:
+  - 'Randomize = randomize run order to guard against time-drifting bias.'
+  - 'Block = group runs under the same condition (lot/shift/machine) and analyze block effects separately.'
+  - '2–3 center points give both curvature checks and noise estimates.'
+  - 'Write acceptance criteria before seeing data, or debates never end afterward.'
 quiz:
   - id: d2-q1
     question: 'การสุ่มลำดับการรัน (randomization) มีไว้เพื่ออะไร'
+    questionEn: 'What is randomization of run order for?'
     choices:
       - 'ทำให้ผลการทดลองออกมาดูดี'
       - 'กัน bias จากปัจจัยที่ค่อย ๆ เปลี่ยนตามเวลา เช่น อุณหภูมิห้องหรือการสึกของเครื่องมือ'
       - 'ลดจำนวนรัน'
       - 'ทำให้ไม่ต้องทำ center point'
+    choicesEn:
+      - 'Make experiment results look good.'
+      - 'Guard against bias from time-drifting factors like room temperature or tool wear.'
+      - 'Reduce run count.'
+      - 'Skip center points.'
     answer: 1
     why: 'ถ้าเรียงรันตามระดับปัจจัย (เช่นทำ low ทั้งหมดก่อน) การเลื่อนลอยของสภาพแวดล้อมจะปนกับ effect ของปัจจัย'
+    whyEn: 'If runs are ordered by factor level (e.g., all low first), environmental drift mixes with factor effects.'
   - id: d2-q2
     question: 'ข้อใดควรใช้ blocking มากที่สุด'
+    questionEn: 'Which case best calls for blocking?'
     choices:
       - 'อุณหภูมิห้องที่ค่อย ๆ เพิ่มขึ้นตลอดวัน'
       - 'ล็อตวัตถุดิบ 2 ล็อตที่ต่างกันชัดเจน'
       - 'ค่าความละเอียดของเครื่องชั่ง'
       - 'ชื่อผู้บันทึกข้อมูล'
+    choicesEn:
+      - 'Room temperature slowly rising all day'
+      - '2 clearly different raw material lots'
+      - 'Scale resolution'
+      - 'Data recorder name'
     answer: 1
     why: 'blocking เหมาะกับตัวแปรที่แบ่งเป็นกลุ่มได้ชัด (ล็อต/กะ/เครื่อง) และเราไม่ได้สนใจผลของมันโดยตรง แต่ต้องกันไม่ให้ปนกับปัจจัยที่ศึกษา'
+    whyEn: 'Blocking fits discrete groups (lot/shift/machine) we do not study directly, keeping them from confounding our factors.'
   - id: d2-q3
     question: 'center point 3 จุดให้ข้อมูลอะไรเพิ่ม'
+    questionEn: 'What extra information do 3 center points provide?'
     choices:
       - 'เพิ่มจำนวนซ้ำเพื่อให้ p-value เล็กลงเท่านั้น'
       - 'ตรวจความโค้ง (curvature) และประมาณสัญญาณรบกวนแบบ pure error'
       - 'บอก interaction ได้ทุกอันดับ'
       - 'ทำให้ดีไซน์กลายเป็น full factorial'
+    choicesEn:
+      - 'Only add replicates to shrink p-value.'
+      - 'Check curvature and estimate noise as pure error.'
+      - 'Show all interaction orders.'
+      - 'Turn the design into a full factorial.'
     answer: 1
     why: 'ถ้าค่าเฉลี่ย center ต่างจากค่าเฉลี่ยมุมอย่างมีนัยสำคัญ แปลว่าพื้นผิวมีความโค้ง และ center ที่ทำซ้ำยังให้ pure error ด้วย'
+    whyEn: 'If center mean differs significantly from corner mean, the surface has curvature, and repeated centers give pure error.'
   - id: d2-q4
     question: 'ทำไมต้องกำหนดเกณฑ์ตัดสิน (accept criteria) ก่อนเห็นข้อมูล'
+    questionEn: 'Why set acceptance criteria before seeing the data?'
     choices:
       - 'เพื่อให้รายงานสวยขึ้น'
       - 'เพื่อกันการเลือกเกณฑ์ย้อนหลังให้ผลออกมาผ่าน'
       - 'เพราะกฎหมายกำหนด'
       - 'เพื่อลดจำนวนรัน'
+    choicesEn:
+      - 'To make the report look nicer.'
+      - 'To prevent picking criteria afterward so results pass.'
+      - 'Because the law requires it.'
+      - 'To reduce run count.'
     answer: 1
     why: 'ถ้าตั้งเกณฑ์หลังเห็นข้อมูล มีแนวโน้มจะปรับเกณฑ์ให้ตรงกับผลที่ได้ (moving the goalposts) ทำให้การตัดสินใจไม่น่าเชื่อถือ'
+    whyEn: 'Setting criteria after seeing data tempts moving the goalposts to fit results, undermining decision credibility.'
   - id: d2-q5
     question: 'ใบวางแผน A4 ที่ดีควรมีอะไร “น้อยที่สุด”'
+    questionEn: 'Which item is least needed in a good A4 planning sheet?'
     choices:
       - 'ปัจจัยและระดับ พร้อมหน่วย'
       - 'ลำดับการรันและวิธีสุ่ม'
       - 'ตารางผลการวิเคราะห์ ANOVA เต็มรูปแบบ'
       - 'เกณฑ์ผ่านและผู้รับผิดชอบ'
+    choicesEn:
+      - 'Factors and levels with units'
+      - 'Run order and randomization method'
+      - 'Full ANOVA analysis results table'
+      - 'Pass criteria and owner'
     answer: 2
     why: 'ใบวางแผนคือเอกสาร “ก่อนทำการทดลอง” ไม่ใช่รายงานผล — ตารางวิเคราะห์เป็นของขั้นถัดไป'
+    whyEn: 'The planning sheet is a pre-experiment document, not a results report — ANOVA tables come later.'
 ---
 
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## 3 เครื่องมือที่ต้องใช้ทุกครั้ง
+
+<En>3 tools to use every time</En>
 
 <SlideVisual lessonId="d2-2" slideIndex={1} />
 
 ### 1) Randomize — สุ่มลำดับการรัน
 
+<En>1) Randomize — randomize run order</En>
+
 ถ้าเรียงรันเป็นชุด (low ทั้งหมดก่อน แล้วค่อย high) สิ่งที่เปลี่ยนตามเวลา (อุณหภูมิห้อง, การสึกของแม่พิมพ์, คนสลับกะ)
 จะกลายเป็น “ตัวแปรแอบแฝง” ที่ปนกับ effect ของเรา
 
+<En>Ordering runs by level (all low then high) lets time-drifting factors (room temp, tool wear, shift changes) become hidden confounders.</En>
+
 **วิธีปฏิบัติ:** จับสลาก/ใช้ฟังก์ชันสุ่มในสเปรดชีต แล้วบันทึกลำดับที่ได้ลงใบวางแผน ห้ามเรียงใหม่ทีหลัง
 
+<En>Practice: draw lots or use a spreadsheet random function, record the order on the planning sheet, and never re-sort afterward.</En>
+
 ### 2) Block — แบ่งกลุ่มเมื่อสภาวะเดียวกันทำครบไม่ได้
+
+<En>2) Block — group when conditions cannot stay identical</En>
 
 | ตัวแปรกวน | จัดการอย่างไร |
 |---|---|
@@ -90,24 +146,44 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | อุณหภูมิห้องที่ค่อย ๆ เปลี่ยน | **randomize** (block ไม่ได้เพราะแยกกลุ่มชัดไม่ได้) |
 | ความชื้นที่ควบคุมไม่ได้เลย | ทำให้คงที่ หรือวัดค่าไว้เป็น covariate |
 
+| Nuisance factor | How to handle |
+|---|---|
+| 2 raw material lots | **block** — run a full set in each lot |
+| 2 different machines | **block** — if both machines must be used |
+| Morning / night shift | **block** if different teams, or **randomize** if feasible |
+| Slowly drifting room temp | **randomize** (cannot block cleanly into groups) |
+| Uncontrolled humidity | Hold constant or measure as a covariate |
+
 <div class="callout">
 <strong>หลักคิด:</strong> ตัวแปรที่ “จัดกลุ่มได้” → block · ตัวแปรที่ “เปลี่ยนตามเวลา” → randomize
 ทำทั้งสองอย่างพร้อมกันได้ และควรทำทั้งคู่ในงานจริง
 </div>
 
+<En>Rule of thumb: groupable factors → block · time-drifting factors → randomize. Use both together in real work.</En>
+
 ### 3) Center point — จุดกลางที่ทำซ้ำ
+
+<En>3) Center point — repeated center runs</En>
 
 - ตรวจ **curvature**: ถ้าเฉลี่ย center สูง/ต่ำกว่าค่าเฉลี่ยมุมชัดเจน แปลว่ามีความโค้ง ต้องไปใช้ RSM (D5)
 - ให้ **pure error**: ใช้ตรวจว่าแบบจำลองพอดีกับข้อมูลหรือไม่ (lack of fit)
 - ใช้เป็น **จุดตรวจหน้างาน**: ถ้า center point ซ้ำกันแล้วค่ากระโดดผิดปกติ แปลว่ามีอะไรผิดระหว่างรัน
 
+<En>Check curvature (go to RSM in D5 if center differs from corners), estimate pure error (lack of fit), and spot floor anomalies during runs.</En>
+
 **จำนวนที่แนะนำ:** 3–5 จุดสำหรับดีไซน์ 8–16 รัน
 
+<En>Recommended count: 3–5 points for 8–16 run designs.</En>
+
 ## ใบวางแผน A4 — กรอกก่อนเริ่มทุกครั้ง
+
+<En>A4 planning sheet — fill out before every start</En>
 
 <SlideVisual lessonId="d2-2" slideIndex={2} />
 
 ใบวางแผนที่ดีมี 10 ช่องนี้ (ตรงกับไฟล์ <code>data/doe_plan_template.csv</code> ใน repo):
+
+<En>A good planning sheet has these 10 fields (matching <code>data/doe_plan_template.csv</code> in the repo):</En>
 
 | # | หัวข้อ | ตัวอย่าง |
 |---|---|---|
@@ -120,16 +196,33 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 9 | ต้นทุน/เวลา/งบรวม | 1,200 บาท/รัน · 40 นาที · รวม 13,200 บาท |
 | 10 | เกณฑ์ตัดสินก่อนเห็นข้อมูล | Ppk ≥ 1.67 และแรงดึงเฉลี่ย ≥ 55 N |
 
+| # | Field | Example |
+|---|---|---|
+| 1 | Question / problem | Weld tensile strength 8% below spec |
+| 2 | Response + pass criteria | Tensile strength (N) · target ≥ 55 N |
+| 3–5 | Factors A/B/C + levels | Temp 170/180/190 °C · Pressure 4/5/6 bar · Speed 10/12.5/15 mm/s |
+| 6 | Design + run count | 2³ full, 1 rep, 3 center = 11 runs |
+| 7 | Run order (randomized) | Draw lots · never sort by level |
+| 8 | Factors to block | 2 raw material lots |
+| 9 | Cost / time / total budget | 1,200 THB/run · 40 min · total 13,200 THB |
+| 10 | Criteria before seeing data | Ppk ≥ 1.67 and mean tensile ≥ 55 N |
+
 <a class="inline-block rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-sky-800" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/plan-sheet/"}>
 เปิดใบวางแผน A4 (พร้อมพิมพ์)
 </a>
+
+<En>Open A4 planning sheet (print-ready)</En>
 
 <div class="warn">
 <strong>ข้อผิดพลาดที่พบบ่อย:</strong> กรอกใบวางแผนหลังทำการทดลองเสร็จ
 ใบที่กรอกย้อนหลังมัก “ลืม” วันที่สุ่มผิด หรือระดับที่เปลี่ยนกลางทาง — และทำให้หลักฐานใช้ยืนยันไม่ได้
 </div>
 
+<En>Common mistake: filling the planning sheet after the experiment. Backfilled sheets forget mis-ordered runs or mid-run level changes, invalidating the evidence.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d2-2" slideIndex={3} />
 
@@ -137,4 +230,8 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. ออกแบบแผน 2 ปัจจัย 2 ระดับ + 3 center points สำหรับคำถามในไลน์ของคุณ (เขียน 5 บรรทัด)
 3. เขียนเกณฑ์ตัดสิน 2 ข้อที่วัดได้จริง ก่อนจะเริ่มทดลองครั้งถัดไป
 
+<En>1. List 3 nuisance factors on your line and classify each as randomize or block. 2. Design a 2-factor 2-level + 3 center points plan in 5 lines. 3. Write 2 measurable acceptance criteria before your next experiment.</En>
+
 **บทถัดไป:** D3 Full Factorial — เริ่มคำนวณ effect จากข้อมูลจริง
+
+<En>Next lesson: D3 Full Factorial — calculating effects from real data.</En>

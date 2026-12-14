@@ -4,10 +4,15 @@ number: '2.1'
 title: 'Screening → Optimization → Confirmation'
 minutes: 25
 hook: 'คำถามที่แพงที่สุดใน DOE ไม่ใช่ “ใช้สูตรอะไร” แต่คือ “รอบนี้ควรถามอะไร” — มี 10 ปัจจัย งบ 40,000 บาท จะถามทุกอย่างพร้อมกันไม่ได้'
+hookEn: 'The costliest question in DOE is not "which formula" but "what to ask this round" — with 10 factors and 40,000 THB, you cannot ask everything at once.'
 objectives:
   - 'แบ่งการทดลองเป็น 3 ระยะได้ และบอกได้ว่าระยะไหนควรใช้ดีไซน์แบบใด'
   - 'คำนวณจำนวนรันและงบประมาณของการทดลองจากตัวเลขจริงได้'
   - 'อธิบายได้ว่าทำไม screening ต้องยอมแลกด้วย alias'
+objectivesEn:
+  - 'Split experiments into 3 phases and pick the right design for each.'
+  - 'Calculate run count and budget from real numbers.'
+  - 'Explain why screening accepts alias trade-offs.'
 keywords:
   - screening
   - optimization
@@ -18,60 +23,102 @@ summary:
   - 'งาน DOE เกือบทั้งหมดเดิน 3 ระยะ: screening (คัดปัจจัย) → optimization (หาช่วงดี) → confirmation (ยืนยัน)'
   - 'screening ใช้ fractional resolution III เพราะประหยัดรัน แต่ต้องยอมให้ main effect ปนกับ interaction'
   - '2⁴ full factorial 2 ซ้ำ + 4 center points = 36 รัน · ที่ 1,200 บาท/รัน = 43,200 บาท · 40 นาที/รัน = 24 ชม.'
+summaryEn:
+  - 'Almost all DOE projects run 3 phases: screening → optimization → confirmation.'
+  - 'screening uses fractional resolution III to save runs, trading main effects mixing with interactions.'
+  - '2⁴ full factorial, 2 replicates + 4 center points = 36 runs · at 1,200 THB/run = 43,200 THB · 40 min/run = 24 h.'
 quiz:
   - id: d2-q1
     question: 'ลำดับที่ถูกต้องของงาน DOE ในโรงงานคือข้อใด'
+    questionEn: 'What is the correct sequence for a factory DOE project?'
     choices:
+      - 'Confirm → Screen → Optimize'
+      - 'Screen → Optimize → Confirm'
+      - 'Optimize → Screen → Confirm'
+      - 'Screen → Confirm → Optimize'
+    choicesEn:
       - 'Confirm → Screen → Optimize'
       - 'Screen → Optimize → Confirm'
       - 'Optimize → Screen → Confirm'
       - 'Screen → Confirm → Optimize'
     answer: 1
     why: 'คัดปัจจัยให้เหลือไม่กี่ตัวก่อน (screening) แล้วหาช่วงที่เหมาะสม (optimization) สุดท้ายยืนยันผลที่ได้ (confirmation)'
+    whyEn: 'Narrow down factors first (screening), find the optimal window (optimization), then confirm results (confirmation).'
   - id: d2-q2
     question: 'ถ้ามี 8 ปัจจัย และต้องคัดให้เหลือ 3 ตัวในงบจำกัด ดีไซน์ใดเหมาะกับระยะ screening'
+    questionEn: 'With 8 factors to screen down to 3 on a tight budget, which design fits screening?'
     choices:
       - '2⁸ full factorial 256 รัน'
       - '2⁸⁻⁴ fractional resolution IV 16 รัน'
       - '3⁸ full factorial'
       - 'OFAT 8 ปัจจัย'
+    choicesEn:
+      - '2⁸ full factorial 256 runs'
+      - '2⁸⁻⁴ fractional resolution IV 16 runs'
+      - '3⁸ full factorial'
+      - 'OFAT 8 factors'
     answer: 1
     why: '16 รันสำหรับ 8 ปัจจัยเป็น standard design ที่ใช้คัดปัจจัยได้ และ resolution IV ทำให้ main effect ไม่ปนกับ 2-factor interaction'
+    whyEn: '16 runs for 8 factors is a standard screening design, and resolution IV keeps main effects clear of 2-factor interactions.'
   - id: d2-q3
     question: '2⁴ full factorial ทำ 2 ซ้ำ (replicates) + 4 center points รวมกี่รัน'
+    questionEn: 'A 2⁴ full factorial with 2 replicates + 4 center points totals how many runs?'
     choices:
       - '20 รัน'
       - '32 รัน'
       - '36 รัน'
       - '40 รัน'
+    choicesEn:
+      - '20 runs'
+      - '32 runs'
+      - '36 runs'
+      - '40 runs'
     answer: 2
     why: '2⁴ = 16 รัน × 2 ซ้ำ = 32 แล้วบวก center points 4 = 36 รัน'
+    whyEn: '2⁴ = 16 runs × 2 replicates = 32, plus 4 center points = 36 runs.'
   - id: d2-q4
     question: 'แผน 36 รัน ที่ต้นทุน 1,200 บาท/รัน และ 40 นาที/รัน ใช้งบและเวลาเท่าไร'
+    questionEn: 'A 36-run plan at 1,200 THB/run and 40 min/run takes what budget and time?'
     choices:
       - '36,000 บาท / 18 ชม.'
       - '43,200 บาท / 24 ชม.'
       - '48,000 บาท / 26.7 ชม.'
       - '19,200 บาท / 10.7 ชม.'
+    choicesEn:
+      - '36,000 THB / 18 h'
+      - '43,200 THB / 24 h'
+      - '48,000 THB / 26.7 h'
+      - '19,200 THB / 10.7 h'
     answer: 1
     why: '36 × 1,200 = 43,200 บาท · 36 × 40 นาที = 1,440 นาที = 24 ชม.'
+    whyEn: '36 × 1,200 = 43,200 THB · 36 × 40 min = 1,440 min = 24 h.'
   - id: d2-q5
     question: 'ข้อใด “ไม่ใช่” เหตุผลที่ต้องมี center point อย่างน้อย 2–3 จุด'
+    questionEn: 'Which is NOT a reason to include at least 2–3 center points?'
     choices:
       - 'ตรวจว่าพื้นผิวมีความโค้งหรือไม่'
       - 'ให้ค่าประมาณสัญญาณรบกวน (pure error)'
       - 'ทำให้ผลการทดลองดูน่าเชื่อถือขึ้น'
       - 'ใช้ตรวจว่าการทดลองมีปัญหาหน้างานระหว่างรันหรือไม่'
+    choicesEn:
+      - 'Check whether the surface has curvature'
+      - 'Estimate noise (pure error)'
+      - 'Make the experiment look more credible'
+      - 'Detect floor issues during runs'
     answer: 2
     why: 'center point มีหน้าที่ทางสถิติชัดเจน (curvature, pure error) — ไม่ใช่เพื่อ “ทำให้ดูดี” ในรายงาน'
+    whyEn: 'Center points serve clear statistical roles (curvature, pure error) — not to "look good" in a report.'
 ---
 
 import FigThreePhases from '../../components/figures/FigThreePhases.astro';
 
 import BudgetPlannerSim from '../../components/BudgetPlannerSim';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## ทำไมต้องแบ่งเป็นระยะ
+
+<En>Why split into phases</En>
 
 <SlideVisual lessonId="d2-1" slideIndex={1} />
 
@@ -80,18 +127,30 @@ import SlideVisual from '../../components/SlideVisual.astro';
 การทดลองหนึ่งครั้งกินทั้งเงินและเวลาเครื่อง ถ้าถามคำถามผิดรอบ จะต้องทำใหม่ทั้งชุด
 การแบ่ง 3 ระยะทำให้แต่ละรอบ “ตอบคำถามเดียว” และตัดสินใจได้ก่อนจ่ายรอบถัดไป
 
+<En>One experiment costs money and machine time; asking the wrong question forces a redo. Splitting into 3 phases lets each round answer one question before spending on the next.</En>
+
 | ระยะ | คำถาม | ดีไซน์ที่ใช้บ่อย | ผลที่ได้ |
 |---|---|---|---|
 | **Screening** | ปัจจัยไหนสำคัญจริง | fractional res III/IV (8–32 รัน) | ตัดปัจจัยจาก 10 เหลือ 3–4 |
 | **Optimization** | ช่วงไหนดีที่สุด | full factorial + center point หรือ RSM | พื้นผิว/จุดที่เหมาะสม |
 | **Confirmation** | ผลจริงเป็นไปตามที่ทำนายไหม | 5–10 รันที่จุด optimal + รอบผลิตจริง | หลักฐานยืนยันก่อนเปลี่ยนไลน์ |
 
+| Phase | Question | Common design | Outcome |
+|---|---|---|---|
+| **Screening** | Which factors truly matter? | fractional res III/IV (8–32 runs) | Cut 10 factors down to 3–4 |
+| **Optimization** | Which window is best? | full factorial + center point or RSM | Surface / optimal window |
+| **Confirmation** | Does reality match prediction? | 5–10 runs at optimal + production run | Evidence before line change |
+
 <div class="callout">
 <strong>หลักคิดเรื่องงบ:</strong> อย่าถาม “มีงบกี่รัน” แต่ถามว่า “คำถามนี้ต้องใช้ข้อมูลแบบไหน”
 บางครั้ง 8 รันแบบ screening ให้คำตอบที่คุ้มกว่าการทำ 36 รันแบบ full factorial ที่ถามผิดเรื่อง
 </div>
 
+<En>Budget rule: ask "what data does this question need," not "how many runs can we afford." Often 8 screening runs beat 36 full factorial runs asking the wrong question.</En>
+
 ## คำนวณแผนด้วยตัวเอง
+
+<En>Calculate your own plan</En>
 
 <SlideVisual lessonId="d2-1" slideIndex={2} />
 
@@ -104,7 +163,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 ลองปรับตัวเลขในตัวจำลอง: จำนวนปัจจัย, ชนิดดีไซน์, จำนวนซ้ำ, center points, ต้นทุน/รัน
 จะเห็นว่า **จำนวนรันเป็นตัวคูณตรงของงบ** และตัวจำลองจะเตือนเมื่อแผนที่เลือกตอบคำถามไม่ได้
 
+<En>Adjust factors, design type, replicates, center points, and cost/run in the simulator. Run count scales budget directly, and it warns if the plan cannot answer the question.</En>
+
 ตัวอย่างที่ใช้บ่อยในหลักสูตรนี้:
+
+<En>Common examples in this course:</En>
 
 | แผน | รัน | งบ (1,200 บาท/รัน) | เวลา (40 นาที/รัน) |
 |---|---|---|---|
@@ -112,21 +175,37 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 2⁴ full, 2 ซ้ำ, 4 cp | 36 | 43,200 | 24.0 ชม. |
 | 2⁷⁻³ res IV, 1 ซ้ำ, 0 cp | 16 | 19,200 | 10.7 ชม. |
 
+| Plan | Runs | Budget (1,200 THB/run) | Time (40 min/run) |
+|---|---|---|---|
+| 2³ full, 1 rep, 3 cp | 11 | 13,200 | 7.3 h |
+| 2⁴ full, 2 rep, 4 cp | 36 | 43,200 | 24.0 h |
+| 2⁷⁻³ res IV, 1 rep, 0 cp | 16 | 19,200 | 10.7 h |
+
 > สังเกตแถวสุดท้าย: **16 รัน** สำหรับ 7 ปัจจัย เทียบกับ full factorial 128 รัน — ประหยัด 8 เท่า
 > แลกกับการที่ interaction บางคู่ปนกัน (จะเรียนละเอียดใน D4)
 
+<En>Last row: 16 runs for 7 factors vs. 128 in full factorial — 8× savings, trading some aliased interactions (see D4).</En>
+
 ## การยอมแลกของ screening
+
+<En>The screening trade-off</En>
 
 <SlideVisual lessonId="d2-1" slideIndex={5} />
 
 เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ 2^k อีกต่อไป
 ผลคือบางพจน์ **ปนกัน (alias)** เช่น main effect A อาจปนกับ interaction BCD
 
+<En>In a fractional factorial we skip some 2^k corners, so terms alias — e.g. main effect A can mix with interaction BCD.</En>
+
 - ถ้าใช้ **resolution III** ⇒ main effect ปนกับ 2-factor interaction → ใช้คัดปัจจัยเท่านั้น
 - ถ้าใช้ **resolution IV** ⇒ main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง → ใช้หาช่วงได้ แต่ยังไม่สรุป interaction
 - **resolution V** ขึ้นไป ⇒ main effect ไม่ปนกับ 3fi → ใกล้เคียง full factorial มาก
 
+<En>res III: main effects alias 2fi (screening only) · res IV: main effects clear of 2fi, 2fi alias each other · res V+: main effects clear of 3fi (near full factorial).</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d2-1" slideIndex={6} />
 
@@ -134,4 +213,8 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. เปลี่ยนเป็น res IV แล้วเทียบงบ — ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร
 3. เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า ทำไมต้องทำ screening ก่อน optimization
 
+<En>1. In S03, set 5 factors, full factorial, 1 rep, 3 center points; note runs and budget. 2. Switch to res IV and compare cost — which would you pick? 3. Write one sentence explaining why screening comes before optimization.</En>
+
 **บทถัดไป:** 2.2 Randomize / Block / Center point + ใบวางแผน A4 — เอาแผนไปใช้หน้างานจริง
+
+<En>Next lesson: 2.2 Randomize / Block / Center point + A4 planning sheet — taking the plan to the shop floor.</En>
