@@ -4,10 +4,15 @@ number: '1.1'
 title: 'Trial & Error vs DOE — การแข่งปีนเขา'
 minutes: 20
 hook: 'ทีมหนึ่งลองมาแล้ว 40 ครั้ง ยังไม่เจอจุดที่ดีที่สุด คำถามไม่ใช่ “ลองกี่ครั้ง” แต่คือ “เลือกจุดทดลองอย่างไร”'
+hookEn: 'A team tried 40 times and still missed the best spot. The question is not "how many tries" but "how to pick test points."'
 objectives:
   - 'อธิบายความต่างระหว่างการเดาแบบ trial & error กับการวางแผนชุดการทดลอง'
   - 'บอกได้ว่า DOE ให้ข้อมูลอะไรที่การลองทีละจุดให้ไม่ได้'
   - 'คำนวณจำนวนรันของ 2^k และ 3^k ได้'
+objectivesEn:
+  - 'Explain the difference between trial & error guessing and a planned experiment.'
+  - 'State what DOE gives that one-point-at-a-time trials cannot.'
+  - 'Calculate the run count for 2^k and 3^k.'
 keywords:
   - trial and error
   - DOE
@@ -18,76 +23,124 @@ summary:
   - 'trial & error ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ”'
   - 'DOE วางจุดทดลองให้กระจายเป็นโครง (factorial) จึงแยกอิทธิพลของแต่ละปัจจัยและ interaction ออกได้'
   - '2 ปัจจัย 2 ระดับ = 4 รัน · 3 ปัจจัย 2 ระดับ = 8 รัน · 3 ปัจจัย 3 ระดับ = 27 รัน'
+summaryEn:
+  - 'trial & error gives "points that worked," not "a model showing where to go next."'
+  - 'DOE places runs in a structured grid (factorial) to separate each factor effect and interaction.'
+  - '2 factors 2 levels = 4 runs · 3 factors 2 levels = 8 runs · 3 factors 3 levels = 27 runs.'
 quiz:
   - id: d1-q1
     question: 'ลองทีละปัจจัย (OFAT) 3 ปัจจัย 3 ระดับ ใช้ 7 รัน ข้อจำกัดที่สำคัญที่สุดคือ'
+    questionEn: 'OFAT with 3 factors at 3 levels uses 7 runs. What is its main limitation?'
     choices:
       - 'ใช้เวลาเครื่องนานเกินไป'
       - 'มองไม่เห็น interaction ระหว่างปัจจัย'
       - 'คำนวณผิดเพราะไม่มีสูตร'
       - 'ต้องใช้ผู้ทดลองหลายคน'
+    choicesEn:
+      - 'Takes too much machine time.'
+      - 'Cannot see interaction between factors.'
+      - 'Miscalculates due to no formula.'
+      - 'Requires multiple operators.'
     answer: 1
     why: 'OFAT ขยับทีละปัจจัย จึงไม่มีการทดลองใดที่ปัจจัยหลายตัวเปลี่ยนพร้อมกัน — interaction จึงตรวจจับไม่ได้'
+    whyEn: 'OFAT moves one factor at a time, so multiple factors never change together — interaction cannot be detected.'
   - id: d1-q2
     question: 'การทดลอง 2³ full factorial 8 รัน ให้ข้อมูลอะไร'
+    questionEn: 'What information does an 8-run 2³ full factorial give?'
     choices:
       - 'เฉพาะ main effect ของ A, B, C'
       - 'main effect 3 ตัว + interaction AB, AC, BC, ABC'
       - 'เฉพาะ interaction'
       - 'บอกความโค้ง (curvature) ได้ทันที'
+    choicesEn:
+      - 'Only main effects of A, B, C'
+      - '3 main effects + interactions AB, AC, BC, ABC'
+      - 'Only interactions'
+      - 'Shows curvature immediately'
     answer: 1
     why: '2^k เต็มรูปแบบให้ main effect k ตัว และ interaction ทุกอันดับ (2^k − 1 พจน์) แต่ไม่บอกความโค้งถ้าไม่มี center point'
+    whyEn: 'Full 2^k gives k main effects and all interaction orders (2^k − 1 terms), but not curvature without a center point.'
   - id: d1-q3
     question: 'ถ้ามี interaction แรง การนำผลเดี่ยวของ OFAT มาบวกกันทำนายผลรวมจะเป็นอย่างไร'
+    questionEn: 'With strong interaction, what happens when adding OFAT individual effects to predict the total?'
     choices:
       - 'แม่นเสมอ'
       - 'มักทำนายผิด เพราะผลรวมไม่ได้เป็นแบบบวกตรง (additive)'
       - 'ทำนายได้แต่ต้องคูณแทนบวก'
       - 'แม่นถ้าตัวอย่างมากพอ'
+    choicesEn:
+      - 'Always accurate'
+      - 'Often wrong, because the total is not additive'
+      - 'Predictable by multiplying instead of adding'
+      - 'Accurate with enough samples'
     answer: 1
     why: 'OFAT สมมติว่า y = base + ผลของ A + ผลของ B แต่เมื่อมี AB ต้องบวกพจน์ A×B ด้วย ไม่งั้นทำนายสูงหรือต่ำเกินจริง'
+    whyEn: 'OFAT assumes y = base + A effect + B effect, but with AB you must add A×B, or predictions over- or under-shoot.'
   - id: d1-q4
     question: 'ถ้าต้องการเห็น “ความโค้ง” ของพื้นผิวผลตอบด้วย full factorial 3 ระดับ 3 ปัจจัย ต้องใช้กี่รัน'
+    questionEn: 'To see response surface "curvature" with a 3-level, 3-factor full factorial, how many runs are needed?'
     choices:
       - '8 รัน'
       - '12 รัน'
       - '27 รัน'
       - '36 รัน'
+    choicesEn:
+      - '8 runs'
+      - '12 runs'
+      - '27 runs'
+      - '36 runs'
     answer: 2
     why: '3³ = 27 รัน คือราคาที่ต้องจ่ายถ้าใช้ 3 ระดับทุกปัจจัย — ทางเลือกที่ถูกกว่าคือ 2^k + center point หรือใช้ RSM (D5)'
+    whyEn: '3³ = 27 runs is the cost of 3 levels per factor — a cheaper option is 2^k + center point or RSM (D5).'
   - id: d1-q5
     question: 'ข้อใดอธิบายว่า “DOE ให้มากกว่า” ได้ถูกที่สุด'
+    questionEn: 'Which best explains why "DOE gives more"?'
     choices:
       - 'DOE ใช้รันน้อยกว่าทุกกรณี'
       - 'DOE ให้ทั้งค่าที่วัดได้และโมเดลที่ทำนายจุดที่ยังไม่ได้ทดลอง'
       - 'DOE ไม่ต้องมีสัญญาณรบกวน'
       - 'DOE ให้ผลแม่นโดยไม่ต้องคำนวณ'
+    choicesEn:
+      - 'DOE always uses fewer runs.'
+      - 'DOE gives both measured values and a model to predict untested points.'
+      - 'DOE has no noise.'
+      - 'DOE is accurate without calculation.'
     answer: 1
     why: 'จุดแข็งจริงของ DOE คือโครงสร้างการทดลองที่ทำให้สร้างโมเดลได้ จึงทำนายและบอกทิศทางต่อได้ ไม่ใช่แค่ประหยัดรันเสมอ (ที่ 3 ปัจจัย 2³ = 8 รัน ใกล้กับ OFAT 7 รัน)'
+    whyEn: 'DOE strength is its structured design that builds a model to predict and guide next steps, not just fewer runs (at 3 factors, 2³ = 8 runs vs OFAT 7 runs).'
 ---
 
 import FigTrialVsDoe from '../../components/figures/FigTrialVsDoe.astro';
 
 import RaceSim from '../../components/RaceSim';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## ลองเล่นก่อนอ่าน
+
+<En>Try before reading</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={1} />
 
 เนินด้านล่างคือ “พื้นผิวผลตอบ” ของกระบวนการหนึ่ง — สูงคือดี
 ทั้งสองปุ่มใช้ **8 รันเท่ากัน** แต่ให้ข้อมูลกลับมาไม่เหมือนกัน
 
+<En>The hill below is a process response surface — higher is better. Both buttons use 8 runs, yet return different information.</En>
+
 <div class="callout">
 กดปุ่ม “ลองเดาสุ่ม” ก่อน แล้วสังเกตว่าจุดที่ได้ดีที่สุดบอกอะไรได้บ้าง
 จากนั้นกด “แบบ DOE” แล้วดูว่า 5 รันให้ข้อมูลมากกว่าอย่างไร
 </div>
+
+<En>Click "Random Guess" first and note what the best point tells you. Then click "DOE" and see how 5 runs give more information.</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={2} />
 
 <RaceSim client:load />
 
 ## ความต่างที่แท้จริง
+
+<En>The real difference</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={3} />
 
@@ -101,13 +154,27 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | เจอสาเหตุ | ต้องเดาต่อ | ชี้ได้ว่าปัจจัยใดขับเคลื่อน |
 | ถ้าทำซ้ำ | ได้คำตอบอีกชุด | ได้ข้อสรุปเดิม (ตรวจซ้ำได้) |
 
+| Aspect | Trial & error | DOE (factorial) |
+|---|---|---|
+| Test points | Scattered guesses | Structured grid (corners, center) |
+| Output | Best point "tried so far" | Model: each factor effect + interaction |
+| Predict untested points | No | Yes (within tested range) |
+| Find root cause | Keep guessing | Pinpoints driving factors |
+| If repeated | Different answer | Same conclusion (repeatable) |
+
 **ประโยคเดียวที่ต้องจำ:** trial & error ตอบคำถามว่า *“ตรงไหนดี”* — DOE ตอบว่า *“ทำไมดี และต่อไปควรไปทางไหน”*
 
+<En>One sentence to remember: trial & error answers "where is good" — DOE answers "why it is good and where to go next."</En>
+
 ## จำนวนรันพื้นฐาน (ใช้ตลอดหลักสูตร)
+
+<En>Basic run counts (used throughout the course)</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={4} />
 
 <div class="formula">รัน = levels^factors × replicates + center points</div>
+
+<En>runs = levels^factors × replicates + center points</En>
 
 | ดีไซน์ | จำนวนรัน | หมายเหตุ |
 |---|---|---|
@@ -116,10 +183,21 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 2³ + 3 center points | 8 + 3 = **11** | เพิ่มการตรวจความโค้ง |
 | 3³ full factorial | **27** | เห็นความโค้ง แต่ราคาสูง |
 
+| Design | Run count | Notes |
+|---|---|---|
+| OFAT 3 factors 3 levels | 1 + 3×(3−1) = **7** | No interaction seen |
+| 2³ full factorial | **8** | All interaction orders seen |
+| 2³ + 3 center points | 8 + 3 = **11** | Adds curvature check |
+| 3³ full factorial | **27** | Shows curvature, high cost |
+
 > สังเกตให้ดี: ที่ 3 ปัจจัย OFAT 7 รัน กับ DOE 8 รัน **เกือบเท่ากัน** — DOE ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ แต่ชนะเรื่อง “คุณภาพของข้อมูล”
 > เรื่อง “128 → 16 รัน” จะเกิดจริงเมื่อมี 7 ปัจจัยขึ้นไป (ดู D4)
 
+<En>Note: at 3 factors, OFAT (7 runs) and DOE (8 runs) are nearly equal — DOE wins on data quality. "128 → 16 runs" happens at 7+ factors (see D4).</En>
+
 ## ตัวอย่างโรงงาน: ทำไม 40 ครั้งยังไม่เจอ
+
+<En>Factory example: why 40 tries still missed</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={5} />
 
@@ -127,12 +205,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 ทุกครั้งที่ขยับ จะเห็นผลบ้างไม่เห็นบ้าง เพราะ **สัญญาณรบกวนกลบผลของปัจจัย** และเมื่อมี interaction
 การขยับทีละตัวจะเดินไปในทิศที่ไม่ใช่ทางขึ้นเขา
 
+<En>A weld line adjusted 3 factors (current, weld time, pressure) one at a time for 40 runs. Noise hides factor effects, and interaction sends one-at-a-time steps off the uphill path.</En>
+
 ถ้าใช้ 2³ factorial 8 รัน + 3 center points จะได้:
 - effect ของทั้ง 3 ปัจจัย (บอกว่าตัวไหนคุ้มที่จะจูน)
 - interaction (บอกว่า “ต้องจูนคู่กัน” หรือ “จูนแยกได้”)
 - curvature จาก center point (บอกว่ายอดอยู่กลางช่วงหรือเลยออกไป)
 
+<En>Using 2³ factorial (8 runs) + 3 center points gives: effects of all 3 factors, interaction (tune together or separately), and curvature from center points (peak inside or beyond range).</En>
+
 ## แบบฝึกหัด (ทำในหน้าเว็บ)
+
+<En>Exercise (on this page)</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={6} />
 
@@ -140,7 +224,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. กด “แบบ DOE” แล้วเขียนลงกระดาษว่า effect A, effect B และ curvature เป็นเท่าไร (ค่าที่หน้าเว็บแสดง)
 3. ถ้า curvature เป็นบวก แปลว่ายอดอยู่ทางใดเมื่อเทียบกับค่าเฉลี่ยมุม — และควรขยับไปทางไหนต่อ
 
+<En>1. Open S01, click "Random Guess," and record the best value. 2. Click "DOE" and note effect A, effect B, and curvature. 3. If curvature is positive, where is the peak vs. corner average, and which way to move?</En>
+
 ## สรุป
+
+<En>Summary</En>
 
 <SlideVisual lessonId="d1-1" slideIndex={7} />
 
@@ -148,4 +236,8 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - DOE เริ่มจาก “วางแผนจุดทดลอง” ไม่ใช่ “เก็บข้อมูลให้ได้มากที่สุด”
 - จำนวนรันคำนวณได้ล่วงหน้า ⇒ งบประมาณคาดการณ์ได้
 
+<En>trial & error is not always wrong, but gives insufficient data with multiple factors. DOE plans test points first. Run counts are known upfront ⇒ predictable budget.</En>
+
 **บทถัดไป:** 1.2 DOE ให้ 5 อย่าง + กับดัก OFAT — ดูของจริงจากข้อมูลความแข็งผิว 9 ครั้ง
+
+<En>Next lesson: 1.2 5 Things DOE Gives + The OFAT Trap — real data from 9 surface hardness runs.</En>

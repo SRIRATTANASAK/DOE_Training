@@ -4,10 +4,15 @@ number: '1.2'
 title: 'DOE ให้ 5 อย่าง + กับดัก OFAT (ข้อมูลจริง 9 ครั้ง)'
 minutes: 20
 hook: 'โรงงานชุบแข็งวัดความแข็งผิวได้ 65 HV ที่ 170 °C + 60 s แต่ OFAT แนะนำให้ไปที่ 190 °C + 60 s ซึ่งได้แค่ 51 HV — ต่างกัน 14 HV จากข้อมูลชุดเดียวกัน'
+hookEn: 'A hardening plant measured 65 HV at 170 °C + 60 s, but OFAT pointed to 190 °C + 60 s, yielding only 51 HV — a 14 HV gap from the same data.'
 objectives:
   - 'อ่านตารางผลทดลองของ OFAT และ 2² factorial เทียบกันได้'
   - 'คำนวณ effect ของ A, B และ AB จากผล 4 มุมได้'
   - 'อธิบายได้ว่าทำไม OFAT ทำนายผิดเมื่อมี interaction แรง'
+objectivesEn:
+  - 'Read and compare OFAT and 2² factorial result tables.'
+  - 'Calculate effects of A, B, and AB from 4 corner results.'
+  - 'Explain why OFAT mispredicts when interaction is strong.'
 keywords:
   - OFAT trap
   - interaction
@@ -18,72 +23,124 @@ summary:
   - 'ผลจริงที่ 190 °C + 60 s คือ 51.1 HV — OFAT ทำนายเกินไป 7.8 HV เพราะสมมติว่าเอฟเฟกต์บวกกันได้'
   - '2² factorial 4 รันเห็น effect AB = −16.25 HV (แรงพอ ๆ กับ main effect) และชี้มุมที่ดีจริงที่ 65.0 HV'
   - 'เมื่อ interaction แรง ลำดับการลองของ OFAT เปลี่ยนคำตอบได้ — นี่คือเหตุผลที่ต้องใช้ factorial'
+summaryEn:
+  - 'OFAT saw effect A = +1.0 HV and B = +7.7 HV, predicting 190 °C + 60 s would give ≈58.9 HV.'
+  - 'Actual result at 190 °C + 60 s was 51.1 HV — OFAT overpredicted by 7.8 HV by assuming additive effects.'
+  - 'A 4-run 2² factorial saw AB = −16.25 HV (as strong as main effects) and found the true best corner at 65.0 HV.'
+  - 'With strong interaction, OFAT test order changes the answer — that is why factorial is needed.'
 quiz:
   - id: d1-q1
     question: 'จากตาราง OFAT (5 รันแรก) effect ของเวลาแข่สาร (B) เท่ากับเท่าไร'
+    questionEn: 'From the OFAT table (first 5 runs), what is the effect of soak time (B)?'
     choices:
+      - '+1.0 HV'
+      - '+7.7 HV'
+      - '+16.2 HV'
+      - '−16.3 HV'
+    choicesEn:
       - '+1.0 HV'
       - '+7.7 HV'
       - '+16.2 HV'
       - '−16.3 HV'
     answer: 1
     why: 'B high (57.9) − baseline (50.2) = +7.7 HV — นี่คือสิ่งที่ OFAT เห็นเมื่อขยับ B ตัวเดียวที่อุณหภูมิกลาง'
+    whyEn: 'B high (57.9) − baseline (50.2) = +7.7 HV — what OFAT sees when moving B alone at mid temperature.'
   - id: d1-q2
     question: 'OFAT ทำนายว่าที่ 190 °C + 60 s จะได้ความแข็งเท่าไร และผลจริงเป็นเท่าไร'
+    questionEn: 'What hardness did OFAT predict at 190 °C + 60 s, and what was the actual result?'
     choices:
       - 'ทำนาย 58.9 HV · จริง 51.1 HV'
       - 'ทำนาย 57.9 HV · จริง 57.9 HV'
       - 'ทำนาย 51.2 HV · จริง 65.0 HV'
       - 'ทำนาย 65.0 HV · จริง 58.9 HV'
+    choicesEn:
+      - 'Predicted 58.9 HV · Actual 51.1 HV'
+      - 'Predicted 57.9 HV · Actual 57.9 HV'
+      - 'Predicted 51.2 HV · Actual 65.0 HV'
+      - 'Predicted 65.0 HV · Actual 58.9 HV'
     answer: 0
     why: 'OFAT บวกผลเดี่ยว: 51.2 + (57.9 − 50.2) = 58.9 HV แต่ผลจริงที่มุมนั้นคือ 51.1 HV'
+    whyEn: 'OFAT adds single effects: 51.2 + (57.9 − 50.2) = 58.9 HV, but the actual corner value is 51.1 HV.'
   - id: d1-q3
     question: 'effect AB ที่คำนวณจาก 4 มุมมีค่าประมาณเท่าไร'
+    questionEn: 'What is the approximate AB effect calculated from the 4 corners?'
     choices:
+      - '≈ −16.3 HV'
+      - '≈ +16.3 HV'
+      - '≈ −1.0 HV'
+      - '≈ 0 HV'
+    choicesEn:
       - '≈ −16.3 HV'
       - '≈ +16.3 HV'
       - '≈ −1.0 HV'
       - '≈ 0 HV'
     answer: 0
     why: 'AB = เฉลี่ยมุมที่ A·B เป็นบวก (32.6 กับ 51.1) − เฉลี่ยมุมที่ A·B เป็นลบ (51.2 กับ 65.0) = 41.85 − 58.1 ≈ −16.25 HV'
+    whyEn: 'AB = mean of A·B(+) corners (32.6, 51.1) − mean of A·B(−) corners (51.2, 65.0) = 41.85 − 58.1 ≈ −16.25 HV.'
   - id: d1-q4
     question: 'มุมที่ดีที่สุดจากข้อมูล 4 มุมคือข้อใด'
+    questionEn: 'Which is the best corner from the 4-corner data?'
     choices:
+      - '190 °C + 60 s = 51.1 HV'
+      - '170 °C + 60 s = 65.0 HV'
+      - '190 °C + 30 s = 51.2 HV'
+      - '170 °C + 30 s = 32.6 HV'
+    choicesEn:
       - '190 °C + 60 s = 51.1 HV'
       - '170 °C + 60 s = 65.0 HV'
       - '190 °C + 30 s = 51.2 HV'
       - '170 °C + 30 s = 32.6 HV'
     answer: 1
     why: '170 °C + 60 s ให้ 65.0 HV สูงที่สุด — เป็นมุมตรงข้ามกับที่ OFAT แนะนำ'
+    whyEn: '170 °C + 60 s gives 65.0 HV, the highest — the opposite corner from what OFAT recommended.'
   - id: d1-q5
     question: 'ถ้าทีมยึด OFAT ต่อไปและลองซ้ำมากขึ้นเรื่อย ๆ ข้อใดถูกที่สุด'
+    questionEn: 'If the team sticks to OFAT and runs more trials, which is most accurate?'
     choices:
       - 'ไม่มีทางเจอ 65 HV เลย'
       - 'อาจเจอโดยบังเอิญ แต่จะไม่รู้ว่าทำไม และไม่รู้ว่ามุมอื่นดีกว่าหรือไม่'
       - 'จะเจอแน่นอนถ้าลองครบ 100 ครั้ง'
       - 'OFAT ให้คำตอบเดียวกับ factorial เสมอถ้าตัวอย่างมากพอ'
+    choicesEn:
+      - 'It can never find 65 HV.'
+      - 'May hit it by chance, without knowing why or if another corner is better.'
+      - 'Guaranteed to find it within 100 tries.'
+      - 'OFAT always matches factorial with enough samples.'
     answer: 1
     why: 'การลองสุ่มเพิ่มอาจบังเอิญโดนมุมที่ดี แต่ไม่มีโมเดลให้สรุปหรือทำนาย และไม่มีหลักประกันว่าเจอจุดที่ดีที่สุด'
+    whyEn: 'More random tries may hit a good corner by luck, but give no model to predict or guarantee the optimum.'
   - id: d1-q6
     question: 'สัญญาณเตือนอะไรที่บอกว่า “OFAT ใช้ไม่ได้ในเคสนี้”'
+    questionEn: 'What warning sign shows "OFAT fails in this case"?'
     choices:
       - 'มีปัจจัยมากกว่า 1 ตัว'
       - 'ผลของปัจจัยหนึ่งเปลี่ยนไปตามระดับของอีกปัจจัย (interaction)'
       - 'ใช้ต้นทุนต่อรันสูง'
       - 'วัดค่าได้ละเอียดถึงทศนิยม 1 ตำแหน่ง'
+    choicesEn:
+      - 'More than 1 factor'
+      - 'One factor effect changes with the level of another factor (interaction)'
+      - 'High cost per run'
+      - 'Measured to 1 decimal place'
     answer: 1
     why: 'interaction คือเงื่อนไขที่ทำให้ผลบวกตรงใช้ไม่ได้ — และเป็นสิ่งที่ factorial ตรวจได้แต่ OFAT มองไม่เห็น'
+    whyEn: 'interaction breaks simple additivity — factorial detects it, while OFAT cannot see it.'
 ---
 
 import OfatTrapSim from '../../components/OfatTrapSim';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## ก่อนอ่าน: เล่นตัวจำลองนี้ก่อน
+
+<En>Before reading: try this simulator first</En>
 
 <SlideVisual lessonId="d1-2" slideIndex={1} />
 
 ข้อมูลชุดนี้มาจากการทดลองจริงในรูปแบบจำลอง (seed คงที่): ปัจจัย A = อุณหภูมิอบ (170/180/190 °C),
 ปัจจัย B = เวลาแข่สาร (30/45/60 s), ผลตอบ = ความแข็งผิว (HV) ยิ่งสูงยิ่งดี
+
+<En>Simulated real experiment (fixed seed): factor A = oven temp (170/180/190 °C), factor B = soak time (30/45/60 s), response = surface hardness (HV), higher is better.</En>
 
 <SlideVisual lessonId="d1-2" slideIndex={2} />
 
@@ -91,12 +148,19 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 ## อ่านตารางให้เป็น
 
+<En>How to read the table</En>
+
 <SlideVisual lessonId="d1-2" slideIndex={3} />
 
 | แบบ | จำนวนรัน | ได้ข้อมูลอะไร |
 |---|---|---|
 | OFAT | 5 | ผลของ A และ B **ทีละตัว** จากจุดฐาน 180 °C / 45 s |
 | 2² factorial | 4 | ผลของ A, B **และ interaction AB** จาก 4 มุม |
+
+| Method | Run count | Information gained |
+|---|---|---|
+| OFAT | 5 | Effects of A and B **one at a time** from 180 °C / 45 s baseline |
+| 2² factorial | 4 | Effects of A, B **and interaction AB** from 4 corners |
 
 ตัวเลขที่ต้องอ่านออก:
 
@@ -107,12 +171,18 @@ import SlideVisual from '../../components/SlideVisual.astro';
 - **2² factorial:** AB = 41.85 − 58.1 = **−16.25 HV** ⇒ interaction แรงมากจนกลบ effect A
 - **มุมที่ดีที่สุด:** 170 °C + 60 s = **65.0 HV**
 
+<En>Key numbers: OFAT A = +1.0 HV, B = +7.7 HV, predicted 58.9 HV vs. actual 51.1 HV (off by 7.8 HV). 2² factorial: AB = −16.25 HV; best corner 170 °C + 60 s = 65.0 HV.</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> OFAT ทำนายเกินจริง 7.8 HV และชี้ไปผิดมุม — ถ้าทีมเชื่อ OFAT แล้วตั้งเครื่องตามที่ทำนายไว้
 จะได้ของที่แย่กว่าจุดที่ดีจริงถึง 14 HV โดยไม่มีใครรู้ว่าพลาด เพราะ OFAT ไม่มีทางเห็น interaction
 </div>
 
+<En>Trap: OFAT overpredicted by 7.8 HV and pointed to the wrong corner — losing 14 HV vs. the true best without anyone knowing, because OFAT never sees interaction.</En>
+
 ## 5 อย่างที่ DOE ให้ (ที่ OFAT ให้ไม่ได้)
+
+<En>5 things DOE gives (that OFAT cannot)</En>
 
 <SlideVisual lessonId="d1-2" slideIndex={4} />
 
@@ -122,7 +192,11 @@ import SlideVisual from '../../components/SlideVisual.astro';
 4. **การตรวจความโค้ง** — เมื่อเพิ่ม center point จะรู้ว่ายอดอยู่กลางช่วงหรือเลยออกไป (ดู D3)
 5. **หลักฐานสำหรับตัดสินใจ** — ตาราง effect ที่ตรวจซ้ำได้ ไม่ใช่ “รู้สึกว่าใช่”
 
+<En>1. Effect of every factor with direction. 2. Interaction (which factors to tune together). 3. Predictive model. 4. Curvature check via center points (see D3). 5. Repeatable decision evidence.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d1-2" slideIndex={5} />
 
@@ -130,7 +204,13 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. ถ้าเปลี่ยนลำดับ OFAT เป็น “ขยับ B ก่อน แล้วขยับ A ที่ B สูง” จะได้จุดไหน และได้ค่าประมาณเท่าไร
 3. เขียน 2 บรรทัดอธิบายให้หัวหน้ากะฟังว่า ทำไม 4 รันของ factorial ให้ข้อมูลมากกว่า 5 รันของ OFAT
 
+<En>1. Calculate effect A from the 4 corners: high-A mean (51.2, 51.1) − low-A mean (32.6, 65.0). 2. If OFAT moves B first then A, which point does it hit? 3. In 2 lines, explain why 4 factorial runs beat 5 OFAT runs.</En>
+
 > เฉลยข้อ 1: (51.2+51.1)/2 − (32.6+65.0)/2 = 51.15 − 48.8 = **+2.35 HV** — น้อยกว่า effect B มาก
 > ทั้งที่ของจริง interaction ทำให้การจูนคู่สำคัญที่สุด
 
+<En>Answer 1: (51.2+51.1)/2 − (32.6+65.0)/2 = 51.15 − 48.8 = +2.35 HV — much smaller than B, though interaction makes tuning them together critical.</En>
+
 **บทถัดไป:** D2 Design Strategy — วางแผนก่อนเสียเงิน
+
+<En>Next lesson: D2 Design Strategy — plan before spending.</En>
