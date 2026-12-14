@@ -4,10 +4,15 @@ number: '3.3'
 title: 'Interaction plot'
 minutes: 30
 hook: 'ตัวเลข AB = +2.475 บอกว่ามีปฏิสัมพันธ์ แต่กราฟสองเส้นบอกได้ในเสี้ยววินาทีว่า “เสริมกัน” หรือ “หักกัน”'
+hookEn: 'AB = +2.475 tells you an interaction exists, but a two-line plot shows in a split second whether they reinforce or oppose.'
 objectives:
   - 'วาดและอ่าน interaction plot ได้ว่าเส้นขนาน/ตัดกันหมายถึงอะไร'
   - 'คำนวณค่าเฉลี่ยรายช่อง (cell mean) เพื่อวาดกราฟได้เอง'
   - 'ตัดสินใจได้ว่าต้องจูนสองปัจจัยพร้อมกันหรือแยกจูนได้'
+objectivesEn:
+  - 'Draw and read an interaction plot (parallel vs. crossing lines).'
+  - 'Compute cell means to plot the graph yourself.'
+  - 'Decide whether two factors must be tuned together or separately.'
 keywords:
   - interaction plot
   - cell mean
@@ -17,60 +22,102 @@ summary:
   - 'interaction plot คือกราฟสองเส้น: แกน x = ปัจจัยหนึ่ง สองเส้น = ระดับต่ำ/สูงของอีกปัจจัย'
   - 'เส้นขนาน = ไม่มี interaction · เส้นตัดหรือเบี้ยว = มี interaction ต้องจูนคู่กัน'
   - 'ค่าในกราฟคือค่าเฉลี่ยรายช่อง (cell mean) ไม่ใช่ค่า y ของรันเดียว'
+summaryEn:
+  - 'An interaction plot has two lines: x-axis = one factor, two lines = low/high levels of the other.'
+  - 'Parallel lines = no interaction · crossing or skewed = interaction, tune together.'
+  - 'Plotted values are cell means, not a single run y.'
 quiz:
   - id: d3-q1
     question: 'ถ้าเส้นสองเส้นใน interaction plot ขนานกัน แปลว่าอะไร'
+    questionEn: 'If two lines in an interaction plot are parallel, what does it mean?'
     choices:
       - 'มี interaction แรง'
       - 'ไม่มี interaction — ผลของปัจจัยหนึ่งไม่ขึ้นกับอีกระดับของอีกปัจจัย'
       - 'ข้อมูลผิด'
       - 'ต้องเพิ่ม center point'
+    choicesEn:
+      - 'Strong interaction'
+      - 'No interaction — one factor effect does not depend on the other factor level'
+      - 'Bad data'
+      - 'Must add center points'
     answer: 1
     why: 'ความชันเท่ากันแปลว่าเปลี่ยนระดับปัจจัยที่แกน x แล้วผลเปลี่ยนเท่ากันทั้งสองเส้น'
+    whyEn: 'Equal slopes mean changing the x-axis factor gives the same change on both lines.'
   - id: d3-q2
     question: 'ค่า y ที่ใช้ใน interaction plot คืออะไร'
+    questionEn: 'What y values are plotted in an interaction plot?'
     choices:
       - 'ค่า y ของรันแรกในแต่ละกลุ่ม'
       - 'ค่าเฉลี่ยของแต่ละช่อง (ปัจจัยที่เหลือถูกยุบรวม)'
       - 'ผลรวมของทุกช่อง'
       - 'ค่า effect ของแต่ละปัจจัย'
+    choicesEn:
+      - 'y of the first run in each group'
+      - 'Cell mean of each combination (other factors collapsed)'
+      - 'Sum of all cells'
+      - 'Effect of each factor'
     answer: 1
     why: 'ถ้าใช้ค่าเดียวจะปน noise — กราฟ interaction ใช้ cell mean เสมอ'
+    whyEn: 'A single value includes noise — interaction plots always use cell means.'
   - id: d3-q3
     question: 'ในข้อมูลแรงดึง คู่ใดมี interaction แทบไม่มี'
+    questionEn: 'In the tensile dataset, which pair has almost no interaction?'
     choices:
       - 'A × B'
       - 'A × C'
       - 'ทั้ง A×B และ B×C'
       - 'ทุกคู่มีเท่ากัน'
+    choicesEn:
+      - 'A × B'
+      - 'A × C'
+      - 'Both A×B and B×C'
+      - 'All pairs are equal'
     answer: 1
     why: 'AC = −0.075 N — เส้นของ A ที่ C ต่ำ/สูงเกือบขนานกัน (43.65→43.2 กับ 54.35→53.75)'
+    whyEn: 'AC = −0.075 N — A lines at low/high C are nearly parallel (43.65→43.2 vs. 54.35→53.75).'
   - id: d3-q4
     question: 'เมื่อพบ interaction แรง วิธีจูนที่ผิดคือข้อใด'
+    questionEn: 'When strong interaction is found, which tuning method is wrong?'
     choices:
       - 'จูนสองปัจจัยพร้อมกันเป็นคู่'
       - 'จูนทีละตัวจนได้ค่าที่ดีที่สุดแล้วหยุด'
       - 'ทดลองจุดที่ปัจจัยคู่นี้เข้าคู่กัน'
       - 'ยืนยันผลด้วยการรันซ้ำ'
+    choicesEn:
+      - 'Tune both factors together as a pair'
+      - 'Tune one at a time until best and stop'
+      - 'Test points where the pair works together'
+      - 'Confirm with replicate runs'
     answer: 1
     why: 'การจูนทีละตัวจะหยุดที่จุดที่อาจไม่ใช่จุดเด่นของคู่นั้น — นี่คือกับดัก OFAT ใน D1.2'
+    whyEn: 'One-at-a-time tuning stops at a suboptimal spot — the OFAT trap from D1.2.'
   - id: d3-q5
     question: 'ถ้าเส้นตัดกัน (crossing) หมายความว่าอย่างไรในทางปฏิบัติ'
+    questionEn: 'What does crossing lines mean in practice?'
     choices:
       - 'ระดับที่ดีของปัจจัยหนึ่งขึ้นกับอีกระดับของอีกปัจจัย'
       - 'ไม่มีผลอะไร'
       - 'ควรลบปัจจัยหนึ่งออก'
       - 'ตัววัดเสีย'
+    choicesEn:
+      - 'The best level of one factor depends on the level of the other.'
+      - 'No effect at all.'
+      - 'Remove one factor.'
+      - 'Broken gauge.'
     answer: 0
     why: 'เส้นตัด = อันดับความดีสลับกัน — ต้องเลือกคู่ระดับที่ชนะร่วมกัน ไม่ใช่ optimum ของแต่ละตัว'
+    whyEn: 'Crossing = ranking flips — pick the winning pair together, not separate optima.'
 ---
 
 import FigInteraction from '../../components/figures/FigInteraction.astro';
 
 import InteractionBuilder from '../../components/InteractionBuilder';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## กราฟที่ต้องดูทุกครั้งที่มีปัจจัยตั้งแต่ 2 ตัว
+
+<En>The plot to check whenever you have 2+ factors</En>
 
 <SlideVisual lessonId="d3-3" slideIndex={1} />
 
@@ -80,11 +127,15 @@ import SlideVisual from '../../components/SlideVisual.astro';
 2. คำนวณ **ค่าเฉลี่ยรายช่อง** — เฉลี่ย y ของทุกวันที่ A อยู่ระดับนั้นและ B อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม)
 3. วาดแกน x = ระดับของ B สองเส้น = A ต่ำ / A สูง
 
+<En>How to plot: 1. Pick a pair (e.g., A and B). 2. Compute cell means (average y at each A,B level, collapsing others). 3. Plot x = B levels, two lines = low A / high A.</En>
+
 <SlideVisual lessonId="d3-3" slideIndex="sim" />
 
 <InteractionBuilder client:load />
 
 ## ตัวเลขจริงจาก 8 รัน
+
+<En>Real numbers from 8 runs</En>
 
 <SlideVisual lessonId="d3-3" slideIndex={2} />
 
@@ -97,13 +148,26 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 3 | + | − | 49.95 |
 | 4 | + | + | 58.15 |
 
+| Cell | A | B | Mean y (N) |
+|---|---|---|---|
+| 1 | − | − | 41.80 |
+| 2 | − | + | 45.05 |
+| 3 | + | − | 49.95 |
+| 4 | + | + | 58.15 |
+
 - เส้น A ต่ำ: 41.80 → 45.05 (ชัน +3.25)
 - เส้น A สูง: 49.95 → 58.15 (ชัน +8.20)
 - ขนาด interaction = (58.15 + 41.80)/2 − (45.05 + 49.95)/2 = **+2.475 N**
 
+<En>Low A: 41.80 → 45.05 (+3.25). High A: 49.95 → 58.15 (+8.20). Interaction = (58.15 + 41.80)/2 − (45.05 + 49.95)/2 = +2.475 N.</En>
+
 ชันไม่เท่ากัน ⇒ มี interaction — แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง
 
+<En>Unequal slopes ⇒ interaction exists — pressure helps more at high temperature.</En>
+
 ## เทียบคู่ที่ไม่มี interaction
+
+<En>Compare a pair with no interaction</En>
 
 <SlideVisual lessonId="d3-3" slideIndex={3} />
 
@@ -113,24 +177,40 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | A × C | −0.45 | −0.60 | −0.075 |
 | B × C | +5.60 | +5.85 | +0.125 |
 
+| Pair | Low A slope | High A slope | effect |
+|---|---|---|---|
+| A × B | +3.25 | +8.20 | +2.475 |
+| A × C | −0.45 | −0.60 | −0.075 |
+| B × C | +5.60 | +5.85 | +0.125 |
+
 A×C กับ B×C เกือบขนาน ⇒ จูนแยกได้ · A×B เบี้ยวชัด ⇒ ต้องจูนคู่
+
+<En>A×C and B×C are nearly parallel ⇒ tune separately · A×B is clearly skewed ⇒ tune together.</En>
 
 <div class="callout">
 <strong>อ่านให้เป็น:</strong> “เบี้ยวเท่าไร” คือขนาด interaction · “เบี้ยวทางไหน” บอกว่าปัจจัยหนึ่งเสริมหรือหักอีกปัจจัย
 ถ้าเส้นตัดกัน (อันดับสลับ) ต้องระวังมากเป็นพิเศษ เพราะการเลือกค่าที่ดีของแต่ละตัวแยกกันจะให้ผลแย่
 </div>
 
+<En>How to read: amount of skew = interaction size; direction = reinforce or oppose. Crossing lines (rank flip) require extra care: separate optima give poor results.</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> ใช้ค่า y ของรันเดียวมาวาดกราฟแล้วเห็นเส้นเบี้ยว เพราะ noise ไม่ใช่ interaction
 ต้องใช้ cell mean และควรมีจุดซ้ำก่อนสรุปว่ามี interaction จริง
 </div>
 
+<En>Trap: plotting single-run y can look skewed due to noise, not interaction. Always use cell means and replicates before concluding interaction.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d3-3" slideIndex={4} />
 
 1. คำนวณ cell mean ของ B×C ด้วยมือ (4 ช่อง) แล้วเทียบกับตาราง (46.20 · 45.55 · 51.80 · 51.40)
 2. ในตัวจำลอง เลือกโหมด Baking แล้วลาก interaction ไปที่ 0 กับ ±30 สังเกตว่าเส้นเปลี่ยนอย่างไร
 3. เขียน 2 บรรทัดอธิบายหัวหน้ากะว่า ทำไม “จูนอุณหภูมิให้ดีที่สุดก่อน แล้วค่อยจูนแรงกด” จึงไม่ใช่ทางที่ดีที่สุดในเคสนี้
+
+<En>1. Compute B×C cell means by hand (46.20 · 45.55 · 51.80 · 51.40). 2. In Baking mode, drag interaction to 0 and ±30 and watch the lines. 3. Explain in 2 lines why tuning temp first then pressure is suboptimal here.</En>
 
 **บทถัดไป:** D4 Fractional Factorial — เมื่อปัจจัยเยอะจนทำ full factorial ไม่ไหว

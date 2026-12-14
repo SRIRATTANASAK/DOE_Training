@@ -4,10 +4,15 @@ number: '3.1'
 title: '2^k design space และ DOE cube'
 minutes: 30
 hook: 'การทดลอง 8 ครั้งไม่ใช่ “ลอง 8 ครั้ง” — มันคือ “ยืนอยู่ที่มุมทั้ง 8 ของกล่องหนึ่งใบ” แล้วอ่านกล่องทั้งใบได้พร้อมกัน'
+hookEn: '8 runs is not "8 random tries" — it is standing at all 8 corners of a box and reading the whole box at once.'
 objectives:
   - 'อธิบายได้ว่ามุมทั้ง 8 ของ 2³ คืออะไร และเพราะอะไรจึงต้องมี center point'
   - 'อ่านค่า coded (−1/+1) กลับไปเป็นหน่วยจริงได้'
   - 'บอกได้ว่าความโค้งที่เห็นจาก center point หมายถึงอะไรและควรทำอะไรต่อ'
+objectivesEn:
+  - 'Explain what the 8 corners of 2³ are and why center points are needed.'
+  - 'Convert coded levels (−1/+1) back into real units.'
+  - 'State what curvature from center points means and what to do next.'
 keywords:
   - 2^k factorial
   - coded level
@@ -18,75 +23,126 @@ summary:
   - '2^k full factorial วางการทดลองไว้ที่มุมของกล่อง k มิติ ปัจจัยละ 2 ระดับ (low/high)'
   - 'ทุกมุมให้ข้อมูลเท่ากัน ทำให้คำนวณ effect ของทุกปัจจัยและ interaction ได้พร้อมกัน'
   - 'center point 2–3 จุดใช้ตรวจว่าพื้นผิวโค้งหรือไม่ และให้ค่าประมาณสัญญาณรบกวน'
+summaryEn:
+  - '2^k full factorial places runs at the corners of a k-dimensional box, 2 levels per factor (low/high).'
+  - 'Every corner gives equal weight, letting you compute all factor effects and interactions at once.'
+  - '2–3 center points check whether the surface curves and estimate noise.'
 quiz:
   - id: d3-q1
     question: 'การทดลอง 2³ full factorial ใช้กี่รัน (ยังไม่นับซ้ำ)'
+    questionEn: 'How many runs does a 2³ full factorial use (excluding replicates)?'
     choices:
       - '3 รัน'
       - '6 รัน'
       - '8 รัน'
       - '9 รัน'
+    choicesEn:
+      - '3 runs'
+      - '6 runs'
+      - '8 runs'
+      - '9 runs'
     answer: 2
     why: '2 ยกกำลัง 3 = 8 — ปัจจัย 3 ตัว ตัวละ 2 ระดับ (low/high)'
+    whyEn: '2³ = 8 — 3 factors, 2 levels each (low/high).'
   - id: d3-q2
     question: 'ทำไมต้องมี center point ในการทดลองแบบ factorial'
+    questionEn: 'Why include center points in a factorial experiment?'
     choices:
       - 'เพื่อเพิ่มจำนวนรันให้ดูน่าเชื่อถือ'
       - 'เพื่อตรวจว่าพื้นผิวมีความโค้ง และได้ค่าประมาณสัญญาณรบกวน'
       - 'เพื่อให้คำนวณ main effect ได้'
       - 'เพื่อให้ดีไซน์กลายเป็น orthogonal'
+    choicesEn:
+      - 'To add runs so it looks credible.'
+      - 'To check surface curvature and estimate noise.'
+      - 'To enable main effect calculation.'
+      - 'To make the design orthogonal.'
     answer: 1
     why: 'main effect คำนวณจากมุมได้อยู่แล้ว — center point ให้ข้อมูลที่มุมให้ไม่ได้ คือความโค้งและ pure error'
+    whyEn: 'Main effects come from corners — center points give what corners cannot: curvature and pure error.'
   - id: d3-q3
     question: 'ถ้าเฉลี่ย center สูงกว่าเฉลี่ยมุมอย่างชัดเจน แปลว่าอะไร'
+    questionEn: 'If the center mean is clearly higher than the corner mean, what does it mean?'
     choices:
       - 'ไม่มีผลของปัจจัยเลย'
       - 'พื้นผิวยังโค้งขึ้นตรงกลาง — จุดที่ดีที่สุดอาจอยู่ระหว่างระดับที่ทดลอง'
       - 'ต้องเก็บข้อมูลใหม่ทั้งหมด'
       - 'ปัจจัยทั้งสามไม่มี interaction'
+    choicesEn:
+      - 'No factor effects at all.'
+      - 'The surface curves up in the middle — the optimum may lie between tested levels.'
+      - 'Must re-collect all data.'
+      - 'The three factors have no interaction.'
     answer: 1
     why: 'ความโค้งบวกบอกว่าค่ากลางสูงกว่ามุม — ต้องใช้ RSM หรือเพิ่มระดับกลางในการทดลองถัดไป'
+    whyEn: 'Positive curvature means the center is higher than corners — use RSM or add mid levels next.'
   - id: d3-q4
     question: 'ค่า coded −1 ในดีไซน์หมายถึงอะไร'
+    questionEn: 'What does coded −1 mean in a design?'
     choices:
       - 'ค่าที่วัดได้ติดลบ'
       - 'ระดับต่ำของปัจจัยนั้น ตามที่กำหนดในใบวางแผน'
       - 'ค่าที่ผิดพลาด'
       - 'ระดับกลาง'
+    choicesEn:
+      - 'A negative measured value'
+      - 'The low level of that factor, as set in the planning sheet'
+      - 'An error value'
+      - 'The center level'
     answer: 1
     why: 'coded −1/+1 เป็นการแปลงหน่วยจริงให้เป็นสเกลเดียวกัน เพื่อให้คำนวณ effect เทียบกันได้'
+    whyEn: 'Coded −1/+1 puts real units on one scale so effects can be compared.'
   - id: d3-q5
     question: 'การวางการทดลองที่มุมทั้ง 8 ให้ประโยชน์หลักอะไร'
+    questionEn: 'What is the main benefit of placing runs at all 8 corners?'
     choices:
       - 'ทำให้ผลออกมาสูงขึ้น'
       - 'ทำให้ทุกปัจจัยถูกทดสอบที่ทุกระดับร่วมกัน จึงคำนวณ effect และ interaction ได้พร้อมกัน'
       - 'ลดจำนวนรันลงครึ่งหนึ่ง'
       - 'ไม่ต้องสุ่มลำดับ'
+    choicesEn:
+      - 'Makes results higher.'
+      - 'Tests every factor at every level together, computing effects and interactions at once.'
+      - 'Cuts run count in half.'
+      - 'Skips randomization.'
     answer: 1
     why: 'นี่คือหัวใจของ factorial: มุมทุกมุมถูกวัด ทำให้ทุกชุดระดับปรากฏและเปรียบเทียบได้อย่างยุติธรรม'
+    whyEn: 'That is the core of factorial: every corner is measured, so all combinations are compared fairly.'
   - id: d3-q6
     question: 'ถ้า center point 3 จุดวัดได้ 50.8, 50.5, 50.9 แต่ค่าเฉลี่ยมุมคือ 48.7 ข้อสรุปที่เหมาะที่สุดคือ'
+    questionEn: 'If 3 center points measure 50.8, 50.5, 50.9 while the corner mean is 48.7, what is the best conclusion?'
     choices:
       - 'ความโค้ง +2.0 N — ควรใช้แบบจำลองกำลังสองหรือเพิ่มจุดกลางในช่วง'
       - 'ข้อมูลผิด ต้องทิ้ง center point'
       - 'ไม่มีอะไรเกิดขึ้น'
       - 'ต้องเพิ่มปัจจัยที่สี่'
+    choicesEn:
+      - 'Curvature +2.0 N — use a quadratic model or add midpoints.'
+      - 'Bad data; drop center points.'
+      - 'Nothing happened.'
+      - 'Must add a fourth factor.'
     answer: 0
     why: '50.74 − 48.74 = +2.0 N คือความโค้งที่วัดได้จริง และซ้ำกันทั้งสามจุดจึงไม่ใช่ noise'
+    whyEn: '50.74 − 48.74 = +2.0 N is real curvature, consistent across all 3 points, so not noise.'
 ---
 
 import FigCube23 from '../../components/figures/FigCube23.astro';
 
 import DoeCube from '../../components/DoeCube';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## กล่องทดลองที่เรียกว่า 2^k
+
+<En>The 2^k experiment box</En>
 
 <SlideVisual lessonId="d3-1" slideIndex={1} />
 
 <FigCube23 />
 
 การทดลอง factorial วางจุดทดลองไว้ที่ **มุมของกล่อง** ที่มี k มิติ — ปัจจัยละ 2 ระดับ
+
+<En>Factorial experiments place test points at the corners of a k-dimensional box — 2 levels per factor.</En>
 
 | k | มุม (รัน) | หน้าตา |
 |---|---|---|
@@ -95,10 +151,21 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 4 | 16 | เทสเซอแรกต์ (ยังวาดเป็นลูกบาศก์ซ้อนได้) |
 | 7 | 128 | เกินกว่าจะวาด — แต่คำนวณได้เหมือนกัน |
 
+| k | Corners (runs) | Shape |
+|---|---|---|
+| 2 | 4 | Square |
+| 3 | 8 | Cube |
+| 4 | 16 | Tesseract (drawable as nested cubes) |
+| 7 | 128 | Too many to draw — same math |
+
 หน่วยจริงแปลงเป็น **coded level** เสมอ: ระดับต่ำ = −1, ระดับสูง = +1, จุดกลาง = 0
 การแปลงนี้ทำให้เทียบ effect ระหว่างปัจจัยที่หน่วยต่างกันได้ (เช่น °C กับ bar)
 
+<En>Real units are converted to coded levels: low = −1, high = +1, center = 0. This lets you compare effects across different units (e.g., °C vs. bar).</En>
+
 ## ตัวอย่างจริง: แรงดึงรอยเชื่อม
+
+<En>Real example: weld tensile strength</En>
 
 <SlideVisual lessonId="d3-1" slideIndex={2} />
 
@@ -108,18 +175,30 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | B แรงกด | 4 bar | 5 bar | 6 bar |
 | C ความเร็วหัวเชื่อม | 10 mm/s | 12.5 mm/s | 15 mm/s |
 
+| Factor | Low (−1) | Center (0) | High (+1) |
+|---|---|---|---|
+| A Temperature | 170 °C | 180 °C | 190 °C |
+| B Pressure | 4 bar | 5 bar | 6 bar |
+| C Weld speed | 10 mm/s | 12.5 mm/s | 15 mm/s |
+
 8 มุม + 3 center point = 11 รัน (ดูในใบวางแผน A4 ของ D2.2)
+
+<En>8 corners + 3 center points = 11 runs (see the A4 planning sheet in D2.2).</En>
 
 <div class="callout">
 <strong>อ่านลูกบาศก์ให้เป็น:</strong> แต่ละจุดคือ “สภาพการรันหนึ่งครั้ง” ไม่ใช่ “การลองผิดลองถูก”
 เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว — จึงเปรียบเทียบกันได้อย่างยุติธรรม
 </div>
 
+<En>Reading the cube: each point is a planned run condition, not trial and error. Every point is chosen upfront and randomized for a fair comparison.</En>
+
 <SlideVisual lessonId="d3-1" slideIndex={3} />
 
 <DoeCube client:load />
 
 ## ผลจริงจาก 8 มุม + center
+
+<En>Actual results from 8 corners + center</En>
 
 <SlideVisual lessonId="d3-1" slideIndex={4} />
 
@@ -135,27 +214,51 @@ import SlideVisual from '../../components/SlideVisual.astro';
 | 8 | + | + | + | 57.9 |
 | center ×3 | 0 | 0 | 0 | 50.84 · 50.49 · 50.88 |
 
+| Point | A | B | C | Tensile (N) |
+|---|---|---|---|---|
+| 1 | − | − | − | 42.1 |
+| 2 | − | − | + | 41.5 |
+| 3 | − | + | − | 45.2 |
+| 4 | − | + | + | 44.9 |
+| 5 | + | − | − | 50.3 |
+| 6 | + | − | + | 49.6 |
+| 7 | + | + | − | 58.4 |
+| 8 | + | + | + | 57.9 |
+| center ×3 | 0 | 0 | 0 | 50.84 · 50.49 · 50.88 |
+
 - เฉลี่ยมุม = **48.74 N** · เฉลี่ย center = **50.74 N**
 - ความโค้ง = **+2.00 N** — ใหญ่กว่า noise (SD ≈0.21 N) ชัดเจน แต่ยังเล็กเมื่อเทียบ main effect A (10.6 N) ⇒ ใช้แบบจำลองเส้นตรงได้ในเบื้องต้น แต่ถ้าต้องการละเอียดต้องไป RSM
 
+<En>Corner mean = 48.74 N · Center mean = 50.74 N. Curvature = +2.00 N — clearly above noise (SD ≈0.21 N), yet small vs. main effect A (10.6 N) ⇒ linear model works initially; use RSM for detail.</En>
+
 ## ทำไม center point ถึงสำคัญ
+
+<En>Why center points matter</En>
 
 <SlideVisual lessonId="d3-1" slideIndex={5} />
 
 มุมทั้ง 8 บอกได้แค่ว่า “เอียงไปทางไหน” แต่บอกไม่ได้ว่า “กลางสูงหรือต่ำกว่าที่เส้นตรงทำนาย”
 ถ้า center สูงกว่ามาก แปลว่าค่าที่ดีที่สุดอาจอยู่ตรงกลางช่วง ไม่ใช่ที่มุม — ต้องไปใช้ RSM (D5)
 
+<En>The 8 corners only show which way the surface tilts, not whether the middle is higher or lower than linear. If center is much higher, the optimum lies in the middle — use RSM (D5).</En>
+
 <div class="warn">
 <strong>ข้อผิดพลาดที่พบบ่อย:</strong> ทำ center point จุดเดียวแล้วสรุปว่ามี/ไม่มีความโค้ง
 จุดเดียวแยก “ความโค้งจริง” ออกจาก “ค่าที่วัดเพี้ยน” ไม่ได้ — ควรมี 2–3 จุดขึ้นไป
 </div>
 
+<En>Common mistake: running 1 center point to judge curvature. One point cannot separate real curvature from measurement noise — use 2–3+ points.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d3-1" slideIndex={6} />
 
 1. เปิดตัวจำลองด้านบน เลือกมุมที่ให้แรงดึงสูงสุด แล้วเขียนเงื่อนไขการรันเป็นหน่วยจริง
 2. ถ้าเพิ่มปัจจัยที่สี่ (เช่น เวลาให้ความร้อน 30/60 s) จำนวนรันจะเป็นเท่าไร
 3. อธิบายให้เพื่อนร่วมงานฟังใน 2 บรรทัดว่า ทำไม 8 รันนี้จึงให้ข้อมูลมากกว่า “ลองทีละปัจจัย 8 ครั้ง”
+
+<En>1. In the simulator above, pick the corner with highest tensile strength and write its real units. 2. If you add a 4th factor (e.g., heat time 30/60 s), how many runs? 3. Explain in 2 lines why these 8 runs beat 8 OFAT tries.</En>
 
 **บทถัดไป:** 3.2 คำนวณ effect จาก contrast — เปลี่ยนตารางผลให้เป็นตัวเลขที่ใช้ตัดสินใจได้

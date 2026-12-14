@@ -4,10 +4,15 @@ number: '3.2'
 title: 'คำนวณ effect จาก contrast'
 minutes: 30
 hook: 'effect ไม่ใช่ความรู้สึกว่า “น่าจะต่าง” — มันคือผลต่างของค่าเฉลี่ยที่คำนวณได้ด้วยมือในไม่กี่วินาที'
+hookEn: 'An effect is not a gut feeling that "it looks different" — it is a difference of means you can calculate by hand in seconds.'
 objectives:
   - 'คำนวณ effect ของปัจจัยและ interaction จากตารางผลด้วยสูตร contrast ได้'
   - 'อธิบายความสัมพันธ์ effect = 2 × สัมประสิทธิ์ในสมการถดถอย'
   - 'อ่าน Pareto เพื่อจัดลำดับว่าควรจูนปัจจัยไหนก่อน'
+objectivesEn:
+  - 'Calculate factor and interaction effects from a results table using the contrast formula.'
+  - 'Explain why effect = 2 × coefficient in the regression equation.'
+  - 'Read a Pareto chart to prioritize which factor to tune first.'
 keywords:
   - contrast
   - effect
@@ -18,69 +23,118 @@ summary:
   - 'effect = (ผลรวม y ฝั่ง + − ผลรวม y ฝั่ง −) ÷ (ครึ่งหนึ่งของจำนวนรัน)'
   - 'interaction คำนวณด้วยคอลัมน์ผลคูณ เช่น AB = A×B ของแต่ละรัน'
   - 'effect = 2 × สัมประสิทธิ์ เพราะสัมประสิทธิ์คือการเปลี่ยนต่อหนึ่งหน่วย coded'
+summaryEn:
+  - 'effect = (sum of y on + side − sum of y on − side) ÷ (half of run count)'
+  - 'interaction is computed from the product column, e.g. AB = A×B for each run.'
+  - 'effect = 2 × coefficient because a coefficient is the change per 1 coded unit.'
 quiz:
   - id: d3-q1
     question: 'สูตร effect ของปัจจัยหนึ่งคือข้อใด'
+    questionEn: 'Which is the formula for a factor effect?'
     choices:
       - 'ผลรวม y ทั้งหมด ÷ จำนวนรัน'
       - '(ผลรวม y ฝั่ง + − ผลรวม y ฝั่ง −) ÷ (ครึ่งหนึ่งของจำนวนรัน)'
       - 'ค่าสูงสุด − ค่าต่ำสุด'
       - 'ค่าเฉลี่ยฝั่ง + เท่านั้น'
+    choicesEn:
+      - 'Sum of all y ÷ run count'
+      - '(Sum of y on + side − sum of y on − side) ÷ (half of run count)'
+      - 'Max − Min'
+      - 'Mean of + side only'
     answer: 1
     why: 'ตัวหารคือ n/2 เพราะแต่ละฝั่งมี n/2 รัน — ถ้าหารด้วย n จะได้ครึ่งของ effect (ขนาด effect จึงเท่ากับ 2 เท่าของสัมประสิทธิ์)'
+    whyEn: 'The divisor is n/2 because each side has n/2 runs — dividing by n gives half the effect (effect = 2 × coefficient).'
   - id: d3-q2
     question: 'ถ้า effect A = +10.625 N สัมประสิทธิ์ของ A ในสมการถดถอยเป็นเท่าไร'
+    questionEn: 'If effect A = +10.625 N, what is the coefficient of A in the regression equation?'
     choices:
       - '+10.625'
       - '+5.3125'
       - '+21.25'
       - 'บอกไม่ได้'
+    choicesEn:
+      - '+10.625'
+      - '+5.3125'
+      - '+21.25'
+      - 'Cannot tell'
     answer: 1
     why: 'effect = 2 × สัมประสิทธิ์ ⇒ สัมประสิทธิ์ = effect ÷ 2'
+    whyEn: 'effect = 2 × coefficient ⇒ coefficient = effect ÷ 2.'
   - id: d3-q3
     question: 'คอลัมน์ของ interaction AB สร้างอย่างไร'
+    questionEn: 'How is the AB interaction column built?'
     choices:
       - 'นำ A มาหาร B'
       - 'นำ coded ของ A คูณ coded ของ B ในแต่ละรัน'
       - 'เอา effect ของ A บวก effect ของ B'
       - 'เรียงลำดับ y ใหม่'
+    choicesEn:
+      - 'Divide A by B'
+      - 'Multiply coded A by coded B in each run'
+      - 'Add effect of A and effect of B'
+      - 'Re-sort y'
     answer: 1
     why: 'interaction คือผลคูณของคอลัมน์: (+,+)=+, (−,−)=+, (+−)=−, (−,+)=−'
+    whyEn: 'Interaction is the column product: (+,+)=+, (−,−)=+, (+,−)=−, (−,+)=−.'
   - id: d3-q4
     question: 'effect ใดใกล้ 0 ที่สุดในข้อมูลแรงดึงชุดนี้'
+    questionEn: 'Which effect is closest to 0 in this tensile dataset?'
     choices:
+      - 'A (+10.625)'
+      - 'B (+5.725)'
+      - 'AB (+2.475)'
+      - 'ABC (−0.025)'
+    choicesEn:
       - 'A (+10.625)'
       - 'B (+5.725)'
       - 'AB (+2.475)'
       - 'ABC (−0.025)'
     answer: 3
     why: 'ABC ≈ −0.025 N คือแทบไม่มีผล — ต่างจาก noise จนไม่มีความหมายในทางปฏิบัติ'
+    whyEn: 'ABC ≈ −0.025 N has virtually no effect — indistinguishable from noise.'
   - id: d3-q5
     question: 'Pareto ของ effect ใช้ทำอะไร'
+    questionEn: 'What is a Pareto chart of effects used for?'
     choices:
       - 'จัดลำดับขนาด effect เพื่อดูว่าปัจจัยไหนควรจูนก่อน'
       - 'คำนวณ p-value'
       - 'ยืนยันว่าดีไซน์ถูกต้อง'
       - 'ลบปัจจัยที่ไม่จำเป็นออกจากไลน์'
+    choicesEn:
+      - 'Rank effect sizes to see which factor to tune first'
+      - 'Calculate p-value'
+      - 'Confirm the design is valid'
+      - 'Remove unneeded factors from the line'
     answer: 0
     why: 'Pareto เป็นเครื่องมือจัดลำดับความสำคัญ ไม่ใช่การทดสอบนัยสำคัญ — ต้องดู noise ประกอบด้วย'
+    whyEn: 'Pareto is a prioritization tool, not a significance test — check noise too.'
   - id: d3-q6
     question: 'ถ้าคุณเปลี่ยนค่า y ของรันเดียวให้สูงขึ้นมาก effect ของปัจจัยที่รันนั้นอยู่ฝั่ง + จะเป็นอย่างไร'
+    questionEn: 'If you raise y of a single run sharply, what happens to the effect of a factor on its + side?'
     choices:
       - 'ไม่เปลี่ยน'
       - 'เพิ่มขึ้น เพราะผลรวมฝั่ง + เพิ่ม'
       - 'ลดลง'
       - 'กลับเครื่องหมาย'
+    choicesEn:
+      - 'Unchanged'
+      - 'Increases, because the + side sum increases'
+      - 'Decreases'
+      - 'Flips sign'
     answer: 1
     why: 'effect ขึ้นกับผลรวมของแต่ละฝั่ง — ค่า y ที่โดดผิดปกติจะดึง effect ให้เอียง จึงต้องระวัง outlier'
+    whyEn: 'Effect depends on each side sum — an outlier pulls the effect, so watch for outliers.'
 ---
 
 import FigContrast from '../../components/figures/FigContrast.astro';
 
 import EffectCalculator from '../../components/EffectCalculator';
 import SlideVisual from '../../components/SlideVisual.astro';
+import En from '../../components/En.astro';
 
 ## สูตรเดียวที่ต้องจำ
+
+<En>The one formula to remember</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={1} />
 
@@ -93,13 +147,30 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 - ฝั่ง **+1** = ผลรวมผลตอบของรันที่ปัจจัยนั้นอยู่ระดับสูง
 - `n` = จำนวนรันทั้งหมดที่ใช้คำนวณ effect
 
+<En>effect = (Σ y(+1) − Σ y(−1)) ÷ (n ÷ 2). +1 side = sum of y at high level; n = total runs used.</En>
+
 สำหรับ interaction ให้ใช้ **คอลัมน์ผลคูณ**: AB ของรันใด = (coded A) × (coded B)
 
+<En>For interactions, use the product column: AB = (coded A) × (coded B).</En>
+
 ## คำนวณมือจากข้อมูลจริง (แรงดึง)
+
+<En>Hand calculation from real data (tensile)</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={2} />
 
 | รัน | A | B | C | y (N) |
+|---|---|---|---|---|
+| 1 | − | − | − | 42.1 |
+| 2 | − | − | + | 41.5 |
+| 3 | − | + | − | 45.2 |
+| 4 | − | + | + | 44.9 |
+| 5 | + | − | − | 50.3 |
+| 6 | + | − | + | 49.6 |
+| 7 | + | + | − | 58.4 |
+| 8 | + | + | + | 57.9 |
+
+| Run | A | B | C | y (N) |
 |---|---|---|---|---|
 | 1 | − | − | − | 42.1 |
 | 2 | − | − | + | 41.5 |
@@ -116,11 +187,15 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 (216.2 − 173.7) ÷ 4 = 42.5 ÷ 4 = +10.625 N
 ```
 
+<En>effect A: + side runs 5–8 (216.2) · − side runs 1–4 (173.7) ⇒ +10.625 N.</En>
+
 **effect B**: ฝั่ง + คือรัน 3,4,7,8 (45.2 + 44.9 + 58.4 + 57.9 = 206.4) · ฝั่ง − คือ 1,2,5,6 (183.5)
 
 ```
 (206.4 − 183.5) ÷ 4 = 20.9 ÷ 4 = +5.725 N
 ```
+
+<En>effect B: + side runs 3,4,7,8 (206.4) · − side runs 1,2,5,6 (183.5) ⇒ +5.725 N.</En>
 
 **effect AB** ใช้คอลัมน์ AB = (+, +, −, −, −, −, +, +):
 ฝั่ง + = รัน 1,2,7,8 (42.1 + 41.5 + 58.4 + 57.9 = 199.9) · ฝั่ง − = 3,4,5,6 (189.9)
@@ -129,7 +204,11 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 (199.9 − 189.9) ÷ 4 = 10.0 ÷ 4 = +2.475 N
 ```
 
+<En>effect AB: AB = (+,+,−,−,−,−,+,+); + side runs 1,2,7,8 (199.9) · − side 3,4,5,6 (189.9) ⇒ +2.475 N.</En>
+
 ## ตาราง effect ครบชุด
+
+<En>Full effect table</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={3} />
 
@@ -143,7 +222,19 @@ effect = (Σ y ฝั่ง +1  −  Σ y ฝั่ง −1)  ÷  (n ÷ 2)
 | BC | +0.125 | ไม่มี |
 | ABC | −0.025 | ไม่มี |
 
+| Term | effect (N) | Interpretation |
+|---|---|---|
+| A Temp | **+10.625** | Higher temp = clearly stronger |
+| B Pressure | **+5.725** | Higher pressure = stronger |
+| C Speed | −0.525 | Almost no effect |
+| AB | **+2.475** | Reinforce each other |
+| AC | −0.075 | None |
+| BC | +0.125 | None |
+| ABC | −0.025 | None |
+
 ## effect กับสัมประสิทธิ์ต่างกันอย่างไร
+
+<En>How effect and coefficient differ</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={4} />
 
@@ -157,10 +248,14 @@ y = 48.737 + 5.3125·A + 2.8625·B − 0.2625·C + 1.2375·AB
 - **สัมประสิทธิ์** = เปลี่ยน A หนึ่งหน่วย coded แล้ว y เปลี่ยนเท่าไร
 - **effect** = ผลต่างระหว่างปลายสองด้าน = 2 × สัมประสิทธิ์
 
+<En>Coded regression: coefficient = change per 1 coded unit; effect = difference between both ends = 2 × coefficient.</En>
+
 <div class="callout">
 <strong>ทำไมต้องรู้:</strong> ซอฟต์แวร์บางตัวรายงาน “coefficient” บางตัวรายงาน “effect”
 อ่านผิดแบบนี้ทำให้คิดว่าผลของปัจจัยใหญ่เป็นสองเท่าหรือเล็กเป็นครึ่งหนึ่ง
 </div>
+
+<En>Why it matters: some software reports "coefficient" and some reports "effect." Misreading makes effects look 2× larger or 0.5× smaller.</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={5} />
 
@@ -168,21 +263,31 @@ y = 48.737 + 5.3125·A + 2.8625·B − 0.2625·C + 1.2375·AB
 
 ## Pareto: จัดลำดับก่อนลงมือ
 
+<En>Pareto: prioritize before acting</En>
+
 <SlideVisual lessonId="d3-2" slideIndex={6} />
 
 เรียงขนาด effect จากมากไปน้อย: A (10.6) → B (5.7) → AB (2.5) → C (0.5) → …
 จะเห็นทันทีว่าจูน C ไปก็ไม่มีอะไรเกิดขึ้น — แต่การจูน A กับ B พร้อมกันให้ผลมากกว่าจูนแยก
 
+<En>Ranking by size: A (10.6) → B (5.7) → AB (2.5) → C (0.5). Tuning C does nothing, while tuning A and B together beats tuning separately.</En>
+
 <div class="warn">
 <strong>กับดัก:</strong> effect ใหญ่ไม่ได้แปลว่า “ต้องเปลี่ยน” — ต้องดูทิศทาง (บวก/ลบ) และช่วงที่ทำได้จริงในไลน์ด้วย
 </div>
 
+<En>Trap: a large effect does not automatically mean "change it" — check sign (+/−) and feasible line range.</En>
+
 ## แบบฝึกหัด
+
+<En>Exercise</En>
 
 <SlideVisual lessonId="d3-2" slideIndex={7} />
 
 1. คำนวณ effect C ด้วยมือ (ฝั่ง + คือรัน 2,4,6,8) แล้วเทียบกับ −0.525
 2. คำนวณ effect AC จากคอลัมน์ (+,−,+,−,−,+,−,+) ตรวจว่าตรงกับ −0.075
 3. ใช้ตัวจำลองด้านบน เพิ่มค่า y ของรัน 7 ขึ้น 10 N แล้วดูว่า effect ไหนเปลี่ยนมากที่สุด เพราะอะไร
+
+<En>1. Compute effect C by hand (+ side: runs 2,4,6,8) and compare to −0.525. 2. Compute AC from (+,−,+,−,−,+,−,+) and check −0.075. 3. Raise run 7 by 10 N in the simulator and see which effect changes most.</En>
 
 **บทถัดไป:** 3.3 Interaction plot — เห็นภาพว่า “เสริมกัน” หรือ “หักกัน”
