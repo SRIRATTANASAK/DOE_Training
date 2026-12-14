@@ -64,48 +64,48 @@ quiz:
     question: 'ถ้าค่าเฉลี่ยอยู่กลางสเปกพอดี แต่ SD ใหญ่ Ppk จะเป็นอย่างไร'
     questionEn: 'If the mean is centered on spec but SD is large, what happens to Ppk?'
     choices:
+      - 'ติดลบ'
       - 'สูงขึ้น'
       - 'ต่ำลง เพราะตัวหาร 3·SD ใหญ่ขึ้น'
       - 'เท่าเดิม'
-      - 'ติดลบ'
     choicesEn:
+      - 'Becomes negative'
       - 'Increases'
       - 'Decreases, because the denominator 3·SD is larger'
       - 'Stays the same'
-      - 'Becomes negative'
-    answer: 1
+    answer: 2
     why: 'Ppk ลงโทษทั้งการเยื้องศูนย์และการกระจายตัว'
     whyEn: 'Ppk penalizes both off-center mean and large spread.'
   - id: d6-q4
     question: 'เกณฑ์โรงงานที่หลักสูตรนี้ใช้คือข้อใด'
     questionEn: 'Which plant criteria does this course use?'
     choices:
-      - 'Ppk ≥ 1.33 ทุกอุตสาหกรรม'
-      - 'AIAG ≥ 1.67 · JEDEC ≥ 1.50'
       - 'Ppk ≥ 2.00'
       - 'ไม่มีเกณฑ์'
-    choicesEn:
-      - 'Ppk ≥ 1.33 for all industries'
+      - 'Ppk ≥ 1.33 ทุกอุตสาหกรรม'
       - 'AIAG ≥ 1.67 · JEDEC ≥ 1.50'
+    choicesEn:
       - 'Ppk ≥ 2.00'
       - 'No criteria'
-    answer: 1
+      - 'Ppk ≥ 1.33 for all industries'
+      - 'AIAG ≥ 1.67 · JEDEC ≥ 1.50'
+    answer: 3
     why: 'ใช้เกณฑ์โรงงานตามที่หลักสูตร SPC ขององค์กรกำหนด และปัดทศนิยม 2 ตำแหน่งก่อนเทียบ'
     whyEn: 'Uses the plant criteria set by the organization SPC course, rounded to 2 decimal places before comparison.'
   - id: d6-q5
     question: 'ข้อใดเป็นเกณฑ์ผ่าน capstone ที่ดี'
     questionEn: 'Which is a good capstone pass criterion?'
     choices:
-      - '“ดีขึ้นกว่าเดิม”'
       - '“Ppk ≥ 1.67 วัดจาก 20 ชิ้นที่รันหลังปรับ และค่าเฉลี่ยอยู่ใน ±0.10 ของเป้า”'
       - '“ลูกค้าพอใจ”'
       - '“ปรับแล้วดูดี”'
+      - '“ดีขึ้นกว่าเดิม”'
     choicesEn:
-      - '"Better than before"'
       - '"Ppk ≥ 1.67 from 20 post-adjustment parts, and mean within ±0.10 of target"'
       - '"Customer is happy"'
       - '"Looks good after tuning"'
-    answer: 1
+      - '"Better than before"'
+    answer: 0
     why: 'เกณฑ์ที่ดีต้องวัดได้ มีจำนวนตัวอย่าง และระบุจุดอ้างอิงชัด — ตกลงก่อนเริ่มทดลอง'
     whyEn: 'Good criteria are measurable, specify sample size, and state a clear reference — agreed before experimenting.'
   - id: d6-q6
@@ -147,6 +147,10 @@ import En from '../../components/En.astro';
 - Customer reports inconsistent gap causing assembly difficulty.
 - Latest 20 parts: **none out of spec**, but the mean sits at 10.10 mm.
 </En>
+
+**เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้น:** ขึ้นรูปด้วยแม่พิมพ์ → ชุบผิว → ประกอบเป็นข้อต่อที่ต้องคุมระยะห่าง โครงการจึงมีสองผลตอบแยกกัน คือ ความขรุขระผิว Ra (µm) ของขั้นชุบ ซึ่งแก้ด้วยปัจจัยของไลน์ชุบ และระยะห่าง gap (mm) ของขั้นประกอบ ซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป — ตัวเลขของไลน์ชุบ (บท 4.3) และของแม่พิมพ์ (บท 5) ยืมจากเคสจริงในหลักสูตร ส่วนตัวเลข gap มาจากการวัดของทีมในบทนี้ (หัวข้อด้านบน)
+
+<En>**This case is one part that goes through three stages:** molded → plated → assembled into a gap-critical joint. The project has two separate responses: surface roughness Ra (µm) from plating, fixed with the plating-line factors, and the assembly gap (mm), which depends on how much the molded part warps. The plating-line numbers come from lesson 4.3 and the mold numbers from lesson 5; the gap numbers come from this lesson's own measurements (above).</En>
 
 ## คำนวณ baseline
 

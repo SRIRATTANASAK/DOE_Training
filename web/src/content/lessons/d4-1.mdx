@@ -47,16 +47,16 @@ quiz:
     question: '2⁷⁻³ ใช้กี่รัน'
     questionEn: 'How many runs does 2⁷⁻³ use?'
     choices:
-      - '8'
-      - '16'
       - '32'
       - '64'
+      - '8'
+      - '16'
     choicesEn:
-      - '8'
-      - '16'
       - '32'
       - '64'
-    answer: 1
+      - '8'
+      - '16'
+    answer: 3
     why: '2^(7−3) = 2⁴ = 16 รัน — ประหยัด 8 เท่าเมื่อเทียบกับ 128'
     whyEn: '2^(7−3) = 2⁴ = 16 runs — an 8× saving compared to 128.'
   - id: d4-q3
@@ -95,16 +95,16 @@ quiz:
     question: 'ลำดับการใช้งานที่สมเหตุสมผลที่สุดคือข้อใด'
     questionEn: 'Which workflow sequence is most sensible?'
     choices:
+      - 'สุ่มทดลองไปเรื่อย ๆ'
       - 'ทำ RSM ทันทีโดยไม่ต้อง screening'
       - 'screening ด้วย fractional → full factorial กับปัจจัยที่รอด → RSM หาจุด optimum'
       - 'ทำ full factorial กับทุกปัจจัยเสมอ'
-      - 'สุ่มทดลองไปเรื่อย ๆ'
     choicesEn:
+      - 'Try random runs.'
       - 'Run RSM immediately without screening.'
       - 'Screening with fractional → full factorial on survivors → RSM for optimum.'
       - 'Always run full factorial on all factors.'
-      - 'Try random runs.'
-    answer: 1
+    answer: 2
     why: 'คัดปัจจัยถูก ๆ ก่อน แล้วลงทุนกับปัจจัยที่สำคัญจริง — เป็นลำดับที่ประหยัดและเร็วที่สุด'
     whyEn: 'Screen cheaply first, then invest in the truly active factors — fastest and cheapest.'
 ---

@@ -64,48 +64,48 @@ quiz:
     question: 'ทำไมต้องบอกว่า “ค่าต่ำสุดบน grid” ไม่ใช่ “จุดต่ำสุดที่แท้จริง”'
     questionEn: 'Why must we say "minimum on the grid" rather than "the true minimum"?'
     choices:
-      - 'เพราะ grid search ให้ค่าประมาณ ความละเอียดขึ้นกับจำนวนจุดที่ค้น'
-      - 'เพราะแบบจำลองผิด'
       - 'เพราะข้อมูลมี noise'
       - 'เพราะต้องใช้ Excel'
+      - 'เพราะ grid search ให้ค่าประมาณ ความละเอียดขึ้นกับจำนวนจุดที่ค้น'
+      - 'เพราะแบบจำลองผิด'
     choicesEn:
-      - 'Because grid search gives an approximation whose resolution depends on the number of grid points'
-      - 'Because the model is wrong'
       - 'Because the data has noise'
       - 'Because Excel is required'
-    answer: 0
+      - 'Because grid search gives an approximation whose resolution depends on the number of grid points'
+      - 'Because the model is wrong'
+    answer: 2
     why: 'grid 41×41 ให้ค่าประมาณที่ละเอียดระดับหนึ่ง ถ้าใช้ 81×81 หรือแก้สมการวิเคราะห์ จุดอาจขยับเล็กน้อย'
     whyEn: 'A 41×41 grid gives one level of approximation; an 81×81 grid or analytic solution may shift the point slightly.'
   - id: d5-q4
     question: 'ถ้าจุด optimal คือ x₁ = 0.550 และ mold temperature ตั้งช่วง 180–220 °C (center 200, half 20) ค่าจริงคือเท่าไร'
     questionEn: 'If the optimal point is x₁ = 0.550 and mold temperature spans 180–220 °C (center 200, half 20), what is the actual value?'
     choices:
-      - '200 °C'
-      - '211 °C'
       - '189 °C'
       - '220 °C'
+      - '200 °C'
+      - '211 °C'
     choicesEn:
-      - '200 °C'
-      - '211 °C'
       - '189 °C'
       - '220 °C'
-    answer: 1
+      - '200 °C'
+      - '211 °C'
+    answer: 3
     why: '200 + 20 × 0.550 = 211 °C — แปลงโค้ดกลับเป็นหน่วยจริง: center 200 °C บวก ครึ่งช่วง 20 คูณค่าโค้ด 0.550 ถ้าลืมแปลงกลับ จะตั้งเครื่องผิดไป 11 องศา'
     whyEn: '200 + 20 × 0.550 = 211 °C — converting coded back to actual units: center 200 plus half-range 20 times coded 0.550; forgetting to convert sets the machine off by 11 °C.'
   - id: d5-q5
     question: '“optimal window” ต่างจาก “optimal point” อย่างไร'
     questionEn: 'How does an "optimal window" differ from an "optimal point"?'
     choices:
-      - 'ไม่ต่างกัน'
       - 'window คือช่วงค่าที่ให้ผลใกล้เคียงจุดที่ดีที่สุด ทนต่อความคลาดเคลื่อนได้มากกว่า'
       - 'window ใช้กับ 3 ปัจจัยเท่านั้น'
       - 'window คือค่าที่แย่ที่สุด'
+      - 'ไม่ต่างกัน'
     choicesEn:
-      - 'No difference'
       - 'A window is a range of settings giving near-best results and more tolerance to variation'
       - 'A window is used only for 3 factors'
       - 'A window is the worst value'
-    answer: 1
+      - 'No difference'
+    answer: 0
     why: 'การตั้งเครื่องจริงไม่เป๊ะถึงทศนิยม การเลือกช่วงที่ให้ผลดีใกล้เคียงกันจึงปลอดภัยกว่าจุดเดียว'
     whyEn: 'Real machine settings are not exact to decimals; picking a range with similarly good results is safer than a single point.'
   - id: d5-q6

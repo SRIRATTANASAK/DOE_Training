@@ -32,16 +32,16 @@ quiz:
     question: 'หลังปรับกระบวนการแล้ว Ppk ในเคสนี้เป็นเท่าไร'
     questionEn: 'What is the post-adjustment Ppk in this case?'
     choices:
-      - '0.857'
-      - '1.500'
       - '1.669'
       - '2.000'
+      - '0.857'
+      - '1.500'
     choicesEn:
-      - '0.857'
-      - '1.500'
       - '1.669'
       - '2.000'
-    answer: 2
+      - '0.857'
+      - '1.500'
+    answer: 0
     why: 'mean 10.0000 · SD 0.03995 ⇒ min(0.20, 0.20) ÷ (3×0.03995) = 1.669'
     whyEn: 'mean 10.0000 · SD 0.03995 ⇒ min(0.20, 0.20) ÷ (3×0.03995) = 1.669'
   - id: d6-q2
@@ -64,32 +64,32 @@ quiz:
     question: 'ถ้า Ppk หลังปรับยังไม่ถึง 1.67 แต่ดีขึ้นจาก 0.857 ควรทำอย่างไร'
     questionEn: 'If post-adjustment Ppk improves from 0.857 but still misses 1.67, what should you do?'
     choices:
+      - 'หยุดโครงการ'
       - 'รายงานว่าผ่าน'
       - 'รายงานตามจริงและวางแผนรอบต่อไป (ลด variation หรือขยายขอบเขตปัจจัย)'
       - 'เปลี่ยนเกณฑ์เป็น 1.0'
-      - 'หยุดโครงการ'
     choicesEn:
+      - 'Stop the project'
       - 'Report pass'
       - 'Report honestly and plan the next round (reduce variation or expand factor ranges)'
       - 'Lower the criterion to 1.0'
-      - 'Stop the project'
-    answer: 1
+    answer: 2
     why: 'เกณฑ์ที่ตกลงไว้ก่อนเริ่มไม่ควรเปลี่ยนตามผล — ถ้าไม่ถึง ต้องวางแผนรอบใหม่'
     whyEn: 'Do not change pre-agreed criteria to fit the outcome; if it falls short, plan another round.'
   - id: d6-q4
     question: 'ข้อใด “ไม่ควร” อยู่ในรายงาน DOE'
     questionEn: 'Which item should NOT be in a DOE report?'
     choices:
+      - 'ช่วงทำนายของแบบจำลอง'
       - 'ลำดับการรันและวิธีสุ่ม'
       - 'เงื่อนไขที่ควบคุมไม่ได้'
       - 'ความคิดเห็นส่วนตัวว่า “น่าจะเพราะพนักงาน”'
-      - 'ช่วงทำนายของแบบจำลอง'
     choicesEn:
+      - 'Model prediction intervals'
       - 'Run order and randomization method'
       - 'Uncontrolled conditions'
       - 'Personal opinion such as "probably the operator"'
-      - 'Model prediction intervals'
-    answer: 2
+    answer: 3
     why: 'รายงานต้องมีหลักฐาน ไม่ใช่ความเห็น — ถ้าจะกล่าวถึงคน ต้องมีข้อมูลและข้อเท็จจริงรองรับ'
     whyEn: 'Reports require evidence, not opinions; any mention of people must be backed by data and facts.'
   - id: d6-q5
@@ -133,6 +133,10 @@ import En from '../../components/En.astro';
 ## เฟส 3: เลือกจุดตั้ง
 
 <En>Phase 3: select operating settings</En>
+
+gap ของการประกอบขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป: ชิ้นที่โก่งมาก ประกอบแล้วระยะห่างจะกระจายและเยื้องจากเป้า — เฟส 3 จึงไม่ได้เลือกจุดที่ warpage ต่ำที่สุด แต่เลือกจุดที่ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบตามน้ำหนักที่กำหนด
+
+<En>The assembly gap depends on how much the molded part warps: the more warped the part, the wider and more off-centre the gap. Phase 3 therefore does not take the lowest-warpage point; it takes the point that balances warpage against cycle time at the chosen weight.</En>
 
 <SlideVisual lessonId="d6-3" slideIndex={1} />
 

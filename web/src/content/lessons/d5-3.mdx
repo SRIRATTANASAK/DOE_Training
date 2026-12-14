@@ -32,48 +32,48 @@ quiz:
     question: 'desirability ใช้แก้ปัญหาอะไร'
     questionEn: 'What problem does desirability solve?'
     choices:
-      - 'รวมหลายเป้าหมายที่หน่วยต่างกันให้เป็นคะแนนเดียว'
-      - 'เพิ่มจำนวนรัน'
       - 'ลด noise ของเครื่องวัด'
       - 'ทำให้ Ppk สูงขึ้นอัตโนมัติ'
+      - 'รวมหลายเป้าหมายที่หน่วยต่างกันให้เป็นคะแนนเดียว'
+      - 'เพิ่มจำนวนรัน'
     choicesEn:
-      - 'Combines multiple goals with different units into a single score'
-      - 'Increases the run count'
       - 'Reduces measurement gauge noise'
       - 'Automatically raises Ppk'
-    answer: 0
+      - 'Combines multiple goals with different units into a single score'
+      - 'Increases the run count'
+    answer: 2
     why: 'warpage หน่วย mm กับเวลารอบหน่วยวินาทีเทียบกันตรง ๆ ไม่ได้ desirability แปลงเป็น 0–1 ก่อน'
     whyEn: 'Warpage in mm and cycle time in seconds cannot be compared directly; desirability converts each to 0–1 first.'
   - id: d5-q2
     question: 'ถ้าเพิ่มน้ำหนักให้เวลารอบมากขึ้น จุดที่แนะนำจะเป็นอย่างไร'
     questionEn: 'If you give more weight to cycle time, what happens to the recommended point?'
     choices:
-      - 'เหมือนเดิมเสมอ'
-      - 'อาจขยับไปทางที่เวลารอบสั้นลง แม้ warpage จะแย่ลงเล็กน้อย'
       - 'ไม่มีคำตอบ'
       - 'ทำให้ warpage ลดลงด้วย'
+      - 'เหมือนเดิมเสมอ'
+      - 'อาจขยับไปทางที่เวลารอบสั้นลง แม้ warpage จะแย่ลงเล็กน้อย'
     choicesEn:
-      - 'Always stays the same'
-      - 'It may shift toward shorter cycle time even if warpage worsens slightly'
       - 'No answer'
       - 'It also reduces warpage'
-    answer: 1
+      - 'Always stays the same'
+      - 'It may shift toward shorter cycle time even if warpage worsens slightly'
+    answer: 3
     why: 'นี่คือการแลก (trade-off) — optimizer หาจุดที่คะแนนรวมดีที่สุดภายใต้น้ำหนักที่ตั้ง'
     whyEn: 'This is a trade-off: the optimizer finds the point with the best combined score under the chosen weights.'
   - id: d5-q3
     question: 'confirm run ต่างจากรันที่ใช้สร้างแบบจำลองอย่างไร'
     questionEn: 'How does a confirm run differ from the runs used to build the model?'
     choices:
-      - 'ไม่มีต่าง'
       - 'เป็นรันใหม่ที่จุดที่เลือก เพื่อตรวจว่าแบบจำลองทำนายได้จริง'
       - 'ใช้เครื่องมือวัดคนละตัวเสมอ'
       - 'ต้องทำ 20 ครั้ง'
+      - 'ไม่มีต่าง'
     choicesEn:
-      - 'No difference'
       - 'It is a new run at the chosen setting to verify that the model predicts reality'
       - 'It always uses a different gauge'
       - 'It must be repeated 20 times'
-    answer: 1
+      - 'No difference'
+    answer: 0
     why: 'แบบจำลองมาจากข้อมูลชุดเดิม การยืนยันต้องใช้ข้อมูลใหม่ที่จุดนั้น'
     whyEn: 'The model comes from existing data; confirmation requires new data at that setting.'
   - id: d5-q4
@@ -96,32 +96,32 @@ quiz:
     question: 'ข้อใดควรอยู่ใน checklist ก่อนปรับไลน์'
     questionEn: 'Which item belongs in the checklist before adjusting the production line?'
     choices:
-      - 'บันทึกค่าตั้งจริงที่เครื่องทำได้'
       - 'รันยืนยันซ้ำ 3–5 ครั้ง'
       - 'ตกลงเกณฑ์ตัดสินล่วงหน้า'
       - 'ทั้งหมดข้างต้น'
+      - 'บันทึกค่าตั้งจริงที่เครื่องทำได้'
     choicesEn:
-      - 'Record the actual settings the machine can achieve'
       - 'Run 3–5 confirm runs'
       - 'Agree on decision criteria in advance'
       - 'All of the above'
-    answer: 3
+      - 'Record the actual settings the machine can achieve'
+    answer: 2
     why: 'ครบทั้งสามข้อ: ตั้งได้จริงไหม ยืนยันแล้วหรือยัง และเกณฑ์ที่ตกลงกันก่อนเห็นผล'
     whyEn: 'All three: whether it can be set in practice, whether it is confirmed, and the criteria agreed upon before seeing results.'
   - id: d5-q6
     question: 'ทำไมต้องเลือก “ช่วง” ของค่าตั้ง ไม่ใช่ค่าเดียว'
     questionEn: 'Why should you choose a "window" of settings rather than a single value?'
     choices:
-      - 'เพื่อให้พนักงานตั้งเครื่องได้ง่ายและทนต่อ drift'
       - 'เพราะแบบจำลองไม่มีความหมาย'
       - 'เพื่อลดจำนวนรัน'
       - 'เพราะกฎหมายกำหนด'
+      - 'เพื่อให้พนักงานตั้งเครื่องได้ง่ายและทนต่อ drift'
     choicesEn:
-      - 'So operators can set the machine easily and tolerate drift'
       - 'Because the model has no meaning'
       - 'To reduce the run count'
       - 'Because the law requires it'
-    answer: 0
+      - 'So operators can set the machine easily and tolerate drift'
+    answer: 3
     why: 'การตั้งเครื่องมีความคลาดเคลื่อนตามธรรมชาติ ช่วงที่ยอมรับได้ช่วยให้ผลยังอยู่ในเป้า'
     whyEn: 'Machine setup has natural variation; an acceptable window keeps the output on target.'
 ---

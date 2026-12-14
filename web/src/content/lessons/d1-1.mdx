@@ -32,16 +32,16 @@ quiz:
     question: 'ลองทีละปัจจัย (OFAT) 3 ปัจจัย 3 ระดับ ใช้ 7 รัน ข้อจำกัดที่สำคัญที่สุดคือ'
     questionEn: 'OFAT with 3 factors at 3 levels uses 7 runs. What is its main limitation?'
     choices:
-      - 'ใช้เวลาเครื่องนานเกินไป'
       - 'มองไม่เห็น interaction ระหว่างปัจจัย'
       - 'คำนวณผิดเพราะไม่มีสูตร'
       - 'ต้องใช้ผู้ทดลองหลายคน'
+      - 'ใช้เวลาเครื่องนานเกินไป'
     choicesEn:
-      - 'Takes too much machine time.'
       - 'Cannot see interaction between factors.'
       - 'Miscalculates due to no formula.'
       - 'Requires multiple operators.'
-    answer: 1
+      - 'Takes too much machine time.'
+    answer: 0
     why: 'OFAT ขยับทีละปัจจัย จึงไม่มีการทดลองใดที่ปัจจัยหลายตัวเปลี่ยนพร้อมกัน — interaction จึงตรวจจับไม่ได้'
     whyEn: 'OFAT moves one factor at a time, so multiple factors never change together — interaction cannot be detected.'
   - id: d1-q2
@@ -64,48 +64,48 @@ quiz:
     question: 'ถ้ามี interaction แรง การนำผลเดี่ยวของ OFAT มาบวกกันทำนายผลรวมจะเป็นอย่างไร'
     questionEn: 'With strong interaction, what happens when adding OFAT individual effects to predict the total?'
     choices:
+      - 'แม่นถ้าตัวอย่างมากพอ'
       - 'แม่นเสมอ'
       - 'มักทำนายผิด เพราะผลรวมไม่ได้เป็นแบบบวกตรง (additive)'
       - 'ทำนายได้แต่ต้องคูณแทนบวก'
-      - 'แม่นถ้าตัวอย่างมากพอ'
     choicesEn:
+      - 'Accurate with enough samples'
       - 'Always accurate'
       - 'Often wrong, because the total is not additive'
       - 'Predictable by multiplying instead of adding'
-      - 'Accurate with enough samples'
-    answer: 1
+    answer: 2
     why: 'OFAT สมมติว่า y = base + ผลของ A + ผลของ B แต่เมื่อมี AB ต้องบวกพจน์ A×B ด้วย ไม่งั้นทำนายสูงหรือต่ำเกินจริง'
     whyEn: 'OFAT assumes y = base + A effect + B effect, but with AB you must add A×B, or predictions over- or under-shoot.'
   - id: d1-q4
     question: 'ถ้าต้องการเห็น “ความโค้ง” ของพื้นผิวผลตอบด้วย full factorial 3 ระดับ 3 ปัจจัย ต้องใช้กี่รัน'
     questionEn: 'To see response surface "curvature" with a 3-level, 3-factor full factorial, how many runs are needed?'
     choices:
+      - '36 รัน'
       - '8 รัน'
       - '12 รัน'
       - '27 รัน'
-      - '36 รัน'
     choicesEn:
+      - '36 runs'
       - '8 runs'
       - '12 runs'
       - '27 runs'
-      - '36 runs'
-    answer: 2
+    answer: 3
     why: '3³ = 27 รัน คือราคาที่ต้องจ่ายถ้าใช้ 3 ระดับทุกปัจจัย — ทางเลือกที่ถูกกว่าคือ 2^k + center point หรือใช้ RSM (D5)'
     whyEn: '3³ = 27 runs is the cost of 3 levels per factor — a cheaper option is 2^k + center point or RSM (D5).'
   - id: d1-q5
     question: 'ข้อใดอธิบายว่า “DOE ให้มากกว่า” ได้ถูกที่สุด'
     questionEn: 'Which best explains why "DOE gives more"?'
     choices:
-      - 'DOE ใช้รันน้อยกว่าทุกกรณี'
       - 'DOE ให้ทั้งค่าที่วัดได้และโมเดลที่ทำนายจุดที่ยังไม่ได้ทดลอง'
       - 'DOE ไม่ต้องมีสัญญาณรบกวน'
       - 'DOE ให้ผลแม่นโดยไม่ต้องคำนวณ'
+      - 'DOE ใช้รันน้อยกว่าทุกกรณี'
     choicesEn:
-      - 'DOE always uses fewer runs.'
       - 'DOE gives both measured values and a model to predict untested points.'
       - 'DOE has no noise.'
       - 'DOE is accurate without calculation.'
-    answer: 1
+      - 'DOE always uses fewer runs.'
+    answer: 0
     why: 'จุดแข็งจริงของ DOE คือโครงสร้างการทดลองที่ทำให้สร้างโมเดลได้ จึงทำนายและบอกทิศทางต่อได้ ไม่ใช่แค่ประหยัดรันเสมอ (ที่ 3 ปัจจัย 2³ = 8 รัน ใกล้กับ OFAT 7 รัน)'
     whyEn: 'DOE strength is its structured design that builds a model to predict and guide next steps, not just fewer runs (at 3 factors, 2³ = 8 runs vs OFAT 7 runs).'
 ---

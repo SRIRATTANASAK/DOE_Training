@@ -34,16 +34,16 @@ quiz:
     question: 'p-value = 0.03 หมายถึงอะไร'
     questionEn: 'What does p-value = 0.03 mean?'
     choices:
-      - 'ความน่าจะเป็นที่สมมติฐานว่าง (H0) เป็นจริง เท่ากับ 3%'
       - 'ถ้า H0 เป็นจริง ความน่าจะเป็นการเห็นข้อมูลสุดขั้วเท่านี้หรือกว่านี้ ≈ 3%'
       - 'มีตัวอย่างผิด 3% ในชุดข้อมูล'
       - 'ขนาด effect คือ 3% ของค่าเฉลี่ย'
+      - 'ความน่าจะเป็นที่สมมติฐานว่าง (H0) เป็นจริง เท่ากับ 3%'
     choicesEn:
-      - 'The probability that the null hypothesis (H0) is true is 3%.'
       - 'If H0 is true, the probability of seeing data this extreme or more is ≈ 3%.'
       - '3% of samples in the dataset are wrong.'
       - 'The effect size is 3% of the mean.'
-    answer: 1
+      - 'The probability that the null hypothesis (H0) is true is 3%.'
+    answer: 0
     why: 'p-value คือความน่าจะเป็นของ “ข้อมูล” ภายใต้สมมติฐานว่า H0 จริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง และไม่ใช่ขนาด effect'
     whyEn: 'p-value is the probability of the "data" assuming H0 is true, not the probability that H0 is true, and not the effect size.'
   - id: d0-q2
@@ -66,32 +66,32 @@ quiz:
     question: 'เปรียบเทียบแรงดึงเฉลี่ยของรอยเชื่อม 3 สูตรการเชื่อม ควรใช้การทดสอบใด'
     questionEn: 'To compare mean tensile strength of 3 weld formulas, which test should you use?'
     choices:
+      - 'chi-square test'
       - 't-test สองกลุ่มอิสระ'
       - 'ANOVA แล้วตามด้วยการเปรียบเทียบเชิงพหุ (F = MS_between / MS_within)'
       - 'paired t-test'
-      - 'chi-square test'
     choicesEn:
+      - 'chi-square test'
       - 'Two-sample independent t-test'
       - 'ANOVA followed by multiple comparisons (F = MS_between / MS_within)'
       - 'paired t-test'
-      - 'chi-square test'
-    answer: 1
+    answer: 2
     why: 'เทียบค่าเฉลี่ย 3 กลุ่มขึ้นไปใช้ ANOVA (สถิติ F) ถ้าทำ t-test ซ้ำหลายคู่จะทำให้ความผิดพลาดแบบที่ 1 (Type I) บวม'
     whyEn: 'To compare 3 or more group means, use ANOVA (F statistic). Repeating pairwise t-tests inflates Type I error.'
   - id: d0-q4
     question: 'ช่วงความเชื่อมั่น 95% ของผลต่าง (A − B) คือ 1.2 ถึง 4.8 ข้อใดถูก'
     questionEn: 'The 95% confidence interval for (A − B) is 1.2 to 4.8. Which is correct?'
     choices:
-      - 'ที่ระดับ 95% ผลต่างไม่เป็นศูนย์ และ A มากกว่า B'
       - 'ที่ระดับ 95% ผลต่างเป็นศูนย์'
       - 'A เท่ากับ B เพราะช่วงไม่ครอส 10'
       - 'ต้องมีตัวอย่างอย่างน้อย 100 ชิ้น'
+      - 'ที่ระดับ 95% ผลต่างไม่เป็นศูนย์ และ A มากกว่า B'
     choicesEn:
-      - 'At 95% confidence, the difference is non-zero and A is greater than B.'
       - 'At 95% confidence, the difference is zero.'
       - 'A equals B because the interval does not cross 10.'
       - 'At least 100 samples are required.'
-    answer: 0
+      - 'At 95% confidence, the difference is non-zero and A is greater than B.'
+    answer: 3
     why: 'ช่วงความเชื่อมั่นไม่ครอสศูนย์และเป็นบวกทั้งหมด ⇒ ที่ระดับ 95% ผลต่างเป็นบวก สอดคล้องกับ p < 0.05'
     whyEn: 'The confidence interval does not cross zero and is all positive ⇒ at 95%, the difference is positive, consistent with p < 0.05.'
   - id: d0-q5
@@ -140,22 +140,22 @@ quiz:
       - 'p-value is the probability that H0 is true.'
       - 'effect size helps tell if a difference is large enough in practice.'
     answer: 2
-    why: 'ข้อ 3 ผิดชัดเจน — p-value ไม่ใช่ความน่าจะเป็นของ H0 (นี่คือความเข้าใจผิดที่พบบ่อยที่สุด)'
-    whyEn: 'Choice 3 is clearly false — p-value is not the probability of H0 (the most common misconception).'
+    why: 'คำตอบที่ผิดคือข้อความ “p-value คือความน่าจะเป็นที่ H0 เป็นจริง” — p-value ไม่ใช่ความน่าจะเป็นของ H0 (นี่คือความเข้าใจผิดที่พบบ่อยที่สุด)'
+    whyEn: 'The false statement is “p-value is the probability that H0 is true” — p-value is not the probability of H0 (the most common misconception).'
   - id: d0-q8
     question: 'ก่อนเริ่ม DOE ผู้เรียนควรเข้าใจเรื่องใดน้อยที่สุด'
     questionEn: 'Before starting DOE, which topic is least essential to understand?'
     choices:
+      - 'ความสัมพันธ์ระหว่างขนาดตัวอย่างกับความเชื่อมั่น'
       - 'ความแปรปรวน (variation) และสัญญาณรบกวน'
       - 'การทดสอบสมมติฐานและ p-value'
       - 'การออกแบบฐานข้อมูลของโรงงาน'
-      - 'ความสัมพันธ์ระหว่างขนาดตัวอย่างกับความเชื่อมั่น'
     choicesEn:
+      - 'Relationship between sample size and confidence'
       - 'Variation and noise'
       - 'Hypothesis testing and p-value'
       - 'Factory database design'
-      - 'Relationship between sample size and confidence'
-    answer: 2
+    answer: 3
     why: 'DOE ใช้ variation, hypothesis test และขนาดตัวอย่างเป็นพื้นฐาน ส่วนการออกแบบฐานข้อมูลไม่เกี่ยวกับการวิเคราะห์การทดลอง'
     whyEn: 'DOE relies on variation, hypothesis testing, and sample size; database design is unrelated to experiment analysis.'
 ---

@@ -47,64 +47,64 @@ quiz:
     question: 'ค่า y ที่ใช้ใน interaction plot คืออะไร'
     questionEn: 'What y values are plotted in an interaction plot?'
     choices:
+      - 'ค่า effect ของแต่ละปัจจัย'
       - 'ค่า y ของรันแรกในแต่ละกลุ่ม'
       - 'ค่าเฉลี่ยของแต่ละช่อง (ปัจจัยที่เหลือถูกยุบรวม)'
       - 'ผลรวมของทุกช่อง'
-      - 'ค่า effect ของแต่ละปัจจัย'
     choicesEn:
+      - 'Effect of each factor'
       - 'y of the first run in each group'
       - 'Cell mean of each combination (other factors collapsed)'
       - 'Sum of all cells'
-      - 'Effect of each factor'
-    answer: 1
+    answer: 2
     why: 'ถ้าใช้ค่าเดียวจะปน noise — กราฟ interaction ใช้ cell mean เสมอ'
     whyEn: 'A single value includes noise — interaction plots always use cell means.'
   - id: d3-q3
     question: 'ในข้อมูลแรงดึง คู่ใดมี interaction แทบไม่มี'
     questionEn: 'In the tensile dataset, which pair has almost no interaction?'
     choices:
-      - 'A × B'
-      - 'A × C'
       - 'ทั้ง A×B และ B×C'
       - 'ทุกคู่มีเท่ากัน'
-    choicesEn:
       - 'A × B'
       - 'A × C'
+    choicesEn:
       - 'Both A×B and B×C'
       - 'All pairs are equal'
-    answer: 1
+      - 'A × B'
+      - 'A × C'
+    answer: 3
     why: 'AC = −0.075 N — เส้นของ A ที่ C ต่ำ/สูงเกือบขนานกัน (43.65→43.2 กับ 54.35→53.75)'
     whyEn: 'AC = −0.075 N — A lines at low/high C are nearly parallel (43.65→43.2 vs. 54.35→53.75).'
   - id: d3-q4
     question: 'เมื่อพบ interaction แรง วิธีจูนที่ผิดคือข้อใด'
     questionEn: 'When strong interaction is found, which tuning method is wrong?'
     choices:
-      - 'จูนสองปัจจัยพร้อมกันเป็นคู่'
       - 'จูนทีละตัวจนได้ค่าที่ดีที่สุดแล้วหยุด'
       - 'ทดลองจุดที่ปัจจัยคู่นี้เข้าคู่กัน'
       - 'ยืนยันผลด้วยการรันซ้ำ'
+      - 'จูนสองปัจจัยพร้อมกันเป็นคู่'
     choicesEn:
-      - 'Tune both factors together as a pair'
       - 'Tune one at a time until best and stop'
       - 'Test points where the pair works together'
       - 'Confirm with replicate runs'
-    answer: 1
+      - 'Tune both factors together as a pair'
+    answer: 0
     why: 'การจูนทีละตัวจะหยุดที่จุดที่อาจไม่ใช่จุดเด่นของคู่นั้น — นี่คือกับดัก OFAT ใน D1.2'
     whyEn: 'One-at-a-time tuning stops at a suboptimal spot — the OFAT trap from D1.2.'
   - id: d3-q5
     question: 'ถ้าเส้นตัดกัน (crossing) หมายความว่าอย่างไรในทางปฏิบัติ'
     questionEn: 'What does crossing lines mean in practice?'
     choices:
+      - 'ตัววัดเสีย'
       - 'ระดับที่ดีของปัจจัยหนึ่งขึ้นกับอีกระดับของอีกปัจจัย'
       - 'ไม่มีผลอะไร'
       - 'ควรลบปัจจัยหนึ่งออก'
-      - 'ตัววัดเสีย'
     choicesEn:
+      - 'Broken gauge.'
       - 'The best level of one factor depends on the level of the other.'
       - 'No effect at all.'
       - 'Remove one factor.'
-      - 'Broken gauge.'
-    answer: 0
+    answer: 1
     why: 'เส้นตัด = อันดับความดีสลับกัน — ต้องเลือกคู่ระดับที่ชนะร่วมกัน ไม่ใช่ optimum ของแต่ละตัว'
     whyEn: 'Crossing = ranking flips — pick the winning pair together, not separate optima.'
 ---

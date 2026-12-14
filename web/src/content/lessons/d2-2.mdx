@@ -34,16 +34,16 @@ quiz:
     question: 'การสุ่มลำดับการรัน (randomization) มีไว้เพื่ออะไร'
     questionEn: 'What is randomization of run order for?'
     choices:
-      - 'ทำให้ผลการทดลองออกมาดูดี'
       - 'กัน bias จากปัจจัยที่ค่อย ๆ เปลี่ยนตามเวลา เช่น อุณหภูมิห้องหรือการสึกของเครื่องมือ'
       - 'ลดจำนวนรัน'
       - 'ทำให้ไม่ต้องทำ center point'
+      - 'ทำให้ผลการทดลองออกมาดูดี'
     choicesEn:
-      - 'Make experiment results look good.'
       - 'Guard against bias from time-drifting factors like room temperature or tool wear.'
       - 'Reduce run count.'
       - 'Skip center points.'
-    answer: 1
+      - 'Make experiment results look good.'
+    answer: 0
     why: 'ถ้าเรียงรันตามระดับปัจจัย (เช่นทำ low ทั้งหมดก่อน) การเลื่อนลอยของสภาพแวดล้อมจะปนกับ effect ของปัจจัย'
     whyEn: 'If runs are ordered by factor level (e.g., all low first), environmental drift mixes with factor effects.'
   - id: d2-q2
@@ -66,48 +66,48 @@ quiz:
     question: 'center point 3 จุดให้ข้อมูลอะไรเพิ่ม'
     questionEn: 'What extra information do 3 center points provide?'
     choices:
+      - 'ทำให้ดีไซน์กลายเป็น full factorial'
       - 'เพิ่มจำนวนซ้ำเพื่อให้ p-value เล็กลงเท่านั้น'
       - 'ตรวจความโค้ง (curvature) และประมาณสัญญาณรบกวนแบบ pure error'
       - 'บอก interaction ได้ทุกอันดับ'
-      - 'ทำให้ดีไซน์กลายเป็น full factorial'
     choicesEn:
+      - 'Turn the design into a full factorial.'
       - 'Only add replicates to shrink p-value.'
       - 'Check curvature and estimate noise as pure error.'
       - 'Show all interaction orders.'
-      - 'Turn the design into a full factorial.'
-    answer: 1
+    answer: 2
     why: 'ถ้าค่าเฉลี่ย center ต่างจากค่าเฉลี่ยมุมอย่างมีนัยสำคัญ แปลว่าพื้นผิวมีความโค้ง และ center ที่ทำซ้ำยังให้ pure error ด้วย'
     whyEn: 'If center mean differs significantly from corner mean, the surface has curvature, and repeated centers give pure error.'
   - id: d2-q4
     question: 'ทำไมต้องกำหนดเกณฑ์ตัดสิน (accept criteria) ก่อนเห็นข้อมูล'
     questionEn: 'Why set acceptance criteria before seeing the data?'
     choices:
-      - 'เพื่อให้รายงานสวยขึ้น'
-      - 'เพื่อกันการเลือกเกณฑ์ย้อนหลังให้ผลออกมาผ่าน'
       - 'เพราะกฎหมายกำหนด'
       - 'เพื่อลดจำนวนรัน'
+      - 'เพื่อให้รายงานสวยขึ้น'
+      - 'เพื่อกันการเลือกเกณฑ์ย้อนหลังให้ผลออกมาผ่าน'
     choicesEn:
-      - 'To make the report look nicer.'
-      - 'To prevent picking criteria afterward so results pass.'
       - 'Because the law requires it.'
       - 'To reduce run count.'
-    answer: 1
+      - 'To make the report look nicer.'
+      - 'To prevent picking criteria afterward so results pass.'
+    answer: 3
     why: 'ถ้าตั้งเกณฑ์หลังเห็นข้อมูล มีแนวโน้มจะปรับเกณฑ์ให้ตรงกับผลที่ได้ (moving the goalposts) ทำให้การตัดสินใจไม่น่าเชื่อถือ'
     whyEn: 'Setting criteria after seeing data tempts moving the goalposts to fit results, undermining decision credibility.'
   - id: d2-q5
     question: 'ใบวางแผน A4 ที่ดีควรมีอะไร “น้อยที่สุด”'
     questionEn: 'Which item is least needed in a good A4 planning sheet?'
     choices:
-      - 'ปัจจัยและระดับ พร้อมหน่วย'
-      - 'ลำดับการรันและวิธีสุ่ม'
       - 'ตารางผลการวิเคราะห์ ANOVA เต็มรูปแบบ'
       - 'เกณฑ์ผ่านและผู้รับผิดชอบ'
+      - 'ปัจจัยและระดับ พร้อมหน่วย'
+      - 'ลำดับการรันและวิธีสุ่ม'
     choicesEn:
-      - 'Factors and levels with units'
-      - 'Run order and randomization method'
       - 'Full ANOVA analysis results table'
       - 'Pass criteria and owner'
-    answer: 2
+      - 'Factors and levels with units'
+      - 'Run order and randomization method'
+    answer: 0
     why: 'ใบวางแผนคือเอกสาร “ก่อนทำการทดลอง” ไม่ใช่รายงานผล — ตารางวิเคราะห์เป็นของขั้นถัดไป'
     whyEn: 'The planning sheet is a pre-experiment document, not a results report — ANOVA tables come later.'
 ---

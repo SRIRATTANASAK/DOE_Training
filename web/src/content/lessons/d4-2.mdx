@@ -34,16 +34,16 @@ quiz:
     question: 'defining relation ของดีไซน์ 2⁴⁻¹ ที่ใช้ D = ABC คือข้อใด'
     questionEn: 'What is the defining relation of a 2⁴⁻¹ design using D = ABC?'
     choices:
-      - 'I = ABCD'
       - 'I = ABD'
       - 'I = ABC'
       - 'I = D'
+      - 'I = ABCD'
     choicesEn:
-      - 'I = ABCD'
       - 'I = ABD'
       - 'I = ABC'
       - 'I = D'
-    answer: 0
+      - 'I = ABCD'
+    answer: 3
     why: 'คูณทั้งสองข้างของ D = ABC ด้วย D จะได้ D² = ABCD และ D² = I จึงได้ I = ABCD'
     whyEn: 'Multiply both sides of D = ABC by D to get D² = ABCD, and since D² = I, I = ABCD.'
   - id: d4-q2
@@ -82,48 +82,48 @@ quiz:
     question: 'foldover ช่วยเรื่องอะไร'
     questionEn: 'What does foldover help with?'
     choices:
+      - 'ลบ interaction ออก'
       - 'เพิ่มจำนวนรันโดยไม่จำเป็น'
       - 'แยก main effect ออกจาก interaction 2 ปัจจัยที่ปนอยู่'
       - 'ทำให้ดีไซน์เป็น full factorial'
-      - 'ลบ interaction ออก'
     choicesEn:
+      - 'Deletes interactions.'
       - 'Adds unnecessary runs.'
       - 'Separates main effects from aliased 2-factor interactions.'
       - 'Turns the design into full factorial.'
-      - 'Deletes interactions.'
-    answer: 1
+    answer: 2
     why: 'เมื่อรันชุดกลับเครื่องหมายแล้วนำมารวมกัน คำที่ปนกันจะกลับเครื่องหมายและหักล้างกัน เหลือ main effect กับ 3-factor interaction'
     whyEn: 'Combining sign-flipped runs cancels aliased 2fi terms, leaving main effects with 3-factor interactions.'
   - id: d4-q5
     question: 'ข้อใดเป็น alias ที่ “อันตราย” ที่สุดในงานจริง'
     questionEn: 'Which alias is most "dangerous" in practice?'
     choices:
-      - 'main effect ปนกับ interaction 3 ปัจจัย'
-      - 'main effect ปนกับ interaction 2 ปัจจัย'
       - '2fi ปนกับ 3fi'
       - 'main effect ปนกับ 4fi'
+      - 'main effect ปนกับ interaction 3 ปัจจัย'
+      - 'main effect ปนกับ interaction 2 ปัจจัย'
     choicesEn:
-      - 'main effect aliased with 3-factor interaction'
-      - 'main effect aliased with 2-factor interaction'
       - '2fi aliased with 3fi'
       - 'main effect aliased with 4fi'
-    answer: 1
+      - 'main effect aliased with 3-factor interaction'
+      - 'main effect aliased with 2-factor interaction'
+    answer: 3
     why: 'interaction 2 ปัจจัยเกิดได้บ่อยในงานจริง จึงมีโอกาสสูงที่จะหลอกว่าเป็น main effect'
     whyEn: '2-factor interactions occur often in practice, so they easily masquerade as main effects.'
   - id: d4-q6
     question: 'ถ้าพบว่า effect ของ E ใหญ่ผิดปกติในดีไซน์ res III ควรทำอะไรต่อ'
     questionEn: 'If E shows an unusually large effect in a res III design, what should you do next?'
     choices:
-      - 'สรุปว่า E เป็นปัจจัยสำคัญทันที'
       - 'ตรวจว่า E ปนกับ interaction คู่ใด แล้วทำ foldover หรือ full factorial ยืนยัน'
       - 'ลบ E ออก'
       - 'เพิ่ม center point'
+      - 'สรุปว่า E เป็นปัจจัยสำคัญทันที'
     choicesEn:
-      - 'Conclude E is active immediately.'
       - 'Check which 2fi aliases E, then confirm with foldover or full factorial.'
       - 'Remove E.'
       - 'Add center points.'
-    answer: 1
+      - 'Conclude E is active immediately.'
+    answer: 0
     why: 'ใน res III main effect ทุกตัวปนกับ 2fi — ต้องยืนยันก่อนลงทุนปรับไลน์'
     whyEn: 'In res III every main effect aliases 2fi — confirm before changing the line.'
 ---

@@ -32,32 +32,32 @@ quiz:
     question: 'สูตร effect ของปัจจัยหนึ่งคือข้อใด'
     questionEn: 'Which is the formula for a factor effect?'
     choices:
-      - 'ผลรวม y ทั้งหมด ÷ จำนวนรัน'
-      - '(ผลรวม y ฝั่ง + − ผลรวม y ฝั่ง −) ÷ (ครึ่งหนึ่งของจำนวนรัน)'
       - 'ค่าสูงสุด − ค่าต่ำสุด'
       - 'ค่าเฉลี่ยฝั่ง + เท่านั้น'
+      - 'ผลรวม y ทั้งหมด ÷ จำนวนรัน'
+      - '(ผลรวม y ฝั่ง + − ผลรวม y ฝั่ง −) ÷ (ครึ่งหนึ่งของจำนวนรัน)'
     choicesEn:
-      - 'Sum of all y ÷ run count'
-      - '(Sum of y on + side − sum of y on − side) ÷ (half of run count)'
       - 'Max − Min'
       - 'Mean of + side only'
-    answer: 1
+      - 'Sum of all y ÷ run count'
+      - '(Sum of y on + side − sum of y on − side) ÷ (half of run count)'
+    answer: 3
     why: 'ตัวหารคือ n/2 เพราะแต่ละฝั่งมี n/2 รัน — ถ้าหารด้วย n จะได้ครึ่งของ effect (ขนาด effect จึงเท่ากับ 2 เท่าของสัมประสิทธิ์)'
     whyEn: 'The divisor is n/2 because each side has n/2 runs — dividing by n gives half the effect (effect = 2 × coefficient).'
   - id: d3-q2
     question: 'ถ้า effect A = +10.625 N สัมประสิทธิ์ของ A ในสมการถดถอยเป็นเท่าไร'
     questionEn: 'If effect A = +10.625 N, what is the coefficient of A in the regression equation?'
     choices:
-      - '+10.625'
       - '+5.3125'
       - '+21.25'
       - 'บอกไม่ได้'
-    choicesEn:
       - '+10.625'
+    choicesEn:
       - '+5.3125'
       - '+21.25'
       - 'Cannot tell'
-    answer: 1
+      - '+10.625'
+    answer: 0
     why: 'effect = 2 × สัมประสิทธิ์ ⇒ สัมประสิทธิ์ = effect ÷ 2'
     whyEn: 'effect = 2 × coefficient ⇒ coefficient = effect ÷ 2.'
   - id: d3-q3
@@ -80,48 +80,48 @@ quiz:
     question: 'effect ใดใกล้ 0 ที่สุดในข้อมูลแรงดึงชุดนี้'
     questionEn: 'Which effect is closest to 0 in this tensile dataset?'
     choices:
-      - 'A (+10.625)'
       - 'B (+5.725)'
       - 'AB (+2.475)'
       - 'ABC (−0.025)'
+      - 'A (+10.625)'
     choicesEn:
-      - 'A (+10.625)'
       - 'B (+5.725)'
       - 'AB (+2.475)'
       - 'ABC (−0.025)'
-    answer: 3
+      - 'A (+10.625)'
+    answer: 2
     why: 'ABC ≈ −0.025 N คือแทบไม่มีผล — ต่างจาก noise จนไม่มีความหมายในทางปฏิบัติ'
     whyEn: 'ABC ≈ −0.025 N has virtually no effect — indistinguishable from noise.'
   - id: d3-q5
     question: 'Pareto ของ effect ใช้ทำอะไร'
     questionEn: 'What is a Pareto chart of effects used for?'
     choices:
-      - 'จัดลำดับขนาด effect เพื่อดูว่าปัจจัยไหนควรจูนก่อน'
       - 'คำนวณ p-value'
       - 'ยืนยันว่าดีไซน์ถูกต้อง'
       - 'ลบปัจจัยที่ไม่จำเป็นออกจากไลน์'
+      - 'จัดลำดับขนาด effect เพื่อดูว่าปัจจัยไหนควรจูนก่อน'
     choicesEn:
-      - 'Rank effect sizes to see which factor to tune first'
       - 'Calculate p-value'
       - 'Confirm the design is valid'
       - 'Remove unneeded factors from the line'
-    answer: 0
+      - 'Rank effect sizes to see which factor to tune first'
+    answer: 3
     why: 'Pareto เป็นเครื่องมือจัดลำดับความสำคัญ ไม่ใช่การทดสอบนัยสำคัญ — ต้องดู noise ประกอบด้วย'
     whyEn: 'Pareto is a prioritization tool, not a significance test — check noise too.'
   - id: d3-q6
     question: 'ถ้าคุณเปลี่ยนค่า y ของรันเดียวให้สูงขึ้นมาก effect ของปัจจัยที่รันนั้นอยู่ฝั่ง + จะเป็นอย่างไร'
     questionEn: 'If you raise y of a single run sharply, what happens to the effect of a factor on its + side?'
     choices:
-      - 'ไม่เปลี่ยน'
       - 'เพิ่มขึ้น เพราะผลรวมฝั่ง + เพิ่ม'
       - 'ลดลง'
       - 'กลับเครื่องหมาย'
+      - 'ไม่เปลี่ยน'
     choicesEn:
-      - 'Unchanged'
       - 'Increases, because the + side sum increases'
       - 'Decreases'
       - 'Flips sign'
-    answer: 1
+      - 'Unchanged'
+    answer: 0
     why: 'effect ขึ้นกับผลรวมของแต่ละฝั่ง — ค่า y ที่โดดผิดปกติจะดึง effect ให้เอียง จึงต้องระวัง outlier'
     whyEn: 'Effect depends on each side sum — an outlier pulls the effect, so watch for outliers.'
 ---

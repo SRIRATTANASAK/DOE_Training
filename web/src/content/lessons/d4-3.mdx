@@ -32,32 +32,32 @@ quiz:
     question: 'ดีไซน์ screening 10 ปัจจัย 16 รันนี้มี resolution เท่าไร'
     questionEn: 'What resolution does this 10-factor 16-run screening design have?'
     choices:
+      - 'full factorial'
       - 'III'
       - 'IV'
       - 'V'
-      - 'full factorial'
     choicesEn:
+      - 'full factorial'
       - 'III'
       - 'IV'
       - 'V'
-      - 'full factorial'
-    answer: 0
+    answer: 1
     why: 'คำที่สั้นที่สุดใน defining relation มี 3 ตัวอักษร (เช่น ABJ) ⇒ resolution III'
     whyEn: 'The shortest word in the defining relation has 3 letters (e.g., ABJ) ⇒ resolution III.'
   - id: d4-q2
     question: 'สาเหตุที่ main effect ในดีไซน์ res III อาจหลอกเราได้คือข้อใด'
     questionEn: 'Why can a main effect in a res III design mislead us?'
     choices:
+      - 'ไม่มี center point'
       - 'คำนวณ effect ไม่ได้'
       - 'main effect ปนกับ interaction 2 ปัจจัย ซึ่งอาจมีค่ามากกว่าตัว main effect เอง'
       - 'ข้อมูลมีน้อยเกินไป'
-      - 'ไม่มี center point'
     choicesEn:
+      - 'No center points.'
       - 'Cannot calculate effects.'
       - 'Main effects alias 2-factor interactions, which can exceed the main effect itself.'
       - 'Too little data.'
-      - 'No center points.'
-    answer: 1
+    answer: 2
     why: 'effect ที่อ่านได้คือผลรวมของ main effect + 2fi ที่ปนอยู่ ถ้า 2fi แรง จะเห็น main effect ใหญ่ทั้งที่ตัวหลักไม่มีผล'
     whyEn: 'The observed effect is main effect + aliased 2fi; a strong 2fi makes an inactive factor look large.'
   - id: d4-q3
@@ -80,48 +80,48 @@ quiz:
     question: 'หลัง screening แล้ว ขั้นตอนที่ถูกต้องคือข้อใด'
     questionEn: 'After screening, what is the right next step?'
     choices:
-      - 'ปรับเครื่องจักรตามผล screening ทันที'
       - 'ยืนยันปัจจัยที่คัดได้ด้วย full factorial หรือ foldover ก่อน'
       - 'หยุดเพราะได้คำตอบแล้ว'
       - 'เพิ่มปัจจัยเข้าไปอีก'
+      - 'ปรับเครื่องจักรตามผล screening ทันที'
     choicesEn:
-      - 'Adjust machines immediately from screening results.'
       - 'Confirm selected factors with full factorial or foldover first.'
       - 'Stop because the answer is final.'
       - 'Add more factors.'
-    answer: 1
+      - 'Adjust machines immediately from screening results.'
+    answer: 0
     why: 'screening มีไว้คัด เพราะผลยังปนกันอยู่ ต้องยืนยันก่อนลงทุนจริง'
     whyEn: 'Screening only filters because effects are aliased; confirm before investing.'
   - id: d4-q5
     question: 'ถ้าต้องแยก main effect ออกจาก 2fi ในดีไซน์ res III วิธีที่นึกถึงเป็นอันดับแรกคือ'
     questionEn: 'To separate main effects from 2fi in a res III design, what is the first method to consider?'
     choices:
+      - 'เปลี่ยนหน่วยวัด'
       - 'ทำ foldover (รันชุดกลับเครื่องหมาย)'
       - 'เพิ่ม center point'
       - 'ลบปัจจัยที่ไม่สำคัญออก'
-      - 'เปลี่ยนหน่วยวัด'
     choicesEn:
+      - 'Change units'
       - 'Run a foldover (sign-flipped runs)'
       - 'Add center points'
       - 'Drop inactive factors'
-      - 'Change units'
-    answer: 0
+    answer: 1
     why: 'การกลับเครื่องหมายทำให้คำที่ปนกันกลับทิศและหักล้างกันเมื่อนำสองชุดมารวม'
     whyEn: 'Flipping signs reverses aliased terms so they cancel when both sets are combined.'
   - id: d4-q6
     question: 'ถ้าเลือกปัจจัย A, F, G ถูกทั้งสามตัว แต่ยังเลือก J เพิ่มด้วย ผลที่ได้คือ'
     questionEn: 'If you pick A, F, G correctly but also include J, what happens?'
     choices:
+      - 'ไม่มีผลอะไร'
       - 'ถูกทั้งหมด'
       - 'ได้ตัวจริงครบแต่มีตัวเกิน ซึ่งจะทำให้เสียงบลงทุนผิดที่'
       - 'ผิดทั้งหมด'
-      - 'ไม่มีผลอะไร'
     choicesEn:
+      - 'No impact'
       - 'All correct'
       - 'All active factors found plus an extra false one, wasting budget'
       - 'All wrong'
-      - 'No impact'
-    answer: 1
+    answer: 2
     why: 'การเลือกผิดเกินมา (false positive) ทำให้ต้องลงทุนทดลองกับปัจจัยที่ไม่มีผล — เสียเวลาและงบ'
     whyEn: 'A false positive wastes time and budget testing an inactive factor.'
 ---
@@ -140,6 +140,39 @@ import En from '../../components/En.astro';
 งบประมาณจำกัด จึงใช้ดีไซน์ **2^(10−6) = 16 รัน** (resolution III)
 
 <En>The team suspects 10 factors (bath temp, concentration, time, agitation, pH, additives, etc.). Budget is tight, so they use a 2^(10−6) = 16-run design (resolution III).</En>
+
+| รหัส | ปัจจัย | หน่วย |
+|---|---|---|
+| A | อุณหภูมิอ่างชุบ (bath temperature) | °C |
+| B | ความเข้มข้นสารในอ่าง (concentration) | g/L |
+| C | เวลาแช่ (dwell time) | s |
+| D | ความเร็วการกวน (agitation) | rpm |
+| E | ค่า pH ของอ่าง | – |
+| F | ปริมาณสารเติมแต่ง (additive dose) | mL/L |
+| G | ความหนาแน่นกระแส (current density) | A/dm² |
+| H | เวลาล้างน้ำ (rinse time) | s |
+| I | อายุการใช้งานของอ่าง (bath age) | ชั่วโมงการใช้งาน |
+| J | ตำแหน่งชิ้นงานในแร็ค (rack position) | ชั้นวาง |
+
+ตัวอักษร A–J ใช้เฉพาะบทนี้ — บทอื่นใช้ตัวอักษรของตัวเอง (เช่นบท 1.2 ที่ A = อุณหภูมิเตา) ห้ามสลับข้ามบท
+
+<En>
+
+| Letter | Factor | Unit |
+|---|---|---|
+| A | Bath temperature | °C |
+| B | Bath concentration | g/L |
+| C | Dwell time | s |
+| D | Agitation | rpm |
+| E | Bath pH | – |
+| F | Additive dose | mL/L |
+| G | Current density | A/dm² |
+| H | Rinse time | s |
+| I | Bath age | service hours |
+| J | Rack position | rack slot |
+
+Letters A–J apply to this lesson only. Other lessons use their own letters (for example lesson 1.2, where A = oven temperature); do not carry them across lessons.
+</En>
 
 | generator | ความหมาย |
 |---|---|

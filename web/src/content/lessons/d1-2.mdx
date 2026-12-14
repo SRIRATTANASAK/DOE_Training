@@ -49,48 +49,48 @@ quiz:
     question: 'OFAT ทำนายว่าที่ 190 °C + 60 s จะได้ความแข็งเท่าไร และผลจริงเป็นเท่าไร'
     questionEn: 'What hardness did OFAT predict at 190 °C + 60 s, and what was the actual result?'
     choices:
-      - 'ทำนาย 58.9 HV · จริง 51.1 HV'
-      - 'ทำนาย 57.9 HV · จริง 57.9 HV'
       - 'ทำนาย 51.2 HV · จริง 65.0 HV'
       - 'ทำนาย 65.0 HV · จริง 58.9 HV'
+      - 'ทำนาย 58.9 HV · จริง 51.1 HV'
+      - 'ทำนาย 57.9 HV · จริง 57.9 HV'
     choicesEn:
-      - 'Predicted 58.9 HV · Actual 51.1 HV'
-      - 'Predicted 57.9 HV · Actual 57.9 HV'
       - 'Predicted 51.2 HV · Actual 65.0 HV'
       - 'Predicted 65.0 HV · Actual 58.9 HV'
-    answer: 0
+      - 'Predicted 58.9 HV · Actual 51.1 HV'
+      - 'Predicted 57.9 HV · Actual 57.9 HV'
+    answer: 2
     why: 'OFAT บวกผลเดี่ยว: 51.2 + (57.9 − 50.2) = 58.9 HV แต่ผลจริงที่มุมนั้นคือ 51.1 HV'
     whyEn: 'OFAT adds single effects: 51.2 + (57.9 − 50.2) = 58.9 HV, but the actual corner value is 51.1 HV.'
   - id: d1-q3
     question: 'effect AB ที่คำนวณจาก 4 มุมมีค่าประมาณเท่าไร'
     questionEn: 'What is the approximate AB effect calculated from the 4 corners?'
     choices:
-      - '≈ −16.3 HV'
       - '≈ +16.3 HV'
       - '≈ −1.0 HV'
       - '≈ 0 HV'
+      - '≈ −16.3 HV'
     choicesEn:
-      - '≈ −16.3 HV'
       - '≈ +16.3 HV'
       - '≈ −1.0 HV'
       - '≈ 0 HV'
-    answer: 0
+      - '≈ −16.3 HV'
+    answer: 3
     why: 'AB = เฉลี่ยมุมที่ A·B เป็นบวก (32.6 กับ 51.1) − เฉลี่ยมุมที่ A·B เป็นลบ (51.2 กับ 65.0) = 41.85 − 58.1 ≈ −16.25 HV'
     whyEn: 'AB = mean of A·B(+) corners (32.6, 51.1) − mean of A·B(−) corners (51.2, 65.0) = 41.85 − 58.1 ≈ −16.25 HV.'
   - id: d1-q4
     question: 'มุมที่ดีที่สุดจากข้อมูล 4 มุมคือข้อใด'
     questionEn: 'Which is the best corner from the 4-corner data?'
     choices:
-      - '190 °C + 60 s = 51.1 HV'
       - '170 °C + 60 s = 65.0 HV'
       - '190 °C + 30 s = 51.2 HV'
       - '170 °C + 30 s = 32.6 HV'
+      - '190 °C + 60 s = 51.1 HV'
     choicesEn:
-      - '190 °C + 60 s = 51.1 HV'
       - '170 °C + 60 s = 65.0 HV'
       - '190 °C + 30 s = 51.2 HV'
       - '170 °C + 30 s = 32.6 HV'
-    answer: 1
+      - '190 °C + 60 s = 51.1 HV'
+    answer: 0
     why: '170 °C + 60 s ให้ 65.0 HV สูงที่สุด — เป็นมุมข้างเคียงกับที่ OFAT แนะนำ (เวลา 60 s เท่ากัน ต่างที่อุณหภูมิ)'
     whyEn: '170 °C + 60 s gives 65.0 HV, the highest — the adjacent corner to what OFAT recommended (same 60 s soak, different temperature).'
   - id: d1-q5
@@ -113,16 +113,16 @@ quiz:
     question: 'สัญญาณเตือนอะไรที่บอกว่า “OFAT ใช้ไม่ได้ในเคสนี้”'
     questionEn: 'What warning sign shows "OFAT fails in this case"?'
     choices:
+      - 'วัดค่าได้ละเอียดถึงทศนิยม 1 ตำแหน่ง'
       - 'มีปัจจัยมากกว่า 1 ตัว'
       - 'ผลของปัจจัยหนึ่งเปลี่ยนไปตามระดับของอีกปัจจัย (interaction)'
       - 'ใช้ต้นทุนต่อรันสูง'
-      - 'วัดค่าได้ละเอียดถึงทศนิยม 1 ตำแหน่ง'
     choicesEn:
+      - 'Measured to 1 decimal place'
       - 'More than 1 factor'
       - 'One factor effect changes with the level of another factor (interaction)'
       - 'High cost per run'
-      - 'Measured to 1 decimal place'
-    answer: 1
+    answer: 2
     why: 'interaction คือเงื่อนไขที่ทำให้ผลบวกตรงใช้ไม่ได้ — และเป็นสิ่งที่ factorial ตรวจได้แต่ OFAT มองไม่เห็น'
     whyEn: 'interaction breaks simple additivity — factorial detects it, while OFAT cannot see it.'
 ---

@@ -32,64 +32,64 @@ quiz:
     question: 'การทดลอง 2³ full factorial ใช้กี่รัน (ยังไม่นับซ้ำ)'
     questionEn: 'How many runs does a 2³ full factorial use (excluding replicates)?'
     choices:
-      - '3 รัน'
       - '6 รัน'
       - '8 รัน'
       - '9 รัน'
+      - '3 รัน'
     choicesEn:
-      - '3 runs'
       - '6 runs'
       - '8 runs'
       - '9 runs'
-    answer: 2
+      - '3 runs'
+    answer: 1
     why: '2 ยกกำลัง 3 = 8 — ปัจจัย 3 ตัว ตัวละ 2 ระดับ (low/high)'
     whyEn: '2³ = 8 — 3 factors, 2 levels each (low/high).'
   - id: d3-q2
     question: 'ทำไมต้องมี center point ในการทดลองแบบ factorial'
     questionEn: 'Why include center points in a factorial experiment?'
     choices:
+      - 'เพื่อให้ดีไซน์กลายเป็น orthogonal'
       - 'เพื่อเพิ่มจำนวนรันให้ดูน่าเชื่อถือ'
       - 'เพื่อตรวจว่าพื้นผิวมีความโค้ง และได้ค่าประมาณสัญญาณรบกวน'
       - 'เพื่อให้คำนวณ main effect ได้'
-      - 'เพื่อให้ดีไซน์กลายเป็น orthogonal'
     choicesEn:
+      - 'To make the design orthogonal.'
       - 'To add runs so it looks credible.'
       - 'To check surface curvature and estimate noise.'
       - 'To enable main effect calculation.'
-      - 'To make the design orthogonal.'
-    answer: 1
+    answer: 2
     why: 'main effect คำนวณจากมุมได้อยู่แล้ว — center point ให้ข้อมูลที่มุมให้ไม่ได้ คือความโค้งและ pure error'
     whyEn: 'Main effects come from corners — center points give what corners cannot: curvature and pure error.'
   - id: d3-q3
     question: 'ถ้าเฉลี่ย center สูงกว่าเฉลี่ยมุมอย่างชัดเจน แปลว่าอะไร'
     questionEn: 'If the center mean is clearly higher than the corner mean, what does it mean?'
     choices:
-      - 'ไม่มีผลของปัจจัยเลย'
-      - 'พื้นผิวยังโค้งขึ้นตรงกลาง — จุดที่ดีที่สุดอาจอยู่ระหว่างระดับที่ทดลอง'
       - 'ต้องเก็บข้อมูลใหม่ทั้งหมด'
       - 'ปัจจัยทั้งสามไม่มี interaction'
+      - 'ไม่มีผลของปัจจัยเลย'
+      - 'พื้นผิวยังโค้งขึ้นตรงกลาง — จุดที่ดีที่สุดอาจอยู่ระหว่างระดับที่ทดลอง'
     choicesEn:
-      - 'No factor effects at all.'
-      - 'The surface curves up in the middle — the optimum may lie between tested levels.'
       - 'Must re-collect all data.'
       - 'The three factors have no interaction.'
-    answer: 1
+      - 'No factor effects at all.'
+      - 'The surface curves up in the middle — the optimum may lie between tested levels.'
+    answer: 3
     why: 'ความโค้งบวกบอกว่าค่ากลางสูงกว่ามุม — ต้องใช้ RSM หรือเพิ่มระดับกลางในการทดลองถัดไป'
     whyEn: 'Positive curvature means the center is higher than corners — use RSM or add mid levels next.'
   - id: d3-q4
     question: 'ค่า coded −1 ในดีไซน์หมายถึงอะไร'
     questionEn: 'What does coded −1 mean in a design?'
     choices:
-      - 'ค่าที่วัดได้ติดลบ'
       - 'ระดับต่ำของปัจจัยนั้น ตามที่กำหนดในใบวางแผน'
       - 'ค่าที่ผิดพลาด'
       - 'ระดับกลาง'
+      - 'ค่าที่วัดได้ติดลบ'
     choicesEn:
-      - 'A negative measured value'
       - 'The low level of that factor, as set in the planning sheet'
       - 'An error value'
       - 'The center level'
-    answer: 1
+      - 'A negative measured value'
+    answer: 0
     why: 'coded −1/+1 เป็นการแปลงหน่วยจริงให้เป็นสเกลเดียวกัน เพื่อให้คำนวณ effect เทียบกันได้'
     whyEn: 'Coded −1/+1 puts real units on one scale so effects can be compared.'
   - id: d3-q5
@@ -112,16 +112,16 @@ quiz:
     question: 'ถ้า center point 3 จุดวัดได้ 50.8, 50.5, 50.9 แต่ค่าเฉลี่ยมุมคือ 48.7 ข้อสรุปที่เหมาะที่สุดคือ'
     questionEn: 'If 3 center points measure 50.8, 50.5, 50.9 while the corner mean is 48.7, what is the best conclusion?'
     choices:
-      - 'ความโค้ง +2.0 N — ควรใช้แบบจำลองกำลังสองหรือเพิ่มจุดกลางในช่วง'
-      - 'ข้อมูลผิด ต้องทิ้ง center point'
       - 'ไม่มีอะไรเกิดขึ้น'
       - 'ต้องเพิ่มปัจจัยที่สี่'
+      - 'ความโค้ง +2.0 N — ควรใช้แบบจำลองกำลังสองหรือเพิ่มจุดกลางในช่วง'
+      - 'ข้อมูลผิด ต้องทิ้ง center point'
     choicesEn:
-      - 'Curvature +2.0 N — use a quadratic model or add midpoints.'
-      - 'Bad data; drop center points.'
       - 'Nothing happened.'
       - 'Must add a fourth factor.'
-    answer: 0
+      - 'Curvature +2.0 N — use a quadratic model or add midpoints.'
+      - 'Bad data; drop center points.'
+    answer: 2
     why: '50.74 − 48.74 = +2.0 N คือความโค้งที่วัดได้จริง และซ้ำกันทั้งสามจุดจึงไม่ใช่ noise'
     whyEn: '50.74 − 48.74 = +2.0 N is real curvature, consistent across all 3 points, so not noise.'
 ---

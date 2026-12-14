@@ -32,80 +32,80 @@ quiz:
     question: 'ลำดับที่ถูกต้องของงาน DOE ในโรงงานคือข้อใด'
     questionEn: 'What is the correct sequence for a factory DOE project?'
     choices:
-      - 'Confirm → Screen → Optimize'
-      - 'Screen → Optimize → Confirm'
       - 'Optimize → Screen → Confirm'
       - 'Screen → Confirm → Optimize'
+      - 'Confirm → Screen → Optimize'
+      - 'Screen → Optimize → Confirm'
     choicesEn:
-      - 'Confirm → Screen → Optimize'
-      - 'Screen → Optimize → Confirm'
       - 'Optimize → Screen → Confirm'
       - 'Screen → Confirm → Optimize'
-    answer: 1
+      - 'Confirm → Screen → Optimize'
+      - 'Screen → Optimize → Confirm'
+    answer: 3
     why: 'คัดปัจจัยให้เหลือไม่กี่ตัวก่อน (screening) แล้วหาช่วงที่เหมาะสม (optimization) สุดท้ายยืนยันผลที่ได้ (confirmation)'
     whyEn: 'Narrow down factors first (screening), find the optimal window (optimization), then confirm results (confirmation).'
   - id: d2-q2
     question: 'ถ้ามี 8 ปัจจัย และต้องคัดให้เหลือ 3 ตัวในงบจำกัด ดีไซน์ใดเหมาะกับระยะ screening'
     questionEn: 'With 8 factors to screen down to 3 on a tight budget, which design fits screening?'
     choices:
-      - '2⁸ full factorial 256 รัน'
       - '2⁸⁻⁴ fractional resolution IV 16 รัน'
       - '3⁸ full factorial'
       - 'OFAT 8 ปัจจัย'
+      - '2⁸ full factorial 256 รัน'
     choicesEn:
-      - '2⁸ full factorial 256 runs'
       - '2⁸⁻⁴ fractional resolution IV 16 runs'
       - '3⁸ full factorial'
       - 'OFAT 8 factors'
-    answer: 1
+      - '2⁸ full factorial 256 runs'
+    answer: 0
     why: '16 รันสำหรับ 8 ปัจจัยเป็น standard design ที่ใช้คัดปัจจัยได้ และ resolution IV ทำให้ main effect ไม่ปนกับ 2-factor interaction'
     whyEn: '16 runs for 8 factors is a standard screening design, and resolution IV keeps main effects clear of 2-factor interactions.'
   - id: d2-q3
     question: '2⁴ full factorial ทำ 2 ซ้ำ (replicates) + 4 center points รวมกี่รัน'
     questionEn: 'A 2⁴ full factorial with 2 replicates + 4 center points totals how many runs?'
     choices:
-      - '20 รัน'
       - '32 รัน'
       - '36 รัน'
       - '40 รัน'
+      - '20 รัน'
     choicesEn:
-      - '20 runs'
       - '32 runs'
       - '36 runs'
       - '40 runs'
-    answer: 2
+      - '20 runs'
+    answer: 1
     why: '2⁴ = 16 รัน × 2 ซ้ำ = 32 แล้วบวก center points 4 = 36 รัน'
     whyEn: '2⁴ = 16 runs × 2 replicates = 32, plus 4 center points = 36 runs.'
   - id: d2-q4
     question: 'แผน 36 รัน ที่ต้นทุน 1,200 บาท/รัน และ 40 นาที/รัน ใช้งบและเวลาเท่าไร'
     questionEn: 'A 36-run plan at 1,200 THB/run and 40 min/run takes what budget and time?'
     choices:
+      - '19,200 บาท / 10.7 ชม.'
       - '36,000 บาท / 18 ชม.'
       - '43,200 บาท / 24 ชม.'
       - '48,000 บาท / 26.7 ชม.'
-      - '19,200 บาท / 10.7 ชม.'
     choicesEn:
+      - '19,200 THB / 10.7 h'
       - '36,000 THB / 18 h'
       - '43,200 THB / 24 h'
       - '48,000 THB / 26.7 h'
-      - '19,200 THB / 10.7 h'
-    answer: 1
+    answer: 2
     why: '36 × 1,200 = 43,200 บาท · 36 × 40 นาที = 1,440 นาที = 24 ชม.'
     whyEn: '36 × 1,200 = 43,200 THB · 36 × 40 min = 1,440 min = 24 h.'
   - id: d2-q5
     question: 'ข้อใด “ไม่ใช่” เหตุผลที่ต้องมี center point อย่างน้อย 3 จุด'
     questionEn: 'Which is NOT a reason to include at least 3 center points?'
     choices:
+      - 'ใช้ตรวจว่าการทดลองมีปัญหาหน้างานระหว่างรันหรือไม่'
       - 'ตรวจว่าพื้นผิวมีความโค้งหรือไม่'
       - 'ให้ค่าประมาณสัญญาณรบกวน (pure error)'
       - 'ทำให้ผลการทดลองดูน่าเชื่อถือขึ้น'
-      - 'ใช้ตรวจว่าการทดลองมีปัญหาหน้างานระหว่างรันหรือไม่'
     choicesEn:
+      - 'Detect shop-floor problems during runs'
       - 'Check whether the surface has curvature'
       - 'Estimate noise (pure error)'
       - 'Make the experiment look more credible'
-      - 'Detect shop-floor problems during runs'
-    answer: 2
+    answer: 3
     why: 'center point มีหน้าที่ทางสถิติชัดเจน (curvature, pure error) — ไม่ใช่เพื่อ “ทำให้ดูดี” ในรายงาน'
     whyEn: 'Center points serve clear statistical roles (curvature, pure error) — not to "look good" in a report.'
 ---
@@ -132,13 +132,13 @@ import En from '../../components/En.astro';
 | ระยะ | คำถาม | ดีไซน์ที่ใช้บ่อย | ผลที่ได้ |
 |---|---|---|---|
 | **Screening** | ปัจจัยไหนสำคัญจริง | fractional res III/IV (8–32 รัน) | ตัดปัจจัยจาก 10 เหลือ 3–4 |
-| **Optimization** | ช่วงไหนดีที่สุด | full factorial + center point หรือ RSM | พื้นผิว/จุดที่เหมาะสม |
+| **Optimization** | ช่วงไหนดีที่สุด | full factorial บนปัจจัยที่รอด แล้วต่อด้วย RSM เมื่อต้องหาจุดที่เหมาะสม | พื้นผิว/จุดที่เหมาะสม |
 | **Confirmation** | ผลจริงเป็นไปตามที่ทำนายไหม | 5–10 รันที่จุด optimal + รอบผลิตจริง | หลักฐานยืนยันก่อนเปลี่ยนไลน์ |
 
 | Phase | Question | Common design | Outcome |
 |---|---|---|---|
 | **Screening** | Which factors truly matter? | fractional res III/IV (8–32 runs) | Cut 10 factors down to 3–4 |
-| **Optimization** | Which window is best? | full factorial + center point or RSM | Surface / optimal window |
+| **Optimization** | Which window is best? | full factorial on surviving factors, then RSM to locate the optimum | Surface / optimal window |
 | **Confirmation** | Does reality match prediction? | 5–10 runs at optimal + production run | Evidence before line change |
 
 <div class="callout">
