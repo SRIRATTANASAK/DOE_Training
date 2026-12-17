@@ -142,6 +142,8 @@ body {
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
+  user-select: text;
 }
 .lp-title {
   max-width: 34ch;
@@ -472,9 +474,12 @@ body {
   font-weight: 600;
 }
 .lp-toc-num {
-  min-width: 1.6em;
+  min-width: 5.8em;
   color: #64748b;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: text;
 }
 .lp-links {
   display: grid;
