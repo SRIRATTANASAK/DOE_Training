@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "Resolution: บอกว่ารุนแรงแค่ไหน",
-   "displayScriptTh": "Resolution: บอกว่ารุนแรงแค่ไหน Resolution III, IV, and V comparison showing what aliases with main effects and two-factor interactions. Resolution III, IV, V Res III Main effects alias with 2fi Screening only Res IV Main effects clear of 2fi 2fi alias 2fi Res V Main & 2fi both clear More runs จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
-   "ttsCleanTh": "เรโซลูชัน: บอกว่ารุนแรงแค่ไหน เรโซลูชัน สาม, สี่, แอนด์ ห้า คอมพาริซัน โชว์อิง วอต อะเลียส วิท เมน เอฟเฟกต์ส แอนด์ ทูแฟกเตอร์ อินเทอร์แอกชัน. เรโซลูชัน สาม, สี่, ห้า เรส สาม เมน เอฟเฟกต์ส อะเลียส วิท สองเอฟไอ สกรีนนิง โอนลี เรส สี่ เมน เอฟเฟกต์ส เคลียร์ ออฟ สองเอฟไอ สองเอฟไอ อะเลียส สองเอฟไอ เรส ห้า เมน และ สองเอฟไอ โบธ เคลียร์ มอร์ รัน จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
-   "seconds": 28,
-   "enReference": "Resolution tells you how severe the aliasing is, based on the shortest word in the defining relation. Resolution III means main effects alias with 2-factor interactions, so use it only for screening. Resolution IV means main effects are clear of 2-factor interactions, though 2-factor interactions alias with each other. Resolution V keeps main effects and 2-factor interactions separate. Next, go to Questions Before Choosing.",
+   "displayScriptTh": "Resolution บอกว่ารุนแรงแค่ไหนโดยดูจากคำที่สั้นที่สุดใน defining relation: Resolution III คำที่สั้นที่สุด 3 หมายถึง main effect ปนกับ 2-factor interaction จึงใช้คัดปัจจัยเท่านั้น, Resolution IV คำที่สั้นที่สุด 4 หมายถึง main effect ปลอด 2fi แต่ 2fi ปนกันเอง, และ Resolution V คำที่สั้นที่สุด 5 หมายถึง main effect และ 2fi แยกกันได้ จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
+   "ttsCleanTh": "เรโซลูชัน บอกว่ารุนแรงแค่ไหนโดยดูจากคำที่สั้นที่สุดใน ดีไฟน์นิง รีเลชัน: เรโซลูชัน สาม คำที่สั้นที่สุด สาม หมายถึง เมน เอฟเฟกต์ ปนกับ ทู แฟกเตอร์ อินเทอร์แอกชัน จึงใช้คัดปัจจัยเท่านั้น, เรโซลูชัน สี่ คำที่สั้นที่สุด สี่ หมายถึง เมน เอฟเฟกต์ ปลอด สองเอฟไอ แต่ สองเอฟไอ ปนกันเอง, และ เรโซลูชัน ห้า คำที่สั้นที่สุด ห้า หมายถึง เมน เอฟเฟกต์ และ สองเอฟไอ แยกกันได้ จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
+   "seconds": 31,
+   "enReference": "Resolution tells you how severe the aliasing is based on the shortest word in the defining relation: Resolution III (shortest word 3) means main effects alias with 2-factor interactions, so use it only for screening; Resolution IV (shortest word 4) means main effects are clear of 2fi, though 2fi alias with each other; and Resolution V (shortest word 5) keeps main effects and 2fi separable. Next, go to Questions Before Choosing.",
    "audioId": "AUD-41-05",
    "audioFile": "/audio/4-1/AUD-41-05.mp3"
   },

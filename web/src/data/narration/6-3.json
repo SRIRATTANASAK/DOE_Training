@@ -6,10 +6,10 @@
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Cpk(JEDEC) ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ ซีพีเค เจเดค ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้",
-   "seconds": 12,
-   "enReference": "Welcome to Lesson 6.3. Phases 3 to 4 of the project: pick a setting that passes Cpk(JEDEC) criteria, confirm it with real runs, and write a report anyone can replicate.",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Cpk(JEDEC) ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย gap ของการประกอบขึ้นกับความโก่ง (warpage) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบ",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ ซีพีเค เจเดค ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย แกป ของการประกอบขึ้นกับความโก่ง (วอร์เพจ) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง วอร์เพจ กับเวลารอบ",
+   "seconds": 24,
+   "enReference": "Welcome to Lesson 6.3. Phases 3 to 4 of the project: pick a setting that passes Cpk(JEDEC) criteria, confirm it with real runs, and write a report anyone can replicate. Since the assembly gap depends on how much the molded part warps, we choose a mold setting that balances warpage against cycle time.",
    "audioId": "AUD-63-01",
    "audioFile": "/audio/6-3/AUD-63-01.mp3"
   },
@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "S13 · จากผล DOE สู่ Cpk(JEDEC)",
-   "displayScriptTh": "มาลองเล่นจากผล DOE สู่ Cpk(JEDEC) กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน DOE 8 หัวข้อ” กัน",
-   "ttsCleanTh": "มาลองเล่นจากผล ดีโออี สู่ ซีพีเค เจเดค กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “รายงาน ดีโออี แปด หัวข้อ” กัน",
-   "seconds": 13,
-   "enReference": "Let us try From DOE Results to Cpk(JEDEC). Adjust the settings as suggested on screen and observe how the results change. Once you understand it, go to The 8-Section DOE Report.",
+   "displayScriptTh": "ในตัวจำลอง S13 จากผล DOE สู่ Cpk(JEDEC) นี้ ลองสลับดูระหว่าง “ก่อนปรับ (baseline)” กับ “หลังปรับ (confirm)” และปรับจำนวนตัวอย่าง n เพื่อดูค่าเฉลี่ย SD และ Cpk(JEDEC) รวมถึงโอกาสเจอของเสียเมื่อสุ่มวัดแค่ n ชิ้นเทียบกับของเสียที่คาดการณ์จากพื้นที่ใต้กราฟ แล้วสังเกตว่าหลังปรับแล้วค่าเฉลี่ยเข้าเป้าและ Cpk(JEDEC) ผ่านเกณฑ์อย่างไร จากนั้นไปต่อที่หน้า “รายงาน DOE 8 หัวข้อ” กัน",
+   "ttsCleanTh": "ในตัวจำลอง เอสหนึ่งสาม จากผล ดีโออี สู่ ซีพีเค เจเดค นี้ ลองสลับดูระหว่าง “ก่อนปรับ (เบสไลน์)” กับ “หลังปรับ (คอนเฟิร์ม)” และปรับจำนวนตัวอย่าง เอ็น เพื่อดูค่าเฉลี่ย เอสดี และ ซีพีเค เจเดค รวมถึงโอกาสเจอของเสียเมื่อสุ่มวัดแค่ เอ็น ชิ้นเทียบกับของเสียที่คาดการณ์จากพื้นที่ใต้กราฟ แล้วสังเกตว่าหลังปรับแล้วค่าเฉลี่ยเข้าเป้าและ ซีพีเค เจเดค ผ่านเกณฑ์อย่างไร จากนั้นไปต่อที่หน้า “รายงาน ดีโออี แปด หัวข้อ” กัน",
+   "seconds": 31,
+   "enReference": "In this S13 simulator, From DOE Results to Cpk(JEDEC), toggle between before-adjustment (baseline) and after-adjustment (confirm), and adjust the sample size n to see the mean, SD, Cpk(JEDEC), and the chance of spotting a defect in n parts compared with the expected defects from the area under the curve. Observe how the mean is centered and Cpk(JEDEC) passes after adjustment. Next, go to The 8-Section DOE Report.",
    "audioId": "AUD-63-04",
    "audioFile": "/audio/6-3/AUD-63-04.mp3"
   },

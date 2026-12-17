@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "หน้า 4",
-   "displayScriptTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
-   "ttsCleanTh": "มาลองเล่นตัวจำลองในหน้านี้กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
-   "seconds": 13,
-   "enReference": "Let us try the simulator on this page. Adjust the settings as suggested on screen and observe how the results change. Once you understand it, let us move to Run Count as a Direct Budget Multiplier.",
+   "displayScriptTh": "ในตัวจำลองวางแผนงบประมาณนี้ ลองปรับจำนวนปัจจัยตั้งแต่ 2 ถึง 7 ชนิดดีไซน์ทั้ง Full factorial, Fractional screening (res III) และ Fractional res IV รวมถึงจำนวนซ้ำ (replicates), center points, ต้นทุนต่อรัน และเวลาต่อรัน แล้วดูจำนวนรันรวม งบประมาณรวม เวลารวม และคำเตือนที่ระบบแจ้งเมื่อแผนยังขาดจุดวัดซ้ำหรือใช้ screening ที่ยังสรุปผลไม่ได้ จากนั้นไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
+   "ttsCleanTh": "ในตัวจำลองวางแผนงบประมาณนี้ ลองปรับจำนวนปัจจัยตั้งแต่ สอง ถึง เจ็ด ชนิดดีไซน์ทั้ง ฟูล แฟกทอเรียล, เฟรกชันนัล สกรีนนิง (เรส สาม) และ เฟรกชันนัล เรส สี่ รวมถึงจำนวนซ้ำ (เรพลิเคตส์), เซนเตอร์ พอยต์ส, ต้นทุนต่อรัน และเวลาต่อรัน แล้วดูจำนวนรันรวม งบประมาณรวม เวลารวม และคำเตือนที่ระบบแจ้งเมื่อแผนยังขาดจุดวัดซ้ำหรือใช้ สกรีนนิง ที่ยังสรุปผลไม่ได้ จากนั้นไปต่อที่หน้า “จำนวนรันเป็นตัวคูณตรงของงบ” กัน",
+   "seconds": 32,
+   "enReference": "In this budget planner simulator, adjust the number of factors from 2 to 7, design type—Full factorial, Fractional screening (res III), or Fractional res IV—along with replicates, center points, cost per run, and minutes per run. Watch how total runs, total budget, total time, and warnings update when a plan lacks replication or uses screening that cannot support final conclusions. Next, let us move to Run Count as a Direct Budget Multiplier.",
    "audioId": "AUD-21-04",
    "audioFile": "/audio/2-1/AUD-21-04.mp3"
   },
@@ -59,7 +59,6 @@
    "displayScriptTh": "เมื่อทำ fractional factorial เราจะไม่ได้ทดลองทุกมุมของ 2^k อีกต่อไป ผลคือบางพจน์ ปนกัน (alias) เช่น main effect A อาจปนกับ interaction BCD ถ้าใช้ resolution III ⇒ main effect ปนกับ 2-factor interaction → ใช้คัดปัจจัยเท่านั้น ถ้าใช้ resolution IV ⇒ main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง → ใช้หาช่วงได้ แต่ยังไม่สรุป interaction จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "เมื่อทำ เฟรกชันนัล แฟกทอเรียล เราจะไม่ได้ทดลองทุกมุมของ สอง กำลัง เค อีกต่อไป ผลคือบางพจน์ ปนกัน (อะเลียส) เช่น เมน เอฟเฟกต์ เอ อาจปนกับ อินเทอร์แอกชัน บีซีดี ถ้าใช้ เรโซลูชัน สาม แปลว่า เมน เอฟเฟกต์ ปนกับ สอง แฟกเตอร์ อินเทอร์แอกชัน ไปยัง ใช้คัดปัจจัยเท่านั้น ถ้าใช้ เรโซลูชัน สี่ แปลว่า เมน เอฟเฟกต์ ไม่ปนกับ สองเอฟไอ แต่ สองเอฟไอ ปนกันเอง ไปยัง ใช้หาช่วงได้ แต่ยังไม่สรุป อินเทอร์แอกชัน จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 30,
-   "enReference": "When running a fractional factorial, we no longer test every corner of 2 to the k. As a result, some terms alias with each other, for example main effect A may alias with interaction BCD. With resolution III, main effects alias with 2-factor interactions, so use it only for screening factors. With resolution IV, main effects do not alias with 2-factor interactions, though 2-factor interactions alias each other, so you can find the range but not conclude on interactions yet. Next, let us go to the Exercise.",
    "enReference": "When running a fractional factorial, we no longer test every corner of 2 to the k. As a result, some terms alias with each other, for example main effect A may alias with interaction BCD. With resolution III, main effects alias with 2-factor interactions, so use it only for screening factors. With resolution IV, main effects do not alias with 2-factor interactions, though 2-factor interactions alias with each other. Next, let us go to the Exercise.",
    "audioId": "AUD-21-06",
    "audioFile": "/audio/2-1/AUD-21-06.mp3"

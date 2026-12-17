@@ -6,10 +6,10 @@
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.1 บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ Cpk(JEDEC) เพียง 0.85 แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด หนึ่ง บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ ซีพีเค เจเดค เพียง ศูนย์ จุด แปด ห้า แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ",
-   "seconds": 12,
-   "enReference": "Welcome to Lesson 6.1. This lesson starts a real project from scratch, framing a part-spacing problem with Cpk(JEDEC) of only 0.85 and agreeing on clear passing criteria before taking action.",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.1 บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ Cpk(JEDEC) เพียง 0.85 แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ Ra ของขั้นชุบ และระยะห่าง gap ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด หนึ่ง บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ ซีพีเค เจเดค เพียง ศูนย์ จุด แปด ห้า แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ อาร์เอ ของขั้นชุบ และระยะห่าง แกป ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
+   "seconds": 28,
+   "enReference": "Welcome to Lesson 6.1. This lesson starts a real project from scratch, framing a part-spacing problem with Cpk(JEDEC) of only 0.85 and agreeing on clear passing criteria before taking action. This case follows one part through three stages—molding, plating, and assembly—so there are two separate responses: plating Ra and assembly gap, which depends on how much the molded part warps.",
    "audioId": "AUD-61-01",
    "audioFile": "/audio/6-1/AUD-61-01.mp3"
   },
@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "S13 · จากผล DOE สู่ Cpk(JEDEC)",
-   "displayScriptTh": "มาลองเล่นจากผล DOE สู่ Cpk(JEDEC) กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ทำไม ไม่เจอของเสีย ยังไม่พอ” กัน",
-   "ttsCleanTh": "มาลองเล่นจากผล ดีโออี สู่ ซีพีเค เจเดค กัน ลองปรับค่าตามที่หน้าจอแนะนำ แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ทำไม ไม่เจอของเสีย ยังไม่พอ” กัน",
-   "seconds": 13,
-   "enReference": "Let us try From DOE Results to Cpk(JEDEC). Adjust the settings as suggested on screen and observe how the results change. Once you understand it, go to Why Zero Defects Is Not Enough.",
+   "displayScriptTh": "ในตัวจำลอง S13 จากผล DOE สู่ Cpk(JEDEC) นี้ ลองสลับดูระหว่าง “ก่อนปรับ (baseline)” กับ “หลังปรับ (confirm)” และปรับจำนวนตัวอย่าง n เพื่อดูค่าเฉลี่ย SD และ Cpk(JEDEC) รวมถึงโอกาสเจอของเสียเมื่อสุ่มวัดแค่ n ชิ้นเทียบกับของเสียที่คาดการณ์จากพื้นที่ใต้กราฟ แล้วสังเกตว่าทำไมการไม่เจอของเสียในตัวอย่างจึงยังไม่พอ จากนั้นไปต่อที่หน้า “ทำไม ไม่เจอของเสีย ยังไม่พอ” กัน",
+   "ttsCleanTh": "ในตัวจำลอง เอสหนึ่งสาม จากผล ดีโออี สู่ ซีพีเค เจเดค นี้ ลองสลับดูระหว่าง “ก่อนปรับ (เบสไลน์)” กับ “หลังปรับ (คอนเฟิร์ม)” และปรับจำนวนตัวอย่าง เอ็น เพื่อดูค่าเฉลี่ย เอสดี และ ซีพีเค เจเดค รวมถึงโอกาสเจอของเสียเมื่อสุ่มวัดแค่ เอ็น ชิ้นเทียบกับของเสียที่คาดการณ์จากพื้นที่ใต้กราฟ แล้วสังเกตว่าทำไมการไม่เจอของเสียในตัวอย่างจึงยังไม่พอ จากนั้นไปต่อที่หน้า “ทำไม ไม่เจอของเสีย ยังไม่พอ” กัน",
+   "seconds": 30,
+   "enReference": "In this S13 simulator, From DOE Results to Cpk(JEDEC), toggle between before-adjustment (baseline) and after-adjustment (confirm), and adjust the sample size n to see the mean, SD, Cpk(JEDEC), and the chance of spotting a defect in n parts compared with the expected defects from the area under the curve. Observe why finding zero defects in a sample is not enough. Next, go to Why Zero Defects Is Not Enough.",
    "audioId": "AUD-61-04",
    "audioFile": "/audio/6-1/AUD-61-04.mp3"
   },
@@ -49,7 +49,7 @@
    "displayScriptTh": "ที่ Cpk(JEDEC) 0.857 ของเสียคาดการณ์อยู่ราว 0.5% (≈5, 000 ชิ้นในล้าน) การวัด 20 ชิ้นมีโอกาสเจอของเสียเพียงประมาณ 10% ถ้าสรุปว่า “ไม่มีของเสีย = กระบวนการดี” จะพลาดปัญหาทั้งหมด หลักคิดที่ต้องติดตัว: ของเสียคำนวณจาก “พื้นที่ใต้กราฟปกติที่หลุดออกนอกสเปก” ไม่ใช่จากการนับชิ้นที่เจอ จากนั้นไปต่อที่หน้า “โจทย์ capstone 4 เฟส” กัน",
    "ttsCleanTh": "ที่ ซีพีเค เจเดค ศูนย์ จุด แปด ห้า เจ็ด ของเสียคาดการณ์อยู่ราว ศูนย์ จุด ห้า เปอร์เซ็นต์ ( ประมาณ ห้าพัน ชิ้นในล้าน) การวัด ยี่สิบ ชิ้นมีโอกาสเจอของเสียเพียงประมาณ สิบ เปอร์เซ็นต์ ถ้าสรุปว่า “ไม่มีของเสีย เท่ากับ กระบวนการดี” จะพลาดปัญหาทั้งหมด หลักคิดที่ต้องติดตัว: ของเสียคำนวณจาก “พื้นที่ใต้กราฟปกติที่หลุดออกนอกสเปก” ไม่ใช่จากการนับชิ้นที่เจอ จากนั้นไปต่อที่หน้า “โจทย์ แคปสโตน สี่ เฟส” กัน",
    "seconds": 27,
-   "enReference": "At Cpk(JEDEC) 0.857, expected defects are around 0.5% (about 5,000 parts per million). Measuring 20 parts only has about a 10% chance of catching a defect. Concluding zero defects means a good process misses the whole problem. Key mindset: defects are calculated from the area under the normal curve outside spec, not by counting bad parts. Next, go to the 4-Phase Capstone.",
+   "enReference": "At Cpk(JEDEC) 0.857, expected defects are around 0.5% (about 5,000 parts per million). Measuring 20 parts only has about a 10% chance of catching a defect. If you conclude that zero defects means a good process, you will miss the whole problem. Key mindset: defects are calculated from the area under the normal curve outside spec, not by counting bad parts. Next, go to the 4-Phase Capstone.",
    "audioId": "AUD-61-05",
    "audioFile": "/audio/6-1/AUD-61-05.mp3"
   },

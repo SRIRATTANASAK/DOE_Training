@@ -26,10 +26,10 @@
   {
    "index": 2,
    "title": "ชีตสรุป 1 หน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ชีต 1 หน้า 1) p-value คืออะไร p-value = ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า H0 เป็นจริง p เล็ก ⇒ ข้อมูลไม่น่าจะเกิดถ้า H0 จริง ⇒ มีหลักฐานค้าน H0 p ใหญ่ ⇒ ข้อมูลเกิดได้สบาย ๆ แม้ H0 จริง ⇒ ยังสรุปอะไรไม่ได้ p = 0.05 ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ชีต หนึ่ง หน้า หนึ่ง) พีแวลู คืออะไร พีแวลู เท่ากับ ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า เอชศูนย์ เป็นจริง พี เล็ก แปลว่า ข้อมูลไม่น่าจะเกิดถ้า เอชศูนย์ จริง แปลว่า มีหลักฐานค้าน เอชศูนย์ พี ใหญ่ แปลว่า ข้อมูลเกิดได้สบาย ๆ แม้ เอชศูนย์ จริง แปลว่า ยังสรุปอะไรไม่ได้ พี เท่ากับ ศูนย์ จุด ศูนย์ ห้า ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
-   "seconds": 24,
-   "enReference": "Quick One-Page Summary. 1) What is a p-value? A p-value is the probability of seeing data this extreme or more, assuming H0 is true. Small p means the data is unlikely if H0 is true, so we have evidence against H0. Large p means the data could easily happen even if H0 is true, so we cannot conclude anything yet. p equals 0.05. When ready, let us move to Next Lesson.",
+   "displayScriptTh": "สรุปสั้น ๆ ชีต 1 หน้า 1) p-value คืออะไร p-value = ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า H0 เป็นจริง p เล็ก ⇒ ข้อมูลไม่น่าจะเกิดถ้า H0 จริง ⇒ มีหลักฐานค้าน H0 p ใหญ่ ⇒ ข้อมูลเกิดได้สบาย ๆ แม้ H0 จริง ⇒ ยังสรุปอะไรไม่ได้ p = 0.05 ไม่ใช่เส้นแบ่งเวทมนตร์ เป็นเพียงธรรมเนียมที่ตกลงกันไว้ ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ชีต หนึ่ง หน้า หนึ่ง) พีแวลู คืออะไร พีแวลู เท่ากับ ความน่าจะเป็นที่จะเห็นข้อมูล สุดขั้วเท่านี้หรือกว่านี้ ถ้า เอชศูนย์ เป็นจริง พี เล็ก แปลว่า ข้อมูลไม่น่าจะเกิดถ้า เอชศูนย์ จริง แปลว่า มีหลักฐานค้าน เอชศูนย์ พี ใหญ่ แปลว่า ข้อมูลเกิดได้สบาย ๆ แม้ เอชศูนย์ จริง แปลว่า ยังสรุปอะไรไม่ได้ พี เท่ากับ ศูนย์ จุด ศูนย์ ห้า ไม่ใช่เส้นแบ่งเวทมนตร์ เป็นเพียงธรรมเนียมที่ตกลงกันไว้ ถ้าพร้อมแล้วไปต่อที่หน้า “บทถัดไป” กัน",
+   "seconds": 29,
+   "enReference": "Quick One-Page Summary. 1) What is a p-value? A p-value is the probability of seeing data this extreme or more, assuming H0 is true. Small p means the data is unlikely if H0 is true, so we have evidence against H0. Large p means the data could easily happen even if H0 is true, so we cannot conclude anything yet. p equals 0.05 is a convention, not a magic cutoff. When ready, let us move to Next Lesson.",
    "audioId": "AUD-01-03",
    "audioFile": "/audio/0-1/AUD-01-03.mp3"
   },

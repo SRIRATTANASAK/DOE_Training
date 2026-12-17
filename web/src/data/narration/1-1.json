@@ -36,20 +36,20 @@
   {
    "index": 3,
    "title": "ความต่างที่แท้จริง",
-   "displayScriptTh": "ตารางนี้เทียบให้เห็นทีละแถว ประเด็น DOE (factorial) , จุดทดลอง กระจายเป็นโครง (มุม, กลาง) , สิ่งที่ได้ โมเดล: effect ของแต่ละปัจจัย + interaction , ทำนายจุดที่ยังไม่ลอง ได้ (ภายในขอบเขตที่ทดลอง) , เจอสาเหตุ ชี้ได้ว่าปัจจัยใดขับเคลื่อน ลองไล่จากแถวบนลงมาแล้วดูว่าตัวไหนเปลี่ยนผลมากที่สุด",
-   "ttsCleanTh": "ตารางนี้เทียบให้เห็นทีละแถว ประเด็น ดีโออี (แฟกทอเรียล) , จุดทดลอง กระจายเป็นโครง (มุม, กลาง) , สิ่งที่ได้ โมเดล: เอฟเฟกต์ ของแต่ละปัจจัย บวก อินเทอร์แอกชัน , ทำนายจุดที่ยังไม่ลอง ได้ (ภายในขอบเขตที่ทดลอง) , เจอสาเหตุ ชี้ได้ว่าปัจจัยใดขับเคลื่อน ลองไล่จากแถวบนลงมาแล้วดูว่าตัวไหนเปลี่ยนผลมากที่สุด",
-   "seconds": 24,
-   "enReference": "This table compares them row by row. For DOE factorial, test points are spread as a grid of corners and center. You get a model with each factor's effect plus interaction. You can predict untried points inside the tested range, and pinpoint which factor drives the result. Scan from top to bottom to see what changes the outcome most.",
+   "displayScriptTh": "ตารางนี้เทียบ Trial & error กับ DOE (factorial) ทีละแถว จุดทดลอง: Trial & error กระจายแบบเดา ส่วน DOE กระจายเป็นโครงทั้งมุมและจุดกลาง สิ่งที่ได้: Trial & error ได้แค่จุดที่ดีที่สุดที่เคยลอง ส่วน DOE ได้โมเดลที่มี effect ของแต่ละปัจจัยบวก interaction ทำนายจุดที่ยังไม่ลอง: Trial & error ทำไม่ได้ ส่วน DOE ทำได้ภายในขอบเขตที่ทดลอง เจอสาเหตุ: Trial & error ต้องเดาต่อ ส่วน DOE ชี้ได้ว่าปัจจัยใดขับเคลื่อน ถ้าทำซ้ำ: Trial & error ได้คำตอบอีกชุด ส่วน DOE ได้ข้อสรุปเดิมและตรวจซ้ำได้ ประโยคเดียวที่ต้องจำคือ trial & error ตอบว่าตรงไหนดี ส่วน DOE ตอบว่าทำไมดีและต่อไปควรไปทางไหน",
+   "ttsCleanTh": "ตารางนี้เทียบ ไทรอัล แอนด์ เออร์เรอร์ กับ ดีโออี (แฟกทอเรียล) ทีละแถว จุดทดลอง: ไทรอัล แอนด์ เออร์เรอร์ กระจายแบบเดา ส่วน ดีโออี กระจายเป็นโครงทั้งมุมและจุดกลาง สิ่งที่ได้: ไทรอัล แอนด์ เออร์เรอร์ ได้แค่จุดที่ดีที่สุดที่เคยลอง ส่วน ดีโออี ได้โมเดลที่มี เอฟเฟกต์ ของแต่ละปัจจัยบวก อินเทอร์แอกชัน ทำนายจุดที่ยังไม่ลอง: ไทรอัล แอนด์ เออร์เรอร์ ทำไม่ได้ ส่วน ดีโออี ทำได้ภายในขอบเขตที่ทดลอง เจอสาเหตุ: ไทรอัล แอนด์ เออร์เรอร์ ต้องเดาต่อ ส่วน ดีโออี ชี้ได้ว่าปัจจัยใดขับเคลื่อน ถ้าทำซ้ำ: ไทรอัล แอนด์ เออร์เรอร์ ได้คำตอบอีกชุด ส่วน ดีโออี ได้ข้อสรุปเดิมและตรวจซ้ำได้ ประโยคเดียวที่ต้องจำคือ ไทรอัล แอนด์ เออร์เรอร์ ตอบว่าตรงไหนดี ส่วน ดีโออี ตอบว่าทำไมดีและต่อไปควรไปทางไหน",
+   "seconds": 48,
+   "enReference": "This table compares trial and error with DOE factorial row by row. For test points, trial and error uses scattered guesses while DOE uses a structured grid of corners and center. For output, trial and error only gives the best point tried so far, while DOE gives a model with each factor's effect plus interaction. To predict untried points, trial and error cannot, while DOE can within the tested range. To find root cause, trial and error has to keep guessing, while DOE pinpoints driving factors. If repeated, trial and error gives a different answer, while DOE gives the same repeatable conclusion. One sentence to remember: trial and error answers where is good, while DOE answers why it is good and where to go next.",
    "audioId": "AUD-11-04",
    "audioFile": "/audio/1-1/AUD-11-04.mp3"
   },
   {
    "index": 4,
    "title": "จำนวนรันพื้นฐาน (ใช้ตลอดหลักสูตร)",
-   "displayScriptTh": "สังเกตให้ดี: ที่ 3 ปัจจัย OFAT 7 รัน กับ DOE 8 รัน เกือบเท่ากัน DOE ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ แต่ชนะเรื่อง “คุณภาพของข้อมูล” เรื่อง “128 → 16 รัน” จะเกิดจริงเมื่อมี 7 ปัจจัยขึ้นไป (ดู D4) สังเกตให้ดี: ที่ 3 ปัจจัย OFAT 7 รัน กับ DOE 8 รัน เกือบเท่ากัน DOE ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ จากนั้นไปต่อที่หน้า “ตัวอย่างโรงงาน: ทำไม 40 ครั้งยังไม่เจอ” กัน",
-   "ttsCleanTh": "สังเกตให้ดี: ที่ สาม ปัจจัย โอแฟต เจ็ด รัน กับ ดีโออี แปด รัน เกือบเท่ากัน ดีโออี ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ แต่ชนะเรื่อง “คุณภาพของข้อมูล” เรื่อง “หนึ่งร้อยยี่สิบแปด ไปยัง สิบหก รัน” จะเกิดจริงเมื่อมี เจ็ด ปัจจัยขึ้นไป (ดู ดีสี่) สังเกตให้ดี: ที่ สาม ปัจจัย โอแฟต เจ็ด รัน กับ ดีโออี แปด รัน เกือบเท่ากัน ดีโออี ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ จากนั้นไปต่อที่หน้า “ตัวอย่างโรงงาน: ทำไม สี่สิบ ครั้งยังไม่เจอ” กัน",
-   "seconds": 30,
-   "enReference": "Look closely: with 3 factors, OFAT takes 7 runs and DOE takes 8 runs, nearly the same. DOE does not win on run count here, it wins on data quality. The big drop from 128 to 16 runs happens when you have 7 or more factors, which we will see in D4. Remember, at 3 factors, OFAT 7 runs and DOE 8 runs are almost equal. Next, let us look at the Factory Example: Why 40 Tries Still Missed.",
+   "displayScriptTh": "สังเกตให้ดี: ที่ 3 ปัจจัย OFAT 7 รัน กับ DOE 8 รัน เกือบเท่ากัน DOE ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ แต่ชนะเรื่อง “คุณภาพของข้อมูล” เรื่อง “128 → 16 รัน” จะเกิดจริงเมื่อมี 7 ปัจจัยขึ้นไป (ดู D4) จากนั้นไปต่อที่หน้า “ตัวอย่างโรงงาน: ทำไม 40 ครั้งยังไม่เจอ” กัน",
+   "ttsCleanTh": "สังเกตให้ดี: ที่ สาม ปัจจัย โอแฟต เจ็ด รัน กับ ดีโออี แปด รัน เกือบเท่ากัน ดีโออี ไม่ได้ชนะเรื่องจำนวนรันในเคสนี้ แต่ชนะเรื่อง “คุณภาพของข้อมูล” เรื่อง “หนึ่งร้อยยี่สิบแปด ไปยัง สิบหก รัน” จะเกิดจริงเมื่อมี เจ็ด ปัจจัยขึ้นไป (ดู ดีสี่) จากนั้นไปต่อที่หน้า “ตัวอย่างโรงงาน: ทำไม สี่สิบ ครั้งยังไม่เจอ” กัน",
+   "seconds": 22,
+   "enReference": "Look closely: with 3 factors, OFAT takes 7 runs and DOE takes 8 runs, nearly the same. DOE does not win on run count here, it wins on data quality. The big drop from 128 to 16 runs happens when you have 7 or more factors, which we will see in D4. Next, let us look at the Factory Example: Why 40 Tries Still Missed.",
    "audioId": "AUD-11-05",
    "audioFile": "/audio/1-1/AUD-11-05.mp3"
   },

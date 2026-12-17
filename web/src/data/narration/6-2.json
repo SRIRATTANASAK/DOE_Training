@@ -6,10 +6,10 @@
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.2 เฟส 1 ถึง 2 ของโครงงาน คัด 10 ปัจจัยด้วย 16 รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สอง เฟส หนึ่ง ถึง สอง ของโครงงาน คัด สิบ ปัจจัยด้วย สิบหก รัน แล้วต่อด้วย ฟูล แฟกทอเรียล เก็บข้อมูลให้พร้อมวิเคราะห์",
-   "seconds": 11,
-   "enReference": "Welcome to Lesson 6.2. Phases 1 to 2 of the project: screen 10 factors in 16 runs, then follow up with a full factorial to gather clean data for analysis.",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.2 เฟส 1 ถึง 2 ของโครงงาน คัด 10 ปัจจัยด้วย 16 รัน แล้วต่อด้วย full factorial เก็บข้อมูลให้พร้อมวิเคราะห์ เฟส 1 ถึง 2 นี้แก้ผลตอบแรกคือ Ra ของไลน์ชุบให้เข้าที่ก่อน ส่วนผลตอบที่สองคือ gap จะไปแก้ในบท 6.3 ด้วยการตั้งแม่พิมพ์",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สอง เฟส หนึ่ง ถึง สอง ของโครงงาน คัด สิบ ปัจจัยด้วย สิบหก รัน แล้วต่อด้วย ฟูล แฟกทอเรียล เก็บข้อมูลให้พร้อมวิเคราะห์ เฟส หนึ่ง ถึง สอง นี้แก้ผลตอบแรกคือ อาร์เอ ของไลน์ชุบให้เข้าที่ก่อน ส่วนผลตอบที่สองคือ แกป จะไปแก้ในบท หก จุด สาม ด้วยการตั้งแม่พิมพ์",
+   "seconds": 21,
+   "enReference": "Welcome to Lesson 6.2. Phases 1 to 2 of the project: screen 10 factors in 16 runs, then follow up with a full factorial to gather clean data for analysis. Phases 1 to 2 bring the first response, plating Ra, under control first, while the second response, gap, is handled in Lesson 6.3 by setting the mold.",
    "audioId": "AUD-62-01",
    "audioFile": "/audio/6-2/AUD-62-01.mp3"
   },
