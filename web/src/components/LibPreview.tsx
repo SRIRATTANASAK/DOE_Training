@@ -20,7 +20,7 @@ export default function LibPreview() {
         {(
           [
             ['effects', 'Effect ของ 2³ full factorial'],
-            ['ppk', 'Ppk ของ capstone'],
+            ['ppk', 'Cpk(JEDEC) ของ capstone'],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -70,8 +70,8 @@ export default function LibPreview() {
             <thead className="text-slate-500">
               <tr>
                 <th className="py-1 font-medium">สถานะ</th>
-                <th className="py-1 font-medium">Ppk</th>
-                <th className="py-1 font-medium">เกณฑ์ AIAG ≥ {PPK_TARGET.AIAG}</th>
+                <th className="py-1 font-medium">Cpk(JEDEC)</th>
+                <th className="py-1 font-medium">เกณฑ์ Cpk(JEDEC) ≥ {PPK_TARGET.JEDEC.toFixed(2)}</th>
               </tr>
             </thead>
             <tbody>
@@ -79,20 +79,20 @@ export default function LibPreview() {
                 <td className="py-2">ก่อนปรับ</td>
                 <td className="py-2 font-mono tabular-nums">{ppkBefore.toFixed(3)}</td>
                 <td className="py-2 text-rose-600">
-                  {meetsPpkTarget(ppkBefore, PPK_TARGET.AIAG) ? 'ผ่าน' : 'ยังไม่ผ่าน'}
+                  {meetsPpkTarget(ppkBefore, PPK_TARGET.JEDEC) ? 'ผ่าน' : 'ยังไม่ผ่าน'}
                 </td>
               </tr>
               <tr className="border-t border-slate-100">
                 <td className="py-2">หลังปรับ</td>
                 <td className="py-2 font-mono tabular-nums">{ppkAfter.toFixed(3)}</td>
                 <td className="py-2 text-emerald-700">
-                  {meetsPpkTarget(ppkAfter, PPK_TARGET.AIAG) ? 'ผ่าน' : 'ยังไม่ผ่าน'}
+                  {meetsPpkTarget(ppkAfter, PPK_TARGET.JEDEC) ? 'ผ่าน' : 'ยังไม่ผ่าน'}
                 </td>
               </tr>
             </tbody>
           </table>
           <p className="mt-3 text-xs text-slate-500">
-            เกณฑ์ AIAG ≥ 1.67 / JEDEC ≥ 1.50 (เกณฑ์โรงงาน) · เทียบโดยปัดทศนิยม 2 ตำแหน่งก่อน (1.6686 → 1.67 ผ่าน) · Ppk คิดจาก SD ตัวอย่าง (n−1)
+            เกณฑ์ Cpk(JEDEC) ≥ 1.50 · Cpk(JEDEC) คิดจาก SD ตัวอย่าง (n−1)
           </p>
         </div>
       )}

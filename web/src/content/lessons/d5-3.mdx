@@ -33,12 +33,12 @@ quiz:
     questionEn: 'What problem does desirability solve?'
     choices:
       - 'ลด noise ของเครื่องวัด'
-      - 'ทำให้ Ppk สูงขึ้นอัตโนมัติ'
+      - 'ทำให้ Cpk(JEDEC) สูงขึ้นอัตโนมัติ'
       - 'รวมหลายเป้าหมายที่หน่วยต่างกันให้เป็นคะแนนเดียว'
       - 'เพิ่มจำนวนรัน'
     choicesEn:
       - 'Reduces measurement gauge noise'
-      - 'Automatically raises Ppk'
+      - 'Automatically raises Cpk(JEDEC)'
       - 'Combines multiple goals with different units into a single score'
       - 'Increases the run count'
     answer: 2
@@ -208,7 +208,7 @@ All three points pass spec (≤12.0 mm, ≤33 s), but the "flattest" point trade
 2. **รันใหม่ 3–5 ครั้ง** ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า)
 3. **เทียบกับช่วงทำนาย ±2SD** — ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้
 
-จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6)
+จากนั้นจึงวัดผลระยะยาวด้วย Cpk(JEDEC) (บทถัดไปใน D6)
 
 <En>
 Before adjusting the actual line, do 3 things:
@@ -216,7 +216,7 @@ Before adjusting the actual line, do 3 things:
 2. **Run 3–5 new runs** at that setting (do not reuse old data).
 3. **Compare with the ±2SD prediction interval** — if within bounds, the model is usable.
 
-Then measure long-term performance with Ppk (next module, D6).
+Then measure long-term performance with Cpk(JEDEC) (next module, D6).
 </En>
 
 <div class="warn">
@@ -242,6 +242,6 @@ Then measure long-term performance with Ppk (next module, D6).
 3. Explain in 2 lines what you conclude if predicted warpage is 11.85 mm with a prediction interval of 11.75–11.95 mm.
 </En>
 
-**บทถัดไป:** D6 Capstone — ทำโครงการ DOE จบวงจรตั้งแต่ baseline Ppk 0.857 ถึง ≥ 1.67
+**บทถัดไป:** D6 Capstone — ทำโครงการ DOE จบวงจรตั้งแต่ baseline Cpk(JEDEC) 0.857 ถึง ≥ 1.50
 
-<En><strong>Next lesson:</strong> D6 Capstone — run a full-cycle DOE project from baseline Ppk 0.857 to ≥ 1.67</En>
+<En><strong>Next lesson:</strong> D6 Capstone — run a full-cycle DOE project from baseline Cpk(JEDEC) 0.857 to ≥ 1.50</En>

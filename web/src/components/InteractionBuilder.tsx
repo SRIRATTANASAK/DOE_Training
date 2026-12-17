@@ -152,7 +152,8 @@ export default function InteractionBuilder() {
             <span className="font-mono">{lines.slopes.atHighI.toFixed(2)}</span>
           </p>
           <p className="mt-1">
-            ขนาด interaction = <span className="font-mono">{lines.gap.toFixed(2)}</span>
+            ผลต่างของความชัน = <span className="font-mono">{lines.gap.toFixed(2)}</span> · ขนาด interaction ={' '}
+            <span className="font-mono">{(lines.gap / 2).toFixed(3)}</span>
           </p>
         </div>
         <div

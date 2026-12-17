@@ -515,40 +515,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd6-1': {
     intro: {
-      alt: 'Capstone case study overview: assembly gap baseline Ppk 0.857 (mean 10.10 mm, SD 0.0389 mm) targeting Ppk >= 1.67.',
-      caption: 'D6.1 Capstone: โจทย์ระยะห่างประกอบ จาก baseline Ppk 0.857 สู่เป้าหมาย Ppk ≥ 1.67',
+      alt: 'Capstone case study overview: assembly gap baseline Cpk(JEDEC) 0.857 (mean 10.10 mm, SD 0.0389 mm) targeting Cpk(JEDEC) >= 1.50.',
+      caption: 'D6.1 Capstone: โจทย์ระยะห่างประกอบ จาก baseline Cpk(JEDEC) 0.857 สู่เป้าหมาย Cpk(JEDEC) ≥ 1.50',
     },
     '1': {
       alt: 'Assembly gap spec 10.00 ± 0.20 mm (LSL 9.80, USL 10.20) with 20-piece sample mean shifted to 10.10 mm.',
       caption: 'สเปก 10.00 ± 0.20 mm: วัด 20 ชิ้นไม่หลุดสเปก แต่ค่าเฉลี่ยเยื้องไปที่ 10.10 mm',
     },
     '2': {
-      alt: 'Baseline capability calculation: mean 10.1000 mm, SD 0.0389 mm, Ppk = 0.857, failing AIAG >= 1.67 and JEDEC >= 1.50.',
-      caption: 'คำนวณ baseline: mean 10.1000, SD 0.0389 ⇒ Ppk = 0.857 (ยังไม่ผ่านเกณฑ์ 1.67 / 1.50)',
+      alt: 'Baseline capability calculation: mean 10.1000 mm, SD 0.0389 mm, Cpk(JEDEC) = 0.857, failing Cpk(JEDEC) >= 1.50.',
+      caption: 'คำนวณ baseline: mean 10.1000, SD 0.0389 ⇒ Cpk(JEDEC) = 0.857 (ยังไม่ผ่านเกณฑ์ 1.50)',
     },
     sim: {
-      alt: 'S13 Ppk Calculator simulator: toggle between baseline (Ppk 0.857) and post-DOE (Ppk >= 1.67) distributions.',
-      caption: 'ตัวจำลอง S13: สลับดูกราฟ baseline (Ppk 0.857) เทียบกับหลังปรับปรุง (Ppk ≥ 1.67)',
+      alt: 'S13 Cpk(JEDEC) Calculator simulator: toggle between baseline (Cpk(JEDEC) 0.857) and post-DOE (Cpk(JEDEC) >= 1.50) distributions.',
+      caption: 'ตัวจำลอง S13: สลับดูกราฟ baseline (Cpk(JEDEC) 0.857) เทียบกับหลังปรับปรุง (Cpk(JEDEC) ≥ 1.50)',
     },
     '3': {
-      alt: 'Why zero defects in 20 pieces is not enough: Ppk 0.857 implies ~0.5% defect rate (~5,000 PPM) with only 10% chance of catching one in 20.',
-      caption: 'ไม่เจอของเสียใน 20 ชิ้น ≠ กระบวนการดี: Ppk 0.857 มีของเสียสะสมราว 0.5% (~5,000 PPM)',
+      alt: 'Why zero defects in 20 pieces is not enough: Cpk(JEDEC) 0.857 implies ~0.5% defect rate (~5,000 PPM) with only 10% chance of catching one in 20.',
+      caption: 'ไม่เจอของเสียใน 20 ชิ้น ≠ กระบวนการดี: Cpk(JEDEC) 0.857 มีของเสียสะสมราว 0.5% (~5,000 PPM)',
     },
     '4': {
-      alt: 'Four-phase capstone roadmap: Phase 0 baseline (0.857), Phase 1 screen 10 factors, Phase 2 full factorial, Phase 3 optimize, Phase 4 Ppk >= 1.67.',
-      caption: 'แผน Capstone 4 เฟส: Baseline 0.857 → Screen 10 ตัว → Full Factorial → Optimize → Ppk ≥ 1.67',
+      alt: 'Four-phase capstone roadmap: Phase 0 baseline (0.857), Phase 1 screen 10 factors, Phase 2 full factorial, Phase 3 optimize, Phase 4 Cpk(JEDEC) >= 1.50.',
+      caption: 'แผน Capstone 4 เฟส: Baseline 0.857 → Screen 10 ตัว → Full Factorial → Optimize → Cpk(JEDEC) ≥ 1.50',
     },
     '5': {
-      alt: 'Exercise guide: compare baseline vs post-DOE Ppk in S13, compute Ppk if SD drops to 0.030, and write 3 pass criteria.',
-      caption: 'แบบฝึกหัด: เทียบ Ppk ใน S13 คำนวณมือเมื่อ SD = 0.030 และเขียนเกณฑ์ผ่าน 3 ข้อ',
+      alt: 'Exercise guide: compare baseline vs post-DOE Cpk(JEDEC) in S13, compute Cpk(JEDEC) if SD drops to 0.030, and write 3 pass criteria.',
+      caption: 'แบบฝึกหัด: เทียบ Cpk(JEDEC) ใน S13 คำนวณมือเมื่อ SD = 0.030 และเขียนเกณฑ์ผ่าน 3 ข้อ',
     },
     summary: {
       alt: 'Summary of D6.1: measure baseline capability and agree on pass criteria before running any DOE.',
-      caption: 'สรุป: วัด baseline Ppk และตกลงเกณฑ์ผ่าน (Ppk ≥ 1.67, mean 10.00 ± 0.10) ก่อนเริ่ม DOE',
+      caption: 'สรุป: วัด baseline Cpk(JEDEC) และตกลงเกณฑ์ผ่าน (Cpk(JEDEC) ≥ 1.50, mean 10.00 ± 0.10) ก่อนเริ่ม DOE',
     },
     quiz: {
-      alt: '6-question understanding check covering Ppk 0.857, PPM tail risk, centering vs spread, and pre-agreed criteria.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: คำนวณ Ppk, ความเสี่ยงหางกราฟ และเกณฑ์ผ่านที่ตกลงก่อนเริ่ม',
+      alt: '6-question understanding check covering Cpk(JEDEC) 0.857, PPM tail risk, centering vs spread, and pre-agreed criteria.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: คำนวณ Cpk(JEDEC), ความเสี่ยงหางกราฟ และเกณฑ์ผ่านที่ตกลงก่อนเริ่ม',
     },
   },
   'd6-2': {
@@ -583,20 +583,20 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd6-3': {
     intro: {
-      alt: 'Capstone Phase 3-4 overview: optimize to (206 C, 83.5 MPa), confirm run within ±2SD, lift Ppk from 0.857 to 1.669.',
-      caption: 'D6.3 เฟส 3–4: เลือกจุดตั้ง 206 °C / 83.5 MPa → confirm run → Ppk เพิ่มจาก 0.857 เป็น 1.669',
+      alt: 'Capstone Phase 3-4 overview: optimize to (206 C, 83.5 MPa), confirm run within ±2SD, lift Cpk(JEDEC) from 0.857 to 1.669.',
+      caption: 'D6.3 เฟส 3–4: เลือกจุดตั้ง 206 °C / 83.5 MPa → confirm run → Cpk(JEDEC) เพิ่มจาก 0.857 เป็น 1.669',
     },
     '1': {
       alt: 'Phase 3 operating window: x1 = 0.30 (206 C, window 205-207 C), x2 = 0.23 (83.5 MPa), warpage 11.96 mm, cycle time 31.4 s.',
       caption: 'เฟส 3: จุดตั้ง 206 °C (ช่วง 205–207 °C) และ 83.5 MPa ให้ warpage 11.96 mm · เวลารอบ 31.4 s',
     },
     '2': {
-      alt: 'Phase 4 confirm run and Ppk: 3-5 trials within ±2SD, 20-piece mean 10.0000 mm, SD 0.03995 mm, Ppk = 1.669 (passes AIAG 1.67).',
-      caption: 'เฟส 4: confirm run ผ่าน ±2SD · วัด 20 ชิ้นได้ mean 10.0000, SD 0.03995 ⇒ Ppk = 1.669',
+      alt: 'Phase 4 confirm run and Cpk(JEDEC): 3-5 trials within ±2SD, 20-piece mean 10.0000 mm, SD 0.03995 mm, Cpk(JEDEC) = 1.669 (passes >= 1.50).',
+      caption: 'เฟส 4: confirm run ผ่าน ±2SD · วัด 20 ชิ้นได้ mean 10.0000, SD 0.03995 ⇒ Cpk(JEDEC) = 1.669',
     },
     sim: {
-      alt: 'S13 Ppk Calculator simulator: compare baseline Ppk 0.857 (mean 10.10) against post-DOE Ppk 1.669 (mean 10.00).',
-      caption: 'ตัวจำลอง S13: เทียบกราฟก่อนปรับ (Ppk 0.857) กับหลังปรับศูนย์ (Ppk 1.669)',
+      alt: 'S13 Cpk(JEDEC) Calculator simulator: compare baseline Cpk(JEDEC) 0.857 (mean 10.10) against post-DOE Cpk(JEDEC) 1.669 (mean 10.00).',
+      caption: 'ตัวจำลอง S13: เทียบกราฟก่อนปรับ (Cpk(JEDEC) 0.857) กับหลังปรับศูนย์ (Cpk(JEDEC) 1.669)',
     },
     '3': {
       alt: '8-section DOE report structure: problem, baseline, 10 factors, design, effects/contour, confirm run, business impact, next steps.',
@@ -607,12 +607,12 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'สรุปหลักสูตร D1–D6: คิดเป็น DOE → factorial/fractional → RSM → ทำโครงการจบวงจร',
     },
     summary: {
-      alt: 'Summary of D6.3: centering lifted Ppk to 1.669; next project targets variation (SD) reduction with full 8-section documentation.',
-      caption: 'สรุป: การปรับศูนย์ดัน Ppk เป็น 1.669 · โครงการถัดไปมุ่งลด SD พร้อมรายงานครบ 8 หัวข้อ',
+      alt: 'Summary of D6.3: centering lifted Cpk(JEDEC) to 1.669; next project targets variation (SD) reduction with full 8-section documentation.',
+      caption: 'สรุป: การปรับศูนย์ดัน Cpk(JEDEC) เป็น 1.669 · โครงการถัดไปมุ่งลด SD พร้อมรายงานครบ 8 หัวข้อ',
     },
     quiz: {
-      alt: '6-question understanding check covering Phase 3-4 settings, Ppk 1.669, centering vs SD, and 8-section report.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: ค่าตั้งเฟส 3–4, Ppk 1.669, การแก้เยื้องศูนย์ และรายงาน 8 หัวข้อ',
+      alt: '6-question understanding check covering Phase 3-4 settings, Cpk(JEDEC) 1.669, centering vs SD, and 8-section report.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: ค่าตั้งเฟส 3–4, Cpk(JEDEC) 1.669, การแก้เยื้องศูนย์ และรายงาน 8 หัวข้อ',
     },
   },
 };
@@ -2298,7 +2298,7 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3 One-Page Summary</text>
           <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Agree on Weights Before · Confirm With 3–5 New Runs</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Next: D6 Capstone from baseline Ppk 0.857 to ≥ 1.67</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Next: D6 Capstone from baseline Cpk(JEDEC) 0.857 to ≥ 1.50</text>
         </svg>
       )}
 
@@ -2320,12 +2320,12 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.1: Capstone Problem &amp; Baseline</text>
           <rect x="80" y="125" width="260" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
           <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Baseline (20 pcs)</text>
-          <text x="210" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#334155">Ppk 0.857</text>
+          <text x="210" y="235" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">Cpk(JEDEC) 0.857</text>
           <text x="210" y="285" text-anchor="middle" font-size="17" fill="#64748b">Mean 10.10 · SD 0.0389</text>
           <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
           <rect x="460" y="125" width="260" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
           <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Capstone Target</text>
-          <text x="590" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#1d4ed8">Ppk ≥ 1.67</text>
+          <text x="590" y="235" text-anchor="middle" font-size="27" font-weight="700" fill="#1d4ed8">Cpk(JEDEC) ≥ 1.50</text>
           <text x="590" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Centered at 10.00 ± 0.10</text>
         </svg>
       )}
@@ -2351,11 +2351,11 @@ const spec = visuals[lessonId]?.[key];
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Baseline Capability: Ppk = 0.857</text>
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Baseline Capability: Cpk(JEDEC) = 0.857</text>
           <rect x="90" y="120" width="620" height="215" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Ppk = min(10.20 − 10.10, 10.10 − 9.80) ÷ (3 × 0.0389)</text>
+          <text x="400" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Cpk(JEDEC) = min(10.20 − 10.10, 10.10 − 9.80) ÷ (3 × 0.0389)</text>
           <text x="400" y="230" text-anchor="middle" font-size="24" font-weight="700" fill="#1d4ed8">= 0.100 ÷ 0.1167 = 0.857</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#334155">Fails AIAG (≥ 1.67) and JEDEC (≥ 1.50)</text>
+          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#334155">Fails Cpk(JEDEC) ≥ 1.50</text>
         </svg>
       )}
 
@@ -2363,10 +2363,10 @@ const spec = visuals[lessonId]?.[key];
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Ppk Calculator</text>
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Cpk(JEDEC) Calculator</text>
           <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Toggle Baseline (0.857) vs Post-DOE (≥ 1.67)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">See how centering mean and reducing SD lift Ppk</text>
+          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Toggle Baseline (0.857) vs Post-DOE (≥ 1.50)</text>
+          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">See how centering mean and reducing SD lift Cpk(JEDEC)</text>
         </svg>
       )}
 
@@ -2376,7 +2376,7 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why “0 Defects in 20 Pieces” Is Not Enough</text>
           <rect x="90" y="120" width="620" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Ppk 0.857 ≈ 0.5% Defect Rate (~5,000 PPM)</text>
+          <text x="400" y="180" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Cpk(JEDEC) 0.857 ≈ 0.5% Defect Rate (~5,000 PPM)</text>
           <text x="400" y="235" text-anchor="middle" font-size="19" fill="#334155">A 20-piece sample only has ~10% chance of catching one</text>
           <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Tail area under the normal curve reveals hidden risk</text>
         </svg>
@@ -2388,13 +2388,13 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">4-Phase Capstone Roadmap</text>
           <rect x="70" y="105" width="660" height="55" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="100" y="140" font-size="18" font-weight="700" fill="#334155">Phase 0: Baseline → Ppk 0.857 (mean +0.10 shift)</text>
+          <text x="100" y="140" font-size="18" font-weight="700" fill="#334155">Phase 0: Baseline → Cpk(JEDEC) 0.857 (mean +0.10 shift)</text>
           <rect x="70" y="172" width="660" height="55" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
           <text x="100" y="207" font-size="18" font-weight="700" fill="#1e3a8a">Phase 1–2: Screen 10 factors (16 runs) → Full Factorial (3 factors)</text>
           <rect x="70" y="239" width="660" height="55" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
           <text x="100" y="274" font-size="18" font-weight="700" fill="#1e3a8a">Phase 3: Optimize &amp; Confirm Run</text>
           <rect x="70" y="306" width="660" height="55" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="100" y="341" font-size="18" font-weight="700" fill="#1d4ed8">Phase 4: Re-measure 20 pcs → Ppk ≥ 1.67</text>
+          <text x="100" y="341" font-size="18" font-weight="700" fill="#1d4ed8">Phase 4: Re-measure 20 pcs → Cpk(JEDEC) ≥ 1.50</text>
         </svg>
       )}
 
@@ -2404,8 +2404,8 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.1 Exercise</text>
           <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Toggle Baseline vs Post-DOE Ppk in S13</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute Ppk if SD = 0.030 &amp; mean = 10.10</text>
+          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Toggle Baseline vs Post-DOE Cpk(JEDEC) in S13</text>
+          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute Cpk(JEDEC) if SD = 0.030 &amp; mean = 10.10</text>
           <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Write 3 pre-agreed capstone pass criteria</text>
         </svg>
       )}
@@ -2416,8 +2416,8 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.1 One-Page Summary</text>
           <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Measure Baseline Ppk (0.857) Before Any DOE</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Pre-agree pass criteria: Ppk ≥ 1.67 · Mean 10.00 ± 0.10 mm</text>
+          <text x="400" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Measure Baseline Cpk(JEDEC) (0.857) Before Any DOE</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Pre-agree pass criteria: Cpk(JEDEC) ≥ 1.50 · Mean 10.00 ± 0.10 mm</text>
         </svg>
       )}
 
@@ -2427,7 +2427,7 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.1: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Ppk 0.857 · PPM Risk · Centering · Pass Criteria</text>
+          <text x="400" y="195" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Cpk(JEDEC) 0.857 · PPM Risk · Centering · Pass Criteria</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}
@@ -2534,12 +2534,12 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: Phase 3–4 Optimize, Confirm &amp; Report</text>
           <rect x="80" y="125" width="260" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
           <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Baseline</text>
-          <text x="210" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#334155">Ppk 0.857</text>
+          <text x="210" y="235" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">Cpk(JEDEC) 0.857</text>
           <text x="210" y="285" text-anchor="middle" font-size="17" fill="#64748b">Mean 10.10 mm</text>
           <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
           <rect x="460" y="125" width="260" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
           <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Post-DOE (20 pcs)</text>
-          <text x="590" y="235" text-anchor="middle" font-size="38" font-weight="700" fill="#1d4ed8">Ppk 1.669</text>
+          <text x="590" y="235" text-anchor="middle" font-size="30" font-weight="700" fill="#1d4ed8">Cpk(JEDEC) 1.669</text>
           <text x="590" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Centered 10.00 mm</text>
         </svg>
       )}
@@ -2560,11 +2560,11 @@ const spec = visuals[lessonId]?.[key];
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 4: Confirm Run + Ppk 1.669</text>
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 4: Confirm Run + Cpk(JEDEC) 1.669</text>
           <rect x="90" y="115" width="620" height="235" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
           <text x="130" y="170" font-size="20" font-weight="700" fill="#1e3a8a">1. Confirm Run (3–5 trials): inside ±2SD prediction</text>
           <text x="130" y="225" font-size="20" font-weight="700" fill="#1e3a8a">2. 20-pc Sample: mean 10.0000 · SD 0.03995 mm</text>
-          <text x="130" y="280" font-size="22" font-weight="700" fill="#1d4ed8">3. Ppk = 1.669 (Passes AIAG ≥ 1.67 &amp; JEDEC ≥ 1.50)</text>
+          <text x="130" y="280" font-size="22" font-weight="700" fill="#1d4ed8">3. Cpk(JEDEC) = 1.669 (Passes ≥ 1.50)</text>
           <text x="130" y="322" font-size="17" fill="#334155">Note: Centering fixed mean (10.10 → 10.00); SD unchanged</text>
         </svg>
       )}
@@ -2573,10 +2573,10 @@ const spec = visuals[lessonId]?.[key];
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Ppk Before vs After</text>
+          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Cpk(JEDEC) Before vs After</text>
           <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Compare Baseline (0.857) vs Post-DOE (1.669)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Verify how centering mean at 10.00 mm lifts Ppk past 1.67</text>
+          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Verify how centering mean at 10.00 mm lifts Cpk(JEDEC) past 1.50</text>
         </svg>
       )}
 
@@ -2587,13 +2587,13 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8-Section DOE Report</text>
           <rect x="70" y="105" width="315" height="250" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
           <text x="95" y="150" font-size="18" font-weight="700" fill="#1e3a8a">1. Problem &amp; Impact</text>
-          <text x="95" y="195" font-size="18" font-weight="700" fill="#1e3a8a">2. Baseline (Ppk 0.857)</text>
+          <text x="95" y="195" font-size="18" font-weight="700" fill="#1e3a8a">2. Baseline (Cpk(JEDEC) 0.857)</text>
           <text x="95" y="240" font-size="18" font-weight="700" fill="#1e3a8a">3. 10 Suspect Factors</text>
           <text x="95" y="285" font-size="18" font-weight="700" fill="#1e3a8a">4. Design &amp; Blocking</text>
           <rect x="415" y="105" width="315" height="250" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
           <text x="440" y="150" font-size="18" font-weight="700" fill="#1e3a8a">5. Effects &amp; Contour</text>
           <text x="440" y="195" font-size="18" font-weight="700" fill="#1e3a8a">6. Confirm Run (±2SD)</text>
-          <text x="440" y="240" font-size="18" font-weight="700" fill="#1d4ed8">7. Business (Ppk 1.669)</text>
+          <text x="440" y="240" font-size="17" font-weight="700" fill="#1d4ed8">7. Business (Cpk(JEDEC) 1.669)</text>
           <text x="440" y="285" font-size="18" font-weight="700" fill="#334155">8. Limits &amp; Next Steps</text>
         </svg>
       )}
@@ -2620,7 +2620,7 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3 One-Page Summary</text>
           <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Centering Lifted Ppk to 1.669 (Next: Reduce SD)</text>
+          <text x="400" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Centering Lifted Cpk(JEDEC) to 1.669 (Next: Reduce SD)</text>
           <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Document all 8 sections so results stay repeatable</text>
         </svg>
       )}
@@ -2631,7 +2631,7 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: 6-Question Check</text>
           <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Phase 3–4 · Ppk 1.669 · Centering vs SD · Report</text>
+          <text x="400" y="195" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Phase 3–4 · Cpk(JEDEC) 1.669 · Centering vs SD · Report</text>
           <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
         </svg>
       )}

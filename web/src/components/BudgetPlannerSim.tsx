@@ -53,7 +53,11 @@ export default function BudgetPlannerSim() {
       warnings.push('resolution III: main effect ปนกับ 2-factor interaction — ใช้เพื่อคัดปัจจัยเท่านั้น ไม่ใช่สรุปผล');
     }
     if (design === 'resIV') {
-      warnings.push('resolution IV: main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง — ยังใช้หาจุด optimum แบบละเอียดไม่ได้');
+      if (factors === 5) {
+        warnings.push('resolution V (2^(5-1)): main effect และ 2fi ไม่ปนกันเอง (2fi ปนกับ 3fi) — ใช้ดู main effect และ 2fi ได้ แต่ยังไม่เห็นความโค้ง');
+      } else if (factors >= 6) {
+        warnings.push('resolution IV: main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเอง — ยังใช้หาจุด optimum แบบละเอียดไม่ได้');
+      }
     }
     if (minutes / 60 > 8) {
       warnings.push(`ใช้เวลาเครื่องรวม ${(minutes / 60).toFixed(1)} ชม. — ควรแบ่งทำ 2 วันหรือ block ตามกะ`);
@@ -87,11 +91,14 @@ export default function BudgetPlannerSim() {
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
             aria-label="ชนิดดีไซน์"
           >
-            {(Object.keys(DESIGN_LABEL) as DesignKind[]).map((k) => (
-              <option key={k} value={k}>
-                {DESIGN_LABEL[k]} · {CATALOG[factors]?.[k] ?? 2 ** factors} รัน
-              </option>
-            ))}
+            {(Object.keys(DESIGN_LABEL) as DesignKind[]).map((k) => {
+              const label = k === 'resIV' && factors === 5 ? 'Fractional · res V' : DESIGN_LABEL[k];
+              return (
+                <option key={k} value={k}>
+                  {label} · {CATALOG[factors]?.[k] ?? 2 ** factors} รัน
+                </option>
+              );
+            })}
           </select>
         </label>
 

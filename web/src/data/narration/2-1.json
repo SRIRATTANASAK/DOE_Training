@@ -66,10 +66,10 @@
   {
    "index": 6,
    "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res IV แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ เอสศูนย์สาม ตั้ง ห้า ปัจจัย, ฟูล แฟกทอเรียล, หนึ่ง ซ้ำ, สาม เซนเตอร์ พอยต์ส แล้วจดจำนวนรันและงบ เปลี่ยนเป็น เรส สี่ แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ S03 ตั้ง 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points แล้วจดจำนวนรันและงบ เปลี่ยนเป็น res V แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ เอสศูนย์สาม ตั้ง ห้า ปัจจัย, ฟูล แฟกทอเรียล, หนึ่ง ซ้ำ, สาม เซนเตอร์ พอยต์ส แล้วจดจำนวนรันและงบ เปลี่ยนเป็น เรส ห้า แล้วเทียบงบ ถ้าประหยัดได้ครึ่งหนึ่ง แต่ผลสรุปอ่อนลง จะเลือกแบบไหน เพราะอะไร เขียนประโยคเดียวที่บอกหัวหน้าโรงงานว่า",
    "seconds": 21,
-   "enReference": "Time for this exercise. Use S03 and set 5 factors, full factorial, 1 replicate, and 3 center points, then note the run count and budget. Switch to resolution IV and compare the budget. If you save half the cost but get weaker conclusions, which one would you choose and why? Write one sentence explaining your choice to the plant manager.",
+   "enReference": "Time for this exercise. Use S03 and set 5 factors, full factorial, 1 replicate, and 3 center points, then note the run count and budget. Switch to resolution V and compare the budget. If you save half the cost but get weaker conclusions, which one would you choose and why? Write one sentence explaining your choice to the plant manager.",
    "audioId": "AUD-21-07",
    "audioFile": "/audio/2-1/AUD-21-07.mp3"
   },

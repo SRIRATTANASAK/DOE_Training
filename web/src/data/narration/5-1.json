@@ -46,20 +46,20 @@
   {
    "index": 4,
    "title": "ข้อมูลจริง: warpage ของชิ้นงานฉีดพลาสติก",
-   "displayScriptTh": "จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 สูงกว่าสามในสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
-   "ttsCleanTh": "จุด แอกเซียล ให้ข้อมูลที่มุมให้ไม่ได้: จาก เซนเตอร์ (สิบสอง จุด สี่) ขยับ เอ็กซ์ หนึ่ง ออกไปทางลบแค่ ลบ หนึ่ง จุด สี่ หนึ่ง สี่ ค่า ดับเบิลยู เอ อาร์ พี เอ จี อี พุ่งขึ้นเป็น สิบหก จุด สอง สูงกว่าสามในสี่มุม แปลว่า เส้นต้องโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
-   "seconds": 17,
-   "enReference": "Axial points give information corners cannot: from the center at 12.4, moving x1 negatively to -1.414 jumps warpage up to 16.2, higher than three of the four corners. So the line must curve, not stay straight. Next, let us go to The Resulting Model.",
+   "displayScriptTh": "จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: ถ้าเป็นเส้นตรง ค่าที่ center (12.4) ต้องอยู่กึ่งกลางระหว่าง axial สองด้านของ x₁ (+1.414 ได้ 12.33 และ −1.414 ได้ 16.22, เฉลี่ย 14.27) — การที่ค่าเฉลี่ย axial สูงกว่า center ชัดเจน แปลว่าเส้นโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
+   "ttsCleanTh": "จุด แอกเซียล ให้ข้อมูลที่มุมให้ไม่ได้: ถ้าเป็นเส้นตรง ค่าที่ เซนเตอร์ (สิบสอง จุด สี่) ต้องอยู่กึ่งกลางระหว่าง แอกเซียล สองด้านของ เอ็กซ์ หนึ่ง (บวก หนึ่ง จุด สี่ หนึ่ง สี่ ได้ สิบสอง จุด สาม สาม และ ลบ หนึ่ง จุด สี่ หนึ่ง สี่ ได้ สิบหก จุด สอง สอง, เฉลี่ย สิบสี่ จุด สอง เจ็ด) — การที่ค่าเฉลี่ย แอกเซียล สูงกว่า เซนเตอร์ ชัดเจน แปลว่าเส้นโค้ง ไม่ใช่เส้นตรง จากนั้นไปต่อที่หน้า “แบบจำลองที่ได้” กัน",
+   "seconds": 25,
+   "enReference": "Axial points give information corners cannot: if the relationship were linear, the center (12.4) would sit midway between the two x1 axial points (+1.414 gives 12.33 and -1.414 gives 16.22, average 14.27) — the axial average being clearly above the center proves curvature rather than a straight line. Next, let us go to The Resulting Model.",
    "audioId": "AUD-51-05",
    "audioFile": "/audio/5-1/AUD-51-05.mp3"
   },
   {
    "index": 5,
    "title": "แบบจำลองที่ได้",
-   "displayScriptTh": "สัมประสิทธิ์ x₁, x₂ เป็นลบ ⇒ ขยับขึ้น (ค่ามากขึ้น) แล้ว warpage ลด สัมประสิทธิ์ x₁², x₂² เป็นบวก ⇒ พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ x₁x₂ บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ S11 จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "สัมประสิทธิ์ เอ็กซ์ หนึ่ง , เอ็กซ์ สอง เป็นลบ แปลว่า ขยับขึ้น (ค่ามากขึ้น) แล้ว ดับเบิลยู เอ อาร์ พี เอ จี อี ลด สัมประสิทธิ์ เอ็กซ์ หนึ่ง กำลังสอง , เอ็กซ์ สอง กำลังสอง เป็นบวก แปลว่า พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ เอ็กซ์ หนึ่ง เอ็กซ์ สอง บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ แปลว่า มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ เอสหนึ่งหนึ่ง จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 27,
-   "enReference": "Negative x1 and x2 coefficients mean increasing them reduces warpage. Positive x1-squared and x2-squared coefficients mean the surface curves upward away from the center. The x1-x2 term shows the two factors behave differently at opposite corners. How to read it: both quadratic terms are positive, so a minimum sits inside the range, which S11 locates. Next, go to the Exercise.",
+   "displayScriptTh": "สัมประสิทธิ์ x₁, x₂ เป็นลบ ⇒ ขยับขึ้น (ค่ามากขึ้น) แล้ว warpage ลด สัมประสิทธิ์ x₁², x₂² เป็นบวก ⇒ พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ x₁x₂ บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: b₁₁ > 0 (0.95) และ 4·b₁₁·b₂₂ > b₁₂² (2.09 > 0.384) พร้อมจุดนิ่งอยู่ในขอบเขตทดลอง ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ S11 จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "สัมประสิทธิ์ เอ็กซ์ หนึ่ง , เอ็กซ์ สอง เป็นลบ แปลว่า ขยับขึ้น (ค่ามากขึ้น) แล้ว ดับเบิลยู เอ อาร์ พี เอ จี อี ลด สัมประสิทธิ์ เอ็กซ์ หนึ่ง กำลังสอง , เอ็กซ์ สอง กำลังสอง เป็นบวก แปลว่า พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง พจน์ เอ็กซ์ หนึ่ง เอ็กซ์ สอง บอกว่าปัจจัยสองตัวให้ผลต่างกันเมื่ออยู่อีกมุมหนึ่ง อ่านให้เป็น: บี หนึ่ง หนึ่ง มากกว่า ศูนย์ (ศูนย์ จุด เก้า ห้า) และ สี่ คูณ บี หนึ่ง หนึ่ง คูณ บี สอง สอง มากกว่า บี หนึ่ง สอง กำลังสอง (สอง จุด ศูนย์ เก้า มากกว่า ศูนย์ จุด สาม แปด สี่) พร้อมจุดนิ่งอยู่ในขอบเขตทดลอง แปลว่า มีจุดต่ำสุดอยู่ข้างในขอบเขต นี่คือจุดที่ เอสหนึ่งหนึ่ง จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "seconds": 31,
+   "enReference": "Negative x1 and x2 coefficients mean increasing them reduces warpage. Positive x1-squared and x2-squared coefficients mean the surface curves upward away from the center. The x1-x2 term shows the two factors behave differently at opposite corners. How to read it: both b11 > 0 (0.95) and 4*b11*b22 > b12^2 (2.09 > 0.384) hold, and the stationary point lies inside the experimental region, so a minimum exists inside the region, which S11 locates. Next, go to the Exercise.",
    "audioId": "AUD-51-06",
    "audioFile": "/audio/5-1/AUD-51-06.mp3"
   },

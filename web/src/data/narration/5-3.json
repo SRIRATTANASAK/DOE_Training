@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "confirm run: ขั้นที่คนมักข้าม",
-   "displayScriptTh": "ก่อนปรับไลน์จริง ต้องทำ 3 อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ 3–5 ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย ±2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Ppk (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "ก่อนปรับไลน์จริง ต้องทำ สาม อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ สาม ถึง ห้า ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย บวกลบ สองเอสดี ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย พีพีเค (บทถัดไปใน ดีหก) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "displayScriptTh": "ก่อนปรับไลน์จริง ต้องทำ 3 อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ 3–5 ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย ±2SD ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย Cpk(JEDEC) (บทถัดไปใน D6) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "ก่อนปรับไลน์จริง ต้องทำ สาม อย่าง: ตั้งเครื่องตามจุดที่เลือก แล้วบันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม) รันใหม่ สาม ถึง ห้า ครั้ง ที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า) เทียบกับช่วงทำนาย บวกลบ สองเอสดี ถ้าอยู่ในกรอบ ถือว่าแบบจำลองใช้ได้ จากนั้นจึงวัดผลระยะยาวด้วย ซีพีเค เจเดค (บทถัดไปใน ดีหก) กับดักที่แพงที่สุด: จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "seconds": 26,
-   "enReference": "Before adjusting the real line, do 3 things: set the machine to the chosen point and record actual settings (rarely exact decimals); run 3 to 5 new trials at that point, not reusing old data; compare against the plus/minus 2SD prediction interval. If inside, the model is valid, and you can measure long-term Ppk in D6. Next, go to the Exercise.",
+   "enReference": "Before adjusting the real line, do 3 things: set the machine to the chosen point and record actual settings (rarely exact decimals); run 3 to 5 new trials at that point, not reusing old data; compare against the plus/minus 2SD prediction interval. If inside, the model is valid, and you can measure long-term Cpk(JEDEC) in D6. Next, go to the Exercise.",
    "audioId": "AUD-53-05",
    "audioFile": "/audio/5-3/AUD-53-05.mp3"
   },

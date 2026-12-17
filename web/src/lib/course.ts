@@ -220,14 +220,14 @@ export const MODULES: Module[] = [
     slug: 'd6',
     code: 'D6',
     title: 'Capstone — ทำโครงการ DOE จบวงจร',
-    goal: 'ทำโครงการเดียวจบ: screen 10 ปัจจัย → full factorial → optimize → confirm → Ppk ≥ 1.67',
-    goalEn: 'One project end to end: screen 10 factors → full factorial → optimize → confirm → Ppk ≥ 1.67',
+    goal: 'ทำโครงการเดียวจบ: screen 10 ปัจจัย → full factorial → optimize → confirm → Cpk(JEDEC) ≥ 1.50',
+    goalEn: 'One project end to end: screen 10 factors → full factorial → optimize → confirm → Cpk(JEDEC) ≥ 1.50',
     minutes: 150,
     lessons: [
       {
         id: 'd6-1',
         number: '6.1',
-        title: 'ตั้งปัญหา + baseline Ppk 0.85',
+        title: 'ตั้งปัญหา + baseline Cpk(JEDEC) 0.85',
         minutes: 50,
         sims: ['S13'],
         data: 'doe_gap_dimension.csv',
@@ -285,7 +285,7 @@ export const OUTCOMES = [
   },
   {
     code: 'L4',
-    text: 'หา optimal window ด้วย RSM แล้วยืนยันผลและแปลงเป็น Ppk',
+    text: 'หา optimal window ด้วย RSM แล้วยืนยันผลและแปลงเป็น Cpk(JEDEC)',
     where: 'D5 optimizer + D6 capstone',
   },
 ] as const;

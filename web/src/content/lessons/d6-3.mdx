@@ -7,30 +7,30 @@ hook: 'งาน DOE ที่ไม่ได้เขียนรายงา�
 hookEn: 'A DOE project without a reproducible report is a project you will have to restart in six months.'
 objectives:
   - 'เลือกจุดตั้งที่ผ่านทั้งเป้าหมายผลตอบและเวลารอบได้'
-  - 'วางแผน confirm run และคำนวณ Ppk หลังปรับได้'
+  - 'วางแผน confirm run และคำนวณ Cpk(JEDEC) หลังปรับได้'
   - 'เขียนรายงาน DOE 8 หัวข้อที่คนอื่นทำตามได้'
 objectivesEn:
   - 'Select settings that satisfy both response and cycle-time goals'
-  - 'Plan a confirm run and calculate post-adjustment Ppk'
+  - 'Plan a confirm run and calculate post-adjustment Cpk(JEDEC)'
   - 'Write an 8-section DOE report others can reproduce'
 keywords:
   - confirmation run
-  - Ppk improvement
+  - Cpk(JEDEC) improvement
   - DOE report
   - optimal window
   - standardization
 summary:
-  - 'หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Ppk ใหม่จากชุดข้อมูลใหม่'
-  - 'เคสนี้: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
+  - 'หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Cpk(JEDEC) ใหม่จากชุดข้อมูลใหม่'
+  - 'เคสนี้: Cpk(JEDEC) 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
   - 'รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด'
 summaryEn:
-  - 'After optimizing, run a confirm run at that setting and measure a new Ppk from fresh data'
-  - 'This case: Ppk 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
+  - 'After optimizing, run a confirm run at that setting and measure a new Cpk(JEDEC) from fresh data'
+  - 'This case: Cpk(JEDEC) 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)'
   - 'A solid DOE report has 8 sections, from problem and design to data and limitations'
 quiz:
   - id: d6-q1
-    question: 'หลังปรับกระบวนการแล้ว Ppk ในเคสนี้เป็นเท่าไร'
-    questionEn: 'What is the post-adjustment Ppk in this case?'
+    question: 'หลังปรับกระบวนการแล้ว Cpk(JEDEC) ในเคสนี้เป็นเท่าไร'
+    questionEn: 'What is the post-adjustment Cpk(JEDEC) in this case?'
     choices:
       - '1.669'
       - '2.000'
@@ -58,11 +58,11 @@ quiz:
       - 'Measurement gauge'
       - 'Customer spec'
     answer: 1
-    why: 'SD แทบเท่าเดิม (0.0389 → 0.03995) แต่ค่าเฉลี่ยกลับมาอยู่กลางสเปก จึงได้ Ppk เพิ่มขึ้นมาก'
-    whyEn: 'SD barely changed (0.0389 → 0.03995), but centering the mean on target raised Ppk sharply.'
+    why: 'SD แทบเท่าเดิม (0.0389 → 0.03995) แต่ค่าเฉลี่ยกลับมาอยู่กลางสเปก จึงได้ Cpk(JEDEC) เพิ่มขึ้นมาก'
+    whyEn: 'SD barely changed (0.0389 → 0.03995), but centering the mean on target raised Cpk(JEDEC) sharply.'
   - id: d6-q3
-    question: 'ถ้า Ppk หลังปรับยังไม่ถึง 1.67 แต่ดีขึ้นจาก 0.857 ควรทำอย่างไร'
-    questionEn: 'If post-adjustment Ppk improves from 0.857 but still misses 1.67, what should you do?'
+    question: 'ถ้า Cpk(JEDEC) หลังปรับยังไม่ถึง 1.50 แต่ดีขึ้นจาก 0.857 ควรทำอย่างไร'
+    questionEn: 'If post-adjustment Cpk(JEDEC) improves from 0.857 but still misses 1.50, what should you do?'
     choices:
       - 'หยุดโครงการ'
       - 'รายงานว่าผ่าน'
@@ -113,12 +113,12 @@ quiz:
     questionEn: 'Which numbers confirm that DOE truly worked?'
     choices:
       - 'ความรู้สึกของทีม'
-      - 'Ppk หลังปรับจากชุดข้อมูลใหม่ และผล confirm run ที่อยู่ในช่วงทำนาย'
+      - 'Cpk(JEDEC) หลังปรับจากชุดข้อมูลใหม่ และผล confirm run ที่อยู่ในช่วงทำนาย'
       - 'จำนวนกราฟในรายงาน'
       - 'จำนวนวันที่ใช้'
     choicesEn:
       - 'Team intuition'
-      - 'Post-adjustment Ppk from fresh data and confirm run results inside the prediction interval'
+      - 'Post-adjustment Cpk(JEDEC) from fresh data and confirm run results inside the prediction interval'
       - 'Number of charts in the report'
       - 'Number of days spent'
     answer: 1
@@ -162,9 +162,9 @@ From S12 (warpage weight 0.7), the recommended point is (x₁, x₂) ≈ (0.30, 
 - Report as an **optimal window**, e.g. x₁ 0.25–0.35 (205–207 °C), for practical setup and drift tolerance.
 </En>
 
-## เฟส 4: confirm run + Ppk
+## เฟส 4: confirm run + Cpk(JEDEC)
 
-<En>Phase 4: confirm run + Ppk</En>
+<En>Phase 4: confirm run + Cpk(JEDEC)</En>
 
 <SlideVisual lessonId="d6-3" slideIndex={2} />
 
@@ -172,24 +172,24 @@ From S12 (warpage weight 0.7), the recommended point is (x₁, x₂) ≈ (0.30, 
 |---|---|---|
 | confirm run | รัน 3–5 ครั้งที่จุดที่เลือก | อยู่ในช่วงทำนาย ±2SD |
 | วัด 20 ชิ้น | วัด gap ด้วยเครื่องมือเดิม | mean 10.0000 · SD 0.03995 |
-| คำนวณ Ppk | min(10.20−10.00, 10.00−9.80) ÷ (3×0.03995) | **1.669** |
-| เทียบเกณฑ์ | AIAG ≥ 1.67 · JEDEC ≥ 1.50 | ผ่านทั้งสอง |
+| คำนวณ Cpk(JEDEC) | min(10.20−10.00, 10.00−9.80) ÷ (3×0.03995) | **1.669** |
+| เทียบเกณฑ์ | Cpk(JEDEC) ≥ 1.50 | ผ่านเกณฑ์ |
 
 <En>
 | Step | Action | Result |
 |---|---|---|
 | confirm run | Run 3–5 times at chosen setting | Inside ±2SD prediction interval |
 | Measure 20 parts | Measure gap with same gauge | mean 10.0000 · SD 0.03995 |
-| Calculate Ppk | min(10.20−10.00, 10.00−9.80) ÷ (3×0.03995) | **1.669** |
-| Compare criteria | AIAG ≥ 1.67 · JEDEC ≥ 1.50 | Passes both |
+| Calculate Cpk(JEDEC) | min(10.20−10.00, 10.00−9.80) ÷ (3×0.03995) | **1.669** |
+| Compare criteria | Cpk(JEDEC) ≥ 1.50 | Passes |
 </En>
 
 <div class="callout">
 <strong>ข้อสังเกตที่สำคัญ:</strong> การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.03995)
-ถ้าต้องการ Ppk สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด)
+ถ้าต้องการ Cpk(JEDEC) สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด)
 </div>
 
-<En><strong>Key note:</strong> This adjustment fixed centering (mean 10.10 → 10.00) without reducing spread (SD 0.0389 → 0.03995). Raising Ppk further requires reducing variation in a separate project (machine, material, or measurement).</En>
+<En><strong>Key note:</strong> This adjustment fixed centering (mean 10.10 → 10.00) without reducing spread (SD 0.0389 → 0.03995). Raising Cpk(JEDEC) further requires reducing variation in a separate project (machine, material, or measurement).</En>
 
 <SlideVisual lessonId="d6-3" slideIndex="sim" />
 
@@ -202,22 +202,22 @@ From S12 (warpage weight 0.7), the recommended point is (x₁, x₂) ≈ (0.30, 
 <SlideVisual lessonId="d6-3" slideIndex={3} />
 
 1. **ปัญหาและผลกระทบ** — ลูกค้าพบอะไร เสียเท่าไร
-2. **baseline** — mean, SD, Ppk, จำนวนตัวอย่าง, วิธีวัด
+2. **baseline** — mean, SD, Cpk(JEDEC), จำนวนตัวอย่าง, วิธีวัด
 3. **ปัจจัยที่พิจารณา** — 10 ตัว พร้อมหน่วยและช่วง
 4. **ดีไซน์ที่ใช้** — ชนิด จำนวนรัน การสุ่ม block และ center point
 5. **ผล** — effect, interaction, รูป contour, จุดที่เลือก
 6. **confirm run** — จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย
-7. **ผลลัพธ์ทางธุรกิจ** — Ppk ก่อน/หลัง, ของเสียคาดการณ์, เวลารอบ
+7. **ผลลัพธ์ทางธุรกิจ** — Cpk(JEDEC) ก่อน/หลัง, ของเสียคาดการณ์, เวลารอบ
 8. **ข้อจำกัดและขั้นต่อไป** — ช่วงที่ทดลอง, ตัวแปรที่ควบคุมไม่ได้, แผนติดตามผล
 
 <En>
 1. **Problem & impact** — customer symptom and cost.
-2. **Baseline** — mean, SD, Ppk, sample size, measurement method.
+2. **Baseline** — mean, SD, Cpk(JEDEC), sample size, measurement method.
 3. **Factors considered** — 10 factors with units and ranges.
 4. **Design used** — type, run count, randomization, blocking, center points.
 5. **Results** — effects, interactions, contour plot, chosen settings.
 6. **Confirm run** — run count, measured values vs prediction interval.
-7. **Business outcome** — before/after Ppk, expected defects, cycle time.
+7. **Business outcome** — before/after Cpk(JEDEC), expected defects, cycle time.
 8. **Limitations & next steps** — tested range, uncontrolled variables, follow-up plan.
 </En>
 

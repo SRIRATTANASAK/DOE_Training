@@ -19,13 +19,13 @@ keywords:
   - effect
   - hardness
 summary:
-  - 'OFAT เห็น effect A = +1.0 HV และ B = +7.7 HV แล้วทำนายว่า 190 °C + 60 s จะได้ ≈58.9 HV'
-  - 'ผลจริงที่ 190 °C + 60 s คือ 51.1 HV — OFAT ทำนายเกินไป 7.8 HV เพราะสมมติว่าเอฟเฟกต์บวกกันได้'
+  - 'OFAT เห็นการเปลี่ยนจากจุดฐาน 50.2 ของ A = +1.0 HV และ B = +7.7 HV แล้วทำนายว่า 190 °C + 60 s จะได้ ≈58.9 HV'
+  - 'ผลจริงที่ 190 °C + 60 s คือ 51.1 HV — OFAT ทำนายเกินไป 7.8 HV เพราะสมมติว่าบวกกันได้'
   - '2² factorial 4 รันเห็น effect AB = −16.25 HV (แรงพอ ๆ กับ main effect) และชี้มุมที่ดีจริงที่ 65.0 HV'
   - 'เมื่อ interaction แรง ลำดับการลองของ OFAT เปลี่ยนคำตอบได้ — นี่คือเหตุผลที่ต้องใช้ factorial'
 summaryEn:
-  - 'OFAT saw effect A = +1.0 HV and B = +7.7 HV, predicting 190 °C + 60 s would give ≈58.9 HV.'
-  - 'Actual result at 190 °C + 60 s was 51.1 HV — OFAT overpredicted by 7.8 HV by assuming additive effects.'
+  - 'OFAT saw changes from the 50.2 baseline of A = +1.0 HV and B = +7.7 HV, predicting 190 °C + 60 s would give ≈58.9 HV.'
+  - 'Actual result at 190 °C + 60 s was 51.1 HV — OFAT overpredicted by 7.8 HV by assuming additive changes.'
   - 'A 4-run 2² factorial saw AB = −16.25 HV (as strong as main effects) and found the true best corner at 65.0 HV.'
   - 'With strong interaction, OFAT test order changes the answer — that is why factorial is needed.'
 quiz:
@@ -164,14 +164,14 @@ import En from '../../components/En.astro';
 
 ตัวเลขที่ต้องอ่านออก:
 
-- **OFAT:** 50.2 → 48.6 (A ต่ำ) / 51.2 (A สูง) ⇒ effect A = **+1.0 HV**
-- **OFAT:** 50.2 → 41.9 (B ต่ำ) / 57.9 (B สูง) ⇒ effect B = **+7.7 HV**
+- **OFAT (เทียบจุดฐาน 50.2):** 48.6 (A ต่ำ) / 51.2 (A สูง) ⇒ เปลี่ยนจากฐาน = **+1.0 HV**
+- **OFAT (เทียบจุดฐาน 50.2):** 41.9 (B ต่ำ) / 57.9 (B สูง) ⇒ เปลี่ยนจากฐาน = **+7.7 HV**
 - **OFAT ทำนาย** ที่ A สูง + B สูง = 51.2 + 7.7 = **58.9 HV**
 - **ของจริง** ที่ 190 °C + 60 s = **51.1 HV** (ขาดไป 7.8 HV)
 - **2² factorial:** AB = 41.85 − 58.1 = **−16.25 HV** ⇒ interaction แรงมากจนกลบ effect A
 - **มุมที่ดีที่สุด:** 170 °C + 60 s = **65.0 HV**
 
-<En>Key numbers: OFAT A = +1.0 HV, B = +7.7 HV, predicted 58.9 HV vs. actual 51.1 HV (off by 7.8 HV). 2² factorial: AB = −16.25 HV; best corner 170 °C + 60 s = 65.0 HV.</En>
+<En>Key numbers (change from 50.2 HV baseline): OFAT A = +1.0 HV, B = +7.7 HV, predicted 58.9 HV vs. actual 51.1 HV (off by 7.8 HV). 2² factorial: AB = −16.25 HV; best corner 170 °C + 60 s = 65.0 HV.</En>
 
 <div class="warn">
 <strong>กับดัก:</strong> OFAT ทำนายเกินจริง 7.8 HV และชี้ไปผิดมุม — ถ้าทีมเชื่อ OFAT แล้วตั้งเครื่องตามที่ทำนายไว้

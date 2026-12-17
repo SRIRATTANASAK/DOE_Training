@@ -129,7 +129,11 @@ export default function RunCounter() {
               <dd className="font-mono">{fractionalRuns(k, p)} รัน</dd>
             </div>
           </dl>
-          <p className="mt-3 rounded bg-amber-50 p-2 text-xs text-amber-900">{RES_WARNING[kind]}</p>
+          <p className="mt-3 rounded bg-amber-50 p-2 text-xs text-amber-900">
+            {k === 5 && kind === 'resIV'
+              ? 'ที่ k = 5 แบบ 16 รัน (2⁵⁻¹) เป็น resolution V อยู่แล้ว — main effect และ 2fi แยกกันได้'
+              : RES_WARNING[kind]}
+          </p>
           <p className="mt-2 text-xs text-slate-500">
             จำนวนรันขั้นต่ำของแต่ละ resolution มาจากตารางดีไซน์มาตรฐาน (ไม่คิดสด) — ตัวเลขในตารางตรงกับ `minimalStandardDesign` ในโค้ด
           </p>

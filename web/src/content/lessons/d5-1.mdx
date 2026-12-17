@@ -139,7 +139,7 @@ import En from '../../components/En.astro';
 | axial | 4 | (±1.414, 0) และ (0, ±1.414) | พจน์กำลังสองตามแกน |
 | center | 5 | (0, 0) | ความโค้ง + pure error |
 
-รวม **13 รัน** สำหรับ 2 ปัจจัย — ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน
+รวม **13 รัน** สำหรับ 2 ปัจจัย (α = ±1.414) — ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน (rotatable ใช้ α = ±1.682)
 
 <En>
 | Point group | Count | Location | Information provided |
@@ -148,7 +148,7 @@ import En from '../../components/En.astro';
 | axial | 4 | (±1.414, 0) and (0, ±1.414) | quadratic terms along axes |
 | center | 5 | (0, 0) | curvature + pure error |
 
-Total **13 runs** for 2 factors (for 3 factors: 8 + 6 + 5 = 19 runs).
+Total **13 runs** for 2 factors (α = ±1.414); for 3 factors: 8 + 6 + 5 = 19 runs (rotatable uses α = ±1.682).
 </En>
 
 <SlideVisual lessonId="d5-1" slideIndex="sim" />
@@ -173,7 +173,7 @@ Total **13 runs** for 2 factors (for 3 factors: 8 + 6 + 5 = 19 runs).
 | 8 | axial | 0 (200 °C) | −1.414 (59 MPa) | 14.695 |
 | 9–13 | center ×5 | 0 (200 °C) | 0 (80 MPa) | 12.405–12.446 |
 
-จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: จาก center (12.4) ขยับ x₁ ออกไปทางลบแค่ −1.414 ค่า warpage พุ่งขึ้นเป็น 16.2 — สูงกว่าสามในสี่มุม ⇒ เส้นต้องโค้ง ไม่ใช่เส้นตรง
+จุด axial ให้ข้อมูลที่มุมให้ไม่ได้: ถ้าเป็นเส้นตรง ค่าที่ center (12.4) ต้องอยู่กึ่งกลางระหว่าง axial สองด้านของ x₁ (+1.414 ได้ 12.33 และ −1.414 ได้ 16.22, เฉลี่ย 14.27) — การที่ค่าเฉลี่ย axial สูงกว่า center ชัดเจน แปลว่าเส้นโค้ง ไม่ใช่เส้นตรง
 
 <En>
 | Run | Type | x₁ (mold temp) | x₂ (pressure) | warpage (mm) |
@@ -188,7 +188,7 @@ Total **13 runs** for 2 factors (for 3 factors: 8 + 6 + 5 = 19 runs).
 | 8 | axial | 0 (200 °C) | −1.414 (59 MPa) | 14.695 |
 | 9–13 | center ×5 | 0 (200 °C) | 0 (80 MPa) | 12.405–12.446 |
 
-Axial points give information corners cannot: moving x₁ from center (12.4) to −1.414 pushes warpage up to 16.2, higher than three of the four corners, so the curve is nonlinear.
+Axial points give information corners cannot: if the relationship were linear, the center (12.4) would sit midway between the two x₁ axial points (+1.414 gives 12.33 and −1.414 gives 16.22, average 14.27) — the axial average being clearly above the center proves curvature rather than a straight line.
 </En>
 
 ## แบบจำลองที่ได้
@@ -212,11 +212,11 @@ warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 
 </En>
 
 <div class="callout">
-<strong>อ่านให้เป็น:</strong> สัมประสิทธิ์กำลังสองเป็นบวกทั้งคู่ ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต
+<strong>อ่านให้เป็น:</strong> b₁₁ > 0 (0.95) และ 4·b₁₁·b₂₂ > b₁₂² (2.09 > 0.384) พร้อมจุดนิ่งอยู่ในขอบเขตทดลอง ⇒ มีจุดต่ำสุดอยู่ข้างในขอบเขต
 นี่คือจุดที่ S11 จะหาให้เห็นเป็นภาพ และ S12 จะเอาไปใช้กับเป้าหมายที่สอง (เวลารอบ)
 </div>
 
-<En><strong>How to read it:</strong> Both quadratic coefficients are positive, so a minimum exists inside the region. S11 visualizes this point, and S12 pairs it with the second goal (cycle time).</En>
+<En><strong>How to read it:</strong> Both b₁₁ > 0 (0.95) and 4·b₁₁·b₂₂ > b₁₂² (2.09 > 0.384) hold, and the stationary point lies inside the experimental region, so a minimum exists inside the region. S11 visualizes this point, and S12 pairs it with the second goal (cycle time).</En>
 
 <div class="warn">
 <strong>กับดัก:</strong> ใช้แบบจำลองกำลังสองทำนายนอกช่วงที่ทดลอง (extrapolate) เช่น x₁ = 2

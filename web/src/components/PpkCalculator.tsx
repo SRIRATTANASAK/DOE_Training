@@ -49,9 +49,9 @@ export default function PpkCalculator() {
 
   return (
     <section className="my-8 rounded-2xl border border-slate-200 bg-white p-5">
-      <h2 className="text-lg font-bold text-slate-900">S13 · จากผล DOE สู่ Ppk</h2>
+      <h2 className="text-lg font-bold text-slate-900">S13 · จากผล DOE สู่ Cpk(JEDEC)</h2>
       <p className="mt-1 text-sm text-slate-600">
-        เป้า 10.00 ± 0.20 mm · Ppk = min(USL − x̄, x̄ − LSL) ÷ (3 × SD) — และของเสียที่ “คาดว่าจะเจอ” คำนวณจาก Ppk ไม่ใช่จากการนับตัวอย่าง
+        เป้า 10.00 ± 0.20 mm · Cpk(JEDEC) = min(USL − x̄, x̄ − LSL) ÷ (3 × SD) — และของเสียที่ “คาดว่าจะเจอ” คำนวณจาก Cpk(JEDEC) ไม่ใช่จากการนับตัวอย่าง
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
@@ -100,16 +100,16 @@ export default function PpkCalculator() {
 
         <div className="space-y-2 text-sm">
           <div className="rounded-xl border border-slate-200 p-3">
-            <p className="text-xs text-slate-500">Ppk</p>
-            <p className={`text-3xl font-semibold ${data.ppk >= 1.67 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <p className="text-xs text-slate-500">Cpk(JEDEC)</p>
+            <p className={`text-3xl font-semibold ${data.ppk >= 1.5 ? 'text-emerald-700' : 'text-rose-700'}`}>
               {data.ppk.toFixed(3)}
             </p>
             <p className="mt-1 text-xs text-slate-600">
               x̄ = {data.mean.toFixed(4)} · SD = {data.sd.toFixed(4)}
             </p>
             <p className="mt-1 text-xs">
-              เกณฑ์โรงงาน: AIAG ≥ 1.67 · JEDEC ≥ 1.50 →{' '}
-              {data.ppk >= 1.67 ? 'ผ่านทั้งสองเกณฑ์' : data.ppk >= 1.5 ? 'ผ่าน JEDEC แต่ยังไม่ถึง AIAG' : 'ยังไม่ผ่าน'}
+              เกณฑ์ Cpk(JEDEC) ≥ 1.50 →{' '}
+              {data.ppk >= 1.5 ? 'ผ่านเกณฑ์' : 'ยังไม่ผ่าน'}
             </p>
           </div>
 
