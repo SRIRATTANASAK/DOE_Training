@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ p-value = ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า H0 เป็นจริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง t-test ใช้เทียบค่าเฉลี่ย 2 กลุ่ม, ANOVA (F) ใช้เทียบ 3 กลุ่มขึ้นไป p ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 8 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ พีแวลู เท่ากับ ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า เอชศูนย์ เป็นจริง ไม่ใช่ความน่าจะเป็นที่ เอชศูนย์ จริง ทีเทสต์ ใช้เทียบค่าเฉลี่ย สอง กลุ่ม, อะโนวา (เอฟ) ใช้เทียบ สาม กลุ่มขึ้นไป พี ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ แปด ข้อ” กัน",
-   "seconds": 25,
-   "enReference": "Quick recap before moving on. A p-value is the probability of data this extreme or more if H0 is true, not the probability that H0 is true. A t-test compares two group means, while ANOVA F compares three or more groups. Low p means there is evidence of a difference, but it does not say how big. When ready, let us go to the 8-Question Understanding Check.",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ p-value = ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า H0 เป็นจริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง t-test ใช้เทียบค่าเฉลี่ย 2 กลุ่ม, ANOVA (F) ใช้เทียบ 3 กลุ่มขึ้นไป p ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า “ความต่างใหญ่พอจะคุ้ม” ต้องดู effect size ด้วย ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 8 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ พีแวลู เท่ากับ ความน่าจะเป็นของข้อมูลที่ “สุดขั้วเท่านี้หรือกว่านี้” ถ้า เอชศูนย์ เป็นจริง ไม่ใช่ความน่าจะเป็นที่ เอชศูนย์ จริง ทีเทสต์ ใช้เทียบค่าเฉลี่ย สอง กลุ่ม, อะโนวา (เอฟ) ใช้เทียบ สาม กลุ่มขึ้นไป พี ต่ำบอกว่า “มีหลักฐานว่ามีความต่าง” แต่ไม่ได้บอกว่า “ความต่างใหญ่พอจะคุ้ม” ต้องดู เอฟเฟกต์ ไซส์ ด้วย ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ แปด ข้อ” กัน",
+   "seconds": 28,
+   "enReference": "Quick recap before moving on. A p-value is the probability of data this extreme or more if H0 is true, not the probability that H0 is true. A t-test compares two group means, while ANOVA F compares three or more groups. Low p means there is evidence of a difference, not that the difference is big enough to matter—check effect size too. When ready, let us go to the 8-Question Understanding Check.",
    "audioId": "AUD-01-05",
    "audioFile": "/audio/0-1/AUD-01-05.mp3"
   },

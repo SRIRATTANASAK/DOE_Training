@@ -66,10 +66,10 @@
   {
    "index": 6,
    "title": "แบบฝึกหัด (ทำในหน้าเว็บ)",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เปิด S01 แล้วกด “ลองเดาสุ่ม” บันทึกว่าจุดที่ดีที่สุดได้ค่าเท่าไร กด “แบบ DOE” แล้วเขียนลงกระดาษว่า effect A, effect B และ curvature เป็นเท่าไร (ค่าที่หน้าเว็บแสดง) ถ้า curvature เป็นบวก",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เปิด เอสศูนย์หนึ่ง แล้วกด “ลองเดาสุ่ม” บันทึกว่าจุดที่ดีที่สุดได้ค่าเท่าไร กด “แบบ ดีโออี” แล้วเขียนลงกระดาษว่า เอฟเฟกต์ เอ, เอฟเฟกต์ บี และ เคอร์เวเจอร์ เป็นเท่าไร (ค่าที่หน้าเว็บแสดง) ถ้า เคอร์เวเจอร์ เป็นบวก",
-   "seconds": 18,
-   "enReference": "Time for this exercise. Open S01 and click Random Guess, then record the best value you got. Click DOE Approach and write down effect A, effect B, and curvature shown on screen. Check if the curvature is positive.",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เปิด S01 แล้วกด “ลองเดาสุ่ม” บันทึกว่าจุดที่ดีที่สุดได้ค่าเท่าไร กด “แบบ DOE” แล้วเขียนลงกระดาษว่า effect A, effect B และ curvature เป็นเท่าไร (ค่าที่หน้าเว็บแสดง) ถ้า curvature เป็นบวก แปลว่ายอดอยู่ทางใดเมื่อเทียบกับค่าเฉลี่ยมุม และควรขยับไปทางไหนต่อ",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เปิด เอสศูนย์หนึ่ง แล้วกด “ลองเดาสุ่ม” บันทึกว่าจุดที่ดีที่สุดได้ค่าเท่าไร กด “แบบ ดีโออี” แล้วเขียนลงกระดาษว่า เอฟเฟกต์ เอ, เอฟเฟกต์ บี และ เคอร์เวเจอร์ เป็นเท่าไร (ค่าที่หน้าเว็บแสดง) ถ้า เคอร์เวเจอร์ เป็นบวก แปลว่ายอดอยู่ทางใดเมื่อเทียบกับค่าเฉลี่ยมุม และควรขยับไปทางไหนต่อ",
+   "seconds": 23,
+   "enReference": "Time for this exercise. Open S01 and click Random Guess, then record the best value you got. Click DOE Approach and write down effect A, effect B, and curvature shown on screen. If curvature is positive, where is the peak compared to the corner average, and which way should you move next?",
    "audioId": "AUD-11-07",
    "audioFile": "/audio/1-1/AUD-11-07.mp3"
   },
@@ -86,10 +86,10 @@
   {
    "index": 8,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ trial & error ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” DOE วางจุดทดลองให้กระจายเป็นโครง (factorial) จึงแยกอิทธิพลของแต่ละปัจจัยและ interaction ออกได้ 2 ปัจจัย 2 ระดับ = 4 รัน, 3 ปัจจัย 2 ระดับ = 8 รัน, 3 ปัจจัย 3 ระดับ ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ ไทรอัล และ เออร์เรอร์ ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” ดีโออี วางจุดทดลองให้กระจายเป็นโครง (แฟกทอเรียล) จึงแยกอิทธิพลของแต่ละปัจจัยและ อินเทอร์แอกชัน ออกได้ สอง ปัจจัย สอง ระดับ เท่ากับ สี่ รัน, สาม ปัจจัย สอง ระดับ เท่ากับ แปด รัน, สาม ปัจจัย สาม ระดับ ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
-   "seconds": 26,
-   "enReference": "Quick recap before moving on. Trial and error gives you a point that worked once, but not a model showing where to go next. DOE spreads test points in a factorial grid so you can separate each factor's effect and interaction. Two factors at 2 levels take 4 runs, 3 factors at 2 levels take 8 runs, and 3 factors at 3 levels take more. When ready, go to the 5-Question Understanding Check.",
+   "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ trial & error ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” DOE วางจุดทดลองให้กระจายเป็นโครง (factorial) จึงแยกอิทธิพลของแต่ละปัจจัยและ interaction ออกได้ 2 ปัจจัย 2 ระดับ = 4 รัน, 3 ปัจจัย 2 ระดับ = 8 รัน, 3 ปัจจัย 3 ระดับ = 27 รัน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ ไทรอัล และ เออร์เรอร์ ให้ “จุดที่เคยดี” แต่ไม่ให้ “โมเดลที่บอกได้ว่าควรไปทางไหนต่อ” ดีโออี วางจุดทดลองให้กระจายเป็นโครง (แฟกทอเรียล) จึงแยกอิทธิพลของแต่ละปัจจัยและ อินเทอร์แอกชัน ออกได้ สอง ปัจจัย สอง ระดับ เท่ากับ สี่ รัน, สาม ปัจจัย สอง ระดับ เท่ากับ แปด รัน, สาม ปัจจัย สาม ระดับ เท่ากับ ยี่สิบเจ็ด รัน ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
+   "seconds": 27,
+   "enReference": "Quick recap before moving on. Trial and error gives you a point that worked once, but not a model showing where to go next. DOE spreads test points in a factorial grid so you can separate each factor's effect and interaction. Two factors at 2 levels take 4 runs, 3 factors at 2 levels take 8 runs, and 3 factors at 3 levels take 27 runs. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-11-09",
    "audioFile": "/audio/1-1/AUD-11-09.mp3"
   },
