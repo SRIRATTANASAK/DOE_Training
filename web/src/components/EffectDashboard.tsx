@@ -78,7 +78,7 @@ export default function EffectDashboard() {
             <p className="mt-2 text-slate-600">เวลารอบ ≈ {cycleTime(x1, x2Fixed).toFixed(1)} s</p>
           </div>
           <div className="rounded-xl bg-slate-50 p-3 text-slate-700">
-            <p className="font-semibold text-slate-900">ค่าที่วัดได้จริง</p>
+            <p className="font-semibold text-slate-900">ค่าที่วัดได้ (ข้อมูลสาธิต)</p>
             <p className="mt-1">มุมที่ดีที่สุด: {bestCorner.warpage_mm.toFixed(3)} mm ที่ x₁ {bestCorner.x1_coded}, x₂ {bestCorner.x2_coded}</p>
             <p className="mt-1">center 5 รัน เฉลี่ย: {centerMean.toFixed(3)} mm</p>
             <p className="mt-2 text-slate-600">
