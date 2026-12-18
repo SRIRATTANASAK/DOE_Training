@@ -623,10 +623,8 @@ const spec = visuals[lessonId]?.[key];
 {spec && (
   <figure class="my-5 not-prose" data-slide-visual={`${lessonId}-${key}`}>
     <div
-      class={lessonId === 'd3-3'
-        ? 'aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm'
-        : 'w-full aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm'}
-      style={lessonId === 'd3-3' ? 'height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto' : undefined}
+      class="aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm"
+      style="height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto"
     >
       {lessonId === 'd0-1' && key === 'intro' && (
         <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>

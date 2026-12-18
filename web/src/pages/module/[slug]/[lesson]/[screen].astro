@@ -85,6 +85,8 @@ const allIds = ALL_LESSONS.map((l) => l.id);
     </p>
   </header>
 
+  <SlideVisual lessonId={entry.id} slideIndex="intro" />
+
   <section class="mt-6 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="objectives">
     <h2 id="objectives" class="text-sm font-semibold uppercase tracking-wide text-slate-500">
       เรียนจบบทนี้แล้วทำได้
@@ -100,8 +102,6 @@ const allIds = ALL_LESSONS.map((l) => l.id);
       ))}
     </ul>
   </section>
-
-  <SlideVisual lessonId={entry.id} slideIndex="intro" />
 
   <article class="prose-doe mt-8">
     <Content />
