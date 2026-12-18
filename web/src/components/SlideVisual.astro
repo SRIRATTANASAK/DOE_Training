@@ -83,36 +83,36 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd1-2': {
     intro: {
-      alt: '9-run OFAT trap overview showing why changing one factor at a time misses factor interactions.',
-      caption: 'กับดัก OFAT จาก 9 รันสาธิต: การปรับทีละปัจจัยพลาดเมื่อมี interaction',
+      alt: '9-run demo comparing OFAT 5-run cross path missing the best corner versus 2-squared DOE 4 corners covering all corners.',
+      caption: '9 รันสาธิต: OFAT (5 รัน) พลาดมุมดีที่สุด เทียบ 2² DOE (4 รัน) ที่เห็นครบทุกมุม',
     },
     '1': {
-      alt: 'Experimental setup: Factor A baking temp (170-190 C) and Factor B soaking time (30-60 s) measuring hardness HV.',
-      caption: 'ปัจจัย A (อุณหภูมิอบ) × ปัจจัย B (เวลาแช่สาร) → ผลตอบความแข็งผิว (HV)',
+      alt: 'Three cards: Factor A baking temp 170/180/190 C, Factor B soaking time 30/45/60 s, feeding Response hardness HV.',
+      caption: 'Factor A (170/180/190 °C) × Factor B (30/45/60 s) → Response: ความแข็งผิว (HV) ↑',
     },
     '2': {
-      alt: 'Simulator S02 OFAT Trap showing interactive controls for Factor A and Factor B.',
-      caption: 'ตัวจำลอง S02: ลองปรับค่า A และ B เพื่อดูผลต่อความแข็งผิว HV',
+      alt: '3x3 grid of 9 runs separating 5 OFAT runs from 4 factorial corners, highlighting 190 C + 60 s and opposite corner 170 C + 60 s.',
+      caption: 'กริด 3×3 (9 รัน): แยก OFAT 5 รัน กับ 2² Factorial 4 มุม เทียบ 190 °C+60 s กับ 170 °C+60 s',
     },
     '3': {
-      alt: 'OFAT predicted 58.9 HV at high A and high B, but actual result was 51.1 HV due to -16.25 HV interaction.',
-      caption: 'OFAT ทำนาย 58.9 HV แต่ของจริงได้ 51.1 HV เพราะ interaction AB = −16.25 HV',
+      alt: '2x2 corner grid with base 50.2, OFAT +1.0 and +7.7 predicting 58.9 HV vs actual 51.1 HV (-7.8 HV), AB = -16.25 HV, best corner 65.0 HV.',
+      caption: 'OFAT ทำนาย 58.9 HV แต่จริง 51.1 HV (−7.8 HV) เพราะ AB = −16.25 HV (มุมดีสุด 65.0 HV)',
     },
     '4': {
-      alt: 'Five outputs of DOE: main effects, interactions, predictive model, curvature check, and optimum.',
-      caption: '5 อย่างที่ DOE ให้: effect, interaction, โมเดลทำนาย, ตรวจความโค้ง และจุดคุ้มที่สุด',
+      alt: 'Five DOE output cards with mini-graphs: 1 Main Effects, 2 Interactions, 3 Model, 4 Curvature, 5 Optimum/Evidence.',
+      caption: '5 อย่างที่ DOE ให้: Main Effects · Interactions · Model · Curvature · Optimum/หลักฐาน',
     },
     '5': {
-      alt: 'Hand calculation of effect A from 4 corners and testing reversed OFAT order.',
-      caption: 'แบบฝึกหัด: คำนวณ effect A จาก 4 มุม และลองสลับลำดับ OFAT',
+      alt: '2x2 corner grid comparing high A (51.2, 51.1) vs low A (32.6, 65.0), Reverse OFAT path, and why 4-run factorial beats 5-run OFAT.',
+      caption: 'เทียบฝั่ง A สูงกับ A ต่ำ + เส้นทาง Reverse OFAT: ทำไม 4 รัน factorial > 5 รัน OFAT',
     },
     summary: {
-      alt: 'Summary: OFAT overpredicted by 7.8 HV while 4-run 2-squared factorial revealed AB = -16.25 HV.',
-      caption: 'สรุป: 2² factorial 4 รันจับ interaction AB = −16.25 HV ที่ OFAT มองไม่เห็น',
+      alt: 'Two-panel summary: OFAT (50.2, +1.0, +7.7 -> 58.9 vs actual 51.1, over by 7.8 HV) vs 2-squared Factorial (AB = -16.25 HV -> 65.0 HV).',
+      caption: 'สรุป: OFAT ทำนายเกิน 7.8 HV (58.9 vs 51.1) · 2² Factorial จับ AB = −16.25 HV เจอ 65.0 HV',
     },
     quiz: {
-      alt: '6-question understanding check covering definition, calculation, and interpretation.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+      alt: '6-question check with 1/6 counter and three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ (1 / 6): นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd2-1': {
@@ -1128,113 +1128,283 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd1-2' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.41">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2: The 9-Run OFAT Trap</text>
-          <rect x="110" y="120" width="580" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Why Changing One Factor at a Time Fails</text>
-          <text x="400" y="230" text-anchor="middle" font-size="18" fill="#334155">Real 9-run baking &amp; soaking dataset</text>
-          <text x="400" y="265" text-anchor="middle" font-size="18" fill="#334155">Reveals how interactions break OFAT predictions</text>
+          <g data-cue="1">
+            <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">กับดัก OFAT: เทียบกริดปัจจัย A–B</text>
+            <rect x="45" y="70" width="335" height="345" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <rect x="420" y="70" width="335" height="345" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+            <text x="587" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2² DOE (4 รัน): เห็นครบทุกมุม</text>
+            <rect x="492" y="140" width="190" height="190" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+            <line x1="587" y1="140" x2="587" y2="330" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="492" y1="235" x2="682" y2="235" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4" />
+            <circle cx="492" cy="140" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
+            <circle cx="682" cy="140" r="10" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+            <circle cx="492" cy="330" r="10" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+            <circle cx="682" cy="330" r="10" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+            <text x="587" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">เก็บครบ 4 มุม</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="78" width="118" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="114" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">9 รันสาธิต</text>
+            <text x="212" y="134" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">OFAT (5 รัน): พลาดมุมดีที่สุด</text>
+            <rect x="117" y="155" width="190" height="190" fill="#ffffff" stroke="#fda4af" stroke-width="2" />
+            <line x1="212" y1="155" x2="212" y2="345" stroke="#e11d48" stroke-width="3" />
+            <line x1="117" y1="250" x2="307" y2="250" stroke="#e11d48" stroke-width="3" />
+            <circle cx="212" cy="250" r="9" fill="#0f172a" />
+            <circle cx="117" cy="250" r="8" fill="#e11d48" />
+            <circle cx="307" cy="250" r="8" fill="#e11d48" />
+            <circle cx="212" cy="155" r="8" fill="#e11d48" />
+            <circle cx="212" cy="345" r="8" fill="#e11d48" />
+            <circle cx="117" cy="155" r="11" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3" />
+            <text x="212" y="382" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">ข้ามมุมดีที่สุด</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.53,0.76">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Experiment Factors &amp; Response</text>
-          <rect x="65" y="120" width="210" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="170" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Factor A</text>
-          <text x="170" y="215" text-anchor="middle" font-size="18" fill="#334155">Baking Temp</text>
-          <text x="170" y="250" text-anchor="middle" font-size="18" fill="#334155">170 / 180 / 190 °C</text>
-          <rect x="295" y="120" width="210" height="190" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="400" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Factor B</text>
-          <text x="400" y="215" text-anchor="middle" font-size="18" fill="#334155">Soaking Time</text>
-          <text x="400" y="250" text-anchor="middle" font-size="18" fill="#334155">30 / 45 / 60 s</text>
-          <rect x="525" y="120" width="210" height="190" rx="14" fill="#1d4ed8" />
-          <text x="630" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Response</text>
-          <text x="630" y="215" text-anchor="middle" font-size="18" fill="#dbeafe">Hardness (HV)</text>
-          <text x="630" y="250" text-anchor="middle" font-size="18" fill="#dbeafe">Higher is better</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ปัจจัยและผลตอบ (9 รันสาธิต)</text>
+          <g data-cue="1">
+            <rect x="45" y="105" width="215" height="225" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+            <text x="152" y="155" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Factor A</text>
+            <text x="152" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">อุณหภูมิอบ</text>
+            <text x="152" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">170 / 180 / 190 °C</text>
+          </g>
+          <g data-cue="2">
+            <rect x="292" y="105" width="215" height="225" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="400" y="155" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Factor B</text>
+            <text x="400" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">เวลาแช่</text>
+            <text x="400" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">30 / 45 / 60 s</text>
+          </g>
+          <g data-cue="3">
+            <line x1="260" y1="218" x2="292" y2="218" stroke="#64748b" stroke-width="3" />
+            <line x1="507" y1="218" x2="532" y2="218" stroke="#1d4ed8" stroke-width="3.5" />
+            <polygon points="527,210 542,218 527,226" fill="#1d4ed8" />
+            <rect x="542" y="105" width="215" height="225" rx="14" fill="#1d4ed8" />
+            <text x="650" y="155" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Response</text>
+            <text x="650" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#dbeafe">ความแข็งผิว (HV) ↑</text>
+            <text x="650" y="252" text-anchor="middle" font-size="18" fill="#eff6ff">ยิ่งสูงยิ่งดี</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.31,0.68">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S02 Simulator: OFAT Trap</text>
-          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Adjust Factor A &amp; Factor B Below</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Compare OFAT prediction against actual 2² factorial data</text>
+          <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">กริด 3×3 (9 รัน): OFAT vs 2² Factorial</text>
+          <g data-cue="1">
+            <text x="270" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">170 °C</text>
+            <text x="400" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">180 °C</text>
+            <text x="530" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">190 °C</text>
+            <text x="165" y="140" text-anchor="end" font-size="18" font-weight="700" fill="#334155">60 s</text>
+            <text x="165" y="235" text-anchor="end" font-size="18" font-weight="700" fill="#334155">45 s</text>
+            <text x="165" y="330" text-anchor="end" font-size="18" font-weight="700" fill="#334155">30 s</text>
+            <rect x="205" y="92" width="390" height="275" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <line x1="335" y1="92" x2="335" y2="367" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="465" y1="92" x2="465" y2="367" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="205" y1="184" x2="595" y2="184" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="205" y1="276" x2="595" y2="276" stroke="#e2e8f0" stroke-width="1.5" />
+            <circle cx="400" cy="230" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+            <circle cx="270" cy="230" r="12" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+            <circle cx="530" cy="230" r="12" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+            <circle cx="400" cy="138" r="12" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+            <circle cx="400" cy="322" r="12" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+            <circle cx="270" cy="322" r="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+            <circle cx="530" cy="322" r="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+            <circle cx="270" cy="138" r="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+            <circle cx="530" cy="138" r="12" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />
+            <rect x="170" y="388" width="205" height="40" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" />
+            <text x="272" y="414" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">OFAT (5 รัน)</text>
+            <rect x="425" y="388" width="225" height="40" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+            <text x="537" y="414" text-anchor="middle" font-size="18" font-weight="700" fill="#075985">2² Factorial (4 รัน)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="615" y="102" width="160" height="72" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="695" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">190 °C + 60 s</text>
+            <text x="695" y="160" text-anchor="middle" font-size="18" fill="#be123c">🔘 กดจุดนี้</text>
+            <circle cx="530" cy="138" r="20" fill="none" stroke="#e11d48" stroke-width="3" />
+          </g>
+          <g data-cue="3">
+            <rect x="25" y="102" width="160" height="72" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5" />
+            <text x="105" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">170 °C + 60 s</text>
+            <text x="105" y="160" text-anchor="middle" font-size="18" fill="#15803d">มุมตรงข้าม A</text>
+            <circle cx="270" cy="138" r="20" fill="none" stroke="#16a34a" stroke-width="3" />
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.21,0.38,0.6">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">OFAT Prediction vs Actual Result</text>
-          <rect x="110" y="130" width="240" height="190" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="230" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">OFAT Predicted</text>
-          <text x="230" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">58.9 HV</text>
-          <text x="230" y="275" text-anchor="middle" font-size="17" fill="#475569">Overpredicted +7.8 HV</text>
-          <rect x="450" y="130" width="240" height="190" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="570" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Actual (190°C, 60s)</text>
-          <text x="570" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">51.1 HV</text>
-          <text x="570" y="275" text-anchor="middle" font-size="17" fill="#1e3a8a">AB = −16.25 HV</text>
+          <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">OFAT ทำนาย vs 2² Factorial จริง</text>
+          <rect x="45" y="65" width="275" height="235" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="115" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">170°C</text>
+          <text x="250" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">190°C</text>
+          <circle cx="115" cy="140" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
+          <text x="115" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">65.0</text>
+          <circle cx="250" cy="140" r="22" fill="#fee2e2" stroke="#e11d48" stroke-width="2.5" />
+          <text x="250" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">51.1</text>
+          <circle cx="115" cy="255" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="115" y="261" text-anchor="middle" font-size="18" font-weight="700" fill="#075985">32.6</text>
+          <circle cx="250" cy="255" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="250" y="261" text-anchor="middle" font-size="18" font-weight="700" fill="#075985">51.2</text>
+          <circle cx="182" cy="198" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="182" y="204" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">50.2</text>
+          <g data-cue="1">
+            <rect x="345" y="65" width="410" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="550" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">A: 50.2 → 48.6 / 51.2 (+1.0 HV)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="345" y="135" width="410" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="550" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">B: 50.2 → 41.9 / 57.9 (+7.7 HV)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="345" y="210" width="198" height="90" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <text x="444" y="244" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">OFAT ทำนาย</text>
+            <text x="444" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">58.9 HV</text>
+            <rect x="557" y="210" width="198" height="90" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" />
+            <text x="656" y="244" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">จริง 51.1 HV</text>
+            <text x="656" y="278" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">(−7.8 HV)</text>
+          </g>
+          <g data-cue="4">
+            <rect x="45" y="325" width="710" height="95" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+            <text x="400" y="362" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">AB = 41.85 − 58.1 = −16.25 HV</text>
+            <text x="400" y="398" text-anchor="middle" font-size="20" font-weight="700" fill="#166534">มุมดีที่สุด: 170 °C + 60 s = 65.0 HV</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.21,0.36,0.54,0.74">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">5 Things DOE Gives You</text>
-          <rect x="60" y="110" width="210" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="165" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">1. Main Effects</text>
-          <rect x="295" y="110" width="210" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="400" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">2. Interactions</text>
-          <rect x="530" y="110" width="210" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="635" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">3. Model</text>
-          <rect x="175" y="260" width="210" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="280" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">4. Curvature</text>
-          <rect x="415" y="260" width="210" height="120" rx="12" fill="#1d4ed8" />
-          <text x="520" y="325" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">5. Optimum</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">5 อย่างที่ DOE ให้</text>
+          <g data-cue="1">
+            <rect x="55" y="72" width="215" height="160" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="162" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">1. Main Effects</text>
+            <line x1="115" y1="190" x2="210" y2="145" stroke="#1d4ed8" stroke-width="4" />
+            <polygon points="200,140 218,142 208,158" fill="#1d4ed8" />
+          </g>
+          <g data-cue="2">
+            <rect x="292" y="72" width="215" height="160" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="400" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">2. Interactions</text>
+            <line x1="340" y1="195" x2="460" y2="135" stroke="#2563eb" stroke-width="3.5" />
+            <line x1="340" y1="140" x2="460" y2="195" stroke="#e11d48" stroke-width="3.5" />
+          </g>
+          <g data-cue="3">
+            <rect x="530" y="72" width="215" height="160" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="637" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">3. Model</text>
+            <line x1="575" y1="195" x2="700" y2="135" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="637" cy="165" r="9" fill="#1d4ed8" />
+          </g>
+          <g data-cue="4">
+            <rect x="165" y="255" width="220" height="160" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="275" y="292" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">4. Curvature</text>
+            <path d="M 205 375 Q 275 305 345 375" fill="none" stroke="#16a34a" stroke-width="3.5" />
+            <circle cx="275" cy="340" r="7" fill="#d97706" />
+          </g>
+          <g data-cue="5">
+            <rect x="415" y="255" width="220" height="160" rx="12" fill="#1d4ed8" />
+            <text x="525" y="292" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">5. Optimum / หลักฐาน</text>
+            <rect x="455" y="315" width="140" height="75" rx="6" fill="#ffffff" />
+            <line x1="455" y1="340" x2="595" y2="340" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="455" y1="365" x2="595" y2="365" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="525" y1="315" x2="525" y2="390" stroke="#93c5fd" stroke-width="1.5" />
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.43,0.72">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Hand Calculation Exercise</text>
-          <rect x="90" y="120" width="620" height="230" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Effect A = Avg(51.2, 51.1) − Avg(32.6, 65.0)</text>
-          <text x="130" y="245" font-size="20" font-weight="700" fill="#334155">2. Reverse OFAT: Move B first, then A at high B</text>
-          <text x="130" y="305" font-size="18" fill="#475569">Compare where you land and the resulting HV</text>
+          <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">คำนวณมือ &amp; Reverse OFAT</text>
+          <g data-cue="1">
+            <rect x="85" y="65" width="280" height="230" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
+            <text x="225" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#166534">ฝั่ง A ต่ำ (170°C)</text>
+            <circle cx="225" cy="145" r="26" fill="#ffffff" stroke="#16a34a" stroke-width="2.5" />
+            <text x="225" y="152" text-anchor="middle" font-size="19" font-weight="700" fill="#166534">65.0</text>
+            <circle cx="225" cy="245" r="26" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+            <text x="225" y="252" text-anchor="middle" font-size="19" font-weight="700" fill="#166534">32.6</text>
+            <rect x="435" y="65" width="280" height="230" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="575" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">ฝั่ง A สูง (190°C)</text>
+            <circle cx="575" cy="145" r="26" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+            <text x="575" y="152" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">51.1</text>
+            <circle cx="575" cy="245" r="26" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+            <text x="575" y="252" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">51.2</text>
+          </g>
+          <g data-cue="2">
+            <path d="M 400 205 L 400 145 L 260 145" fill="none" stroke="#d97706" stroke-width="4" />
+            <polygon points="266,137 250,145 266,153" fill="#d97706" />
+            <text x="400" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">Reverse OFAT</text>
+          </g>
+          <g data-cue="3">
+            <rect x="85" y="320" width="630" height="95" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+            <text x="400" y="360" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">ทำไม 4 รัน factorial &gt; 5 รัน OFAT</text>
+            <text x="400" y="395" text-anchor="middle" font-size="18" fill="#334155">เห็นทุกมุมพร้อมกัน ไม่ขึ้นกับลำดับการเดิน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.58">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">OFAT Assumed Effects Add Up (+7.8 HV Error)</text>
-          <text x="400" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">2² Factorial (4 Runs) Caught AB = −16.25 HV</text>
+          <text x="400" y="45" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D1.2: OFAT vs 2² Factorial</text>
+          <rect x="55" y="80" width="330" height="320" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+          <text x="220" y="122" text-anchor="middle" font-size="21" font-weight="700" fill="#9f1239">OFAT (5 รัน)</text>
+          <g data-cue="1">
+            <text x="220" y="168" text-anchor="middle" font-size="19" fill="#334155">ฐาน 50.2 · A +1.0 · B +7.7</text>
+            <text x="220" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">ทำนาย ≈58.9 HV</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="245" width="270" height="120" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+            <text x="220" y="292" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">แต่จริง 51.1 HV</text>
+            <text x="220" y="332" text-anchor="middle" font-size="20" font-weight="700" fill="#9f1239">เกิน 7.8 HV</text>
+          </g>
+          <g data-cue="3">
+            <rect x="415" y="80" width="330" height="320" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+            <text x="580" y="122" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2² Factorial (4 รัน)</text>
+            <text x="580" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">AB = −16.25 HV</text>
+            <rect x="445" y="245" width="270" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+            <text x="580" y="295" text-anchor="middle" font-size="20" font-weight="700" fill="#166534">มุมจริงดีที่สุด</text>
+            <text x="580" y="335" text-anchor="middle" font-size="24" font-weight="700" fill="#15803d">65.0 HV</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd1-2' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        /* cue-at ชั่วคราว */
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D1.2: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <g data-cue="1">
+            <rect x="210" y="65" width="380" height="96" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
+            <text x="360" y="124" text-anchor="middle" font-size="28" font-weight="700" fill="#1e3a8a">6 ข้อ</text>
+            <rect x="445" y="88" width="105" height="48" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
+            <text x="497" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">1 / 6</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="215" width="190" height="110" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="180" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">นิยาม</text>
+            <rect x="305" y="215" width="190" height="110" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
+            <text x="400" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">การคำนวณ</text>
+            <rect x="525" y="215" width="190" height="110" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" />
+            <text x="620" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#166534">การตีความ</text>
+          </g>
         </svg>
       )}
 
