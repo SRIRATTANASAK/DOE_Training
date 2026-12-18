@@ -135,7 +135,7 @@ export default function RaceSim({ seed = 7 }: Props) {
               </p>
               <p className="mt-2 text-slate-600">
                 รู้แค่ว่า “ตรงนี้ดี” แต่ไม่รู้ว่าปัจจัยไหนมีผล และไม่รู้ว่าควรขยับไปทางไหนต่อ
-                ถ้าเดาใหม่ก็ได้คำตอบใหม่อีกชุด
+                การสุ่มชุดนี้โชคดีที่ได้ใกล้ยอด — ในงานจริงการเดาใหม่จะได้คำตอบใหม่ แต่ตัวจำลองนี้ใช้ seed คงที่ จึงได้ผลเดิมทุกครั้ง
               </p>
             </div>
           )}
@@ -187,7 +187,7 @@ export default function RaceSim({ seed = 7 }: Props) {
           {mode !== 'idle' && (
             <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
               ยอดจริง (วงกลมเขียว) อยู่ที่ y = {HILL_PEAK.y} ที่ (x {HILL_PEAK.x}, z {HILL_PEAK.z}) ·
-              กลยุทธ์สุ่มเจอ {bestRandom.y.toFixed(1)} · DOE วัดได้สูงสุด {bestDoe.y.toFixed(1)} ที่จุดกลาง (ยังไม่ถึงยอด)
+              กลยุทธ์สุ่มเจอ {bestRandom.y.toFixed(1)} · DOE วัดได้สูงสุด {bestDoe.y.toFixed(1)} ที่จุดกลาง (ยังไม่ถึงยอด) · ค่าสูงสุดที่สุ่มเจอขึ้นกับโชค ส่วนสิ่งที่ DOE ให้เพิ่มคือ effect และทิศทางที่ซ้ำได้
             </p>
           )}
         </div>
