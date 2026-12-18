@@ -39,7 +39,7 @@
    "displayScriptTh": "ผลที่คำนวณได้จาก 16 รันในหน่วยไมโครเมตร: A อุณหภูมิอ่างชุบ = −0.654 µm ผิวดีขึ้นชัด, F ปริมาณสารเติมแต่ง = −0.512 µm ผิวดีขึ้น, G ความหนาแน่นกระแส = +0.381 µm ผิวแย่ลง, J ตำแหน่งชิ้นงานในแร็ค = +0.458 µm ดูใหญ่ แต่ต้องระวัง, ส่วน B, C, D, E, H, I อยู่ที่ ±0.03 µm ซึ่งเป็นระดับ noise",
    "ttsCleanTh": "ผลที่คำนวณได้จาก สิบหก รันในหน่วยไมโครเมตร: เอ อุณหภูมิอ่างชุบ เท่ากับ ลบ ศูนย์ จุด หก ห้า สี่ ไมโครเมตร ผิวดีขึ้นชัด, เอฟ ปริมาณสารเติมแต่ง เท่ากับ ลบ ศูนย์ จุด ห้า หนึ่ง สอง ไมโครเมตร ผิวดีขึ้น, จี ความหนาแน่นกระแส เท่ากับ บวก ศูนย์ จุด สาม แปด หนึ่ง ไมโครเมตร ผิวแย่ลง, เจ ตำแหน่งชิ้นงานในแร็ค เท่ากับ บวก ศูนย์ จุด สี่ ห้า แปด ไมโครเมตร ดูใหญ่ แต่ต้องระวัง, ส่วน บี, ซี, ดี, อี, เอช, ไอ อยู่ที่ บวกลบ ศูนย์ จุด ศูนย์ สาม ไมโครเมตร ซึ่งเป็นระดับ นอยซ์",
    "seconds": 24,
-   "enReference": "Results calculated from 16 runs in micrometers: A (bath temperature) is -0.654 µm (clearly smoother surface), F (additive dose) is -0.512 µm (smoother surface), G (current density) is +0.381 µm (rougher surface), J (rack position) is +0.458 µm (looks large, but...), and B, C, D, E, H, I are within ±0.03 µm (noise level).",
+   "enReference": "Results calculated from 16 runs in micrometers: A (bath temperature) is -0.654 µm (clearly smoother surface), F (additive dose) is -0.512 µm (smoother surface), G (current density) is +0.381 µm (rougher surface), J (rack position) is +0.458 µm (looks large, but be careful), and B, C, D, E, H, I are within ±0.03 µm (noise level).",
    "audioId": "AUD-43-04",
    "audioFile": "/audio/4-3/AUD-43-04.mp3"
   },
