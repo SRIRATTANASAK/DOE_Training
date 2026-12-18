@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { DOE_GAP_BASELINE_ROWS, DOE_GAP_CONFIRM_ROWS } from '../lib/datasets';
-import { expectedOutOfSpecFraction, mean, normalCdf, ppk, sampleSd } from '../lib/stats';
+import { expectedOutOfSpecFraction, mean, meetsPpkTarget, normalCdf, ppk, PPK_TARGET, sampleSd } from '../lib/stats';
 
 const LSL = 9.8;
 const USL = 10.2;
@@ -101,7 +101,7 @@ export default function PpkCalculator() {
         <div className="space-y-2 text-sm">
           <div className="rounded-xl border border-slate-200 p-3">
             <p className="text-xs text-slate-500">Cpk(JEDEC)</p>
-            <p className={`text-3xl font-semibold ${data.ppk >= 1.5 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <p className={`text-3xl font-semibold ${meetsPpkTarget(data.ppk, PPK_TARGET.JEDEC) ? 'text-emerald-700' : 'text-rose-700'}`}>
               {data.ppk.toFixed(3)}
             </p>
             <p className="mt-1 text-xs text-slate-600">
@@ -109,7 +109,7 @@ export default function PpkCalculator() {
             </p>
             <p className="mt-1 text-xs">
               เกณฑ์ Cpk(JEDEC) ≥ 1.50 →{' '}
-              {data.ppk >= 1.5 ? 'ผ่านเกณฑ์' : 'ยังไม่ผ่าน'}
+              {meetsPpkTarget(data.ppk, PPK_TARGET.JEDEC) ? 'ผ่านเกณฑ์' : 'ยังไม่ผ่าน'}
             </p>
           </div>
 
