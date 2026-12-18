@@ -117,40 +117,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd2-1': {
     intro: {
-      alt: 'Three stages of a DOE project: Screening, Optimization, and Confirmation.',
-      caption: '3 ระยะของโครงการ DOE: Screening → Optimization → Confirmation',
+      alt: 'Three DOE stages: 1. Screening passes key factors to 2. Optimization, which passes operating setpoints to 3. Confirmation.',
+      caption: '3 ระยะ DOE: Screening (ส่งปัจจัยสำคัญ) → Optimization (ส่งจุดตั้ง) → Confirmation',
     },
     '1': {
-      alt: 'Stage-gate budget mindset: each round answers one question before spending on the next.',
-      caption: 'แบ่ง 3 ระยะเพื่อให้แต่ละรอบตอบคำถามเดียวและคุมงบได้',
+      alt: 'Left: 3-round stage-gate diagram with decision gates (1 round = 1 question). Right: bar chart comparing Screening 8 runs vs Full factorial 36 runs.',
+      caption: 'Stage-Gate 3 รอบ (1 รอบ = 1 คำถาม): ถามว่าต้องใช้ข้อมูลแบบไหน (8 รัน vs 36 รัน)',
     },
     '2': {
-      alt: 'Step-by-step plan calculation workflow before running experiments.',
-      caption: 'คำนวณแผนด้วยตัวเองทีละขั้นและตรวจคำตอบก่อนไปต่อ',
+      alt: 'Three-step calculation flow: 1. Run count, 2. Budget = runs x cost/run, 3. Machine time = runs x time/run.',
+      caption: 'ลำดับคำนวณ 3 ขั้น: จำนวนรัน → งบประมาณ = รัน × ต้นทุน/รัน → เวลาเครื่อง = รัน × เวลา/รัน',
     },
     '3': {
-      alt: 'Simulator S03 Budget Planner showing factor count, design type, replicates, and cost.',
-      caption: 'ตัวจำลอง S03: ปรับจำนวนปัจจัย ดีไซน์ และจำนวนซ้ำเพื่อดูงบประมาณ',
+      alt: 'Budget simulator diagram: left controls (2-7 factors, Full/Res III/Res IV, replicates, center points, cost/run, time/run) to right outputs (total runs, budget, time, and warning box).',
+      caption: 'ตัวจำลอง S03: ปรับตัวควบคุม (ปัจจัย 2–7, ดีไซน์, ซ้ำ, center) → ดูผลลัพธ์และคำเตือน',
     },
     '4': {
-      alt: 'Run count as a direct budget multiplier: 16 runs for 7 factors versus 128 full factorial runs.',
-      caption: 'จำนวนรันเป็นตัวคูณตรงของงบ: 7 ปัจจัยลดจาก 128 เหลือ 16 รัน (ประหยัด 8 เท่า)',
+      alt: 'Run multiplier row (runs x cost/run = budget), warning badge, and area bar chart comparing 7-factor Full 128 runs vs Fractional (1/8) 16 runs (8x savings).',
+      caption: 'รัน × ต้นทุน/รัน = งบ: 7 ปัจจัย Full 128 รัน เทียบ Fractional (1/8) 16 รัน (ประหยัด 8 เท่า)',
     },
     '5': {
-      alt: 'Screening trade-off: Resolution III aliases main effects with 2-factor interactions, Resolution IV keeps main effects clear.',
-      caption: 'การยอมแลกของ screening: Res III ปนกับ 2fi · Res IV แยก main effect ออกจาก 2fi ได้',
+      alt: 'Fractional screening trade-off: not testing all 2^k corners, alias example A with BCD, Res III (main effects alias 2fi) vs Res IV (main effects clear, 2fi alias each other).',
+      caption: 'ไม่ทดลองทุกมุม 2^k (เช่น A ↔ BCD): Res III ใช้คัดปัจจัยเท่านั้น · Res IV หาช่วงได้',
     },
     '6': {
-      alt: 'Exercise comparing 5-factor full factorial versus Resolution IV budget and writing a 1-sentence justification.',
-      caption: 'แบบฝึกหัด S03: เทียบงบ Full Factorial กับ Res IV สำหรับ 5 ปัจจัย',
+      alt: 'Three-step S03 exercise: 1) 5 factors full factorial 1 rep 3 center points, 2) switch to Resolution V and compare budget, 3) write one sentence why screening comes before optimization.',
+      caption: 'แบบฝึกหัด S03: 5 ปัจจัย Full vs Resolution V พร้อมสรุปเหตุผล 1 ประโยค',
     },
     summary: {
-      alt: 'Summary of the 3 DOE stages and resolution choices from screening to confirmation.',
-      caption: 'สรุป: Screening (Res III) → Optimization → Confirmation',
+      alt: 'Three-stage flow Screening (Res IV) -> Optimization -> Confirmation, plus 2^4 full factorial 2 reps + 4 center points = 36 runs formula card.',
+      caption: 'สรุป: Screening (Res IV) ประหยัดรัน → Optimization → Confirmation (2⁴ 2 ซ้ำ + 4 center = 36 รัน)',
     },
     quiz: {
-      alt: '5-question understanding check covering definition, calculation, and interpretation.',
-      caption: 'เช็กความเข้าใจ 5 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+      alt: '5-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd2-2': {
@@ -1409,121 +1409,264 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd2-1' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.46,0.55,0.63">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1: Three Stages of a DOE Project</text>
-          <rect x="65" y="130" width="200" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="165" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Screening</text>
-          <text x="165" y="220" text-anchor="middle" font-size="18" fill="#334155">Filter key factors</text>
-          <line x1="265" y1="205" x2="300" y2="205" stroke="#64748b" stroke-width="3" />
-          <rect x="300" y="130" width="200" height="150" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Optimization</text>
-          <text x="400" y="220" text-anchor="middle" font-size="18" fill="#334155">Find sweet spot</text>
-          <line x1="500" y1="205" x2="535" y2="205" stroke="#64748b" stroke-width="3" />
-          <rect x="535" y="130" width="200" height="150" rx="14" fill="#1d4ed8" />
-          <text x="635" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3. Confirmation</text>
-          <text x="635" y="220" text-anchor="middle" font-size="18" fill="#dbeafe">Verify on line</text>
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3 ระยะของโครงการ DOE</text>
+          <g data-cue="1">
+            <rect x="45" y="135" width="195" height="165" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="142" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">1. Screening</text>
+            <text x="142" y="232" text-anchor="middle" font-size="18" fill="#334155">คัดปัจจัยสำคัญ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="302" y="135" width="195" height="165" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">2. Optimization</text>
+            <text x="400" y="232" text-anchor="middle" font-size="18" fill="#334155">หาจุดตั้งที่ดีที่สุด</text>
+          </g>
+          <g data-cue="3">
+            <rect x="560" y="135" width="195" height="165" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2.5" />
+            <text x="657" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">3. Confirmation</text>
+            <text x="657" y="232" text-anchor="middle" font-size="18" fill="#cbd5e1">ยืนยันผลจริง</text>
+          </g>
+          <g data-cue="4">
+            <line x1="242" y1="218" x2="294" y2="218" stroke="#0284c7" stroke-width="3.5" />
+            <polygon points="294,211 304,218 294,225" fill="#0284c7" />
+            <rect x="205" y="320" width="135" height="36" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="272" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">ส่งปัจจัยสำคัญ</text>
+            <line x1="500" y1="218" x2="552" y2="218" stroke="#059669" stroke-width="3.5" />
+            <polygon points="552,211 562,218 552,225" fill="#059669" />
+            <rect x="468" y="320" width="125" height="36" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="530" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">ส่งจุดตั้ง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.22,0.42,0.63">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Ask the Right Question Per Round</text>
-          <rect x="100" y="120" width="600" height="100" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Each Stage Answers One Clear Question</text>
-          <text x="400" y="198" text-anchor="middle" font-size="18" fill="#334155">Decide before paying for the next round</text>
-          <rect x="100" y="255" width="600" height="100" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-          <text x="400" y="300" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">8-Run Screening &gt; 36-Run Blind Test</text>
-          <text x="400" y="332" text-anchor="middle" font-size="18" fill="#475569">Match the design to the question, not just the budget</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Stage-Gate: แบ่งรอบเพื่อถามให้ถูกเรื่อง</text>
+          <g data-cue="1">
+            <rect x="45" y="100" width="95" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="92" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">รอบ 1</text>
+            <rect x="175" y="100" width="95" height="80" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="222" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">รอบ 2</text>
+            <rect x="305" y="100" width="95" height="80" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+            <text x="352" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">รอบ 3</text>
+          </g>
+          <g data-cue="2">
+            <rect x="148" y="106" width="18" height="68" rx="4" fill="#d97706" />
+            <rect x="278" y="106" width="18" height="68" rx="4" fill="#d97706" />
+            <rect x="95" y="200" width="255" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="222" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">1 รอบ = 1 คำถาม</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="275" width="355" height="125" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="222" y="320" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">ถามว่า: ต้องใช้ข้อมูลแบบไหน</text>
+            <text x="222" y="362" text-anchor="middle" font-size="18" fill="#64748b">(ไม่ใช่ถามแค่: มีงบกี่รัน)</text>
+          </g>
+          <g data-cue="4">
+            <rect x="435" y="95" width="320" height="305" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="595" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">เทียบจำนวนรัน</text>
+            <rect x="485" y="315" width="75" height="45" rx="6" fill="#059669" />
+            <text x="522" y="302" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">8 รัน</text>
+            <text x="522" y="384" text-anchor="middle" font-size="18" fill="#334155">Screening</text>
+            <rect x="615" y="165" width="75" height="195" rx="6" fill="#e11d48" />
+            <text x="652" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">36 รัน</text>
+            <text x="652" y="384" text-anchor="middle" font-size="18" fill="#be123c">Full (ถามผิด)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.2,0.53">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Calculate the Plan Yourself</text>
-          <rect x="120" y="125" width="560" height="210" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Follow Each Step on Screen</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Check your run count &amp; cost answers before moving on</text>
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ลำดับ 3 ขั้นการคำนวณแผน</text>
+          <g data-cue="1">
+            <rect x="110" y="95" width="580" height="82" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="144" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">1. จำนวนรัน</text>
+          </g>
+          <g data-cue="2">
+            <line x1="400" y1="177" x2="400" y2="205" stroke="#64748b" stroke-width="3" />
+            <polygon points="393,200 407,200 400,210" fill="#64748b" />
+            <rect x="110" y="210" width="580" height="82" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="259" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">2. งบประมาณ = รัน × ต้นทุน/รัน</text>
+          </g>
+          <g data-cue="3">
+            <line x1="400" y1="292" x2="400" y2="320" stroke="#64748b" stroke-width="3" />
+            <polygon points="393,315 407,315 400,325" fill="#64748b" />
+            <rect x="110" y="325" width="580" height="82" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="374" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">3. เวลาเครื่อง = รัน × เวลา/รัน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.16,0.56">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S03 Simulator: Budget Planner</text>
-          <rect x="110" y="125" width="580" height="200" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Adjust Factors · Design · Replicates · Center Points</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Watch run count and total budget update live below</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แผนผังตัวจำลองงบ (S03)</text>
+          <rect x="45" y="75" width="320" height="335" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <text x="205" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">ตัวควบคุม</text>
+          <g data-cue="1">
+            <rect x="65" y="125" width="280" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="205" y="161" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">จำนวนปัจจัย: 2–7</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="198" width="280" height="190" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+            <text x="205" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">ดีไซน์: Full / Res III / Res IV</text>
+            <text x="205" y="272" text-anchor="middle" font-size="18" fill="#334155">Replicates · Center points</text>
+            <text x="205" y="312" text-anchor="middle" font-size="18" fill="#334155">ต้นทุน/รัน · เวลา/รัน</text>
+            <line x1="372" y1="245" x2="418" y2="245" stroke="#0284c7" stroke-width="4" />
+            <polygon points="415,237 429,245 415,253" fill="#0284c7" />
+          </g>
+          <g data-cue="3">
+            <rect x="435" y="75" width="320" height="335" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="595" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ผลลัพธ์</text>
+            <text x="595" y="152" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">จำนวนรันรวม</text>
+            <text x="595" y="190" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">งบรวม · เวลารวม</text>
+            <rect x="455" y="235" width="280" height="145" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="595" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">คำเตือนอัตโนมัติ</text>
+            <text x="595" y="315" text-anchor="middle" font-size="18" fill="#9f1239">ขาดจุดวัดซ้ำ</text>
+            <text x="595" y="348" text-anchor="middle" font-size="18" fill="#9f1239">หรือ screening สรุปไม่ได้</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.6">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Run Count Multiplies Budget Directly</text>
-          <rect x="90" y="130" width="270" height="190" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="225" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">7 Factors Full</text>
-          <text x="225" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">128 Runs</text>
-          <rect x="440" y="130" width="270" height="190" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="575" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">7 Factors Fractional</text>
-          <text x="575" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">16 Runs (1/8)</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">จำนวนรันเป็นตัวคูณตรงของงบ</text>
+          <g data-cue="1">
+            <rect x="130" y="75" width="540" height="58" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="112" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">รัน × ต้นทุน/รัน = งบ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="130" y="150" width="540" height="54" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">⚠ ระวัง: แผนที่ประหยัดเกินอาจตอบคำถามไม่ได้</text>
+          </g>
+          <g data-cue="3">
+            <rect x="75" y="225" width="650" height="185" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="105" y="275" font-size="19" font-weight="700" fill="#334155">7 ปัจจัย Full</text>
+            <rect x="260" y="248" width="380" height="40" rx="8" fill="#64748b" />
+            <text x="450" y="275" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">128 รัน</text>
+            <text x="105" y="352" font-size="19" font-weight="700" fill="#0369a1">Fractional (1/8)</text>
+            <rect x="260" y="325" width="54" height="40" rx="8" fill="#059669" />
+            <text x="395" y="352" font-size="19" font-weight="700" fill="#047857">16 รัน</text>
+            <rect x="495" y="323" width="165" height="42" rx="21" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="577" y="351" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">ประหยัด 8 เท่า</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.19,0.38,0.61">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">The Screening Trade-off (Aliasing)</text>
-          <rect x="75" y="120" width="300" height="210" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="225" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Resolution III</text>
-          <text x="225" y="220" text-anchor="middle" font-size="18" fill="#334155">Main effects alias with 2fi</text>
-          <text x="225" y="260" text-anchor="middle" font-size="18" fill="#475569">Use for screening only</text>
-          <rect x="425" y="120" width="300" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="575" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Resolution IV</text>
-          <text x="575" y="220" text-anchor="middle" font-size="18" fill="#1e3a8a">Main effects clear of 2fi</text>
-          <text x="575" y="260" text-anchor="middle" font-size="18" fill="#1d4ed8">2fi alias with each other</text>
+          <g data-cue="1">
+            <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ไม่ทดลองทุกมุมของ 2^k</text>
+          </g>
+          <g data-cue="2">
+            <rect x="230" y="72" width="340" height="54" rx="27" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ตัวอย่าง Alias: A ↔ BCD</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="150" width="325" height="250" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="217" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">Resolution III</text>
+            <text x="217" y="250" text-anchor="middle" font-size="18" fill="#334155">main effect ปนกับ 2fi</text>
+            <text x="217" y="310" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">→ ใช้คัดปัจจัยเท่านั้น</text>
+          </g>
+          <g data-cue="4">
+            <rect x="420" y="150" width="325" height="250" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="582" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">Resolution IV</text>
+            <text x="582" y="245" text-anchor="middle" font-size="18" fill="#334155">main effect ไม่ปนกับ 2fi</text>
+            <text x="582" y="282" text-anchor="middle" font-size="18" fill="#334155">แต่ 2fi ปนกันเอง</text>
+            <text x="582" y="335" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">→ ใช้หาช่วง ยังสรุป</text>
+            <text x="582" y="365" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">interaction ไม่ได้</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === '6' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.4,0.73">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S03 Exercise: 5-Factor Plan</text>
-          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Set 5 factors, Full Factorial, 1 rep, 3 center</text>
-          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Switch to Resolution IV &amp; compare budget</text>
-          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Write 1 sentence justifying your choice</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด S03: แผน 5 ปัจจัย</text>
+          <g data-cue="1">
+            <rect x="65" y="78" width="670" height="95" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="95" y="118" font-size="19" font-weight="700" fill="#0369a1">1. ตั้ง S03: 5 ปัจจัย, full factorial, 1 ซ้ำ, 3 center points</text>
+            <text x="122" y="152" font-size="18" fill="#334155">→ จดจำนวนรันและงบ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="193" width="670" height="105" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="95" y="233" font-size="19" font-weight="700" fill="#b45309">2. เปลี่ยนเป็น Resolution V แล้วเทียบงบ:</text>
+            <text x="122" y="270" font-size="18" fill="#334155">ถ้าประหยัดครึ่งหนึ่งแต่ผลสรุปอ่อนลง จะเลือกแบบไหน?</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="318" width="670" height="95" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="95" y="358" font-size="19" font-weight="700" fill="#047857">3. เขียนประโยคเดียวบอกหัวหน้าโรงงานว่า</text>
+            <text x="122" y="392" font-size="18" fill="#334155">ทำไมต้อง screening ก่อน optimization</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.72">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1 One-Page Summary</text>
-          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screening (Res III) → Optimization → Confirmation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Save runs early, then confirm key factors with full factorial</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D2.1: 3 ระยะและทางเลือก</text>
+          <g data-cue="1">
+            <rect x="300" y="105" width="200" height="120" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="158" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">Optimization</text>
+            <text x="400" y="192" text-anchor="middle" font-size="18" fill="#334155">หาช่วงดี</text>
+            <rect x="550" y="105" width="200" height="120" rx="14" fill="#0f172a" />
+            <text x="650" y="158" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Confirmation</text>
+            <text x="650" y="192" text-anchor="middle" font-size="18" fill="#cbd5e1">ยืนยัน</text>
+            <line x1="252" y1="165" x2="292" y2="165" stroke="#64748b" stroke-width="3" />
+            <polygon points="290,158 302,165 290,172" fill="#64748b" />
+            <line x1="502" y1="165" x2="542" y2="165" stroke="#64748b" stroke-width="3" />
+            <polygon points="540,158 552,165 540,172" fill="#64748b" />
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="105" width="200" height="120" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="150" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">Screening</text>
+            <text x="150" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">(Res IV) คัดปัจจัย</text>
+            <rect x="75" y="238" width="150" height="36" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="150" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">ประหยัดรัน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="95" y="305" width="610" height="95" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="362" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">2⁴ full factorial 2 ซ้ำ + 4 center points = 36 รัน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd2-1' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D2.1: 5-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <g data-cue="1">
+            <text x="400" y="95" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">เช็กความเข้าใจ 5 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="180" width="190" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="180" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="180" width="190" height="110" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="180" width="190" height="110" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="620" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
