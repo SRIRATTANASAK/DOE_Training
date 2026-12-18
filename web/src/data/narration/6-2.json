@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "ตัวแปรกวนที่ต้องจัดการ",
-   "displayScriptTh": "กับดัก: ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "กับดัก: ทำเฟส หนึ่ง แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ สกรีนนิง ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 11,
-   "enReference": "Trap: running Phase 1 and jumping straight to adjusting the line. The job is not done; screening gives suspects, not a verdict. Next, go to the Exercise.",
+   "displayScriptTh": "ตัวแปรกวนที่ต้องจัดการมี 3 อย่าง ล็อตสารตั้งต้น 2 ล็อต ให้ block คือทำชุดทดลองเต็มในแต่ละล็อต กะเช้ากับกะดึก ให้ทำในกะเดียวหรือ block ส่วนอุณหภูมิห้อง ให้ randomize ลำดับรัน กับดัก: ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ screening ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "ตัวแปรกวนที่ต้องจัดการมี สาม อย่าง ล็อตสารตั้งต้น สอง ล็อต ให้ บล็อก คือทำชุดทดลองเต็มในแต่ละล็อต กะเช้ากับกะดึก ให้ทำในกะเดียวหรือ บล็อก ส่วนอุณหภูมิห้อง ให้ แรนดอไมซ์ ลำดับรัน กับดัก: ทำเฟส หนึ่ง แล้วกระโดดไปปรับไลน์เลย งานยังไม่จบ สกรีนนิง ให้ “ผู้ต้องสงสัย” ไม่ใช่ “คำตัดสิน” จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "seconds": 26,
+   "enReference": "Three nuisance variables must be managed. For the two raw-material lots, block: run the full experiment within each lot. For day and night shift, run in a single shift or block. For room temperature, randomize the run order. Trap: running Phase 1 and jumping straight to adjusting the line. The job is not done; screening gives suspects, not a verdict. Next, go to the Exercise.",
    "audioId": "AUD-62-04",
    "audioFile": "/audio/6-2/AUD-62-04.mp3"
   },

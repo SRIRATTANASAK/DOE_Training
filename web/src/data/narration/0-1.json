@@ -16,10 +16,10 @@
   {
    "index": 1,
    "title": "ทำไมต้องมีบทนี้",
-   "displayScriptTh": "หลักสูตร DOE นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ≈11 ชั่วโมง แต่ DOE ใช้ทั้ง p-value, t, F และ variation ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ 30 นาที ไม่ใช่การสอน อ่านชีตสรุปด้านล่างแล้วทำ quiz 8 ข้อ เกณฑ์ผ่าน: ตอบถูก ≥ 6 จาก 8 ข้อ ⇒ จากนั้นไปต่อที่หน้า “ชีตสรุป 1 หน้า” กัน",
-   "ttsCleanTh": "หลักสูตร ดีโออี นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ประมาณ สิบเอ็ด ชั่วโมง แต่ ดีโออี ใช้ทั้ง พีแวลู, ที, เอฟ และ เวริเอชัน ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ สามสิบ นาที ไม่ใช่การสอน อ่านชีตสรุปด้านล่างแล้วทำ ควิซ แปด ข้อ เกณฑ์ผ่าน: ตอบถูก มากกว่าหรือเท่ากับ หก จาก แปด ข้อ แปลว่า จากนั้นไปต่อที่หน้า “ชีตสรุป หนึ่ง หน้า” กัน",
+   "displayScriptTh": "หลักสูตร DOE นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ≈11 ชั่วโมง แต่ DOE ใช้ทั้ง p-value, t, F และ variation ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ 30 นาที ไม่ใช่การสอน ด่านตรวจคือ quiz 8 ข้อ เกณฑ์ผ่าน: ตอบถูก ≥ 6 จาก 8 ข้อ ⇒ จากนั้นไปต่อที่หน้า “ชีตสรุป 1 หน้า” กัน",
+   "ttsCleanTh": "หลักสูตร ดีโออี นี้ ไม่สอนสถิติพื้นฐานซ้ำ เพราะเวลาเรียนทั้งหลักสูตรมีแค่ ประมาณ สิบเอ็ด ชั่วโมง แต่ ดีโออี ใช้ทั้ง พีแวลู, ที, เอฟ และ เวริเอชัน ตลอดเวลา ถ้าพื้นฐานไม่แน่นจะเรียนไม่รู้เรื่องกลางทาง บทนี้จึงเป็นการ ตรวจ สามสิบ นาที ไม่ใช่การสอน ด่านตรวจคือ ควิซ แปด ข้อ เกณฑ์ผ่าน: ตอบถูก มากกว่าหรือเท่ากับ หก จาก แปด ข้อ แปลว่า จากนั้นไปต่อที่หน้า “ชีตสรุป หนึ่ง หน้า” กัน",
    "seconds": 28,
-   "enReference": "This DOE course does not reteach basic statistics because the whole course is only about 11 hours. Yet DOE uses p-value, t, F, and variation all the time. If your basics are shaky, you will get lost halfway. So this module is a 30-minute check, not a lecture. Read the summary sheet below and take the 8-question quiz. Passing score is 6 out of 8. Next, let us go to the One-Page Summary.",
+   "enReference": "This DOE course does not reteach basic statistics because the whole course is only about 11 hours. Yet DOE uses p-value, t, F, and variation all the time. If your basics are shaky, you will get lost halfway. So this module is a 30-minute check, not a lecture. The gate is an 8-question quiz. Passing score is 6 out of 8. Next, let us go to the One-Page Summary.",
    "audioId": "AUD-01-02",
    "audioFile": "/audio/0-1/AUD-01-02.mp3"
   },
