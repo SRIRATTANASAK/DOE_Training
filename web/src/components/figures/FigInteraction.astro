@@ -7,9 +7,10 @@ const panels = [
 ---
 <figure class="fig">
   <div class="fig-frame">
-    <svg viewBox="0 0 600 190" role="img" aria-label="กราฟ interaction: เส้นขนานกับเส้นตัดกัน">
+    {/* data-cue-at: ค่าชั่วคราว รอปรับตามเสียงจริง (AUD-33-01) */}
+    <svg viewBox="0 0 600 190" role="img" aria-label="กราฟ interaction: เส้นขนานกับเส้นตัดกัน" data-cue-at="0,0.65">
       {panels.map((p, i) => (
-        <g>
+        <g data-cue={String(i + 1)}>
           <rect x={p.x} y="18" width="240" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
           <text x={p.x + 120} y="12" text-anchor="middle" class="fig-label">{p.title}</text>
           <text x={p.x + 18} y="36" class="fig-note">y</text>
@@ -23,7 +24,6 @@ const panels = [
     </svg>
   </div>
   <figcaption class="fig-cap">
-    เส้นสองเส้นขนานกัน = ปัจจัยสองตัวทำงานแยกกัน · ถ้าเบี้ยวหรือตัดกัน = ต้องอ่านคู่
-    เพราะผลของ A ขึ้นกับว่า B อยู่ระดับไหน
+    ขนาน = แยกทำงาน · เบี้ยว/ตัด = ต้องดูคู่
   </figcaption>
 </figure>

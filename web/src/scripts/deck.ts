@@ -516,6 +516,69 @@ export async function initDeck() {
       const btn = li.querySelector('button');
       if (btn) btn.setAttribute('aria-current', i === index ? 'true' : 'false');
     });
+    updateCueSteps(total);
+  }
+
+  function ensureCueStyles() {
+    if (document.getElementById('doe-cue-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'doe-cue-styles';
+    style.textContent = `
+      [data-cue-at][data-cue-step] [data-cue] {
+        opacity: 0.38;
+        transition: opacity 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+      }
+      [data-cue-at][data-cue-step="1"] [data-cue="1"],
+      [data-cue-at][data-cue-step="2"] [data-cue="2"],
+      [data-cue-at][data-cue-step="3"] [data-cue="3"],
+      [data-cue-at][data-cue-step="4"] [data-cue="4"],
+      [data-cue-at][data-cue-step="5"] [data-cue="5"],
+      [data-cue-at][data-cue-step="6"] [data-cue="6"] {
+        opacity: 1;
+        filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.35));
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-cue-at][data-cue-step] [data-cue] {
+          transition: none;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function updateCueSteps(total: number) {
+    ensureCueStyles();
+    const isCueActive = playing || elapsed > 0;
+    const ratio = total > 0 ? Math.min(1, Math.max(0, elapsed / total)) : 0;
+    const currentGroup = groups[index];
+    if (!currentGroup) return;
+
+    for (const el of currentGroup.elements) {
+      const roots: HTMLElement[] = [];
+      if (el.hasAttribute('data-cue-at')) roots.push(el);
+      el.querySelectorAll<HTMLElement>('[data-cue-at]').forEach((r) => roots.push(r));
+
+      for (const root of roots) {
+        if (!isCueActive) {
+          root.removeAttribute('data-cue-step');
+          continue;
+        }
+        const raw = root.getAttribute('data-cue-at') ?? '';
+        const thresholds = raw
+          .split(',')
+          .map((s) => Number(s.trim()))
+          .filter((n) => Number.isFinite(n));
+        let step = 0;
+        for (let i = 0; i < thresholds.length; i++) {
+          if (ratio >= thresholds[i]!) step = i + 1;
+        }
+        if (step > 0) {
+          root.setAttribute('data-cue-step', String(step));
+        } else {
+          root.removeAttribute('data-cue-step');
+        }
+      }
+    }
   }
 
   function paintSlides() {
