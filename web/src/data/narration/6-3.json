@@ -56,10 +56,10 @@
   {
    "index": 5,
    "title": "สรุปหลักสูตร",
-   "displayScriptTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม 4 เฟสนี้ เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ 2 ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
-   "ttsCleanTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด เบสไลน์ ให้ได้ แล้วทำตาม สี่ เฟสนี้ เขียนรายงาน ดีโออี แปด หัวข้อจากเคสนี้ โดยใช้ตัวเลขจริงในบท ระบุ สอง ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด เวริเอชัน ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+   "displayScriptTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม 4 เฟสนี้ เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ โดยใช้ตัวเลขสาธิตในบท ระบุ 2 ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+   "ttsCleanTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด เบสไลน์ ให้ได้ แล้วทำตาม สี่ เฟสนี้ เขียนรายงาน ดีโออี แปด หัวข้อจากเคสนี้ โดยใช้ตัวเลขสาธิตในบท ระบุ สอง ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด เวริเอชัน ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
    "seconds": 24,
-   "enReference": "Quick course summary. Your next step: pick one problem on your own line, measure the baseline, and follow these 4 phases. Write an 8-section DOE report from this case using the real numbers in the lesson. List 2 limitations of this case and their impact on deployment, and propose the next project to cut variation. When ready, go to the One-Page Summary.",
+   "enReference": "Quick course summary. Your next step: pick one problem on your own line, measure the baseline, and follow these 4 phases. Write an 8-section DOE report from this case using the demo numbers in the lesson. List 2 limitations of this case and their impact on deployment, and propose the next project to cut variation. When ready, go to the One-Page Summary.",
    "audioId": "AUD-63-06",
    "audioFile": "/audio/6-3/AUD-63-06.mp3"
   },

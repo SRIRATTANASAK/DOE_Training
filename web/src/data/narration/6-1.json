@@ -1,15 +1,15 @@
 {
  "lesson": "6-1",
  "code": "6.1",
- "title": "ตั้งปัญหา + baseline Cpk(JEDEC) 0.85",
+ "title": "ตั้งปัญหา + baseline Cpk(JEDEC) 0.86",
  "screens": [
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.1 บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ Cpk(JEDEC) เพียง 0.85 แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ Ra ของขั้นชุบ และระยะห่าง gap ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด หนึ่ง บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ ซีพีเค เจเดค เพียง ศูนย์ จุด แปด ห้า แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ อาร์เอ ของขั้นชุบ และระยะห่าง แกป ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.1 บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ Cpk(JEDEC) เพียง 0.86 แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ Ra ของขั้นชุบ และระยะห่าง gap ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด หนึ่ง บทนี้เริ่มโครงงานจริงตั้งแต่ต้น ตั้งปัญหาจากระยะห่างของชิ้นงานที่ ซีพีเค เจเดค เพียง ศูนย์ จุด แปด หก แล้วตกลงเกณฑ์ผ่านให้ชัดก่อนลงมือ เคสนี้คือชิ้นงานเดียวที่ผ่านสามขั้นคือขึ้นรูปด้วยแม่พิมพ์ ชุบผิว และประกอบ จึงมีสองผลตอบแยกกัน คือ อาร์เอ ของขั้นชุบ และระยะห่าง แกป ของขั้นประกอบซึ่งขึ้นกับความโก่งของชิ้นงานที่ขึ้นรูป",
    "seconds": 28,
-   "enReference": "Welcome to Lesson 6.1. This lesson starts a real project from scratch, framing a part-spacing problem with Cpk(JEDEC) of only 0.85 and agreeing on clear passing criteria before taking action. This case follows one part through three stages—molding, plating, and assembly—so there are two separate responses: plating Ra and assembly gap, which depends on how much the molded part warps.",
+   "enReference": "Welcome to Lesson 6.1. This lesson starts a real project from scratch, framing a part-spacing problem with Cpk(JEDEC) of only 0.86 and agreeing on clear passing criteria before taking action. This case follows one part through three stages—molding, plating, and assembly—so there are two separate responses: plating Ra and assembly gap, which depends on how much the molded part warps.",
    "audioId": "AUD-61-01",
    "audioFile": "/audio/6-1/AUD-61-01.mp3"
   },

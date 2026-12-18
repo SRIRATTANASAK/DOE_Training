@@ -75,7 +75,7 @@ export default function InteractionBuilder() {
           onClick={() => setMode('data')}
           className={`rounded-lg px-3 py-2 font-medium ${mode === 'data' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700'}`}
         >
-          ข้อมูลจริง (แรงดึง)
+          ข้อมูลสาธิต (แรงดึง)
         </button>
         <button
           type="button"
@@ -173,7 +173,7 @@ export default function InteractionBuilder() {
 
       {mode === 'data' ? (
         <p className="mt-3 text-xs text-slate-500">
-          ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก 8 รันจริง (ปัจจัยที่สามถูกยุบรวม) — ไม่มีการปรับแต่งตัวเลข
+          ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก 8 รันสาธิต (ปัจจัยที่สามถูกยุบรวม) — ไม่มีการปรับแต่งตัวเลข
         </p>
       ) : null}
     </section>

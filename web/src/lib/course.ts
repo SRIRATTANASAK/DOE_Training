@@ -227,7 +227,7 @@ export const MODULES: Module[] = [
       {
         id: 'd6-1',
         number: '6.1',
-        title: 'ตั้งปัญหา + baseline Cpk(JEDEC) 0.85',
+        title: 'ตั้งปัญหา + baseline Cpk(JEDEC) 0.86',
         minutes: 50,
         sims: ['S13'],
         data: 'doe_gap_dimension.csv',

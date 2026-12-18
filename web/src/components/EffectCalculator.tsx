@@ -152,7 +152,7 @@ export default function EffectCalculator() {
               onClick={() => setY(initialY)}
               className="mt-3 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white"
             >
-              คืนค่าตามข้อมูลจริง
+              คืนค่าตามข้อมูลสาธิต
             </button>
           ) : null}
         </div>

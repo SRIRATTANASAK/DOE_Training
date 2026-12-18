@@ -84,7 +84,7 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   'd1-2': {
     intro: {
       alt: '9-run OFAT trap overview showing why changing one factor at a time misses factor interactions.',
-      caption: 'กับดัก OFAT จาก 9 รันจริง: การปรับทีละปัจจัยพลาดเมื่อมี interaction',
+      caption: 'กับดัก OFAT จาก 9 รันสาธิต: การปรับทีละปัจจัยพลาดเมื่อมี interaction',
     },
     '1': {
       alt: 'Experimental setup: Factor A baking temp (170-190 C) and Factor B soaking time (30-60 s) measuring hardness HV.',
@@ -274,7 +274,7 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
     },
     '2': {
       alt: 'Real 8-run cell means for A x B: A low rises from 41.80 to 45.05 N (+3.25) while A high rises from 49.95 to 58.15 N (+8.20).',
-      caption: 'ตัวเลขจริง A×B: เส้น A ต่ำชัน +3.25 N แต่เส้น A สูงชัน +8.20 N (AB = +2.475 N)',
+      caption: 'ตัวเลขสาธิต A×B: เส้น A ต่ำชัน +3.25 N แต่เส้น A สูงชัน +8.20 N (AB = +2.475 N)',
     },
     '3': {
       alt: 'Comparison of A x B (non-parallel, +2.475 N) versus A x C (-0.075 N) and B x C (+0.125 N) which are nearly parallel.',
@@ -430,7 +430,7 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
     },
     '3': {
       alt: 'Real 13-run plastic injection warpage data: corner (16.642 mm), center (12.4 mm), and axial x1 = -1.414 (16.215 mm).',
-      caption: 'ข้อมูลจริง warpage 13 รัน: จุดกลาง ~12.4 mm · ขยับ x₁ = −1.414 พุ่งเป็น 16.215 mm',
+      caption: 'ข้อมูลสาธิต warpage 13 รัน: จุดกลาง ~12.4 mm · ขยับ x₁ = −1.414 พุ่งเป็น 16.215 mm',
     },
     '4': {
       alt: 'Quadratic warpage model: 12.40 - 1.35*x1 - 0.85*x2 + 0.62*x1*x2 + 0.95*x1^2 + 0.55*x2^2 with positive squared terms.',
@@ -1364,7 +1364,7 @@ const spec = visuals[lessonId]?.[key];
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: Contrast &amp; Effect Calculation</text>
           <rect x="110" y="130" width="580" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
           <text x="400" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">One Contrast Formula</text>
-          <text x="400" y="250" text-anchor="middle" font-size="19" fill="#334155">Computes every main effect &amp; interaction from real data</text>
+          <text x="400" y="250" text-anchor="middle" font-size="19" fill="#334155">Computes every main effect &amp; interaction from demo data</text>
         </svg>
       )}
 
