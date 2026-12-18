@@ -69,14 +69,14 @@ export default function Quiz({ lessonId, questions, bilingual = false }: Props) 
           {bilingual && <span className="block text-sm font-normal text-slate-500">Score {score}/{total} ({percent}%)</span>}
         </p>
         <p className="mt-2 text-sm text-slate-600">
-          {percent >= 80
-            ? 'ผ่านเกณฑ์บทนี้ (≥ 80%) — ไปบทถัดไปได้'
-            : 'ยังไม่ถึง 80% — อ่านส่วนที่ผิดแล้วลองใหม่ได้ ไม่จำกัดจำนวนครั้ง'}
+          {percent >= 70
+            ? 'ผ่านเกณฑ์บทนี้ (≥ 70%) — ไปบทถัดไปได้'
+            : 'ยังไม่ถึง 70% — อ่านส่วนที่ผิดแล้วลองใหม่ได้ ไม่จำกัดจำนวนครั้ง'}
           {bilingual && (
             <span className="mt-0.5 block text-xs text-slate-500">
-              {percent >= 80
-                ? 'Passed this lesson (≥ 80%) — you can move to the next lesson'
-                : 'Below 80% — review the parts you missed and try again, unlimited attempts'}
+              {percent >= 70
+                ? 'Passed this lesson (≥ 70%) — you can move to the next lesson'
+                : 'Below 70% — review the parts you missed and try again, unlimited attempts'}
             </span>
           )}
         </p>
