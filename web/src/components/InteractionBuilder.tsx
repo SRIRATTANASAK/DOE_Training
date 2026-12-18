@@ -103,7 +103,7 @@ export default function InteractionBuilder() {
         </label>
       ) : (
         <label className="mt-3 block text-sm">
-          <span className="text-slate-700">ขนาด interaction (ตอนอบนาน ช่วย/ทำลายผลของอุณหภูมิ): {ab}</span>
+          <span className="text-slate-700">ค่าสัมประสิทธิ์ interaction (ตอนอบนาน ช่วย/ทำลายผลของอุณหภูมิ · effect ด้านล่าง = 2 × ค่านี้): {ab}</span>
           <input
             type="range"
             min={-30}

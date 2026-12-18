@@ -27,6 +27,8 @@ export default function EffectDashboard() {
   const bestCorner = corners.reduce((b, r) => (r.warpage_mm < b.warpage_mm ? r : b), corners[0]!);
   const centerRuns = DOE_RSM_ROWS.filter((r) => r.run_type === 'center');
   const centerMean = centerRuns.reduce((s, r) => s + r.warpage_mm, 0) / centerRuns.length;
+  const cornerMean = corners.reduce((s, r) => s + r.warpage_mm, 0) / corners.length;
+  const curvature = centerMean - cornerMean;
 
   return (
     <section className="my-8 rounded-2xl border border-slate-200 bg-white p-5">
@@ -81,8 +83,11 @@ export default function EffectDashboard() {
             <p className="font-semibold text-slate-900">ค่าที่วัดได้ (ข้อมูลสาธิต)</p>
             <p className="mt-1">มุมที่ดีที่สุด: {bestCorner.warpage_mm.toFixed(3)} mm ที่ x₁ {bestCorner.x1_coded}, x₂ {bestCorner.x2_coded}</p>
             <p className="mt-1">center 5 รัน เฉลี่ย: {centerMean.toFixed(3)} mm</p>
+            <p className="mt-1">เฉลี่ยมุม: {cornerMean.toFixed(3)} mm · ความโค้ง (center − เฉลี่ยมุม) = {curvature.toFixed(3)} mm</p>
             <p className="mt-2 text-slate-600">
-              center สูงกว่ามุม ⇒ พื้นผิวโค้งขึ้นตรงกลาง ⇒ ต้องใช้แบบจำลองกำลังสอง ไม่ใช่เส้นตรง
+              {Math.abs(curvature) > 2 * NOISE_SD
+                ? 'center ต่างจากเฉลี่ยมุมเกิน ±2SD ⇒ พื้นผิวโค้ง ⇒ ต้องใช้แบบจำลองกำลังสอง ไม่ใช่เส้นตรง'
+                : 'center ใกล้เฉลี่ยมุม ⇒ ยังใช้แบบจำลองเส้นตรงได้'}
             </p>
           </div>
         </div>

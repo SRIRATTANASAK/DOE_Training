@@ -46,7 +46,10 @@ export default function BudgetPlannerSim() {
     if (centerPoints === 0) {
       warnings.push('ไม่มี center point → ตรวจความโค้ง (ว่าจุดที่ดีอยู่กลางช่วงหรือที่มุม) ไม่ได้');
     }
-    if (design !== 'full' && factors <= 4) {
+    if (design !== 'full' && factors <= 3) {
+      warnings.push('ที่ 3 ปัจจัยหรือน้อยกว่า จำนวนรันของตัวเลือกนี้เท่ากับ full factorial อยู่แล้ว — ใช้ full factorial จะได้ข้อมูลครบกว่า');
+    }
+    if (design !== 'full' && factors === 4) {
       warnings.push('ที่ 4 ปัจจัยหรือน้อยกว่า full factorial ราคาไม่ต่างกันมาก แต่ fractional ทำให้ main effect ปนกับ interaction');
     }
     if (design === 'screening') {

@@ -131,7 +131,7 @@ export default function AliasExplorer() {
             <ul className="mt-2 space-y-1">
               {mainAliases.map((m) => (
                 <li key={m.name} className="font-mono">
-                  <span className="font-semibold">{m.name}</span> = {m.alias.join(' = ') || '—'}
+                  <span className="font-semibold">{m.name}</span> = {m.alias.filter((a) => a !== m.name).join(' = ') || '—'}
                 </li>
               ))}
             </ul>
@@ -154,7 +154,7 @@ export default function AliasExplorer() {
                 </select>
               </label>
               <p className="mt-2 font-mono">
-                {factorName(selectedGen.factor)} = {selectedAliases.join(' = ')}
+                {factorName(selectedGen.factor)} = {selectedAliases.filter((a) => a !== factorName(selectedGen.factor)).join(' = ')}
               </p>
             </div>
           ) : null}
