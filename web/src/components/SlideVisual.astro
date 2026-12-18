@@ -181,40 +181,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd3-1': {
     intro: {
-      alt: '2-to-the-k DOE cube showing 8 corner runs in 3D space.',
-      caption: 'ลูกบาศก์ DOE 2^k: วางจุดทดลองที่มุมกล่องและอ่านตำแหน่งแต่ละรัน',
+      alt: '2-to-the-k DOE cube showing 8 corner runs, center point, A/B/C axes, (-,-,-) and (+,+,+) labels, and 1 run = 1 corner of the space.',
+      caption: 'ลูกบาศก์ DOE 2³: มี 8 มุม + จุดกลาง พร้อมแกน A, B, C (1 รัน = 1 มุมของพื้นที่)',
     },
     '1': {
-      alt: 'Coded level conversion: low equals -1, center equals 0, high equals +1 across different units.',
-      caption: 'แปลงหน่วยจริงเป็น coded level (−1, 0, +1) เพื่อเทียบปัจจัยที่หน่วยต่างกันได้',
+      alt: 'Coded level scale -1, 0, +1 (low, center, high) with real units 170/180/190 C and 4/5/6 bar for comparing effects across units.',
+      caption: 'สเกล coded level −1 · 0 · +1 (170/180/190 °C, 4/5/6 bar) ทำให้เทียบ effect ข้ามหน่วยได้',
     },
     '2': {
-      alt: 'Weld tensile strength 2-cubed design: 8 corners plus 3 center points equals 11 randomized runs.',
-      caption: 'ตัวอย่างรอยเชื่อม: 8 มุม + 3 center points = 11 รัน (สุ่มลำดับแล้ว)',
+      alt: 'Equation showing 8-corner cube plus 3 center points equals 11 randomized runs with shuffle icon, A4 planning sheet D2.2, and not trial-and-error tag.',
+      caption: '8 มุม + 3 center point = 11 รัน (สุ่มลำดับแล้ว · ใบวางแผน A4 D2.2 · ไม่ใช่ลองผิดลองถูก)',
     },
     '3': {
-      alt: 'Simulator S04 DOE Cube showing 8 corners with 57.9 N peak at (+, +, +).',
-      caption: 'ตัวจำลอง S04: คลิกมุมลูกบาศก์เพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น (สูงสุด 57.9 N ที่ +,+,+)',
+      alt: '2-cubed DOE cube colored by tensile force highlighting (+,+,+) at 57.9 N (190 C, 6 bar, 15 mm/s), corner mean 48.74 N, and center mean 50.74 N.',
+      caption: 'ลูกบาศก์แรงดึง: จุด (+,+,+) สูงสุด 57.9 N (190 °C · 6 bar · 15 mm/s) · เฉลี่ยมุม 48.74 N · center 50.74 N',
     },
     '4': {
-      alt: 'Demo results: corner mean 48.74 N, center mean 50.74 N, curvature +2.00 N vs SD 0.21 N.',
-      caption: 'ผลจากข้อมูลสาธิต: เฉลี่ยมุม 48.74 N · center 50.74 N · ความโค้ง +2.00 N (เทียบ SD 0.21 N)',
+      alt: 'Three cards (Corner 48.74 N, Center 50.74 N, Curvature +2.00 N) and proportional bar chart comparing Noise SD 0.21 N, Curvature +2.00 N, and Main effect A 10.6 N.',
+      caption: 'Corner 48.74 N · Center 50.74 N · Curvature +2.00 N (เทียบสัดส่วนกับ Noise SD ≈ 0.21 N และ Main effect A 10.6 N)',
     },
     '5': {
-      alt: 'Center points detect curvature: 3 to 5 center points separate real curvature from noise.',
-      caption: 'ต้องใช้ 3–5 center points เพื่อแยกความโค้งจริงออกจาก noise',
+      alt: 'Curvature graph comparing linear corner prediction against higher center point, with cards contrasting 1 center point vs 3+ center points.',
+      caption: 'เส้นตรง vs จุดกลางนูน: 1 center point แยกความโค้งจากค่าวัดเพี้ยนไม่ได้ ต้องใช้ 3+ center points',
     },
     '6': {
-      alt: 'Exercise: find highest tensile corner, compute runs for 4 factors (16), and explain 8 corners.',
-      caption: 'แบบฝึกหัด S04: อ่านมุมสูงสุด หาจำนวนรันเมื่อเพิ่มเป็น 4 ปัจจัย',
+      alt: 'Three-icon exercise: 1) write highest tensile corner in real units, 2) add 4th factor (heating time 30/60 s) and find run count, 3) compare DOE 8 runs vs OFAT 8 runs in 2 lines.',
+      caption: 'แบบฝึกหัด: 1. เขียนเงื่อนไขมุมสูงสุดเป็นหน่วยจริง · 2. เพิ่มปัจจัยที่ 4 (30/60 s) หาจำนวนรัน · 3. เทียบ DOE 8 รัน vs ลองทีละปัจจัย 8 ครั้ง',
     },
     summary: {
-      alt: 'Summary of 2-to-the-k full factorial: equal corner information and center points for curvature.',
-      caption: 'สรุป: 2^k full factorial ให้ข้อมูลทุกมุมเท่ากัน พร้อม 2–3 center points',
+      alt: 'Three summary cards: 2^k cube corners, equal corner information for simultaneous effects and interactions, and 3 to 5 center points for curvature and noise.',
+      caption: 'สรุป: ลูกบาศก์ 2^k · ทุกมุมให้ข้อมูลเท่ากัน → คำนวณ effect + interaction พร้อมกัน · Center point 3–5 จุด',
     },
     quiz: {
-      alt: '6-question understanding check covering definition, calculation, and interpretation.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd3-2': {
@@ -1867,142 +1867,299 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd3-1' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.48,0.68">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1: The 2³ DOE Cube (8 Corners)</text>
-          <rect x="240" y="130" width="200" height="200" fill="none" stroke="#2563eb" stroke-width="3" />
-          <rect x="330" y="85" width="200" height="200" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 4" />
-          <line x1="240" y1="130" x2="330" y2="85" stroke="#64748b" stroke-width="2" />
-          <line x1="440" y1="130" x2="530" y2="85" stroke="#64748b" stroke-width="2" />
-          <line x1="240" y1="330" x2="330" y2="285" stroke="#64748b" stroke-width="2" />
-          <line x1="440" y1="330" x2="530" y2="285" stroke="#64748b" stroke-width="2" />
-          <circle cx="240" cy="130" r="8" fill="#1d4ed8" />
-          <circle cx="440" cy="130" r="8" fill="#1d4ed8" />
-          <circle cx="240" cy="330" r="8" fill="#1d4ed8" />
-          <circle cx="440" cy="330" r="8" fill="#1d4ed8" />
-          <circle cx="330" cy="85" r="8" fill="#3b82f6" />
-          <circle cx="530" cy="85" r="10" fill="#1e3a8a" />
-          <circle cx="330" cy="285" r="8" fill="#3b82f6" />
-          <circle cx="530" cy="285" r="8" fill="#3b82f6" />
-          <circle cx="385" cy="207" r="9" fill="#64748b" />
-          <text x="548" y="82" font-size="18" font-weight="700" fill="#1e3a8a">(+,+,+)</text>
-          <text x="155" y="355" font-size="18" font-weight="700" fill="#334155">(−,−,−)</text>
-          <text x="400" y="405" text-anchor="middle" font-size="18" fill="#334155">Every corner is a planned run condition</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ลูกบาศก์ 2³ (8 มุม + จุดกลาง)</text>
+          <g data-cue="1">
+            {/* แกน A, B, C */}
+            <line x1="250" y1="330" x2="500" y2="330" stroke="#0284c7" stroke-width="2.5" />
+            <text x="515" y="336" font-size="18" font-weight="700" fill="#0369a1">A</text>
+            <line x1="250" y1="330" x2="250" y2="115" stroke="#059669" stroke-width="2.5" />
+            <text x="242" y="102" font-size="18" font-weight="700" fill="#047857">B</text>
+            <line x1="250" y1="330" x2="365" y2="272" stroke="#d97706" stroke-width="2.5" />
+            <text x="372" y="266" font-size="18" font-weight="700" fill="#b45309">C</text>
+            {/* โครงลูกบาศก์ */}
+            <rect x="250" y="135" width="195" height="195" fill="none" stroke="#0284c7" stroke-width="3" />
+            <rect x="340" y="90" width="195" height="195" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="6 4" />
+            <line x1="250" y1="135" x2="340" y2="90" stroke="#64748b" stroke-width="2" />
+            <line x1="445" y1="135" x2="535" y2="90" stroke="#64748b" stroke-width="2" />
+            <line x1="250" y1="330" x2="340" y2="285" stroke="#64748b" stroke-width="2" />
+            <line x1="445" y1="330" x2="535" y2="285" stroke="#64748b" stroke-width="2" />
+            {/* จุดกลาง */}
+            <circle cx="392" cy="210" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+          </g>
+          <g data-cue="2">
+            <circle cx="250" cy="135" r="10" fill="#0284c7" />
+            <circle cx="445" cy="135" r="10" fill="#0284c7" />
+            <circle cx="250" cy="330" r="10" fill="#0284c7" />
+            <circle cx="445" cy="330" r="10" fill="#0284c7" />
+            <circle cx="340" cy="90" r="10" fill="#0ea5e9" />
+            <circle cx="535" cy="90" r="11" fill="#0369a1" />
+            <circle cx="340" cy="285" r="10" fill="#0ea5e9" />
+            <circle cx="535" cy="285" r="10" fill="#0ea5e9" />
+            <text x="552" y="95" font-size="18" font-weight="700" fill="#0369a1">(+,+,+)</text>
+            <text x="160" y="340" font-size="18" font-weight="700" fill="#334155">(−,−,−)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="200" y="375" width="400" height="48" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="406" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">1 รัน = 1 มุมของพื้นที่</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.27,0.54">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Coded Levels: −1 · 0 · +1</text>
-          <line x1="120" y1="220" x2="680" y2="220" stroke="#2563eb" stroke-width="4" />
-          <circle cx="160" cy="220" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="3" />
-          <text x="160" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">−1 (Low)</text>
-          <text x="160" y="265" text-anchor="middle" font-size="18" fill="#334155">170 °C / 4 bar</text>
-          <circle cx="400" cy="220" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">0 (Center)</text>
-          <text x="400" y="265" text-anchor="middle" font-size="18" fill="#334155">180 °C / 5 bar</text>
-          <circle cx="640" cy="220" r="14" fill="#1d4ed8" />
-          <text x="640" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">+1 (High)</text>
-          <text x="640" y="265" text-anchor="middle" font-size="18" fill="#334155">190 °C / 6 bar</text>
-          <text x="400" y="355" text-anchor="middle" font-size="19" fill="#334155">Coding lets you compare °C, bar, and mm/s fairly</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สเกล Coded Level: −1 · 0 · +1</text>
+          <g data-cue="1">
+            <rect x="75" y="100" width="650" height="205" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <line x1="150" y1="200" x2="650" y2="200" stroke="#0284c7" stroke-width="5" />
+          </g>
+          <g data-cue="2">
+            <circle cx="170" cy="200" r="15" fill="#e2e8f0" stroke="#64748b" stroke-width="3" />
+            <text x="170" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">−1 (ต่ำ)</text>
+            <text x="170" y="255" text-anchor="middle" font-size="19" fill="#334155">170 °C / 4 bar</text>
+            <circle cx="400" cy="200" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" />
+            <text x="400" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">0 (กลาง)</text>
+            <text x="400" y="255" text-anchor="middle" font-size="19" fill="#334155">180 °C / 5 bar</text>
+            <circle cx="630" cy="200" r="15" fill="#0284c7" />
+            <text x="630" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">+1 (สูง)</text>
+            <text x="630" y="255" text-anchor="middle" font-size="19" fill="#334155">190 °C / 6 bar</text>
+          </g>
+          <g data-cue="3">
+            <rect x="130" y="340" width="540" height="58" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="400" y="376" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ทำให้เทียบ effect ข้ามหน่วย (°C กับ bar)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.29,0.55">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Weld Tensile Case: 11 Runs Total</text>
-          <rect x="90" y="130" width="270" height="180" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="225" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">8 Corners</text>
-          <text x="225" y="235" text-anchor="middle" font-size="18" fill="#334155">2³ Factorial Grid</text>
-          <text x="398" y="228" text-anchor="middle" font-size="30" font-weight="700" fill="#64748b">+</text>
-          <rect x="440" y="130" width="270" height="180" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
-          <text x="575" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">3 Center Points</text>
-          <text x="575" y="235" text-anchor="middle" font-size="18" fill="#334155">Curvature + Noise</text>
-          <text x="400" y="375" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Total = 11 Randomized Runs</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แผนทดลองรอยเชื่อม: 11 รัน</text>
+          <g data-cue="1">
+            {/* ซ้าย: ลูกบาศก์เล็ก 8 มุม */}
+            <rect x="55" y="95" width="195" height="175" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="115" y="125" width="55" height="55" fill="none" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="135" y="112" width="55" height="55" fill="none" stroke="#7dd3fc" stroke-width="2" />
+            <line x1="115" y1="125" x2="135" y2="112" stroke="#0284c7" stroke-width="2" />
+            <line x1="170" y1="125" x2="190" y2="112" stroke="#0284c7" stroke-width="2" />
+            <text x="152" y="232" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">8 มุม</text>
+            <text x="275" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#64748b">+</text>
+            {/* กลาง: 3 center point */}
+            <rect x="300" y="95" width="205" height="175" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <circle cx="375" cy="148" r="8" fill="#d97706" />
+            <circle cx="402" cy="148" r="8" fill="#d97706" />
+            <circle cx="429" cy="148" r="8" fill="#d97706" />
+            <text x="402" y="232" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">3 center point</text>
+            <text x="530" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#64748b">=</text>
+            {/* ขวา: 11 รัน */}
+            <rect x="555" y="95" width="190" height="175" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="650" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#047857">11 รัน</text>
+            <text x="650" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#059669">ใบวางแผน A4 · D2.2</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="292" width="330" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="220" y="326" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">แต่ละจุด = 1 สภาพการรัน</text>
+            <rect x="415" y="292" width="330" height="54" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="580" y="326" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">ไม่ใช่ลองผิดลองถูก</text>
+          </g>
+          <g data-cue="3">
+            <rect x="95" y="365" width="610" height="54" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="399" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">⇄ เลือกล่วงหน้า + สุ่มลำดับ → เทียบอย่างยุติธรรม</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.2,0.43,0.58">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S04 Simulator: DOE Cube</text>
-          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Peak: 57.9 N at (+, +, +)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">190 °C · 6 bar · 15 mm/s (Click any corner below)</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ตัวจำลอง S04: ลูกบาศก์แรงดึง</text>
+          <g data-cue="1">
+            {/* ลูกบาศก์พร้อมสีบอกแรงดึง (ส้ม = สูง) */}
+            <rect x="135" y="120" width="165" height="165" fill="none" stroke="#64748b" stroke-width="2.5" />
+            <rect x="210" y="78" width="165" height="165" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+            <line x1="135" y1="120" x2="210" y2="78" stroke="#64748b" stroke-width="2" />
+            <line x1="300" y1="120" x2="375" y2="78" stroke="#64748b" stroke-width="2" />
+            <line x1="135" y1="285" x2="210" y2="243" stroke="#64748b" stroke-width="2" />
+            <line x1="300" y1="285" x2="375" y2="243" stroke="#64748b" stroke-width="2" />
+            <circle cx="135" cy="120" r="10" fill="#0ea5e9" />
+            <circle cx="300" cy="120" r="10" fill="#f59e0b" />
+            <circle cx="135" cy="285" r="10" fill="#0284c7" />
+            <circle cx="300" cy="285" r="10" fill="#38bdf8" />
+            <circle cx="210" cy="78" r="10" fill="#38bdf8" />
+            <circle cx="210" cy="243" r="10" fill="#0284c7" />
+            <circle cx="375" cy="243" r="10" fill="#f59e0b" />
+          </g>
+          <g data-cue="2">
+            {/* จุดเลือก (+,+,+) 57.9 N */}
+            <circle cx="375" cy="78" r="15" fill="#d97706" stroke="#ffffff" stroke-width="3" />
+            <rect x="430" y="75" width="310" height="105" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="585" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">จุดเลือก (+,+,+)</text>
+            <text x="585" y="156" text-anchor="middle" font-size="28" font-weight="700" fill="#d97706">57.9 N</text>
+          </g>
+          <g data-cue="3">
+            <rect x="430" y="198" width="310" height="90" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="585" y="234" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">ค่าที่ตั้ง</text>
+            <text x="585" y="268" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">190 °C · 6 bar · 15 mm/s</text>
+          </g>
+          <g data-cue="4">
+            <rect x="85" y="340" width="630" height="62" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="378" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">เฉลี่ยมุม 48.74 N · เฉลี่ย center 50.74 N</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.44">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8 Corners vs 3 Center Points</text>
-          <rect x="70" y="125" width="205" height="190" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="172" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Corner Mean</text>
-          <text x="172" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#334155">48.74 N</text>
-          <rect x="297" y="125" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Center Mean</text>
-          <text x="400" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#1d4ed8">50.74 N</text>
-          <rect x="525" y="125" width="205" height="190" rx="14" fill="#1d4ed8" />
-          <text x="627" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Curvature</text>
-          <text x="627" y="235" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">+2.00 N</text>
-          <text x="400" y="370" text-anchor="middle" font-size="18" fill="#334155">Curvature (+2.00 N) &gt; Noise (SD ≈ 0.21 N), smaller than A (10.6 N)</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8 มุม vs 3 Center Points</text>
+          <g data-cue="1">
+            <rect x="65" y="72" width="205" height="96" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <text x="167" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Corner</text>
+            <text x="167" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">48.74 N</text>
+            <rect x="297" y="72" width="205" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">Center</text>
+            <text x="400" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="#0284c7">50.74 N</text>
+            <rect x="530" y="72" width="205" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="632" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">Curvature</text>
+            <text x="632" y="146" text-anchor="middle" font-size="24" font-weight="700" fill="#d97706">+2.00 N</text>
+          </g>
+          {/* กราฟแท่งเทียบสัดส่วนจริง: 0.21 : 2.00 : 10.6 (scale ~16 px/N, base y=370) */}
+          <line x1="95" y1="370" x2="705" y2="370" stroke="#64748b" stroke-width="2" />
+          <g data-cue="2">
+            {/* Noise SD ≈ 0.21 N -> height 3.4px (ใช้ 4px) */}
+            <rect x="145" y="366" width="110" height="4" rx="2" fill="#64748b" />
+            <text x="200" y="352" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Noise SD ≈ 0.21 N</text>
+            {/* Curvature +2.00 N -> height 32px */}
+            <rect x="345" y="338" width="110" height="32" rx="6" fill="#d97706" />
+            <text x="400" y="324" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">Curvature +2.00 N</text>
+          </g>
+          <g data-cue="3">
+            {/* Main effect A 10.6 N -> height 170px */}
+            <rect x="545" y="200" width="110" height="170" rx="8" fill="#0284c7" />
+            <text x="600" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">Main effect A 10.6 N</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.5">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why 2–3 Center Points Matter</text>
-          <rect x="85" y="125" width="290" height="200" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="230" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">1 Center Point</text>
-          <text x="230" y="230" text-anchor="middle" font-size="18" fill="#334155">Cannot separate</text>
-          <text x="230" y="265" text-anchor="middle" font-size="18" fill="#334155">curvature from noise</text>
-          <rect x="425" y="125" width="290" height="200" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="570" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2–3 Center Points</text>
-          <text x="570" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">Detects curvature</text>
-          <text x="570" y="265" text-anchor="middle" font-size="18" fill="#1d4ed8">+ Estimates SD</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ทำไมต้องใช้ 3+ Center Points</text>
+          <g data-cue="1">
+            {/* กราฟเส้นตรง vs จุดกลางนูน */}
+            <rect x="70" y="68" width="660" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <line x1="150" y1="188" x2="650" y2="188" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" />
+            <path d="M 150 188 Q 400 85 650 188" fill="none" stroke="#0284c7" stroke-width="3.5" />
+            <circle cx="150" cy="188" r="7" fill="#334155" />
+            <circle cx="650" cy="188" r="7" fill="#334155" />
+            <circle cx="400" cy="136" r="9" fill="#d97706" />
+            <text x="200" y="102" font-size="18" font-weight="700" fill="#64748b">เส้นตรงทำนายจากมุม</text>
+            <text x="400" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#d97706">จุดกลางนูน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="145" y="234" width="510" height="48" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">ยอดดีสุดอาจอยู่กลางช่วง → ต้อง RSM (D5)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="70" y="298" width="315" height="118" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="227" y="338" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">1 center point:</text>
+            <text x="227" y="376" text-anchor="middle" font-size="18" fill="#9f1239">แยกความโค้งจริงจากค่าวัดเพี้ยนไม่ได้</text>
+            <rect x="415" y="298" width="315" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="572" y="338" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">3+ center points:</text>
+            <text x="572" y="376" text-anchor="middle" font-size="18" fill="#065f46">ตรวจความโค้ง + ประมาณ noise</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === '6' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.41,0.66">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S04 Exercise</text>
-          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Pick highest tensile corner in real units</text>
-          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Add 4th factor (30/60 s) → 2⁴ = 16 runs</text>
-          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Explain why 8 corners are needed in 2 lines</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด S04</text>
+          <g data-cue="1">
+            <rect x="65" y="78" width="670" height="100" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="115" y="136" font-size="24" font-weight="700" fill="#0284c7">1. 🧊</text>
+            <text x="195" y="122" font-size="20" font-weight="700" fill="#0369a1">ชี้มุมแรงดึงสูงสุด</text>
+            <text x="195" y="156" font-size="19" fill="#334155">เขียนเงื่อนไขเป็นหน่วยจริง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="196" width="670" height="100" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="115" y="254" font-size="24" font-weight="700" fill="#d97706">2. ➕</text>
+            <text x="195" y="240" font-size="20" font-weight="700" fill="#b45309">ปัจจัยที่สี่ (เวลาให้ความร้อน 30/60 s)</text>
+            <text x="195" y="274" font-size="19" fill="#334155">จำนวนรันเป็นเท่าไร?</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="314" width="670" height="100" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="115" y="372" font-size="24" font-weight="700" fill="#059669">3. ⚖</text>
+            <text x="195" y="358" font-size="20" font-weight="700" fill="#047857">DOE 8 รัน vs ลองทีละปัจจัย 8 ครั้ง</text>
+            <text x="195" y="392" font-size="19" fill="#334155">อธิบาย 2 บรรทัด</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.33,0.59">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1 One-Page Summary</text>
-          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2^k Corners + 2–3 Center Points</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Equal corner information · Simultaneous effects · Curvature check</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D3.1: 2^k Full Factorial</text>
+          <g data-cue="1">
+            <rect x="50" y="88" width="218" height="310" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="159" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">ลูกบาศก์ 2^k</text>
+            <text x="159" y="205" text-anchor="middle" font-size="18" fill="#334155">มุมของกล่อง k มิติ</text>
+            <text x="159" y="245" text-anchor="middle" font-size="18" fill="#334155">ปัจจัยละ 2 ระดับ</text>
+            <text x="159" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">low / high</text>
+          </g>
+          <g data-cue="2">
+            <rect x="291" y="88" width="218" height="310" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ทุกมุมให้ข้อมูลเท่ากัน</text>
+            <text x="400" y="205" text-anchor="middle" font-size="18" fill="#334155">→ คำนวณ effect</text>
+            <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">+ interaction</text>
+            <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">พร้อมกัน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="532" y="88" width="218" height="310" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="641" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">Center point</text>
+            <text x="641" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">3–5 จุด</text>
+            <text x="641" y="230" text-anchor="middle" font-size="18" fill="#334155">ตรวจความโค้ง</text>
+            <text x="641" y="270" text-anchor="middle" font-size="18" fill="#334155">+ ประมาณ noise</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-1' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.1: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D3.1</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
