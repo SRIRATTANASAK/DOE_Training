@@ -29,7 +29,7 @@
    "displayScriptTh": "มาลองเล่นวาดกราฟ interaction เองกัน เส้นสองเส้นขนาน = ปัจจัยสองตัวนี้แยกกันทำงาน, เส้นตัด/เบี้ยวจากกัน = มองข้ามไม่ได้ ความชันเส้นล่าง = 3.25, เส้นบน = 8.20 ผลต่างของความชัน = 4.95, ขนาด interaction = 2.475 ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก 8 รันสาธิต แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวเลขสาธิตจาก 8 รัน” กัน",
    "ttsCleanTh": "มาลองเล่นวาดกราฟ อินเทอร์แอกชัน เองกัน เส้นสองเส้นขนาน เท่ากับ ปัจจัยสองตัวนี้แยกกันทำงาน, เส้นตัด หรือ เบี้ยวจากกัน เท่ากับ มองข้ามไม่ได้ ความชันเส้นล่าง เท่ากับ สาม จุด สอง ห้า, เส้นบน เท่ากับ แปด จุด สอง ศูนย์ ผลต่างของความชัน เท่ากับ สี่ จุด เก้า ห้า, ขนาด อินเทอร์แอกชัน เท่ากับ สอง จุด สี่ เจ็ด ห้า ค่าที่ใช้คือค่าเฉลี่ยรายช่องจาก แปด รันสาธิต แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวเลขสาธิตจาก แปด รัน” กัน",
    "seconds": 28,
-   "enReference": "Let us try drawing an interaction plot. Two parallel lines mean the factors work independently. Crossing or diverging lines mean you cannot ignore them. Lower line slope = 3.25, upper line slope = 8.20, slope difference = 4.95, interaction size = 2.475. These values are cell means from 8 demo runs. Observe how the results change. Once you get it, go to Real Numbers from 8 Runs.",
+   "enReference": "Let us try drawing an interaction plot. Two parallel lines mean the factors work independently. Crossing or diverging lines mean you cannot ignore them. Lower line slope = 3.25, upper line slope = 8.20, slope difference = 4.95, interaction size = 2.475. These values are cell means from 8 demo runs. Observe how the results change. Once you get it, go to Demo Numbers from 8 Runs.",
    "audioId": "AUD-33-03",
    "audioFile": "/audio/3-3/AUD-33-03.mp3"
   },

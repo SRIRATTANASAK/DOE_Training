@@ -19,7 +19,7 @@
    "displayScriptTh": "สูตรเดียวที่ต้องจำ: effect = (ผลรวม y ฝั่ง +1 ลบ ผลรวม y ฝั่ง −1) หารด้วย n/2 โดยฝั่ง +1 = ผลรวมผลตอบของรันที่ปัจจัยนั้นอยู่ระดับสูง และ n = จำนวนรันทั้งหมดที่ใช้คำนวณ effect สำหรับ interaction ให้ใช้ คอลัมน์ผลคูณ: AB ของรันใด = (coded A) × (coded B) จากนั้นไปต่อที่หน้า “คำนวณมือจากข้อมูลสาธิต (แรงดึง)” กัน",
    "ttsCleanTh": "สูตรเดียวที่ต้องจำ: เอฟเฟกต์ เท่ากับ (ผลรวม วาย ฝั่ง บวก หนึ่ง ลบ ผลรวม วาย ฝั่ง ลบ หนึ่ง) หารด้วย เอ็น ส่วน สอง โดยฝั่ง บวก หนึ่ง เท่ากับ ผลรวมผลตอบของรันที่ปัจจัยนั้นอยู่ระดับสูง และ เอ็น เท่ากับ จำนวนรันทั้งหมดที่ใช้คำนวณ เอฟเฟกต์ สำหรับ อินเทอร์แอกชัน ให้ใช้ คอลัมน์ผลคูณ: เอ บี ของรันใด เท่ากับ (โค้ด เอ) คูณ (โค้ด บี) จากนั้นไปต่อที่หน้า “คำนวณมือจากข้อมูลสาธิต (แรงดึง)” กัน",
    "seconds": 26,
-   "enReference": "The only formula to remember: take the sum of responses on the +1 side minus the -1 side, divided by half of n, where n is the total runs used to compute the effect. For an interaction, use the product column: AB for any run equals coded A times coded B. Next, let us go to Hand Calculation from Real Data.",
+   "enReference": "The only formula to remember: take the sum of responses on the +1 side minus the -1 side, divided by half of n, where n is the total runs used to compute the effect. For an interaction, use the product column: AB for any run equals coded A times coded B. Next, let us go to Hand Calculation from Demo Data.",
    "audioId": "AUD-32-02",
    "audioFile": "/audio/3-2/AUD-32-02.mp3"
   },
