@@ -60,7 +60,7 @@ export default function OfatTrapSim() {
             <tr>
               <th className="px-3 py-2 font-medium">แบบ</th>
               <th className="px-3 py-2 font-medium">อุณหภูมิอบ (°C)</th>
-              <th className="px-3 py-2 font-medium">เวลาแข่สาร (s)</th>
+              <th className="px-3 py-2 font-medium">เวลาแช่สาร (s)</th>
               <th className="px-3 py-2 font-medium">ความแข็งผิว (HV)</th>
             </tr>
           </thead>
@@ -96,7 +96,7 @@ export default function OfatTrapSim() {
               {Math.abs(ofatResult.effectA).toFixed(2)} HV
             </li>
             <li>
-              เปลี่ยนเวลาแข่สารอย่างเดียว: {ofatResult.effectB >= 0 ? '+' : '−'}
+              เปลี่ยนเวลาแช่สารอย่างเดียว: {ofatResult.effectB >= 0 ? '+' : '−'}
               {Math.abs(ofatResult.effectB).toFixed(2)} HV
             </li>
             <li className="font-medium">
@@ -150,7 +150,7 @@ export default function OfatTrapSim() {
             </p>
             <p className="mt-1 text-slate-600">
               และมุมที่ดีจริง ({doeResult.best.curing_temp_C} °C + {doeResult.best.dip_time_s} s ={' '}
-              {doeResult.best.hardness_HV.toFixed(1)} HV) อยู่ตรงข้ามกับที่ OFAT ชี้
+              {doeResult.best.hardness_HV.toFixed(1)} HV) อยู่ฝั่งอุณหภูมิตรงข้ามกับที่ OFAT ชี้
               เพราะ AB = {doeResult.effectAB.toFixed(2)} HV
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function OfatTrapSim() {
           <table className="min-w-[320px] text-left">
             <thead className="text-slate-500">
               <tr>
-                <th className="py-1 pr-4 font-medium">เวลาแข่สาร ↓ · อุณหภูมิ →</th>
+                <th className="py-1 pr-4 font-medium">เวลาแช่สาร ↓ · อุณหภูมิ →</th>
                 <th className="py-1 pr-4 font-medium">170 °C</th>
                 <th className="py-1 font-medium">190 °C</th>
               </tr>

@@ -32,7 +32,7 @@ quiz:
     questionEn: 'If two lines in an interaction plot are parallel, what does it mean?'
     choices:
       - 'มี interaction แรง'
-      - 'ไม่มี interaction — ผลของปัจจัยหนึ่งไม่ขึ้นกับอีกระดับของอีกปัจจัย'
+      - 'ไม่มี interaction — ผลของปัจจัยหนึ่งไม่ขึ้นกับระดับของอีกปัจจัย'
       - 'ข้อมูลผิด'
       - 'ต้องเพิ่ม center point'
     choicesEn:
@@ -96,7 +96,7 @@ quiz:
     questionEn: 'What does crossing lines mean in practice?'
     choices:
       - 'ตัววัดเสีย'
-      - 'ระดับที่ดีของปัจจัยหนึ่งขึ้นกับอีกระดับของอีกปัจจัย'
+      - 'ระดับที่ดีของปัจจัยหนึ่งขึ้นกับระดับของอีกปัจจัย'
       - 'ไม่มีผลอะไร'
       - 'ควรลบปัจจัยหนึ่งออก'
     choicesEn:
@@ -171,17 +171,17 @@ import En from '../../components/En.astro';
 
 <SlideVisual lessonId="d3-3" slideIndex={3} />
 
-| คู่ | ความชัน A ต่ำ | ความชัน A สูง | effect |
+| คู่ | ความชันเมื่ออีกปัจจัยต่ำ | ความชันเมื่ออีกปัจจัยสูง | effect |
 |---|---|---|---|
-| A × B | +3.25 | +8.20 | +2.475 |
-| A × C | −0.45 | −0.60 | −0.075 |
-| B × C | +5.60 | +5.85 | +0.125 |
+| A × B (ความชันของ B ตามระดับ A) | +3.25 | +8.20 | +2.475 |
+| A × C (ความชันของ C ตามระดับ A) | −0.45 | −0.60 | −0.075 |
+| B × C (ความชันของ B ตามระดับ C) | +5.60 | +5.85 | +0.125 |
 
-| Pair | Low A slope | High A slope | effect |
+| Pair | Slope at low other factor | Slope at high other factor | effect |
 |---|---|---|---|
-| A × B | +3.25 | +8.20 | +2.475 |
-| A × C | −0.45 | −0.60 | −0.075 |
-| B × C | +5.60 | +5.85 | +0.125 |
+| A × B (slope of B by A level) | +3.25 | +8.20 | +2.475 |
+| A × C (slope of C by A level) | −0.45 | −0.60 | −0.075 |
+| B × C (slope of B by C level) | +5.60 | +5.85 | +0.125 |
 
 A×C กับ B×C เกือบขนาน ⇒ จูนแยกได้ · A×B เบี้ยวชัด ⇒ ต้องจูนคู่
 
