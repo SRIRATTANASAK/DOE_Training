@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "ค่าต่ำสุดบน grid",
-   "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียงค่าต่ำสุด 11.83–11.85 mm (เช่น x₁ 0.4–0.7 ที่ x₂ 0.450) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: เลือก วินโดว์ ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี ดริฟต์ การเลือกช่วงที่ให้ วอร์เพจ ใกล้เคียงค่าต่ำสุด สิบเอ็ด จุด แปด สาม ถึง สิบเอ็ด จุด แปด ห้า มิลลิเมตร (เช่น เอ็กซ์ หนึ่ง ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด ที่ เอ็กซ์ สอง ศูนย์ จุด สี่ ห้า ศูนย์) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน คอนทัวร์ แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 28,
-   "enReference": "Convert back to real units: pick a window, not a single point. In practice, machines cannot hold exact decimals and will drift. Choosing a window that keeps warpage near the minimum, 11.83 to 11.85 mm, such as x1 from 0.4 to 0.7 at x2 0.450, is far more robust than aiming for 11.827. Trap: assuming green on a contour always means good without checking the scale. Next, go to the Exercise.",
+   "displayScriptTh": "แปลงกลับเป็นหน่วยจริง: mold temperature = 211 °C และ injection pressure = 86.8 MPa เลือก window ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี drift การเลือกช่วงที่ให้ warpage ใกล้เคียงค่าต่ำสุด 11.83–11.85 mm (เช่น x₁ 0.4–0.7 ที่ x₂ 0.450) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ 11.827 กับดัก: อ่าน contour แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "ttsCleanTh": "แปลงกลับเป็นหน่วยจริง: โมลด์ เทมเพอเรเจอร์ เท่ากับ สองร้อยสิบเอ็ด องศาเซลเซียส และ อินเจกชัน เพรสเชอร์ เท่ากับ แปดสิบหก จุด แปด เมกะปาสคาล เลือก วินโดว์ ไม่ใช่จุดเดียว: ในทางปฏิบัติ เครื่องตั้งค่าได้ไม่เป๊ะและมี ดริฟต์ การเลือกช่วงที่ให้ วอร์เพจ ใกล้เคียงค่าต่ำสุด สิบเอ็ด จุด แปด สาม ถึง สิบเอ็ด จุด แปด ห้า มิลลิเมตร (เช่น เอ็กซ์ หนึ่ง ศูนย์ จุด สี่ ถึง ศูนย์ จุด เจ็ด ที่ เอ็กซ์ สอง ศูนย์ จุด สี่ ห้า ศูนย์) ทนทานกว่าการตั้งจุดเดียวที่เป๊ะ สิบเอ็ด จุด แปด สอง เจ็ด กับดัก: อ่าน คอนทัวร์ แล้วคิดว่า “บริเวณสีเขียวคือค่าที่ดี” โดยไม่ดูสเกล จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
+   "seconds": 33,
+   "enReference": "Convert back to real units: mold temperature = 211 °C and injection pressure = 86.8 MPa; pick a window, not a single point. In practice, machines cannot hold exact decimals and will drift. Choosing a window that keeps warpage near the minimum, 11.83 to 11.85 mm, such as x1 from 0.4 to 0.7 at x2 0.450, is far more robust than aiming for 11.827. Trap: assuming green on a contour always means good without checking the scale. Next, go to the Exercise.",
    "audioId": "AUD-52-04",
    "audioFile": "/audio/5-2/AUD-52-04.mp3"
   },

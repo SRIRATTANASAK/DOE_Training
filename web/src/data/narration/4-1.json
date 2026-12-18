@@ -66,7 +66,7 @@
   {
    "index": 6,
    "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก k = 7 เทียบ full กับ res IV แล้วคำนวณส่วนต่างงบ (รันละ 1, 200 บาท) ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน เขียนแผน 3 บรรทัด: screening 16 รัน → full factorial 8 รัน → ยืนยันผล",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก k = 7 เทียบ full กับ res IV แล้วคำนวณส่วนต่างงบ (รันละ 1,200 บาท) ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน เขียนแผน 3 บรรทัด: screening 16 รัน → full factorial 8 รัน → ยืนยันผล",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก เค เท่ากับ เจ็ด เทียบ ฟูล กับ เรส สี่ แล้วคำนวณส่วนต่างงบ (รันละ หนึ่งพันสองร้อย บาท) ถ้าต้องการดู อินเทอร์แอกชัน สอง ปัจจัยที่ เก้า ปัจจัย ต้องใช้ เรโซลูชัน ใด และกี่รัน เขียนแผน สาม บรรทัด: สกรีนนิง สิบหก รัน ไปยัง ฟูล แฟกทอเรียล แปด รัน ไปยัง ยืนยันผล",
    "seconds": 22,
    "enReference": "Time for this exercise. Use the simulator above, pick k = 7, compare full versus resolution IV, and calculate the budget difference at 1,200 baht per run. If you need 2-factor interactions with 9 factors, which resolution and how many runs are needed? Write a 3-line plan: 16-run screening, then 8-run full factorial, then confirmation.",

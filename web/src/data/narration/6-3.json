@@ -46,10 +46,10 @@
   {
    "index": 4,
    "title": "รายงาน DOE 8 หัวข้อ",
-   "displayScriptTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Cpk(JEDEC), จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา 10 ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
-   "ttsCleanTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร เบสไลน์ มีน, เอสดี, ซีพีเค เจเดค, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา สิบ ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม บล็อก และ เซนเตอร์ พอยต์ ผล เอฟเฟกต์, อินเทอร์แอกชัน, รูป คอนทัวร์, จุดที่เลือก คอนเฟิร์ม รัน จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
-   "seconds": 28,
-   "enReference": "Problem and impact: what the customer saw and what it cost. Baseline: mean, SD, Cpk(JEDEC), sample size, and measurement method. Factors considered: all 10 with units and ranges. Design used: type, run count, randomization, blocking, and center points. Results: effects, interactions, contour plots, and chosen point. Confirm run: run count, actual values vs prediction interval, and business impact. Next, go to Course Summary.",
+   "displayScriptTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Cpk(JEDEC), จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา 10 ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ Cpk(JEDEC) ก่อนและหลัง ของเสียคาดการณ์ และเวลารอบ ข้อจำกัดและขั้นต่อไป ช่วงที่ทดลอง ตัวแปรที่ควบคุมไม่ได้ และแผนติดตามผล จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
+   "ttsCleanTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร เบสไลน์ มีน, เอสดี, ซีพีเค เจเดค, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา สิบ ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม บล็อก และ เซนเตอร์ พอยต์ ผล เอฟเฟกต์, อินเทอร์แอกชัน, รูป คอนทัวร์, จุดที่เลือก คอนเฟิร์ม รัน จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ ซีพีเค เจเดค ก่อนและหลัง ของเสียคาดการณ์ และเวลารอบ ข้อจำกัดและขั้นต่อไป ช่วงที่ทดลอง ตัวแปรที่ควบคุมไม่ได้ และแผนติดตามผล จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
+   "seconds": 39,
+   "enReference": "Problem and impact: what the customer saw and what it cost. Baseline: mean, SD, Cpk(JEDEC), sample size, and measurement method. Factors considered: all 10 with units and ranges. Design used: type, run count, randomization, blocking, and center points. Results: effects, interactions, contour plots, and chosen point. Confirm run: run count, actual values vs prediction interval. Business results: Cpk(JEDEC) before and after, expected defects, and cycle time. Limitations and next steps: tested range, uncontrolled variables, and follow-up plan. Next, go to Course Summary.",
    "audioId": "AUD-63-05",
    "audioFile": "/audio/6-3/AUD-63-05.mp3"
   },
