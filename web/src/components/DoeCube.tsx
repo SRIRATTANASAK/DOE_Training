@@ -50,7 +50,7 @@ export default function DoeCube() {
     <section className="my-8 rounded-2xl border border-slate-200 bg-white p-5">
       <h2 className="text-lg font-bold text-slate-900">S04 · ลูกบาศก์การทดลอง (DOE Cube)</h2>
       <p className="mt-1 text-sm text-slate-600">
-        การทดลอง 2³ คือ “มุมทั้ง 8 ของลูกบาศก์” — สีบอกแรงดึง (ส้ม = สูง) · คลิกที่จุดเพื่อดูสภาพการรันจริง
+        การทดลอง 2³ คือ “มุมทั้ง 8 ของลูกบาศก์” — สีบอกแรงดึง (ส้ม = สูง) · คลิกที่จุดเพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น
       </p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]">

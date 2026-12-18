@@ -6,10 +6,10 @@
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Cpk(JEDEC) ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย gap ของการประกอบขึ้นกับความโก่ง (warpage) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบ",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ ซีพีเค เจเดค ผ่านเกณฑ์ ยืนยันด้วยการทดลองจริง แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย แกป ของการประกอบขึ้นกับความโก่ง (วอร์เพจ) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง วอร์เพจ กับเวลารอบ",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 6.3 เฟส 3 ถึง 4 ของโครงงาน เลือกจุดตั้งที่ทำให้ Cpk(JEDEC) ผ่านเกณฑ์ ยืนยันด้วยรันยืนยัน (confirmation run) แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย gap ของการประกอบขึ้นกับความโก่ง (warpage) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบ",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ หก จุด สาม เฟส สาม ถึง สี่ ของโครงงาน เลือกจุดตั้งที่ทำให้ ซีพีเค เจเดค ผ่านเกณฑ์ ยืนยันด้วยรันยืนยัน (confirmation run) แล้วเขียนรายงานให้คนอื่นทำซ้ำได้ โดย แกป ของการประกอบขึ้นกับความโก่ง (วอร์เพจ) ของชิ้นงานที่ขึ้นรูป จึงต้องเลือกจุดตั้งแม่พิมพ์ที่ถ่วงน้ำหนักระหว่าง วอร์เพจ กับเวลารอบ",
    "seconds": 24,
-   "enReference": "Welcome to Lesson 6.3. Phases 3 to 4 of the project: pick a setting that passes Cpk(JEDEC) criteria, confirm it with real runs, and write a report anyone can replicate. Since the assembly gap depends on how much the molded part warps, we choose a mold setting that balances warpage against cycle time.",
+   "enReference": "Welcome to Lesson 6.3. Phases 3 to 4 of the project: pick a setting that passes Cpk(JEDEC) criteria, confirm it with a confirmation run, and write a report anyone can replicate. Since the assembly gap depends on how much the molded part warps, we choose a mold setting that balances warpage against cycle time.",
    "audioId": "AUD-63-01",
    "audioFile": "/audio/6-3/AUD-63-01.mp3"
   },

@@ -36,10 +36,10 @@
   {
    "index": 3,
    "title": "บทถัดไป",
-   "displayScriptTh": "บทถัดไป ผ่านแล้วไป D1 Why DOE เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลจริงจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
-   "ttsCleanTh": "บทถัดไป ผ่านแล้วไป ดีหนึ่ง วาย ดีโออี เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลจริงจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+   "displayScriptTh": "บทถัดไป ผ่านแล้วไป D1 Why DOE เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลสาธิตจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
+   "ttsCleanTh": "บทถัดไป ผ่านแล้วไป ดีหนึ่ง วาย ดีโออี เริ่มจากคำถามว่า “ทำไมลองทีละตัวถึงพลาด” ด้วยข้อมูลสาธิตจากโรงงาน จากนั้นไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
    "seconds": 11,
-   "enReference": "Next lesson. Once you pass, head to D1 Why DOE. We start with the question: why does changing one factor at a time fail, using real factory data. Next, let us go to the One-Page Summary.",
+   "enReference": "Next lesson. Once you pass, head to D1 Why DOE. We start with the question: why does changing one factor at a time fail, using demo factory data. Next, let us go to the One-Page Summary.",
    "audioId": "AUD-01-04",
    "audioFile": "/audio/0-1/AUD-01-04.mp3"
   },
