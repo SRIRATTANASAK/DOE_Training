@@ -553,32 +553,32 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd6-2': {
     intro: {
-      alt: 'Capstone Phase 1-2 funnel: 10 factors screened in 16 runs (19,200 THB) narrowed to 3 active factors + J check in 11-run full factorial.',
-      caption: 'D6.2 เฟส 1–2: คัด 10 ปัจจัยใน 16 รัน (19,200 บาท) → ยืนยัน A, F, G ด้วย full factorial 11 รัน',
+      alt: 'Two-phase DOE flow: Phase 1 screens 10 factors in 16 runs to Phase 2 full factorial, addressing Ra in plating (this lesson) and gap in lesson 6.3 via molding.',
+      caption: 'D6.2 สองเฟส: เฟส 1 คัด 10 ปัจจัย (16 รัน) → เฟส 2 full factorial · แก้ Ra ในบทนี้ และ gap ในบท 6.3',
     },
     '1': {
-      alt: 'Phase 1 screening results: A (-0.654), F (-0.512), G (+0.381), J (+0.458 alias with CxE), others ±0.03; cost 19,200 THB.',
-      caption: 'เฟส 1 (16 รัน = 19,200 บาท): เก็บ A, F, G และกัน J (+0.458) ไว้ตรวจแยก alias C×E',
+      alt: 'Phase 1 numbers card (16 runs x 1,200 THB = 19,200 THB, ~2 days), decision chips keeping A, F, G and flagging J as suspect, and reason that dropping J if real misses the root cause.',
+      caption: 'เฟส 1: 16 รัน × 1,200 บาท = 19,200 บาท (~2 วัน) · เก็บ A, F, G + กัน J เป็นข้อสงสัย',
     },
     '2': {
-      alt: 'Phase 2 full factorial: 2^3 + 3 center = 11 runs (13,200 THB) on A, F, G to separate main effects and A x F interaction.',
-      caption: 'เฟส 2 (2³ + 3 center = 11 รัน, 13,200 บาท): แยก effect A, F, G และ interaction A×F ชัดเจน',
+      alt: 'Phase 2 full factorial 2^3 on A, F, G (8 runs + 3 center = 11 runs, 13,200 THB), optional 16-run foldover or 2^3 on C, E, J to separate J from CxE, yielding unconfounded effects and interactions.',
+      caption: 'เฟส 2: 2³ full factorial (A, F, G) = 11 รัน (13,200 บาท) · แยก effect และ interaction ที่ไม่ปนกัน',
     },
     '3': {
-      alt: 'Nuisance factor controls: block 2 raw material lots, hold shift constant or block, randomize run order for room temp.',
-      caption: 'คุมตัวแปรกวน: ล็อตสารตั้งต้น → block · กะทำงาน → คงที่/block · อุณหภูมิห้อง → สุ่มลำดับรัน',
+      alt: 'Three nuisance factors table: 2 raw material lots -> block, day/night shift -> single shift or block, room temperature -> randomize run order, plus trap warning against jumping from screening to line tuning.',
+      caption: 'ตัวแปรกวน 3 อย่าง: ล็อต → block · กะ → กะเดียว/block · อุณหภูมิห้อง → randomize · ระวังกระโดดปรับไลน์จากเฟส 1',
     },
     '4': {
-      alt: 'Exercise guide: compute Phase 1+2 budget (27 runs × 1,200 THB = 32,400 THB), plan J follow-up, and list 2 nuisance controls.',
-      caption: 'แบบฝึกหัด: คำนวณงบรวม 27 รัน (32,400 บาท), วางแผนตรวจ J และระบุวิธีคุมตัวแปรกวน 2 ตัว',
+      alt: 'Exercise prompts: 1) calculate total Phase 1 + Phase 2 budget (16 + 11 runs at 1,200 THB/run), 2) write a 4-line plan to confirm J and list 2 nuisance factors to block or hold constant, leading to 6.3.',
+      caption: 'แบบฝึกหัด: คำนวณงบ 16 + 11 รัน (1,200 บาท/รัน) · เขียนแผน 4 บรรทัดยืนยัน J และคุมตัวแปรกวน 2 อย่าง (ถัดไป: 6.3)',
     },
     summary: {
-      alt: 'Summary of D6.2: screening finds suspects (16 runs), full factorial confirms active effects (11 runs), nuisance factors are blocked.',
-      caption: 'สรุป: เฟส 1 คัดผู้ต้องสงสัย · เฟส 2 ยืนยันด้วย full factorial · และ block ตัวแปรกวนทุกครั้ง',
+      alt: 'Three summary cards: Phase 1 screens 10 factors in 16 runs (resolution III) to narrow scope, Phase 2 runs full factorial on 3 surviving factors (8-11 runs), and every phase needs pre-set decision criteria and budget.',
+      caption: 'สรุป: เฟส 1 (16 รัน, res III) ลดขอบเขต · เฟส 2 (8–11 รัน) ยืนยัน 3 ปัจจัย · ทุกเฟสต้องมีเกณฑ์และงบก่อนเริ่ม',
     },
     quiz: {
-      alt: '6-question understanding check covering Phase 1-2 budget, J alias handling, and nuisance factor blocking.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: งบประมาณเฟส 1–2, การจัดการตัวลวง J และการ block ตัวแปรกวน',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd6-3': {
@@ -4312,97 +4312,181 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd6-2' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.53,0.77">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2: Phase 1–2 Screening Funnel</text>
-          <rect x="70" y="125" width="200" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="170" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Phase 1: Screen</text>
-          <text x="170" y="230" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">10 → 3 (+J)</text>
-          <text x="170" y="280" text-anchor="middle" font-size="17" fill="#64748b">16 runs (19,200 THB)</text>
-          <text x="305" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">→</text>
-          <rect x="340" y="125" width="200" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="440" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Phase 2: 2³ Full</text>
-          <text x="440" y="230" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">A, F, G</text>
-          <text x="440" y="280" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">11 runs (13,200 THB)</text>
-          <text x="575" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">→</text>
-          <rect x="610" y="125" width="130" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
-          <text x="675" y="185" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Clear</text>
-          <text x="675" y="230" text-anchor="middle" font-size="18" fill="#334155">Effects &amp;</text>
-          <text x="675" y="260" text-anchor="middle" font-size="18" fill="#334155">A × F</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2: แผนสองเฟส</text>
+          <g data-cue="1">
+            <rect x="45" y="70" width="330" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="210" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">เฟส 1: คัด 10 ปัจจัย</text>
+            <text x="210" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">ด้วย 16 รัน</text>
+            <text x="400" y="133" text-anchor="middle" font-size="30" font-weight="700" fill="#0284c7">→</text>
+            <rect x="425" y="70" width="330" height="110" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="590" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เฟส 2:</text>
+            <text x="590" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">full factorial</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="210" width="710" height="90" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ผลตอบแรก Ra (ไลน์ชุบ) → แก้ในบทนี้</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="320" width="710" height="96" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="375" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ผลตอบที่สอง gap → แก้ในบท 6.3 ด้วยการตั้งแม่พิมพ์</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.32,0.57">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 1: 16-Run Screen (19,200 THB)</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="170" font-size="20" font-weight="700" fill="#1e3a8a">Keep: A (−0.654), F (−0.512), G (+0.381 µm)</text>
-          <text x="130" y="225" font-size="20" font-weight="700" fill="#334155">Flag: J (+0.458) — aliases with C × E (do not drop!)</text>
-          <text x="130" y="280" font-size="19" fill="#64748b">Drop: B, C, D, E, H, I (±0.03 noise level)</text>
-          <text x="130" y="322" font-size="18" font-weight="700" fill="#1d4ed8">Cost: 16 runs × 1,200 THB = 19,200 THB (~2 days)</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เฟส 1: คัดกรอง 16 รัน</text>
+          <g data-cue="1">
+            <rect x="45" y="64" width="710" height="84" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="114" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">16 รัน × 1,200 บาท = 19,200 บาท · เวลาราว 2 วัน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="168" width="710" height="148" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <rect x="70" y="188" width="170" height="62" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="155" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">A เก็บ</text>
+            <rect x="260" y="188" width="170" height="62" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="345" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">F เก็บ</text>
+            <rect x="450" y="188" width="170" height="62" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="535" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">G เก็บ</text>
+            <rect x="225" y="262" width="350" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="291" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">J เก็บไว้เป็นข้อสงสัย (ห้ามตัดทิ้ง)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="336" width="710" height="84" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="400" y="385" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">ถ้า J เป็นของจริง การตัดทิ้งจะแก้ปัญหาไม่ตรงจุด</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.3,0.61">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 2: 2³ Full Factorial + 3 Center (11 Runs)</text>
-          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">8 Corners + 3 Center = 11 Runs (13,200 THB)</text>
-          <text x="400" y="230" text-anchor="middle" font-size="19" fill="#334155">Separates A, F, G main effects &amp; A × F interaction</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Optional: +16-run foldover if J vs C × E must be split</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เฟส 2: ยืนยันผลด้วย Full Factorial</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="340" height="220" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="215" y="120" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">2³ full factorial</text>
+            <text x="215" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">กับ A, F, G</text>
+            <text x="215" y="202" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">8 รัน + 3 center = 11 รัน</text>
+            <text x="215" y="242" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">(13,200 บาท)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="415" y="68" width="340" height="220" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="585" y="116" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ถ้าต้องการแยก J ออกจาก C×E:</text>
+            <text x="585" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">เพิ่ม foldover 16 รัน</text>
+            <text x="585" y="198" text-anchor="middle" font-size="19" fill="#334155">หรือ full factorial 2³ อีกชุด</text>
+            <text x="585" y="236" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">กับ C, E, J</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="312" width="710" height="104" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="354" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ได้จากเฟส 2: effect และ interaction ที่ไม่ปนกัน</text>
+            <text x="400" y="390" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">ใช้ตัดสินใจได้จริง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.11,0.31,0.44,0.56">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Controlling Nuisance Factors</text>
-          <rect x="90" y="115" width="620" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="155" font-size="19" font-weight="700" fill="#1e3a8a">2 Raw Material Lots → Block (full set per lot)</text>
-          <rect x="90" y="198" width="620" height="65" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="238" font-size="19" font-weight="700" fill="#1e3a8a">Day / Night Shift → Hold constant or Block</text>
-          <rect x="90" y="281" width="620" height="65" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="120" y="321" font-size="19" font-weight="700" fill="#334155">Room Temperature → Randomize run order</text>
+          <g data-cue="1">
+            <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">ตัวแปรกวน 3 อย่าง (ตัวแปร → วิธีจัดการ)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="56" width="710" height="84" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="92" font-size="19" font-weight="700" fill="#0369a1">ล็อตสารตั้งต้น 2 ล็อต</text>
+            <text x="72" y="124" font-size="19" font-weight="700" fill="#0f172a">→ block (ทำชุดทดลองเต็มในแต่ละล็อต)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="152" width="710" height="72" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="195" font-size="19" font-weight="700" fill="#0f172a">กะเช้า / กะดึก → ทำในกะเดียว หรือ block</text>
+          </g>
+          <g data-cue="4">
+            <rect x="45" y="236" width="710" height="72" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="72" y="279" font-size="19" font-weight="700" fill="#334155">อุณหภูมิห้อง → randomize ลำดับรัน</text>
+          </g>
+          <g data-cue="5">
+            <rect x="45" y="324" width="710" height="98" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="362" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">⚠ กับดัก: ทำเฟส 1 แล้วกระโดดไปปรับไลน์เลย</text>
+            <text x="400" y="398" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">→ screening ให้ "ผู้ต้องสงสัย" ไม่ใช่ "คำตัดสิน"</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.37">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Compute Phase 1 + 2 budget: 27 × 1,200 = 32,400 THB</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Write a 4-line plan to verify J if still suspect</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Name 2 nuisance factors on your line &amp; how to block</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D6.2</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="710" height="106" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="112" font-size="20" font-weight="700" fill="#0369a1">1. คำนวณงบรวมเฟส 1 + เฟส 2 (16 + 11 รัน)</text>
+            <text x="100" y="148" font-size="20" font-weight="700" fill="#0f172a">ที่ 1,200 บาท/รัน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="192" width="710" height="168" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="72" y="236" font-size="20" font-weight="700" fill="#047857">2. เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2</text>
+            <text x="100" y="274" font-size="19" font-weight="700" fill="#0f172a">จะยืนยันอย่างไร ใช้กี่รัน</text>
+            <text x="100" y="310" font-size="19" font-weight="700" fill="#0f172a">· ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ</text>
+            <text x="100" y="344" font-size="19" font-weight="700" fill="#059669">และ block หรือทำให้คงที่</text>
+            <rect x="545" y="382" width="210" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+            <text x="650" y="411" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">บทถัดไป: 6.3 เฟส 3–4</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.32,0.61">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screen (16 Runs) → Full Factorial (11 Runs)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Never jump straight from Phase 1 to tuning the line</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D6.2</text>
+          <g data-cue="1">
+            <rect x="45" y="64" width="710" height="104" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">เฟส 1: 16 รัน คัด 10 ปัจจัย (resolution III)</text>
+            <text x="400" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">เพื่อลดขอบเขต ไม่ใช่เพื่อสรุป</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="184" width="710" height="104" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เฟส 2: full factorial กับ 3 ปัจจัยที่รอด (8–11 รัน)</text>
+            <text x="400" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">ดู effect และ interaction จริง</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="304" width="710" height="114" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ทุกเฟสต้องมีเกณฑ์ตัดสินและงบประมาณเขียนไว้ก่อนเริ่ม</text>
+            <text x="400" y="386" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">คำสำคัญ: screening</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-2' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.2: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Phase 1–2 Budget · J Alias · Nuisance Blocking</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D6.2</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
