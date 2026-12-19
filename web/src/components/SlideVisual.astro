@@ -103,8 +103,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: '5 อย่างที่ DOE ให้: Main Effects · Interactions · Model · Curvature · Optimum/หลักฐาน',
     },
     '5': {
-      alt: '2x2 corner grid comparing high A (51.2, 51.1) vs low A (32.6, 65.0), Reverse OFAT path, and why 4-run factorial beats 5-run OFAT.',
-      caption: 'เทียบฝั่ง A สูงกับ A ต่ำ + เส้นทาง Reverse OFAT: ทำไม 4 รัน factorial > 5 รัน OFAT',
+      alt: '2x2 corner grid comparing high A (51.2, 51.1) vs low A (32.6, 65.0), and why 4-run factorial beats 5-run OFAT.',
+      caption: 'เทียบฝั่ง A สูงกับ A ต่ำ: ทำไม 4 รัน factorial > 5 รัน OFAT',
     },
     summary: {
       alt: 'Two-panel summary: OFAT (50.2, +1.0, +7.7 -> 58.9 vs actual 51.1, over by 7.8 HV) vs 2-squared Factorial (AB = -16.25 HV -> 65.0 HV).',
@@ -1327,10 +1327,10 @@ const spec = visuals[lessonId]?.[key];
 
       {lessonId === 'd1-2' && key === '5' && (
         /* cue-at ชั่วคราว */
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.43,0.72">
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.72">
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">คำนวณมือ &amp; Reverse OFAT</text>
+          <text x="400" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">คำนวณมือ</text>
           <g data-cue="1">
             <rect x="85" y="65" width="280" height="230" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
             <text x="225" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#166534">ฝั่ง A ต่ำ (170°C)</text>
@@ -1346,11 +1346,6 @@ const spec = visuals[lessonId]?.[key];
             <text x="575" y="252" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">51.2</text>
           </g>
           <g data-cue="2">
-            <path d="M 400 205 L 400 145 L 260 145" fill="none" stroke="#d97706" stroke-width="4" />
-            <polygon points="266,137 250,145 266,153" fill="#d97706" />
-            <text x="400" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">Reverse OFAT</text>
-          </g>
-          <g data-cue="3">
             <rect x="85" y="320" width="630" height="95" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
             <text x="400" y="360" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">ทำไม 4 รัน factorial &gt; 5 รัน OFAT</text>
             <text x="400" y="395" text-anchor="middle" font-size="18" fill="#334155">เห็นทุกมุมพร้อมกัน ไม่ขึ้นกับลำดับการเดิน</text>
