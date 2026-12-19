@@ -481,36 +481,36 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd5-3': {
     intro: {
-      alt: 'Multi-objective optimizer overview: balancing warpage (<= 12.0 mm) and cycle time (<= 33 s) with desirability and confirm runs.',
-      caption: 'D5.3 Optimizer & Confirm Run: ถ่วงน้ำหนัก 2 เป้าหมายด้วย desirability แล้วรันยืนยันก่อนปรับไลน์',
+      alt: 'Three-step flow: multiple objectives at once leading to desirability as a single score, then confirm run before trusting the result.',
+      caption: 'D5.3: หลายเป้าหมายพร้อมกัน → desirability = คะแนนเดียว → confirm run ก่อนเชื่อผล',
     },
     '1': {
-      alt: 'Two competing goals: warpage <= 12.0 mm vs cycle time <= 33 s, where higher mold temp lowers warpage but increases cooling time.',
-      caption: 'สองเป้าหมายขัดกัน: เพิ่มอุณหภูมิลด warpage แต่ทำให้รอเย็นนานขึ้น (เวลารอบยาว)',
+      alt: 'Two competing goal cards connected by a red double-headed arrow: low warpage (<= 12.0 mm) vs short cycle time (<= 33 s), with note that higher mold temperature lowers warpage but increases cooling time.',
+      caption: 'สองเป้าหมายขัดกัน: warpage ≤ 12.0 mm vs เวลารอบ ≤ 33 s (เพิ่มอุณหภูมิแม่พิมพ์ → รอเย็นนานขึ้น)',
     },
     '2': {
-      alt: 'Desirability score formula w*score(warpage) + (1-w)*score(cycle time) with weights 0.9, 0.7, and 0.5.',
-      caption: 'Desirability รวมคะแนนเป็น 0–1: น้ำหนัก w = 0.7 ให้ warpage 11.959 mm และเวลารอบ 31.4 s',
+      alt: 'Three vertical cards explaining desirability score (0-1), weight w agreed before seeing results, and three passing points trading flatness for cycle time, plus principle bar at bottom.',
+      caption: 'Desirability: แปลงเป็น 0–1 · ตกลงน้ำหนัก w ก่อนเห็นผล · optimizer ไม่ได้ตัดสินใจแทนคน',
     },
     sim: {
-      alt: 'S12 Optimizer Challenge simulator: adjust weight w to see recommended (x1, x2), warpage, and cycle time.',
-      caption: 'ตัวจำลอง S12: ปรับน้ำหนัก w เพื่อดูจุดแนะนำ (x₁, x₂), warpage และเวลารอบ',
+      alt: 'Optimizer Challenge guide: dual goal (warpage <= 12 mm and cycle time <= 33 s) and failing example card showing predicted warpage 12.277 mm (±2SD 12.177-12.377), cycle time 31.2 s, warpage still over target.',
+      caption: 'Optimizer Challenge: เป้าหมายคู่ ≤ 12 mm และ ≤ 33 s · ตัวอย่างยังไม่ผ่าน (12.277 mm ยังเกินเป้า)',
     },
     '3': {
-      alt: 'Three-step confirm run: set machine and record actuals, run 3-5 new trials, and compare against ±2SD prediction interval.',
-      caption: 'Confirm run 3 ขั้น: ตั้งเครื่องจริง → รันใหม่ 3–5 ครั้ง → เทียบกับช่วงทำนาย ±2SD',
+      alt: 'Three-step confirm run: 1. set machine and record actuals, 2. run 3-5 new trials, 3. compare with ±2SD prediction interval and measure long-term Cpk(JEDEC) (D6), plus trap warning.',
+      caption: 'Confirm run 3 ขั้น: ตั้งเครื่องจริง → รันใหม่ 3–5 ครั้ง → เทียบช่วงทำนาย ±2SD → Cpk(JEDEC) (D6)',
     },
     '4': {
-      alt: 'Exercise guide: test weights 0.9 and 0.4 in S12, write a 5-item pre-line checklist, and interpret a 11.85 mm prediction.',
-      caption: 'แบบฝึกหัด: ลองปรับน้ำหนัก 0.9 กับ 0.4 เขียน checklist 5 ข้อ และตีความช่วงทำนาย',
+      alt: 'Three exercise prompts: test weights 0.9 and 0.4, write a 5-item pre-line checklist, and interpret predicted warpage 11.85 mm with interval 11.75-11.95 mm in two lines.',
+      caption: 'แบบฝึกหัด: ปรับน้ำหนัก 0.9 และ 0.4 · checklist 5 ข้อ · สรุปผลทำนาย 11.85 mm (11.75–11.95 mm)',
     },
     summary: {
-      alt: 'Summary of D5.3: agree on desirability weights before seeing results, and never skip the 3-5 trial confirm run.',
-      caption: 'สรุป: ตกลงน้ำหนักก่อนเห็นผล · เลือกช่วงที่ทนทาน · และห้ามข้าม confirm run เด็ดขาด',
+      alt: 'Three summary cards: desirability converts and weights goals into one score, best point depends on weights, and confirm run against prediction interval is required before adjusting the line.',
+      caption: 'สรุป: desirability รวมเป็นคะแนนเดียว · จุดดีสุดขึ้นกับน้ำหนัก · ต้องรันยืนยันก่อนปรับไลน์',
     },
     quiz: {
-      alt: '6-question understanding check covering desirability weights, confirm runs, ±2SD interval, and robust windows.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: น้ำหนัก desirability, confirm run และช่วงทำนาย ±2SD',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd6-1': {
@@ -3879,108 +3879,195 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd5-3' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.44,0.67">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3: Optimizer, Desirability &amp; Confirm Run</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Balance Warpage (≤ 12.0 mm) &amp; Cycle Time (≤ 33 s)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Combine goals with desirability w, then confirm with 3–5 new runs</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3: Optimizer &amp; Confirm Run</text>
+          <g data-cue="1">
+            <rect x="45" y="125" width="210" height="190" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="150" y="208" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">หลายเป้าหมาย</text>
+            <text x="150" y="244" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">พร้อมกัน</text>
+          </g>
+          <g data-cue="2">
+            <text x="275" y="228" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">→</text>
+            <rect x="295" y="125" width="210" height="190" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="208" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">desirability =</text>
+            <text x="400" y="244" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">คะแนนเดียว</text>
+          </g>
+          <g data-cue="3">
+            <text x="525" y="228" text-anchor="middle" font-size="28" font-weight="700" fill="#059669">→</text>
+            <rect x="545" y="125" width="210" height="190" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="650" y="208" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">confirm run</text>
+            <text x="650" y="244" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">ก่อนเชื่อผล</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.31,0.41">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Competing Objectives</text>
-          <rect x="80" y="125" width="280" height="205" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="220" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Warpage ≤ 12.0 mm</text>
-          <text x="220" y="230" text-anchor="middle" font-size="18" fill="#334155">Higher Mold Temp</text>
-          <text x="220" y="265" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">↓ Lower Warpage</text>
-          <text x="400" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#64748b">⇄</text>
-          <rect x="440" y="125" width="280" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="580" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Cycle Time ≤ 33 s</text>
-          <text x="580" y="230" text-anchor="middle" font-size="18" fill="#334155">Higher Mold Temp</text>
-          <text x="580" y="265" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">↑ Longer Cooling</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สองเป้าหมายที่ขัดกัน</text>
+          <g data-cue="1">
+            <rect x="45" y="78" width="300" height="200" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="195" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">warpage ต่ำ</text>
+            <text x="195" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">สเปก ≤ 12.0 mm</text>
+            <text x="195" y="222" text-anchor="middle" font-size="18" fill="#334155">(ยิ่งต่ำยิ่งดี)</text>
+
+            <rect x="455" y="78" width="300" height="200" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="605" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">เวลารอบสั้น</text>
+            <text x="605" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">เพดาน ≤ 33 s</text>
+          </g>
+          <g data-cue="2">
+            <line x1="362" y1="178" x2="438" y2="178" stroke="#e11d48" stroke-width="4" />
+            <polygon points="365,170 350,178 365,186" fill="#e11d48" />
+            <polygon points="435,170 450,178 435,186" fill="#e11d48" />
+            <text x="400" y="154" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">ขัดกัน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="304" width="710" height="106" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">เพิ่มอุณหภูมิแม่พิมพ์ → ลด warpage</text>
+            <text x="400" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">แต่ต้องรอเย็นนานขึ้น → เวลารอบยาว</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.18,0.31,0.52">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Desirability: w · s(warpage) + (1−w) · s(cycle)</text>
-          <rect x="90" y="105" width="620" height="65" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="120" y="145" font-size="19" font-weight="700" fill="#334155">w = 0.9 → (0.50, 0.40): 11.835 mm · 32.3 s</text>
-          <rect x="90" y="190" width="620" height="65" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="120" y="230" font-size="19" font-weight="700" fill="#1e3a8a">w = 0.7 (default) → (0.30, 0.23): 11.959 mm · 31.4 s</text>
-          <rect x="90" y="275" width="620" height="65" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="315" font-size="19" font-weight="700" fill="#1e3a8a">w = 0.5 → (0.27, 0.18): 11.999 mm · 31.2 s</text>
+          <g data-cue="1">
+            <rect x="45" y="20" width="710" height="74" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="64" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">score: แปลงแต่ละเป้าเป็น 0–1 (ยิ่งดี = ใกล้ 1)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="108" width="710" height="74" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">w = น้ำหนักความสำคัญ · ทีมตกลงกัน "ก่อน" เห็นผล</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="196" width="710" height="114" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ทั้งสามจุดยังผ่านสเปก (≤ 12.0 mm, ≤ 33 s)</text>
+            <text x="400" y="278" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">แต่จุดที่ "แบนที่สุด" แลกมาด้วยเวลารอบที่ยาวขึ้น</text>
+          </g>
+          <g data-cue="4">
+            <rect x="45" y="328" width="710" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="368" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">optimizer ไม่ได้ตัดสินใจแทนคน</text>
+            <text x="400" y="402" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">เถียงเรื่องน้ำหนักก่อน ไม่ใช่หลังเห็นผล</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.27">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S12 Simulator: Optimizer Challenge</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Adjust Desirability Weight w</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">See how optimal (x₁, x₂), warpage, and cycle time trade off</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ตัวจำลอง S12: Optimizer Challenge</text>
+          <g data-cue="1">
+            <rect x="55" y="72" width="690" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="116" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">เป้าหมายคู่: warpage ≤ 12 mm และ เวลารอบ ≤ 33 s</text>
+            <text x="400" y="154" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→ หาจุดที่ผ่านทั้งสองข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="206" width="690" height="196" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="254" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">ยังไม่ผ่าน:</text>
+            <text x="400" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">warpage ทำนาย 12.277 mm (ช่วง ±2SD 12.177–12.377)</text>
+            <text x="400" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">เวลารอบ 31.2 s</text>
+            <text x="400" y="374" text-anchor="middle" font-size="21" font-weight="700" fill="#e11d48">warpage ยังเกินเป้า</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.23,0.35,0.6">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Confirm Run (Never Skip)</text>
-          <rect x="60" y="130" width="205" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="162" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Set &amp; Log</text>
-          <text x="162" y="230" text-anchor="middle" font-size="18" fill="#334155">Record actual settings</text>
-          <text x="290" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
-          <rect x="315" y="130" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="417" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. Run 3–5× New</text>
-          <text x="417" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">Fresh confirmation trials</text>
-          <text x="545" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
-          <rect x="570" y="130" width="170" height="190" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="655" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">3. Check ±2SD</text>
-          <text x="655" y="230" text-anchor="middle" font-size="18" fill="#334155">Inside interval?</text>
+          <text x="400" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Confirm Run 3 ขั้น</text>
+          <g data-cue="1">
+            <rect x="45" y="56" width="710" height="74" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="100" font-size="19" font-weight="700" fill="#0369a1">1. ตั้งเครื่องตามจุดที่เลือก · บันทึกค่าที่ตั้งได้จริง (มักไม่ตรงทศนิยม)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="142" width="710" height="74" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="72" y="186" font-size="19" font-weight="700" fill="#0f172a">2. รันใหม่ 3–5 ครั้งที่จุดนั้น (ไม่ใช่รันซ้ำข้อมูลเก่า)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="228" width="710" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="72" y="268" font-size="19" font-weight="700" fill="#047857">3. เทียบกับช่วงทำนาย ±2SD · อยู่ในกรอบ = แบบจำลองใช้ได้</text>
+            <text x="102" y="302" font-size="19" font-weight="700" fill="#059669">→ วัดผลระยะยาวด้วย Cpk(JEDEC) (D6)</text>
+          </g>
+          <g data-cue="4">
+            <rect x="45" y="340" width="710" height="84" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="390" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">⚠ กับดัก: ปรับไลน์โดยไม่รันยืนยัน → ไม่รู้ว่าพลาดเพราะแบบจำลองหรือเครื่อง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.41,0.64">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Test w = 0.9 vs w = 0.4 in S12 Optimizer</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Write a 5-item pre-line confirmation checklist</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Interpret 11.85 mm within 11.75–11.95 mm (±2SD)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D5.3</text>
+          <g data-cue="1">
+            <rect x="50" y="72" width="700" height="94" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="126" font-size="20" font-weight="700" fill="#0369a1">1. ปรับน้ำหนักเป็น 0.9 และ 0.4 → จุดที่แนะนำขยับไปทางไหน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="184" width="700" height="94" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="238" font-size="20" font-weight="700" fill="#0f172a">2. เขียน checklist 5 ข้อของทีมก่อนปรับไลน์ครั้งถัดไป</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="296" width="700" height="114" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="80" y="340" font-size="20" font-weight="700" fill="#047857">3. warpage ทำนาย 11.85 mm ช่วงทำนาย 11.75–11.95 mm</text>
+            <text x="108" y="378" font-size="20" font-weight="700" fill="#059669">→ สรุปอย่างไร (2 บรรทัด)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.32,0.56">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Agree on Weights Before · Confirm With 3–5 New Runs</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Next: D6 Capstone from baseline Cpk(JEDEC) 0.857 to ≥ 1.50</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D5.3</text>
+          <g data-cue="1">
+            <rect x="50" y="72" width="700" height="96" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="127" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">desirability = แปลงแต่ละเป้าเป็น 0–1 แล้วถ่วงน้ำหนักเป็นคะแนนเดียว</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="186" width="700" height="96" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="241" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">จุดที่ดีที่สุดของน้ำหนักหนึ่ง อาจไม่ใช่ของอีกน้ำหนักหนึ่ง</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="300" width="700" height="104" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="359" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ก่อนปรับไลน์ ต้องรันยืนยันที่จุดนั้นจริง เทียบกับช่วงทำนาย</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-3' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.3: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Desirability · Confirm Run · ±2SD · Robust Window</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D5.3</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
