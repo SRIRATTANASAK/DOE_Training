@@ -413,40 +413,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd5-1': {
     intro: {
-      alt: 'RSM and Central Composite Design overview: moving from screening to curved response surface optimization.',
-      caption: 'D5.1 RSM & CCD: จาก “ปัจจัยไหนสำคัญ” สู่ “ตั้งค่าเท่าไรจึงดีที่สุด” บนพื้นผิวโค้ง',
+      alt: 'Flow from knowing which factors matter to asking what exact settings to use, then reading the main effect and interaction dashboard.',
+      caption: 'D5.1 RSM & CCD: จาก “รู้แล้วว่าปัจจัยไหนสำคัญ” สู่ “ตั้งค่าเท่าไร?” และอ่าน dashboard',
     },
     '1': {
-      alt: 'Flat 2-level factorial plane versus curved response surface when center point shows +2.00 N curvature.',
-      caption: 'Factorial 2 ระดับได้แค่ระนาบตรง · เมื่อ center point ฟ้องความโค้ง (+2.00 N) ต้องใช้พื้นผิวโค้ง',
+      alt: 'Comparison between a flat 2-level factorial linear plane and a curved response surface where center point curvature is +2.00 N.',
+      caption: 'หลัง D3–D4 รู้ A, B สำคัญและมี interaction · เมื่อ center point ฟ้องความโค้ง (+2.00 N) ต้องใช้พื้นผิวโค้ง',
     },
     '2': {
-      alt: 'Central Composite Design (CCD) 13 runs for 2 factors: 4 factorial corners, 4 axial points (±1.414), and 5 center points.',
-      caption: 'CCD 13 รัน (2 ปัจจัย): 4 มุม ±1 · 4 จุดแกน ±1.414 · 5 จุดกลาง (0, 0)',
+      alt: '2-factor Central Composite Design (CCD) diagram with 4 factorial corners, 4 axial points outside the square, and 5 center points totaling 13 runs, plus 3-factor 19-run note.',
+      caption: 'CCD 13 รัน สำหรับ 2 ปัจจัย (4 มุม + 4 axial + 5 กลาง) · 3 ปัจจัย = 8 + 6 + 5 = 19 รัน',
     },
     sim: {
-      alt: 'S10 Effect Dashboard simulator: adjust coded x1 and x2 to inspect predicted warpage and ±2SD interval.',
-      caption: 'ตัวจำลอง S10: ปรับค่า x₁, x₂ บน Effect Dashboard เพื่อดูค่า warpage ทำนายและช่วง ±2SD',
+      alt: 'Surface effect dashboard flow from 13-run CCD data to interior minimum question and predicted warpage 11.945 mm with ±2SD interval 11.845 to 12.045 mm.',
+      caption: 'Effect Dashboard: ข้อมูล CCD 13 รัน → หาจุดต่ำสุดตรงกลาง → ทำนาย 11.945 mm (±2SD: 11.845–12.045 mm)',
     },
     '3': {
-      alt: 'Real 13-run plastic injection warpage data: corner (16.642 mm), center (12.4 mm), and axial x1 = -1.414 (16.215 mm).',
-      caption: 'ข้อมูลสาธิต warpage 13 รัน: จุดกลาง ~12.4 mm · ขยับ x₁ = −1.414 พุ่งเป็น 16.215 mm',
+      alt: 'Linearity check along x1 axis showing center 12.4, axial +1.414 at 12.33, axial -1.414 at 16.22, and axial mean 14.27 proving curvature.',
+      caption: 'เหตุผลจุด axial: เฉลี่ย axial 14.27 สูงกว่า center 12.4 ชัดเจน ⇒ เส้นโค้ง ไม่ใช่เส้นตรง',
     },
     '4': {
-      alt: 'Quadratic warpage model: 12.40 - 1.35*x1 - 0.85*x2 + 0.62*x1*x2 + 0.95*x1^2 + 0.55*x2^2 with positive squared terms.',
-      caption: 'แบบจำลองกำลังสอง: พจน์ x₁² (+0.95) และ x₂² (+0.55) เป็นบวก ⇒ มีจุดต่ำสุดอยู่ข้างใน',
+      alt: 'Three model interpretation cards: negative linear terms, positive squared terms and interaction, and stationary point inside bounds (b11 = 0.95, 4*b11*b22 = 2.09 > b12^2 = 0.384).',
+      caption: 'อ่านแบบจำลองกำลังสอง: b₁₁ = 0.95 > 0, 4·b₁₁·b₂₂ = 2.09 > b₁₂² = 0.384 ⇒ มีจุดต่ำสุดในขอบเขต',
     },
     '5': {
-      alt: 'Exercise guide: sweep x1 from -1 to +1 at x2 = 0, compute warpage at (0.55, 0.45) by hand, and explain ±2SD.',
-      caption: 'แบบฝึกหัด: เลื่อน x₁ ดูจุดต่ำสุด คำนวณที่ (0.55, 0.45) ด้วยมือ และอธิบายช่วงทำนาย ±2SD',
+      alt: 'Three-part exercise: sweep x1 from -1 to +1 at x2 = 0 in simulator, hand-calculate warpage at (0.55, 0.45), and explain why ±2SD prediction interval is needed.',
+      caption: 'โจทย์ 3 ข้อ: เลื่อน x₁ ในตัวจำลอง · คำนวณมือที่ (0.55, 0.45) · อธิบายเหตุผลช่วงทำนาย ±2SD',
     },
     summary: {
-      alt: 'Summary of D5.1: CCD adds axial and center points to fit quadratic curvature; never extrapolate outside experimental bounds.',
-      caption: 'สรุป: CCD เพิ่มจุด axial เพื่อ fit กำลังสอง · ห้ามทำนายนอกช่วงที่ทดลองเด็ดขาด',
+      alt: 'Three-card summary of D5.1 RSM: curvature leads to axial points and quadratic fit, CCD run counts 13 (2 factors) and 19 (3 factors), and ±2SD uncertainty.',
+      caption: 'สรุป RSM: พบความโค้ง → เพิ่ม axial → fit กำลังสอง · 2 ปัจจัย 13 รัน, 3 ปัจจัย 19 รัน · แนบช่วง ±2SD เสมอ',
     },
     quiz: {
-      alt: '5-question understanding check covering CCD axial points, curvature, quadratic terms, and extrapolation.',
-      caption: 'เช็กความเข้าใจ 5 ข้อ: จุด axial, พจน์กำลังสอง และข้อห้ามเรื่อง extrapolation',
+      alt: '5-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd5-2': {
@@ -3439,129 +3439,246 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd5-1' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.37,0.54">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1: RSM &amp; Central Composite Design</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">From “Which Factors Matter?” → “What Exact Settings?”</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Fit a curved quadratic surface to find the true optimum</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">13 runs (2 factors) · Warpage case study</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1: จากคัดกรองสู่การตั้งค่าที่เหมาะสม</text>
+          <g data-cue="1">
+            <rect x="40" y="135" width="215" height="175" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="147" y="212" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">รู้แล้วว่า</text>
+            <text x="147" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ปัจจัยไหนสำคัญ</text>
+          </g>
+          <g data-cue="2">
+            <text x="275" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">→</text>
+            <rect x="295" y="135" width="185" height="175" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="387" y="228" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">ตั้งค่าเท่าไร?</text>
+          </g>
+          <g data-cue="3">
+            <text x="500" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#059669">→</text>
+            <rect x="520" y="135" width="240" height="175" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="640" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">อ่าน dashboard:</text>
+            <text x="640" y="238" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">main effect</text>
+            <text x="640" y="268" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">+ interaction</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.28,0.49">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Flat Plane vs Curved Surface</text>
-          <rect x="80" y="120" width="290" height="220" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="225" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">2-Level Factorial</text>
-          <line x1="120" y1="260" x2="330" y2="200" stroke="#64748b" stroke-width="4" />
-          <text x="225" y="310" text-anchor="middle" font-size="18" fill="#64748b">Linear plane only</text>
-          <rect x="430" y="120" width="290" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="575" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">RSM Quadratic</text>
-          <path d="M 470 205 Q 575 295 680 205" fill="none" stroke="#1d4ed8" stroke-width="4.5" />
-          <text x="575" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Finds interior optimum</text>
+          <g data-cue="1">
+            <rect x="45" y="16" width="710" height="48" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="47" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">หลัง D3–D4 รู้ A, B สำคัญและมี interaction แต่ยังไม่รู้จุดที่ดีที่สุด</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="80" width="325" height="245" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <text x="217" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">factorial 2 ระดับ = ระนาบ (เส้นตรง)</text>
+            <line x1="95" y1="275" x2="340" y2="175" stroke="#64748b" stroke-width="4" />
+            <circle cx="95" cy="275" r="7" fill="#475569" />
+            <circle cx="340" cy="175" r="7" fill="#475569" />
+
+            <rect x="420" y="80" width="325" height="245" rx="14" fill="#eff6ff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="582" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">พื้นผิวโค้ง</text>
+            <path d="M 460 270 Q 582 140 705 270" fill="none" stroke="#0284c7" stroke-width="4.5" />
+            <circle cx="460" cy="270" r="7" fill="#0284c7" />
+            <circle cx="582" cy="205" r="8" fill="#d97706" />
+            <circle cx="705" cy="270" r="7" fill="#0284c7" />
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="342" width="690" height="86" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="378" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">center point สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน</text>
+            <text x="400" y="410" text-anchor="middle" font-size="18" font-weight="700" fill="#d97706">(เคสแรงดึง ความโค้ง +2.00 N)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.37">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">CCD Layout (13 Runs for 2 Factors)</text>
-          <rect x="290" y="140" width="160" height="160" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
-          <circle cx="290" cy="140" r="8" fill="#2563eb" />
-          <circle cx="450" cy="140" r="8" fill="#2563eb" />
-          <circle cx="290" cy="300" r="8" fill="#2563eb" />
-          <circle cx="450" cy="300" r="8" fill="#2563eb" />
-          <circle cx="370" cy="105" r="9" fill="#1d4ed8" />
-          <circle cx="370" cy="335" r="9" fill="#1d4ed8" />
-          <circle cx="255" cy="220" r="9" fill="#1d4ed8" />
-          <circle cx="485" cy="220" r="9" fill="#1d4ed8" />
-          <circle cx="370" cy="220" r="10" fill="#0f172a" />
-          <text x="530" y="160" font-size="18" font-weight="700" fill="#2563eb">● 4 Factorial (±1, ±1)</text>
-          <text x="530" y="210" font-size="18" font-weight="700" fill="#1d4ed8">● 4 Axial (±1.414, 0)</text>
-          <text x="530" y="260" font-size="18" font-weight="700" fill="#0f172a">● 5 Center (0, 0)</text>
-          <text x="400" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Total = 13 runs (3 factors = 8 + 6 + 5 = 19 runs)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">CCD 2 ปัจจัย</text>
+          <g data-cue="1">
+            {/* แกน x1, x2 */}
+            <line x1="120" y1="215" x2="380" y2="215" stroke="#94a3b8" stroke-width="2" />
+            <line x1="250" y1="85" x2="250" y2="345" stroke="#94a3b8" stroke-width="2" />
+            <text x="392" y="221" font-size="19" font-weight="700" fill="#334155">x₁</text>
+            <text x="250" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">x₂</text>
+            {/* กรอบสี่เหลี่ยม 4 มุม */}
+            <rect x="175" y="140" width="150" height="150" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" />
+            {/* 4 มุม */}
+            <circle cx="175" cy="140" r="8" fill="#0284c7" />
+            <circle cx="325" cy="140" r="8" fill="#0284c7" />
+            <circle cx="175" cy="290" r="8" fill="#0284c7" />
+            <circle cx="325" cy="290" r="8" fill="#0284c7" />
+            {/* 4 จุด axial บนแกน นอกสี่เหลี่ยม */}
+            <circle cx="250" cy="109" r="9" fill="#d97706" />
+            <circle cx="250" cy="321" r="9" fill="#d97706" />
+            <circle cx="144" cy="215" r="9" fill="#d97706" />
+            <circle cx="356" cy="215" r="9" fill="#d97706" />
+            {/* จุดกลาง */}
+            <circle cx="250" cy="215" r="10" fill="#059669" />
+
+            <rect x="440" y="125" width="310" height="155" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="595" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">13 รัน สำหรับ 2 ปัจจัย</text>
+            <text x="595" y="235" text-anchor="middle" font-size="18" fill="#334155">4 มุม + 4 axial + จุดกลาง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="110" y="365" width="580" height="60" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">3 ปัจจัย = 8 + 6 + 5 = 19 รัน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.18,0.47">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S10 Simulator: Effect Dashboard</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Adjust Coded x₁ (Temp) &amp; x₂ (Pressure)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Inspect predicted warpage (mm) and ±2SD prediction interval</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แดชบอร์ด effect ของพื้นผิว</text>
+          <g data-cue="1">
+            <rect x="210" y="72" width="380" height="64" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">ข้อมูล CCD 13 รัน</text>
+          </g>
+          <g data-cue="2">
+            <text x="400" y="164" text-anchor="middle" font-size="24" font-weight="700" fill="#64748b">↓</text>
+            <rect x="75" y="176" width="650" height="84" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="212" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ยิ่งขยับยิ่งดี หรือ มีจุดต่ำสุดอยู่ตรงกลาง?</text>
+            <text x="400" y="242" text-anchor="middle" font-size="18" fill="#92400e">(factorial อย่างเดียวบอกไม่ได้)</text>
+          </g>
+          <g data-cue="3">
+            <text x="400" y="288" text-anchor="middle" font-size="24" font-weight="700" fill="#059669">↓</text>
+            <rect x="95" y="300" width="610" height="114" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="346" text-anchor="middle" font-size="24" font-weight="700" fill="#047857">ผลทำนาย 11.945 mm</text>
+            <text x="400" y="388" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">ช่วงทำนาย ±2SD = 11.845 – 12.045 mm</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.13,0.6">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Real Warpage Data (13 Runs)</text>
-          <rect x="80" y="120" width="200" height="210" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="180" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">Axial (−1.414, 0)</text>
-          <text x="180" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">16.215</text>
-          <text x="180" y="275" text-anchor="middle" font-size="17" fill="#64748b">mm (steep rise)</text>
-          <rect x="300" y="120" width="200" height="210" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Center (0, 0) ×5</text>
-          <text x="400" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#1d4ed8">12.42</text>
-          <text x="400" y="275" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">mm (low basin)</text>
-          <rect x="520" y="120" width="200" height="210" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="620" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Corner (+1, +1)</text>
-          <text x="620" y="225" text-anchor="middle" font-size="30" font-weight="700" fill="#1e3a8a">12.295</text>
-          <text x="620" y="275" text-anchor="middle" font-size="17" fill="#475569">mm (220 °C, 95 MPa)</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เหตุผลของจุด axial บนแกน x₁</text>
+          <g data-cue="1">
+            <line x1="120" y1="150" x2="680" y2="150" stroke="#64748b" stroke-width="3" />
+            <circle cx="150" cy="150" r="10" fill="#e11d48" />
+            <text x="150" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">axial −1.414</text>
+            <text x="150" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">→ 16.22</text>
+
+            <circle cx="400" cy="150" r="10" fill="#059669" />
+            <text x="400" y="122" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">center = 12.4</text>
+
+            <circle cx="650" cy="150" r="10" fill="#0284c7" />
+            <text x="650" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">axial +1.414</text>
+            <text x="650" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">→ 12.33</text>
+
+            <rect x="255" y="176" width="290" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">เฉลี่ย axial = 14.27</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="242" width="670" height="66" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <text x="400" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">ถ้าเป็นเส้นตรง center ต้องอยู่กึ่งกลาง axial สองด้าน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="328" width="670" height="82" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">เฉลี่ย axial สูงกว่า center ชัดเจน ⇒ เส้นโค้ง ไม่ใช่เส้นตรง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.16,0.46">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Fitted Quadratic Model</text>
-          <rect x="70" y="120" width="660" height="215" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">warpage = 12.40 − 1.35·x₁ − 0.85·x₂ + 0.62·x₁x₂ + 0.95·x₁² + 0.55·x₂²</text>
-          <text x="400" y="235" text-anchor="middle" font-size="19" fill="#334155">Both x₁² (+0.95) &amp; x₂² (+0.55) &gt; 0  ⇒  Bowl with interior minimum</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Never extrapolate outside coded [−1.414, +1.414]</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">อ่านแบบจำลองกำลังสอง</text>
+          <g data-cue="1">
+            <rect x="55" y="64" width="690" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="107" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">x₁, x₂ เป็นลบ ⇒ ขยับขึ้นแล้ว warpage ลด</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="152" width="690" height="104" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="192" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">x₁², x₂² เป็นบวก ⇒ พื้นผิวโค้งขึ้นเมื่อออกห่างจากกลาง</text>
+            <text x="400" y="232" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">x₁x₂ = ผลต่างกันเมื่ออยู่อีกมุม</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="274" width="690" height="142" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="314" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">b₁₁ = 0.95 &gt; 0 · 4·b₁₁·b₂₂ = 2.09 &gt; b₁₂² = 0.384</text>
+            <text x="400" y="352" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">จุดนิ่งอยู่ในขอบเขต ⇒ มีจุดต่ำสุดในขอบเขต</text>
+            <text x="400" y="394" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">S11 หาให้เห็นเป็นภาพ · S12 ใช้กับเป้าหมายที่สอง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.5,0.84">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Sweep x₁ from −1 to +1 at x₂ = 0 in S10</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute warpage at (0.55, 0.45) by hand</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Explain why ±2SD interval matters before tuning</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D5.1</text>
+          <g data-cue="1">
+            <rect x="50" y="72" width="700" height="98" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="112" font-size="19" font-weight="700" fill="#0369a1">1. ตัวจำลอง: เลื่อน x₁ จาก −1 ถึง +1</text>
+            <text x="106" y="146" font-size="19" fill="#334155">ดูว่า warpage ต่ำสุดที่ตำแหน่งใด (x₂ = 0)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="188" width="700" height="106" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="230" font-size="19" font-weight="700" fill="#0369a1">2. คำนวณ warpage ที่ (x₁, x₂) = (0.55, 0.45) จากสมการด้วยมือ</text>
+            <text x="106" y="266" font-size="19" fill="#334155">แล้วเทียบกับตัวเลขบนหน้าจอ</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="312" width="700" height="92" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="80" y="365" font-size="20" font-weight="700" fill="#047857">3. เขียน 2 บรรทัด: ทำไมต้องมีช่วงทำนาย ±2SD</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.33,0.66">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">CCD Adds Axial &amp; Center Points to Fit Curvature</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Stay inside experimental bounds · Never extrapolate</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D5.1 (RSM &amp; CCD)</text>
+          <g data-cue="1">
+            <rect x="50" y="72" width="700" height="88" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="123" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">center point พบพื้นผิวโค้ง → เพิ่มจุด axial → fit แบบจำลองกำลังสอง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="178" width="700" height="114" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">CCD = 2^k factorial + 2k axial (±1.414) + center 5 จุด</text>
+            <text x="400" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">2 ปัจจัย = 13 รัน · 3 ปัจจัย = 8 + 6 + 5 = 19 รัน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="310" width="700" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="350" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ค่าทำนายมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ</text>
+            <text x="400" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">คำสำคัญ: RSM</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-1' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.1: 5-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">CCD · Axial Points · Quadratic Terms · Extrapolation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D5.1</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">5 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
