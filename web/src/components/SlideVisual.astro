@@ -295,40 +295,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd4-1': {
     intro: {
-      alt: 'Fractional factorial overview showing 2^7 = 128 runs reduced to 16 runs (Resolution IV) and 2^10 = 1,024 runs reduced to 16.',
-      caption: 'Fractional factorial: ลดรันจาก 128 เหลือ 16 (หรือ 1,024 เหลือ 16) โดยยอมให้บางพจน์ปนกันอย่างรู้ตัว',
+      alt: 'Fractional factorial overview showing 128 runs reduced to 16 runs with two sides: how it is achieved and what is traded away.',
+      caption: 'Fractional factorial: ลดรันจาก 128 → 16 รัน — ได้มาอย่างไร และเสียอะไรไป',
     },
     '1': {
-      alt: 'Run count comparison table: 5 factors 32 to 8/16, 7 factors 128 to 16, 10 factors 1,024 to 16 (1.2M THB to 19,200 THB).',
-      caption: 'ตารางเทียบจำนวนรัน: 7 ปัจจัยลดจาก 128 เหลือ 16 · 10 ปัจจัยลดจาก 1.2 ล้านบาทเหลือ 19,200 บาท',
+      alt: '10-factor comparison: Full factorial 1,024 runs x 1,200 THB = 1.2M THB (months) in red versus Fractional 16 runs = 19,200 THB in green, asking what we trade away.',
+      caption: '10 ปัจจัย: Full 1,024 รัน (1.2 ล้านบาท) เทียบ Fractional 16 รัน (19,200 บาท) — เราเสียอะไรไป?',
     },
     sim: {
-      alt: 'S07 Run Counter simulator: compare full factorial runs against fractional Resolution III, IV, and V.',
-      caption: 'ตัวจำลอง S07: ลองเลือกจำนวนปัจจัย k แล้วเทียบจำนวนรันและงบระหว่าง Full กับ Fractional',
+      alt: 'Run counter diagram for 7 factors: Full 128 runs vs Resolution IV 16 runs (1/8) using 2^(7-3) = 2^4 = 16, trading 2fi aliasing while keeping main effects clear of 2fi.',
+      caption: '7 ปัจจัย: Full 128 รัน เทียบ Res IV 16 รัน (1/8) · 2^(7−3) = 16 · main effect ไม่ปนกับ 2fi',
     },
     '2': {
-      alt: 'Generator mechanism: 4 base factors A, B, C, D in 16 runs with E = A x B x C x D, creating defining relation I = ABCDE.',
-      caption: 'กลไกสร้างปัจจัยที่ 5: กำหนด E = A×B×C×D (I = ABCDE) ทำให้ E alias กับ ABCD',
+      alt: 'Generator mechanism: 4 base factors A, B, C, D (16 runs) with E = A x B x C x D forming I = ABCDE, aliasing E with ABCD to cut 32 runs to 16.',
+      caption: 'กลไกสร้าง E = A×B×C×D (I = ABCDE): 32 → 16 รัน แลกกับ E ปน ABCD',
     },
     '3': {
-      alt: 'Resolution III, IV, and V comparison showing what aliases with main effects and two-factor interactions.',
-      caption: 'Resolution III/IV/V: บอกระดับการปน — Res IV แยก main effect ออกจาก 2-factor interaction ได้',
+      alt: 'Resolution III, IV, and V rows determined by shortest word in defining relation: III (3) main aliases 2fi, IV (4) main clear of 2fi, V (5) main and 2fi both clear.',
+      caption: 'Resolution III / IV / V: ดูจากคำที่สั้นที่สุดใน defining relation (3 / 4 / 5)',
     },
     '4': {
-      alt: 'Three questions before choosing a fractional design: need interactions, budget, and follow-up plan.',
-      caption: '3 คำถามก่อนเลือก: ต้องดู interaction ไหม · มีงบเท่าไร · มีแผน follow-up ต่อหรือไม่',
+      alt: 'Three questions before choosing: need interactions (Res IV+), budget (7 factors Res IV = 16 runs), and follow-up plan, plus Res III trap warning.',
+      caption: '3 คำถามก่อนเลือก: ดู interaction ไหม · งบเท่าไร · ทำต่อหรือไม่ (ระวังกับดัก Res III)',
     },
     '5': {
-      alt: 'Exercise guide: compare 7-factor full vs Res IV budget, choose resolution for 9 factors, and plan screening to confirmation.',
-      caption: 'แบบฝึกหัด: คำนวณส่วนต่างงบ k = 7 และวางแผน screening 16 รัน → full factorial → ยืนยันผล',
+      alt: 'Three exercise tasks: k = 7 cost difference at 1,200 THB/run, 9-factor 2fi resolution and runs, and 3-line plan (16-run screening to 8-run full to confirmation).',
+      caption: 'โจทย์ 3 ข้อ: คำนวณส่วนต่างงบ k = 7 · เลือกดีไซน์ 9 ปัจจัย · เขียนแผน 3 บรรทัด',
     },
     summary: {
-      alt: 'Summary of fractional factorial: trade higher-order interactions for run savings, then follow up with full factorial or RSM.',
-      caption: 'สรุป: ใช้ fractional คัดปัจจัยก่อน แล้วค่อยต่อด้วย full factorial หรือ RSM กับปัจจัยที่รอด',
+      alt: 'Three summary cards: fractional selects a subset with new factors as products, higher reduction means more aliasing (Res III/IV/V), and screen before full factorial or RSM.',
+      caption: 'สรุป: เลือกเสี้ยวของมุม (Res III/IV/V บอกระดับการปน) → คัดปัจจัยก่อน แล้วค่อย full factorial หรือ RSM',
     },
     quiz: {
-      alt: '5-question understanding check covering 2^7 = 128, 2^(7-3) = 16, Resolution IV, aliasing cost, and screening sequence.',
-      caption: 'เช็กความเข้าใจ 5 ข้อ: คำนวณจำนวนรัน อ่าน Resolution IV และลำดับการคัดปัจจัย',
+      alt: '5-question understanding check with three question type tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 5 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd4-2': {
@@ -2698,125 +2698,236 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd4-1' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.59,0.68">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: Why Trade Runs Away (128 → 16)</text>
-          <rect x="80" y="120" width="260" height="210" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Full 2⁷ Factorial</text>
-          <text x="210" y="240" text-anchor="middle" font-size="44" font-weight="700" fill="#334155">128 runs</text>
-          <text x="210" y="290" text-anchor="middle" font-size="17" fill="#64748b">Too slow &amp; expensive</text>
-          <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
-          <rect x="460" y="120" width="260" height="210" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Fractional 2⁷⁻³ (Res IV)</text>
-          <text x="590" y="240" text-anchor="middle" font-size="44" font-weight="700" fill="#1d4ed8">16 runs</text>
-          <text x="590" y="290" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">8× fewer runs (controlled alias)</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: Fractional Factorial</text>
+          <g data-cue="1">
+            <rect x="65" y="92" width="275" height="190" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="202" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#9f1239">ปัจจัยเยอะ ทดลองครบไม่ได้</text>
+            <text x="202" y="210" text-anchor="middle" font-size="48" font-weight="700" fill="#be123c">128 รัน</text>
+            <text x="202" y="254" text-anchor="middle" font-size="18" fill="#881337">ช้าและแพงเกินไป</text>
+          </g>
+          <g data-cue="2">
+            <path d="M 358 187 L 428 187" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+            <polygon points="424,175 448,187 424,199" fill="#0284c7" />
+            <rect x="460" y="92" width="275" height="190" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="597" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ลดขนาดเหลือ</text>
+            <text x="597" y="210" text-anchor="middle" font-size="48" font-weight="700" fill="#0284c7">16 รัน</text>
+            <rect x="495" y="232" width="205" height="36" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+            <text x="597" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">ได้มาอย่างไร</text>
+          </g>
+          <g data-cue="3">
+            <rect x="215" y="315" width="370" height="72" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="359" text-anchor="middle" font-size="24" font-weight="700" fill="#b45309">เสียอะไรไป?</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.14,0.53,0.66">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Full 2^k vs Fractional Runs</text>
-          <rect x="110" y="110" width="580" height="55" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-          <text x="140" y="145" font-size="19" font-weight="700" fill="#334155">5 factors: 32 → 8 or 16 runs</text>
-          <rect x="110" y="185" width="580" height="65" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="140" y="225" font-size="20" font-weight="700" fill="#1e3a8a">7 factors: 128 → 16 runs (Res IV)</text>
-          <rect x="110" y="270" width="580" height="65" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="140" y="310" font-size="20" font-weight="700" fill="#1e3a8a">10 factors: 1,024 (1.2M THB) → 16 (19,200 THB)</text>
+          <g data-cue="1">
+            <rect x="275" y="22" width="250" height="48" rx="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <text x="400" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">10 ปัจจัย</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="96" width="330" height="230" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="220" y="138" text-anchor="middle" font-size="21" font-weight="700" fill="#9f1239">Full factorial</text>
+            <text x="220" y="182" text-anchor="middle" font-size="24" font-weight="700" fill="#be123c">1,024 รัน × 1,200 บาท</text>
+            <text x="220" y="242" text-anchor="middle" font-size="36" font-weight="700" fill="#e11d48">= 1.2 ล้านบาท</text>
+            <text x="220" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#881337">ใช้เวลาเป็นเดือน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="415" y="96" width="330" height="230" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="580" y="138" text-anchor="middle" font-size="21" font-weight="700" fill="#065f46">Fractional</text>
+            <text x="580" y="190" text-anchor="middle" font-size="26" font-weight="700" fill="#047857">16 รัน</text>
+            <text x="580" y="250" text-anchor="middle" font-size="36" font-weight="700" fill="#059669">= 19,200 บาท</text>
+            <text x="580" y="294" text-anchor="middle" font-size="19" font-weight="700" fill="#065f46">เหลือเพียง 16 รัน</text>
+          </g>
+          <g data-cue="4">
+            <rect x="170" y="352" width="460" height="64" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="392" text-anchor="middle" font-size="23" font-weight="700" fill="#b45309">เราเสียอะไรไป?</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.12,0.48,0.61">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S07 Simulator: Run Counter</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Select Factors k (5–10) &amp; Resolution (III / IV / V)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Compare Full 2^k runs &amp; budget against Fractional runs</text>
+          <text x="400" y="46" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">ตัวจำลองนับรัน (7 ปัจจัย)</text>
+          <g data-cue="1">
+            <rect x="70" y="76" width="660" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="100" y="116" font-size="21" font-weight="700" fill="#334155">7 ปัจจัย: Full = 128 รัน</text>
+            <rect x="370" y="92" width="330" height="32" rx="6" fill="#94a3b8" />
+          </g>
+          <g data-cue="2">
+            <rect x="70" y="154" width="660" height="64" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="100" y="194" font-size="21" font-weight="700" fill="#0369a1">Resolution IV = 16 รัน (1/8)</text>
+            <rect x="440" y="170" width="42" height="32" rx="6" fill="#0284c7" />
+          </g>
+          <g data-cue="3">
+            <rect x="70" y="242" width="320" height="150" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="230" y="294" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">2^(7−3) = 2⁴ = 16</text>
+            <rect x="95" y="324" width="270" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="230" y="352" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">แลก: interaction 2 ปัจจัยปนกัน</text>
+          </g>
+          <g data-cue="4">
+            <rect x="415" y="242" width="315" height="150" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="572" y="305" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">main effect</text>
+            <text x="572" y="345" text-anchor="middle" font-size="22" font-weight="700" fill="#065f46">ไม่ปนกับ 2fi</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.12,0.48,0.64">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Generator: E = A × B × C × D</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">4 Base Factors (A, B, C, D) = 16 Runs</text>
-          <text x="400" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Defining Relation: I = ABCDE</text>
-          <text x="400" y="290" text-anchor="middle" font-size="18" fill="#475569">E aliases with ABCD (trade 4-way interaction to save 16 runs)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">กลไกการสร้างปัจจัยที่ 5</text>
+          <g data-cue="1">
+            <rect x="55" y="74" width="230" height="140" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="170" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">ฐาน 4 ปัจจัย (16 รัน)</text>
+            <rect x="80" y="126" width="180" height="66" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="170" y="166" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">A   B   C   D</text>
+          </g>
+          <g data-cue="2">
+            <path d="M 295 144 L 345 144" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+            <polygon points="341,134 361,144 341,154" fill="#0284c7" />
+            <rect x="370" y="74" width="375" height="140" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="557" y="124" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">E = A × B × C × D</text>
+            <text x="557" y="176" text-anchor="middle" font-size="20" font-weight="700" fill="#0c4a6e">I = ABCDE (defining relation)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="115" y="236" width="570" height="64" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="275" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">effect E = effect ABCD → alias กัน</text>
+          </g>
+          <g data-cue="4">
+            <rect x="55" y="322" width="690" height="90" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="400" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">32 → 16 รัน แลกกับ E ปน ABCD</text>
+            <text x="400" y="392" text-anchor="middle" font-size="18" fill="#065f46">(ถ้า 4-way interaction ไม่มีผล → คุ้ม)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.2,0.48,0.71">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Resolution III · IV · V</text>
-          <rect x="60" y="115" width="215" height="235" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="167" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">Res III</text>
-          <text x="167" y="215" text-anchor="middle" font-size="18" fill="#334155">Main effects</text>
-          <text x="167" y="245" text-anchor="middle" font-size="18" fill="#334155">alias with 2fi</text>
-          <text x="167" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#64748b">Screening only</text>
-          <rect x="295" y="115" width="215" height="235" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="402" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Res IV</text>
-          <text x="402" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">Main effects</text>
-          <text x="402" y="245" text-anchor="middle" font-size="18" fill="#1e3a8a">clear of 2fi</text>
-          <text x="402" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">2fi alias 2fi</text>
-          <rect x="530" y="115" width="215" height="235" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="637" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Res V</text>
-          <text x="637" y="215" text-anchor="middle" font-size="18" fill="#1e3a8a">Main &amp; 2fi</text>
-          <text x="637" y="245" text-anchor="middle" font-size="18" fill="#1e3a8a">both clear</text>
-          <text x="637" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">More runs</text>
+          <g data-cue="1">
+            <text x="400" y="48" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">ดูจากคำที่สั้นที่สุดใน defining relation</text>
+          </g>
+          <g data-cue="2">
+            <rect x="60" y="78" width="680" height="96" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="90" y="118" font-size="21" font-weight="700" fill="#be123c">Resolution III · คำสั้นสุด 3</text>
+            <text x="90" y="152" font-size="19" fill="#881337">main effect ปนกับ 2fi → ใช้คัดปัจจัยเท่านั้น</text>
+          </g>
+          <g data-cue="3">
+            <rect x="60" y="194" width="680" height="96" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="90" y="234" font-size="21" font-weight="700" fill="#b45309">Resolution IV · คำสั้นสุด 4</text>
+            <text x="90" y="268" font-size="19" fill="#92400e">main effect ปลอด 2fi แต่ 2fi ปนกันเอง</text>
+          </g>
+          <g data-cue="4">
+            <rect x="60" y="310" width="680" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="90" y="350" font-size="21" font-weight="700" fill="#047857">Resolution V · คำสั้นสุด 5</text>
+            <text x="90" y="384" font-size="19" fill="#065f46">main effect และ 2fi แยกกันได้</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.07,0.15,0.59">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3 Questions Before Choosing</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Need 2-factor interactions? → Use Res IV+</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. What is the budget? → 7 factors Res IV = 16 runs</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Follow-up plan? → Screening → Full Factorial</text>
+          <text x="400" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">3 คำถามก่อนเลือกดีไซน์</text>
+          <g data-cue="1">
+            <rect x="60" y="70" width="680" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="90" y="114" font-size="20" font-weight="700" fill="#0369a1">1. ต้องรู้ interaction ไหม? ถ้าใช่ → Res IV ขึ้นไป</text>
+          </g>
+          <g data-cue="2">
+            <rect x="60" y="156" width="680" height="72" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="90" y="200" font-size="20" font-weight="700" fill="#047857">2. มีงบเท่าไร? Res IV ที่ 7 ปัจจัย = 16 รัน (ถูกมาก)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="60" y="242" width="680" height="72" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="90" y="286" font-size="20" font-weight="700" fill="#334155">3. จะทำต่อหรือไม่? screening แล้วต้องมีแผน follow-up</text>
+          </g>
+          <g data-cue="4">
+            <rect x="60" y="334" width="680" height="82" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="382" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">กับดัก: ใช้ Res III แล้วสรุป "ปัจจัยนี้มีผล" ทั้งที่อาจเป็น interaction</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.46,0.74">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Compare k = 7 Full vs Res IV cost (1,200 THB/run)</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Pick resolution &amp; runs for 9 factors with 2fi</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Plan: 16-run screen → 8-run full → confirm</text>
+          <text x="400" y="48" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">แบบฝึกหัด D4.1</text>
+          <g data-cue="1">
+            <rect x="55" y="78" width="690" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="134" font-size="19" font-weight="700" fill="#0369a1">1. k = 7: เทียบ full กับ Res IV แล้วคำนวณส่วนต่างงบ (รันละ 1,200 บาท)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="194" width="690" height="96" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="250" font-size="19" font-weight="700" fill="#0f172a">2. 9 ปัจจัย ต้องการดู interaction 2 ปัจจัย: ใช้ resolution ใด กี่รัน?</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="310" width="690" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="85" y="366" font-size="19" font-weight="700" fill="#047857">3. เขียนแผน 3 บรรทัด: screening 16 รัน → full factorial 8 รัน → ยืนยันผล</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.4,0.59">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Screening (Fractional) → Full Factorial → RSM</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Resolution III / IV / V controls what aliases with what</text>
+          <text x="400" y="48" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">สรุป D4.1</text>
+          <g data-cue="1">
+            <rect x="55" y="78" width="690" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="118" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">fractional = เลือก "ครึ่ง/เสี้ยว" ของมุมทั้งชุด</text>
+            <text x="400" y="152" text-anchor="middle" font-size="19" fill="#0c4a6e">ปัจจัยใหม่ = ผลคูณของปัจจัยฐาน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="194" width="690" height="96" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="400" y="234" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ยิ่งลดรันมาก ยิ่งปนกันมาก</text>
+            <text x="400" y="268" text-anchor="middle" font-size="19" fill="#92400e">Resolution III / IV / V บอกระดับการปน</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="310" width="690" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="366" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ใช้คัดปัจจัยก่อน → แล้วค่อย full factorial หรือ RSM</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-1' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.1: 5-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2⁷ = 128 · 2⁷⁻³ = 16 · Res IV · Aliasing</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <g data-cue="1">
+            <text x="400" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">เช็กความเข้าใจ 5 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="100" y="140" width="600" height="200" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="135" y="205" width="150" height="64" rx="32" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="210" y="245" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="325" y="205" width="150" height="64" rx="32" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="245" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">การคำนวณ</text>
+            <rect x="515" y="205" width="150" height="64" rx="32" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="590" y="245" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">การตีความ</text>
+          </g>
         </svg>
       )}
 
