@@ -533,7 +533,11 @@ export async function initDeck() {
       [data-cue-at][data-cue-step="3"] [data-cue="3"],
       [data-cue-at][data-cue-step="4"] [data-cue="4"],
       [data-cue-at][data-cue-step="5"] [data-cue="5"],
-      [data-cue-at][data-cue-step="6"] [data-cue="6"] {
+      [data-cue-at][data-cue-step="6"] [data-cue="6"],
+      [data-cue-at][data-cue-step="7"] [data-cue="7"],
+      [data-cue-at][data-cue-step="8"] [data-cue="8"],
+      [data-cue-at][data-cue-step="9"] [data-cue="9"],
+      [data-cue-at][data-cue-step="10"] [data-cue="10"] {
         opacity: 1;
         filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.35));
       }
