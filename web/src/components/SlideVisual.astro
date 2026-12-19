@@ -219,44 +219,44 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd3-2': {
     intro: {
-      alt: 'Contrast formula overview for computing main effects and interactions.',
-      caption: 'สูตร contrast เดียว: คำนวณ effect ของทุกปัจจัยและ interaction',
+      alt: 'Three-step flow: Run data (y) to One contrast formula to Effects of all factors plus interactions.',
+      caption: '3 ขั้นตอน: ข้อมูลรัน (y) → สูตร contrast สูตรเดียว → effect ของทุกปัจจัย + interaction',
     },
     '1': {
-      alt: 'Contrast formula: (Sum y+ minus Sum y-) divided by (n / 2), using product columns for AB.',
-      caption: 'Effect = (ผลรวม y ฝั่ง +1 − ผลรวม y ฝั่ง −1) ÷ (n / 2)',
+      alt: 'Contrast formula effect equals (Sum y on +1 side minus Sum y on -1 side) divided by (n/2), with +1 side and n labels, plus AB product column bar.',
+      caption: 'สูตร effect = (Σy ฝั่ง +1 − Σy ฝั่ง −1) ÷ (n/2) · interaction AB = coded A × coded B',
     },
     '2': {
-      alt: 'Hand calculation on weld data: A+ = 216.2 vs A- = 173.7; B+ = 206.4 vs B- = 183.5.',
-      caption: 'คำนวณมือ: ฝั่ง A+ = 216.2, A− = 173.7 · ฝั่ง B+ = 206.4, B− = 183.5',
+      alt: 'Hand calculation summary table for 3 rows: A (+216.2 vs -173.7), B (+206.4 vs -183.5), AB (+199.9 vs -190.0) with AB column + + - - - - + +.',
+      caption: 'สรุปคำนวณมือ: A (216.2 / 173.7) · B (206.4 / 183.5) · AB (199.9 / 190.0) พร้อมคอลัมน์ AB',
     },
     '3': {
-      alt: 'Full effect table showing Temperature A (+10.625 N) and Pressure B (+5.725 N) driving strength.',
-      caption: 'ตาราง effect: อุณหภูมิ A (+10.6 N) และแรงกด B (+5.7 N) ขับเคลื่อนแรงดึงชัด',
+      alt: 'Horizontal bar chart of 7 effect terms in N: A +10.625, B +5.725, C -0.525, AB +2.475, AC -0.075, BC +0.125, ABC -0.025.',
+      caption: 'แผนภูมิแท่ง 7 พจน์ (N): A +10.625 · B +5.725 · AB +2.475 · C −0.525 (AC, BC, ABC แทบไม่มีผล)',
     },
     '4': {
-      alt: 'Regression coefficient vs effect: Effect equals 2 times coefficient.',
-      caption: 'Effect = 2 × Coefficient (สัมประสิทธิ์คือการเปลี่ยนต่อ 1 หน่วย coded)',
+      alt: 'Comparison of Coefficient (1 coded unit change) versus Effect (full span -1 to +1 = 2 x Coefficient) with warning against misreading.',
+      caption: 'effect = 2 × สัมประสิทธิ์ (ระวังอ่านผิด → ผลใหญ่เป็น 2 เท่า หรือเล็กเป็นครึ่ง)',
     },
     '5': {
-      alt: 'Simulator S05 Contrast Effect Calculator showing mean 48.737 N and A contrast 42.500.',
-      caption: 'ตัวจำลอง S05: แก้ค่า y แล้วดู effect ที่ไวที่สุด (A = 10.625 N)',
+      alt: 'Calculator illustration cards: contrast formula, mean = 48.737 N, contrast A = 42.500 -> effect = 10.625 N, and prompt to edit y.',
+      caption: 'เครื่องคำนวณ: mean = 48.737 N · contrast A = 42.500 → effect = 10.625 N (ลองแก้ y ด้านล่าง)',
     },
     '6': {
-      alt: 'Pareto ranking of effects: A (10.6) > B (5.7) > AB (2.5) > C (0.5).',
-      caption: 'Pareto จัดลำดับ: A (10.6) → B (5.7) → AB (2.5) → C (0.5)',
+      alt: 'Pareto vertical bar chart: A 10.6, B 5.7, AB 2.5, C 0.5 with tuning notes and trap warning.',
+      caption: 'Pareto: A 10.6 → B 5.7 → AB 2.5 → C 0.5 (effect ใหญ่ ≠ ต้องเปลี่ยน: ดูทิศทางและช่วงจริง)',
     },
     '7': {
-      alt: 'Exercise: hand-calculate effect C (-0.525) and AC (-0.075), then test +10 N on run 7.',
-      caption: 'แบบฝึกหัด: คำนวณมือ effect C (−0.525) และ AC (−0.075)',
+      alt: 'Three exercise cards: hand-calculate effect C (+ side runs 2,4,6,8), hand-calculate AC (+ - + - - + - +), and add 10 N to run 7 in simulator.',
+      caption: 'แบบฝึกหัด 3 ข้อ: คำนวณมือ effect C และ AC แล้วเทียบตาราง · ทดลองเพิ่ม y รัน 7 ขึ้น 10 N',
     },
     summary: {
-      alt: 'Summary of contrast formula, product columns for interactions, and Effect = 2 x Coefficient.',
-      caption: 'สรุป: Contrast = ผลต่างสองฝั่งหาร n/2 · Effect = 2 × สัมประสิทธิ์',
+      alt: 'Three summary cards: contrast formula, interaction product column AB = A x B, and effect = 2 x coefficient with contrast keyword.',
+      caption: 'สรุป: effect = (Σ+ − Σ−) ÷ (n/2) · interaction = คอลัมน์ผลคูณ · effect = 2 × สัมประสิทธิ์',
     },
     quiz: {
-      alt: '6-question understanding check covering definition, calculation, and interpretation.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านโจทย์ให้ชัดว่าถามนิยาม คำนวณ หรือตีความ',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd3-3': {
@@ -2164,130 +2164,290 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd3-2' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.48,0.76">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
           <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: Contrast &amp; Effect Calculation</text>
-          <rect x="110" y="130" width="580" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">One Contrast Formula</text>
-          <text x="400" y="250" text-anchor="middle" font-size="19" fill="#334155">Computes every main effect &amp; interaction from demo data</text>
+          <g data-cue="1">
+            <rect x="45" y="135" width="195" height="185" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="142" y="205" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">ข้อมูลรัน (y)</text>
+            <text x="142" y="248" text-anchor="middle" font-size="18" fill="#475569">ค่าผลลัพธ์ทุกมุม</text>
+          </g>
+          <text x="260" y="235" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">→</text>
+          <g data-cue="2">
+            <rect x="280" y="135" width="235" height="185" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="397" y="205" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">สูตร contrast</text>
+            <text x="397" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#0284c7">สูตรเดียว</text>
+          </g>
+          <text x="535" y="235" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">→</text>
+          <g data-cue="3">
+            <rect x="555" y="135" width="205" height="185" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="657" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">effect ของ</text>
+            <text x="657" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ทุกปัจจัย</text>
+            <text x="657" y="264" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">+ interaction</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.57">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">The Contrast Formula</text>
-          <rect x="90" y="120" width="620" height="130" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">Effect = (Σ y₊ − Σ y₋) ÷ (n / 2)</text>
-          <rect x="140" y="285" width="520" height="90" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="400" y="338" text-anchor="middle" font-size="19" font-weight="600" fill="#0f172a">For interaction AB: multiply coded A × coded B</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สูตร Contrast</text>
+          <g data-cue="1">
+            <rect x="65" y="72" width="670" height="115" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="140" text-anchor="middle" font-size="28" font-weight="700" fill="#0369a1">effect = (Σy ฝั่ง +1 − Σy ฝั่ง −1) ÷ (n/2)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="208" width="380" height="86" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="255" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">ฝั่ง +1 = รันที่ปัจจัยอยู่ระดับสูง</text>
+            <rect x="465" y="208" width="270" height="86" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="600" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">n = จำนวนรันทั้งหมด</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="316" width="670" height="90" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="370" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">interaction: AB ของรัน = coded A × coded B (คอลัมน์ผลคูณ)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.28,0.54">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Hand Calculation (Weld Data, n = 8)</text>
-          <rect x="75" y="125" width="305" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="227" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect A</text>
-          <text x="227" y="218" text-anchor="middle" font-size="18" fill="#334155">Σ y₊ = 216.2 · Σ y₋ = 173.7</text>
-          <text x="227" y="265" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">(216.2 − 173.7) / 4 = +10.625 N</text>
-          <rect x="420" y="125" width="305" height="205" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" />
-          <text x="572" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect B</text>
-          <text x="572" y="218" text-anchor="middle" font-size="18" fill="#334155">Σ y₊ = 206.4 · Σ y₋ = 183.5</text>
-          <text x="572" y="265" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">(206.4 − 183.5) / 4 = +5.725 N</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุปการคำนวณมือ</text>
+          <g data-cue="1">
+            <rect x="45" y="78" width="710" height="92" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">A: ฝั่ง + (รัน 5–8) = 216.2 · ฝั่ง − (รัน 1–4) = 173.7</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="186" width="710" height="92" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="240" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">B: ฝั่ง + (รัน 3,4,7,8) = 206.4 · ฝั่ง − (รัน 1,2,5,6) = 183.5</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="294" width="710" height="122" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">AB: ฝั่ง + (รัน 1,2,7,8) = 199.9 · ฝั่ง − (รัน 3,4,5,6) = 190.0</text>
+            <text x="400" y="388" text-anchor="middle" font-size="21" font-weight="700" fill="#d97706">คอลัมน์ AB = + + − − − − + +</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.38,0.53,0.66">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Full Effect Table</text>
-          <rect x="110" y="110" width="580" height="260" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-          <text x="160" y="165" font-size="20" font-weight="700" fill="#1e3a8a">A (Temperature): +10.625 N (Strongest)</text>
-          <text x="160" y="220" font-size="20" font-weight="700" fill="#2563eb">B (Pressure): +5.725 N (Clear)</text>
-          <text x="160" y="275" font-size="20" font-weight="700" fill="#3b82f6">AB (Interaction): +2.475 N</text>
-          <text x="160" y="330" font-size="20" font-weight="600" fill="#64748b">C (Speed): −0.525 N (Minimal)</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Effect ทั้ง 7 พจน์ (N)</text>
+          {/* แกน 0 ที่ x = 230, scale = 42 px ต่อ 1 N (10.625 -> 446px) */}
+          <line x1="230" y1="62" x2="230" y2="418" stroke="#64748b" stroke-width="2" />
+          <g data-cue="1">
+            <text x="150" y="96" text-anchor="end" font-size="20" font-weight="700" fill="#0369a1">A</text>
+            <rect x="230" y="72" width="446" height="34" rx="6" fill="#0284c7" />
+            <text x="688" y="96" font-size="19" font-weight="700" fill="#0369a1">+10.625</text>
+          </g>
+          <g data-cue="2">
+            <text x="150" y="146" text-anchor="end" font-size="20" font-weight="700" fill="#0284c7">B</text>
+            <rect x="230" y="122" width="240" height="34" rx="6" fill="#0ea5e9" />
+            <text x="482" y="146" font-size="19" font-weight="700" fill="#0284c7">+5.725 (แรงขึ้น)</text>
+          </g>
+          <g data-cue="3">
+            <text x="150" y="196" text-anchor="end" font-size="20" font-weight="700" fill="#475569">C</text>
+            <rect x="208" y="172" width="22" height="34" rx="4" fill="#64748b" />
+            <text x="242" y="196" font-size="19" font-weight="700" fill="#475569">−0.525 (แทบไม่มีผล)</text>
+            <text x="150" y="246" text-anchor="end" font-size="20" font-weight="700" fill="#d97706">AB</text>
+            <rect x="230" y="222" width="104" height="34" rx="6" fill="#f59e0b" />
+            <text x="346" y="246" font-size="19" font-weight="700" fill="#b45309">+2.475 (เสริมกัน)</text>
+          </g>
+          <g data-cue="4">
+            <text x="150" y="296" text-anchor="end" font-size="19" font-weight="700" fill="#64748b">AC</text>
+            <rect x="226" y="274" width="4" height="30" rx="2" fill="#94a3b8" />
+            <text x="242" y="296" font-size="18" fill="#475569">−0.075 (ไม่มีผล)</text>
+            <text x="150" y="346" text-anchor="end" font-size="19" font-weight="700" fill="#64748b">BC</text>
+            <rect x="230" y="324" width="6" height="30" rx="2" fill="#94a3b8" />
+            <text x="248" y="346" font-size="18" fill="#475569">+0.125 (ไม่มีผล)</text>
+            <text x="150" y="396" text-anchor="end" font-size="19" font-weight="700" fill="#64748b">ABC</text>
+            <rect x="228" y="374" width="2" height="30" rx="1" fill="#94a3b8" />
+            <text x="242" y="396" font-size="18" fill="#475569">−0.025 (ไม่มีผล)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.41">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Effect vs Regression Coefficient</text>
-          <rect x="90" y="130" width="280" height="180" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-          <text x="230" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Coefficient (β)</text>
-          <text x="230" y="235" text-anchor="middle" font-size="18" fill="#334155">0 → +1 (1 coded unit)</text>
-          <rect x="430" y="130" width="280" height="180" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="570" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Effect = 2 × β</text>
-          <text x="570" y="235" text-anchor="middle" font-size="18" fill="#1d4ed8">−1 → +1 (full span)</text>
-          <text x="400" y="370" text-anchor="middle" font-size="18" fill="#334155">Always check whether software reports Effect or Coefficient</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">effect vs สัมประสิทธิ์</text>
+          <g data-cue="1">
+            <rect x="55" y="75" width="330" height="235" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="220" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">สัมประสิทธิ์</text>
+            <text x="220" y="154" text-anchor="middle" font-size="18" fill="#334155">y เปลี่ยนเท่าไรเมื่อ A เปลี่ยน</text>
+            <text x="220" y="182" text-anchor="middle" font-size="18" fill="#334155">1 หน่วย coded</text>
+            {/* สเกล -1 ... 0 ... +1 ช่วง 1 หน่วย */}
+            <line x1="100" y1="245" x2="340" y2="245" stroke="#94a3b8" stroke-width="3" />
+            <circle cx="100" cy="245" r="5" fill="#64748b" />
+            <circle cx="220" cy="245" r="6" fill="#0284c7" />
+            <circle cx="340" cy="245" r="6" fill="#0284c7" />
+            <line x1="220" y1="225" x2="340" y2="225" stroke="#0284c7" stroke-width="4" />
+            <text x="280" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#0284c7">1 หน่วย</text>
+            <text x="100" y="278" text-anchor="middle" font-size="18" fill="#475569">−1</text>
+            <text x="220" y="278" text-anchor="middle" font-size="18" fill="#475569">0</text>
+            <text x="340" y="278" text-anchor="middle" font-size="18" fill="#475569">+1</text>
+          </g>
+          <g data-cue="2">
+            <rect x="415" y="75" width="330" height="235" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="580" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">effect = 2 × สัมประสิทธิ์</text>
+            <text x="580" y="158" text-anchor="middle" font-size="19" font-weight="700" fill="#0284c7">ผลต่างปลายสองด้าน</text>
+            {/* สเกล -1 ... +1 ช่วง 2 หน่วย */}
+            <line x1="460" y1="245" x2="700" y2="245" stroke="#94a3b8" stroke-width="3" />
+            <circle cx="460" cy="245" r="6" fill="#0284c7" />
+            <circle cx="580" cy="245" r="5" fill="#64748b" />
+            <circle cx="700" cy="245" r="6" fill="#0284c7" />
+            <line x1="460" y1="225" x2="700" y2="225" stroke="#0369a1" stroke-width="4" />
+            <text x="580" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">2 หน่วย</text>
+            <text x="460" y="278" text-anchor="middle" font-size="18" fill="#0369a1">−1</text>
+            <text x="580" y="278" text-anchor="middle" font-size="18" fill="#475569">0</text>
+            <text x="700" y="278" text-anchor="middle" font-size="18" fill="#0369a1">+1</text>
+          </g>
+          <g data-cue="3">
+            <rect x="85" y="335" width="630" height="72" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="400" y="378" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">อ่านผิด → ผลใหญ่เป็น 2 เท่า หรือเล็กเป็นครึ่ง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.47,0.57">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S05 Simulator: Contrast Calculator</text>
-          <rect x="110" y="125" width="580" height="200" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Mean = 48.737 N · Contrast A = 42.500</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Edit y values below to see which effect responds fastest</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เครื่องคำนวณ S05</text>
+          <g data-cue="1">
+            <rect x="75" y="75" width="650" height="86" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="126" text-anchor="middle" font-size="23" font-weight="700" fill="#0369a1">effect = (Σ+ − Σ−) ÷ (n/2)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="75" y="182" width="265" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="207" y="226" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">mean</text>
+            <text x="207" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">48.737 N</text>
+          </g>
+          <g data-cue="3">
+            <rect x="360" y="182" width="365" height="110" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="542" y="224" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">contrast A = 42.500</text>
+            <text x="542" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#059669">→ effect = 10.625 N</text>
+          </g>
+          <rect x="135" y="325" width="530" height="65" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <text x="400" y="365" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ลองแก้ y แล้วดูว่า effect ไหนไวที่สุด</text>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '6' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.55">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Pareto: Prioritize Before Acting</text>
-          <rect x="140" y="115" width="480" height="45" rx="6" fill="#1d4ed8" />
-          <text x="155" y="145" font-size="19" font-weight="700" fill="#ffffff">A: 10.6 N</text>
-          <rect x="140" y="180" width="260" height="45" rx="6" fill="#2563eb" />
-          <text x="155" y="210" font-size="19" font-weight="700" fill="#ffffff">B: 5.7 N</text>
-          <rect x="140" y="245" width="120" height="45" rx="6" fill="#60a5fa" />
-          <text x="275" y="275" font-size="19" font-weight="700" fill="#1e3a8a">AB: 2.5 N</text>
-          <rect x="140" y="310" width="30" height="45" rx="6" fill="#94a3b8" />
-          <text x="185" y="340" font-size="19" font-weight="700" fill="#475569">C: 0.5 N</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Pareto จัดลำดับ effect</text>
+          <line x1="70" y1="275" x2="430" y2="275" stroke="#64748b" stroke-width="2" />
+          <g data-cue="1">
+            {/* A 10.6 -> h=180, B 5.7 -> h=97, AB 2.5 -> h=42, C 0.5 -> h=9 */}
+            <rect x="95" y="95" width="60" height="180" rx="6" fill="#0284c7" />
+            <text x="125" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">10.6</text>
+            <text x="125" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">A</text>
+
+            <rect x="180" y="178" width="60" height="97" rx="6" fill="#0ea5e9" />
+            <text x="210" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#0284c7">5.7</text>
+            <text x="210" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">B</text>
+
+            <rect x="265" y="233" width="60" height="42" rx="6" fill="#f59e0b" />
+            <text x="295" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">2.5</text>
+            <text x="295" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">AB</text>
+
+            <rect x="350" y="266" width="60" height="9" rx="3" fill="#94a3b8" />
+            <text x="380" y="255" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">0.5</text>
+            <text x="380" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">C</text>
+          </g>
+          <g data-cue="2">
+            <rect x="455" y="90" width="305" height="82" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <text x="607" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#475569">จูน C ไม่เกิดอะไร</text>
+            <rect x="455" y="192" width="305" height="106" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="607" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">จูน A+B พร้อมกัน</text>
+            <text x="607" y="268" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">ได้ผลมากกว่าจูนแยก</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="335" width="670" height="75" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="400" y="380" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">effect ใหญ่ ≠ ต้องเปลี่ยน: ดูทิศทาง (+/−) และช่วงที่ทำได้จริง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === '7' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.38,0.65">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S05 Exercise</text>
-          <rect x="100" y="120" width="600" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="140" y="180" font-size="20" font-weight="700" fill="#1e3a8a">1. Compute Effect C by hand (−0.525)</text>
-          <text x="140" y="235" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute Effect AC (−0.075)</text>
-          <text x="140" y="290" font-size="20" font-weight="700" fill="#334155">3. Add +10 N to Run 7 in simulator</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด S05</text>
+          <g data-cue="1">
+            <rect x="55" y="74" width="690" height="96" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="90" y="130" font-size="22" font-weight="700" fill="#0369a1">1.</text>
+            <text x="130" y="128" font-size="20" font-weight="700" fill="#0f172a">คำนวณ effect C ด้วยมือ (ฝั่ง + คือรัน 2,4,6,8) แล้วเทียบกับตาราง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="190" width="690" height="96" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="90" y="246" font-size="22" font-weight="700" fill="#0369a1">2.</text>
+            <text x="130" y="244" font-size="20" font-weight="700" fill="#0f172a">คำนวณ effect AC จากคอลัมน์ + − + − − + − + แล้วตรวจกับตาราง</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="306" width="690" height="104" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="90" y="366" font-size="22" font-weight="700" fill="#047857">3.</text>
+            <text x="130" y="350" font-size="20" font-weight="700" fill="#0f172a">ใช้ตัวจำลอง: เพิ่ม y ของรัน 7 ขึ้น 10 N</text>
+            <text x="130" y="382" font-size="19" fill="#047857">→ effect ไหนเปลี่ยนมากสุด เพราะอะไร</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.3,0.5">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2 One-Page Summary</text>
-          <rect x="90" y="125" width="620" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Effect = (Σ y₊ − Σ y₋) ÷ (n / 2)</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Product columns for interactions · Effect = 2 × Coefficient</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D3.2: Contrast &amp; Effect</text>
+          <g data-cue="1">
+            <rect x="65" y="76" width="670" height="90" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="129" text-anchor="middle" font-size="23" font-weight="700" fill="#0369a1">effect = (Σ+ − Σ−) ÷ (n/2)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="186" width="670" height="90" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="239" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">interaction = คอลัมน์ผลคูณ เช่น AB = A×B</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="296" width="670" height="114" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="344" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">effect = 2 × สัมประสิทธิ์ (coefficient = เปลี่ยนต่อ 1 หน่วย coded)</text>
+            <text x="400" y="384" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">คำสำคัญ: contrast</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd3-2' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D3.2: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Definition · Calculation · Interpretation</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D3.2</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
