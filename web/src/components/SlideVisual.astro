@@ -371,44 +371,44 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd4-3': {
     intro: {
-      alt: '10-factor screening game overview: 2^(10-6) = 16 runs (Resolution III) to find 3 true factors amid alias traps.',
-      caption: 'เกมคัดปัจจัย 10 ตัวใน 16 รัน (2^(10-6) Res III): หา 3 ตัวจริงให้เจอโดยไม่หลงตัวลวง',
+      alt: 'Plating line Ra issue: 10 factors in 16 runs as a screening game to complete.',
+      caption: 'ไลน์ชุบผิว · Ra สูง: 10 ปัจจัย แต่มีเวลาแค่ 16 รัน — เกมคัดปัจจัยที่ต้องเล่นให้จบ',
     },
     '1': {
-      alt: 'Plating line Ra problem with 10 factors in 16 runs using generators E=ABC, F=BCD, G=ACD, H=ABD, I=ABCD, J=AB (Res III).',
-      caption: 'สถานการณ์ไลน์ชุบผิว: 10 ปัจจัยใน 16 รัน (Res III) โดย J = AB ทำให้เกิดคำสั้น ABJ',
+      alt: '10 suspected plating factors (bath temp, concentration, time, agitation, pH, additives, etc.) in a 2^(10-6) = 16 runs (resolution III) design under limited budget.',
+      caption: '10 ปัจจัยที่สงสัย (อุณหภูมิ baths, ความเข้มข้น, เวลา, การกวน, pH, สารเติมแต่ง, ฯลฯ) · ดีไซน์ 2^(10−6) = 16 รัน (resolution III)',
     },
     sim: {
-      alt: 'S09 Screening Miner game: analyze 16-run effects and pick the 3 true factors within the screening budget.',
-      caption: 'ตัวจำลอง S09: วิเคราะห์ผล 16 รันและเลือก 3 ปัจจัยจริงให้ถูกโดยไม่ติดกับดักตัวลวง',
+      alt: 'Screening Miner game: 10 factors in 16 runs with 3 true factors changing Ra, resolution III decoy warning, and 16-run data table below.',
+      caption: 'เกม Screening Miner: 10 ปัจจัย · 16 รัน (มีปัจจัยจริง 3 ตัว) · ระวังตัวลวงจาก resolution III',
     },
     '2': {
-      alt: '16-run effect results: A = -0.654, F = -0.512, J = +0.458, G = +0.381, while B, C, D, E, H, I are near noise (±0.03).',
-      caption: 'ผลจาก 16 รัน: A (−0.654), F (−0.512), J (+0.458), G (+0.381) · ที่เหลือระดับ noise',
+      alt: 'Horizontal effect bar chart in um: A (-0.654), F (-0.512), G (+0.381), J (+0.458), and B C D E H I near noise (±0.03).',
+      caption: 'ผลจาก 16 รัน (µm): A (−0.654), F (−0.512), G (+0.381), J (+0.458) และกลุ่ม noise ±0.03',
     },
     '3': {
-      alt: 'Effect ranking shows A, F, J as top 3, but the true active factors are A, F, G.',
-      caption: 'เรียงตามขนาดได้ A, F, J แต่คำตอบจริงคือ A, F, G — อย่าเชื่อขนาด effect เพียงอย่างเดียว',
+      alt: 'Comparison between ranking by effect size (A, F, J) and true active factors (A, F, G), warning that J is rank 3 instead of G.',
+      caption: 'เรียงตามขนาดได้ A, F, J แต่คำตอบจริงคือ A, F, G — ความจริงรู้ได้จากการทดลองยืนยันภายหลังเท่านั้น',
     },
     '4': {
-      alt: 'Decoy explanation: J = AB aliases with C x E (+0.44 um), making J look large even though J has no real effect.',
-      caption: 'ตัวลวง J: คอลัมน์ J = A×B ปนกับ C×E (+0.44 µm) ทำให้ J ดูใหญ่ทั้งที่ไม่มีผลจริง',
+      alt: 'Decoy explanation: J = A x B aliases with C x E (+0.44 um), so read effect of J equals C x E rather than J itself.',
+      caption: 'ตัวลวง J = A×B alias กับ C×E (+0.44 µm จริง): effect ใหญ่ ≠ ปัจจัยนั้นมีผล',
     },
     '5': {
-      alt: '3-step follow-up plan: 8-run full factorial on A, F, G; 16-run foldover or mini factorial on C, E, J; then RSM (D5).',
-      caption: 'แผน 3 ขั้นต่อจาก screening: ยืนยัน A,F,G (8 รัน) → แยกตัวลวง C,E,J → ต่อยอดด้วย RSM',
+      alt: '3-step follow-up ladder: 1) 2^3 full factorial on A, F, G (8 runs), 2) 16-run foldover or mini factorial on C, E, J, 3) RSM (D5), avoiding the trap of fixing J.',
+      caption: 'แผน 3 ขั้น: ยืนยัน 2³ (8 รัน) → แยกตัวลวง (foldover 16 รัน) → RSM (D5)',
     },
     '6': {
-      alt: 'Exercise guide: score 3/3 in Screening Miner, compute J effect (+0.458) by hand, and write a 5-line confirmation plan.',
-      caption: 'แบบฝึกหัด: เล่นให้ได้ 3/3 คำนวณ effect J ด้วยมือ (+0.458) และเขียนแผนยืนยัน 5 บรรทัด',
+      alt: '3-part exercise: score 3/3 without decoys, hand-calculate J effect from 16 runs against +0.458, and write a 5-line confirmation plan.',
+      caption: 'โจทย์ 3 ข้อ: เล่นเกมให้ได้ 3/3 · คำนวณมือ effect J เทียบกับ +0.458 · เขียนแผนยืนยันผล 5 บรรทัด',
     },
     summary: {
-      alt: 'Summary of D4.3: Res III screening finds candidate alias groups; always confirm before tuning the production line.',
-      caption: 'สรุป: Res III ใช้คัดผู้ต้องสงสัยเท่านั้น ต้องยืนยันผลก่อนปรับไลน์จริงเสมอ',
+      alt: 'Summary of D4.3: 2^(10-6) 16 runs is resolution III, dataset has 3 true factors (A, F, G) plus 1 decoy, and screening is for filtering not concluding.',
+      caption: 'สรุป: 2^(10−6) 16 รัน = resolution III · ปัจจัยจริง 3 ตัว (A, F, G) + ตัวลวง 1 ตัว · Screening ใช้ "คัด" ไม่ใช่ "สรุป"',
     },
     quiz: {
-      alt: '6-question understanding check covering 2^(10-6) = 16 runs, alias decoy J, foldover, and false positives.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านตัวลวง alias, การทำ foldover และต้นทุนของการเลือกตัวเกิน',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd5-1': {
@@ -3181,138 +3181,260 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd4-3' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.33,0.75">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: 10-Factor Screening Game</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">2¹⁰⁻⁶ = 16 Runs (Resolution III)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Find the 3 true factors amid 10 suspects &amp; alias decoys</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Budget: 16 screening runs + follow-up</text>
+          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: เกมคัดปัจจัย</text>
+          <g data-cue="1">
+            <rect x="60" y="130" width="200" height="170" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="160" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">ไลน์ชุบผิว</text>
+            <text x="160" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#9f1239">Ra สูง</text>
+          </g>
+          <g data-cue="2">
+            <text x="282" y="223" text-anchor="middle" font-size="28" font-weight="700" fill="#64748b">→</text>
+            <rect x="304" y="130" width="210" height="170" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="409" y="196" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">10 ปัจจัย</text>
+            <text x="409" y="236" text-anchor="middle" font-size="19" font-weight="700" fill="#0284c7">แต่มีเวลาแค่</text>
+            <text x="409" y="268" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">16 รัน</text>
+          </g>
+          <g data-cue="3">
+            <text x="536" y="223" text-anchor="middle" font-size="28" font-weight="700" fill="#64748b">→</text>
+            <rect x="558" y="130" width="182" height="170" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="649" y="196" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">เกมคัดปัจจัย</text>
+            <text x="649" y="238" text-anchor="middle" font-size="20" font-weight="700" fill="#065f46">ที่ต้องเล่น</text>
+            <text x="649" y="270" text-anchor="middle" font-size="20" font-weight="700" fill="#065f46">ให้จบ</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.39">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Plating Line Ra: 2¹⁰⁻⁶ Generators</text>
-          <rect x="90" y="110" width="620" height="240" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="140" y="165" font-size="20" font-weight="700" fill="#1e3a8a">E = ABC · F = BCD · G = ACD</text>
-          <text x="140" y="215" font-size="20" font-weight="700" fill="#1e3a8a">H = ABD · I = ABCD</text>
-          <text x="140" y="270" font-size="20" font-weight="700" fill="#1d4ed8">J = AB  →  Shortest word ABJ (Res III)</text>
-          <text x="140" y="318" font-size="18" fill="#475569">10 factors packed into 16 runs (1,024 → 16)</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สถานการณ์: ไลน์ชุบผิว</text>
+          <g data-cue="1">
+            <rect x="55" y="78" width="380" height="325" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="245" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">ปัจจัยที่สงสัย: 10 ปัจจัย</text>
+            <text x="85" y="162" font-size="19" fill="#334155">• อุณหภูมิ baths</text>
+            <text x="85" y="198" font-size="19" fill="#334155">• ความเข้มข้น</text>
+            <text x="85" y="234" font-size="19" fill="#334155">• เวลา</text>
+            <text x="85" y="270" font-size="19" fill="#334155">• การกวน</text>
+            <text x="85" y="306" font-size="19" fill="#334155">• pH</text>
+            <text x="85" y="342" font-size="19" fill="#334155">• สารเติมแต่ง · ฯลฯ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="465" y="78" width="280" height="90" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="605" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">งบประมาณจำกัด</text>
+            <rect x="465" y="190" width="280" height="213" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="605" y="246" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">ดีไซน์ที่เลือก</text>
+            <text x="605" y="294" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">2^(10−6) = 16 รัน</text>
+            <text x="605" y="340" text-anchor="middle" font-size="21" font-weight="700" fill="#0284c7">(resolution III)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.59">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S09 Simulator: Screening Miner</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Inspect 16-Run Effects &amp; Pick 3 Active Factors</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Watch out for alias decoys before spending follow-up budget</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เกม Screening Miner</text>
+          <g data-cue="1">
+            <rect x="65" y="76" width="670" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="122" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">10 ปัจจัย · 16 รัน</text>
+            <text x="400" y="166" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">มีปัจจัยจริง 3 ตัวที่ทำให้ Ra เปลี่ยน</text>
+            <text x="400" y="198" text-anchor="middle" font-size="19" fill="#334155">เลือกให้ครบ 3 แล้วกดตรวจ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="242" width="670" height="78" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="288" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">⚠ ระวังตัวลวงจาก resolution III · ยังไม่เฉลย</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="340" width="670" height="74" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="400" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">ข้อมูล 16 รันอยู่ในตารางด้านล่าง</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.3,0.45,0.8">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">16-Run Effect Results (µm)</text>
-          <rect x="120" y="105" width="460" height="45" rx="6" fill="#1d4ed8" />
-          <text x="135" y="135" font-size="19" font-weight="700" fill="#ffffff">A: −0.654 µm</text>
-          <rect x="120" y="165" width="360" height="45" rx="6" fill="#2563eb" />
-          <text x="135" y="195" font-size="19" font-weight="700" fill="#ffffff">F: −0.512 µm</text>
-          <rect x="120" y="225" width="320" height="45" rx="6" fill="#64748b" />
-          <text x="135" y="255" font-size="19" font-weight="700" fill="#ffffff">J: +0.458 µm (Decoy!)</text>
-          <rect x="120" y="285" width="270" height="45" rx="6" fill="#3b82f6" />
-          <text x="135" y="315" font-size="19" font-weight="700" fill="#ffffff">G: +0.381 µm</text>
-          <rect x="120" y="345" width="40" height="45" rx="6" fill="#cbd5e1" />
-          <text x="175" y="375" font-size="18" font-weight="700" fill="#475569">B, C, D, E, H, I: ±0.03 (noise)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ผล effect จาก 16 รัน (µm)</text>
+          <line x1="430" y1="68" x2="430" y2="410" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" />
+          <text x="430" y="432" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">0</text>
+          <g data-cue="1">
+            <rect x="194" y="84" width="236" height="46" rx="6" fill="#059669" />
+            <text x="182" y="104" text-anchor="end" font-size="18" font-weight="700" fill="#047857">A อุณหภูมิอ่างชุบ</text>
+            <text x="182" y="126" text-anchor="end" font-size="18" font-weight="700" fill="#047857">−0.654</text>
+            <text x="444" y="114" font-size="18" font-weight="700" fill="#047857">ผิวดีขึ้นชัด</text>
+          </g>
+          <g data-cue="2">
+            <rect x="246" y="150" width="184" height="46" rx="6" fill="#0284c7" />
+            <text x="234" y="180" text-anchor="end" font-size="18" font-weight="700" fill="#0369a1">F ปริมาณสารเติมแต่ง −0.512</text>
+            <text x="444" y="180" font-size="18" font-weight="700" fill="#0369a1">ผิวดีขึ้น</text>
+          </g>
+          <g data-cue="3">
+            <rect x="430" y="216" width="137" height="46" rx="6" fill="#e11d48" />
+            <text x="418" y="246" text-anchor="end" font-size="18" font-weight="700" fill="#be123c">G ความหนาแน่นกระแส</text>
+            <text x="578" y="246" font-size="18" font-weight="700" fill="#be123c">+0.381 (ผิวแย่ลง)</text>
+            <rect x="430" y="282" width="165" height="46" rx="6" fill="#d97706" />
+            <text x="418" y="312" text-anchor="end" font-size="18" font-weight="700" fill="#b45309">J ตำแหน่งชิ้นงานในแร็ค</text>
+            <text x="606" y="304" font-size="18" font-weight="700" fill="#b45309">+0.458</text>
+            <text x="606" y="326" font-size="18" font-weight="700" fill="#b45309">(ดูใหญ่ แต่ต้องระวัง)</text>
+          </g>
+          <g data-cue="4">
+            <rect x="419" y="348" width="22" height="42" rx="4" fill="#94a3b8" />
+            <text x="454" y="376" font-size="18" font-weight="700" fill="#475569">B C D E H I ≈ ±0.03 (noise)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.54">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Ranking vs Reality</text>
-          <rect x="80" y="125" width="280" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="220" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Top 3 by |Effect|</text>
-          <text x="220" y="235" text-anchor="middle" font-size="34" font-weight="700" fill="#334155">A, F, J</text>
-          <text x="220" y="285" text-anchor="middle" font-size="17" fill="#64748b">J is a false positive</text>
-          <text x="400" y="232" text-anchor="middle" font-size="32" font-weight="700" fill="#2563eb">≠</text>
-          <rect x="440" y="125" width="280" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="580" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">True Active Factors</text>
-          <text x="580" y="235" text-anchor="middle" font-size="34" font-weight="700" fill="#1d4ed8">A, F, G</text>
-          <text x="580" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Confirmed by follow-up</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เรียงตามขนาด vs คำตอบจริง</text>
+          <g data-cue="1">
+            <rect x="55" y="78" width="320" height="165" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="215" y="116" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ถ้าเชื่อขนาดอย่างเดียว</text>
+            <text x="215" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">เรียงตามขนาด effect ได้:</text>
+            <text x="215" y="212" text-anchor="middle" font-size="32" font-weight="700" fill="#d97706">A, F, J</text>
+          </g>
+          <g data-cue="2">
+            <text x="400" y="172" text-anchor="middle" font-size="30" font-weight="700" fill="#64748b">≠</text>
+            <rect x="425" y="78" width="320" height="165" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="585" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">คำตอบจริง:</text>
+            <text x="585" y="196" text-anchor="middle" font-size="34" font-weight="700" fill="#059669">A, F, G</text>
+            <rect x="55" y="264" width="690" height="66" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="304" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">⚠ effect ใหญ่อันดับ 3 คือ J ไม่ใช่ G → ลงทุนผิดตัว</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="348" width="690" height="68" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="389" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ความจริงรู้ได้จากการทดลองยืนยันภายหลังเท่านั้น</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.17,0.5">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Why J Looks Large: J = AB = CE</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Real interaction C × E = +0.44 µm</text>
-          <text x="400" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">J aliases with C × E in this Res III design</text>
-          <text x="400" y="290" text-anchor="middle" font-size="18" fill="#475569">Large effect in Res III means “something in this alias group”</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ทำไม J ดูใหญ่ (ตัวลวง)</text>
+          <g data-cue="1">
+            <rect x="65" y="72" width="230" height="82" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="180" y="121" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">J = A × B</text>
+            <text x="335" y="121" text-anchor="middle" font-size="28" font-weight="700" fill="#d97706">↔</text>
+            <rect x="375" y="72" width="360" height="82" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="555" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">J alias กับ C×E</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="176" width="670" height="126" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="220" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">C×E = +0.44 µm จริง (สารสองตัวทำปฏิกิริยากัน)</text>
+            <text x="400" y="272" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">effect ที่อ่านได้ของ J = ผลของ C×E (ไม่ใช่ของ J)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="324" width="670" height="90" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="362" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">effect ใหญ่ ≠ ปัจจัยนั้นมีผล</text>
+            <text x="400" y="394" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">มีอะไรบางอย่างในกลุ่ม alias มีผล และยังไม่รู้ว่าตัวไหน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.28,0.51,0.76">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3-Step Follow-Up Plan</text>
-          <rect x="60" y="130" width="205" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="162" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Confirm</text>
-          <text x="162" y="230" text-anchor="middle" font-size="18" fill="#1e3a8a">2³ on A, F, G (8 runs)</text>
-          <text x="290" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
-          <rect x="315" y="130" width="205" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="417" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">2. De-alias</text>
-          <text x="417" y="230" text-anchor="middle" font-size="18" fill="#334155">Foldover or C, E, J</text>
-          <text x="545" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">→</text>
-          <rect x="570" y="130" width="170" height="190" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="655" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">3. RSM (D5)</text>
-          <text x="655" y="230" text-anchor="middle" font-size="18" fill="#334155">Optimize 2–3</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แผน 3 ขั้นต่อจาก Screening</text>
+          <g data-cue="1">
+            <rect x="55" y="64" width="690" height="78" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="110" font-size="19" font-weight="700" fill="#0369a1">1. ยืนยัน: full factorial 2³ กับ A, F, G (8 รัน) ตรวจ main effect + interaction</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="156" width="690" height="78" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="80" y="202" font-size="19" font-weight="700" fill="#0f172a">2. แยกตัวลวง: foldover 16 รันของชุดเดิม หรือ full factorial เล็ก ๆ กับ C, E, J</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="248" width="690" height="78" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="80" y="294" font-size="19" font-weight="700" fill="#047857">3. หาจุดที่เหมาะสม: เหลือ 2–3 ปัจจัย → RSM (D5)</text>
+          </g>
+          <g data-cue="4">
+            <rect x="55" y="346" width="690" height="72" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="389" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">⚠ กับดัก: ใช้ผล screening สรุปว่า "J ต้องแก้"</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === '6' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.45,0.83">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Score 3/3 in Screening Miner without decoys</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Compute J effect (+0.458) by hand from 16 runs</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Write a 5-line confirmation plan (runs &amp; budget)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D4.3</text>
+          <g data-cue="1">
+            <rect x="55" y="74" width="690" height="94" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="114" font-size="19" font-weight="700" fill="#0369a1">1. เล่นเกมให้ได้ 3/3 โดยไม่เลือกตัวลวง</text>
+            <text x="110" y="148" font-size="19" fill="#334155">แล้วบันทึกว่าใช้เกณฑ์อะไรตัดสิน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="186" width="690" height="104" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="228" font-size="19" font-weight="700" fill="#0369a1">2. คำนวณด้วยมือ: effect ของ J = เฉลี่ยฝั่ง J+ ลบ เฉลี่ยฝั่ง J−</text>
+            <text x="110" y="264" font-size="19" fill="#334155">(ใช้ตาราง 16 รัน) เทียบกับ +0.458</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="308" width="690" height="94" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="85" y="362" font-size="19" font-weight="700" fill="#047857">3. เขียนแผนยืนยันผล 5 บรรทัด: จำนวนรัน · งบ · เวลา</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.36,0.72">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Res III Screening Finds Candidate Alias Groups</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Always confirm with full factorial or foldover before tuning</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D4.3</text>
+          <g data-cue="1">
+            <rect x="55" y="72" width="690" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="112" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">2^(10−6) 16 รัน = resolution III</text>
+            <text x="400" y="146" text-anchor="middle" font-size="19" fill="#334155">main effect ทุกตัวปนกับ interaction 2 ปัจจัย</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="186" width="690" height="108" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="226" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ข้อมูลชุดนี้: ปัจจัยจริง 3 ตัว (A, F, G) + ตัวลวง 1 ตัว</text>
+            <text x="400" y="262" text-anchor="middle" font-size="18" fill="#334155">(ดูใหญ่เพราะ interaction ของปัจจัยอื่นปนเข้ามา)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="312" width="690" height="88" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="364" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">Screening ใช้ "คัด" ไม่ใช่ "สรุป"</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-3' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.3: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">2¹⁰⁻⁶ · Alias Decoy J · Foldover · False Positive</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D4.3</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
