@@ -583,36 +583,36 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd6-3': {
     intro: {
-      alt: 'Capstone Phase 3-4 overview: optimize to (206 C, 83.5 MPa), confirm run within ±2SD, lift Cpk(JEDEC) from 0.857 to 1.669.',
-      caption: 'D6.3 เฟส 3–4: เลือกจุดตั้ง 206 °C / 83.5 MPa → confirm run → Cpk(JEDEC) เพิ่มจาก 0.857 เป็น 1.669',
+      alt: 'Two-phase flow from Phase 3 select operating settings to Phase 4 confirm run and report, targeting passing Cpk(JEDEC), with note balancing warpage against cycle time.',
+      caption: 'D6.3 เฟส 3–4: เลือกจุดตั้ง → confirm run + รายงาน · ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบ',
     },
     '1': {
-      alt: 'Phase 3 operating window: x1 = 0.30 (206 C, window 205-207 C), x2 = 0.23 (83.5 MPa), warpage 11.96 mm, cycle time 31.4 s.',
-      caption: 'เฟส 3: จุดตั้ง 206 °C (ช่วง 205–207 °C) และ 83.5 MPa ให้ warpage 11.96 mm · เวลารอบ 31.4 s',
+      alt: 'Recommended point from S12 (warpage weight 0.7) at (x1, x2) approx (0.30, 0.23), predicted warpage 11.96 mm (<= 12.0) and cycle time 31.4 s (<= 33), reported as range x1 0.25-0.35 (205-207 C).',
+      caption: 'เฟส 3: (x₁, x₂) ≈ (0.30, 0.23) → warpage 11.96 mm · เวลารอบ 31.4 s · รายงานเป็นช่วง 205–207 °C',
     },
     '2': {
-      alt: 'Phase 4 confirm run and Cpk(JEDEC): 3-5 trials within ±2SD, 20-piece mean 10.0000 mm, SD 0.03995 mm, Cpk(JEDEC) = 1.669 (passes >= 1.50).',
-      caption: 'เฟส 4: confirm run ผ่าน ±2SD · วัด 20 ชิ้นได้ mean 10.0000, SD 0.03995 ⇒ Cpk(JEDEC) = 1.669',
+      alt: 'Before vs after comparison: mean 10.10 to 10.00 (fixed centering), SD 0.0389 to 0.03995 (spread unchanged), Cpk(JEDEC) 0.857 to 1.669, with note that reducing variation requires a separate project.',
+      caption: 'เฟส 4: mean 10.10 → 10.00 · SD 0.0389 → 0.03995 · Cpk(JEDEC) 0.857 → 1.669 (ลด variation ต้องทำอีกโครงการ)',
     },
     sim: {
-      alt: 'S13 Cpk(JEDEC) Calculator simulator: compare baseline Cpk(JEDEC) 0.857 (mean 10.10) against post-DOE Cpk(JEDEC) 1.669 (mean 10.00).',
-      caption: 'ตัวจำลอง S13: เทียบกราฟก่อนปรับ (Cpk(JEDEC) 0.857) กับหลังปรับศูนย์ (Cpk(JEDEC) 1.669)',
+      alt: 'S13 simulator diagram: toggle between baseline and confirm, adjust sample size n, view mean, SD, Cpk(JEDEC), and defect chance vs curve area, showing post-adjustment mean on target and passing Cpk(JEDEC).',
+      caption: 'ตัวจำลอง S13: สลับก่อนปรับ/หลังปรับ + ปรับ n → ดูค่าเฉลี่ย · SD · Cpk(JEDEC) และโอกาสเจอของเสีย',
     },
     '3': {
-      alt: '8-section DOE report structure: problem, baseline, 10 factors, design, effects/contour, confirm run, business impact, next steps.',
-      caption: 'รายงาน DOE 8 หัวข้อ: ปัญหา → baseline → ปัจจัย → ดีไซน์ → ผล → confirm → ผลธุรกิจ → ขั้นต่อไป',
+      alt: '8-section DOE report in a 2x4 table: 1 problem and impact, 2 baseline, 3 10 factors, 4 design, 5 results, 6 confirm run, 7 business outcome, 8 limitations and next steps.',
+      caption: 'รายงาน DOE 8 หัวข้อ: ปัญหา → baseline → ปัจจัย 10 ตัว → ดีไซน์ → ผล → confirm run → ผลธุรกิจ → ข้อจำกัด',
     },
     '4': {
-      alt: 'DOE course map D1 to D6: mindset and planning (D1-D2), factorial and alias (D3-D4), RSM (D5), capstone and report (D6).',
-      caption: 'สรุปหลักสูตร D1–D6: คิดเป็น DOE → factorial/fractional → RSM → ทำโครงการจบวงจร',
+      alt: 'Three next steps: 1 pick a line problem and follow 4 phases, 2 write the 8-section DOE report for this case with 2 limitations, 3 propose a next project to reduce variation.',
+      caption: 'ขั้นต่อไปของคุณ: เลือกปัญหาในไลน์ทำ 4 เฟส · เขียนรายงาน 8 หัวข้อ · เสนอโครงการลด variation',
     },
     summary: {
-      alt: 'Summary of D6.3: centering lifted Cpk(JEDEC) to 1.669; next project targets variation (SD) reduction with full 8-section documentation.',
-      caption: 'สรุป: การปรับศูนย์ดัน Cpk(JEDEC) เป็น 1.669 · โครงการถัดไปมุ่งลด SD พร้อมรายงานครบ 8 หัวข้อ',
+      alt: 'Three summary cards: run confirm at chosen point and measure fresh Cpk(JEDEC), case lifted Cpk(JEDEC) 0.857 to 1.669 (mean 10.1000 to 10.0000, SD 0.0389 to 0.03995), and 8-section DOE report.',
+      caption: 'สรุป D6.3: รันยืนยันที่จุดจริง → Cpk(JEDEC) 0.857 → 1.669 · รายงาน DOE 8 หัวข้อ',
     },
     quiz: {
-      alt: '6-question understanding check covering Phase 3-4 settings, Cpk(JEDEC) 1.669, centering vs SD, and 8-section report.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: ค่าตั้งเฟส 3–4, Cpk(JEDEC) 1.669, การแก้เยื้องศูนย์ และรายงาน 8 หัวข้อ',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
 };
@@ -4491,111 +4491,219 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd6-3' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.31,0.55">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: Phase 3–4 Optimize, Confirm &amp; Report</text>
-          <rect x="80" y="125" width="260" height="205" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="210" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Baseline</text>
-          <text x="210" y="235" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">Cpk(JEDEC) 0.857</text>
-          <text x="210" y="285" text-anchor="middle" font-size="17" fill="#64748b">Mean 10.10 mm</text>
-          <text x="400" y="232" text-anchor="middle" font-size="36" font-weight="700" fill="#2563eb">→</text>
-          <rect x="460" y="125" width="260" height="205" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="590" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Post-DOE (20 pcs)</text>
-          <text x="590" y="235" text-anchor="middle" font-size="30" font-weight="700" fill="#1d4ed8">Cpk(JEDEC) 1.669</text>
-          <text x="590" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Centered 10.00 mm</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: เฟส 3–4</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="290" height="92" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="190" y="122" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">เฟส 3: เลือกจุดตั้ง</text>
+            <line x1="345" y1="114" x2="395" y2="114" stroke="#0284c7" stroke-width="3" />
+            <polygon points="395,107 410,114 395,121" fill="#0284c7" />
+            <rect x="420" y="68" width="335" height="92" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="587" y="122" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">เฟส 4: confirm run + รายงาน</text>
+            <rect x="240" y="176" width="320" height="44" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">เป้า: Cpk(JEDEC) ผ่านเกณฑ์</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="236" width="710" height="64" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="275" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ยืนยันด้วยรันยืนยัน → เขียนรายงานให้คนอื่นทำซ้ำได้</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="316" width="710" height="104" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="356" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">gap ของการประกอบขึ้นกับความโก่ง (warpage) ของชิ้นงานที่ขึ้นรูป</text>
+            <text x="400" y="394" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">→ ถ่วงน้ำหนักระหว่าง warpage กับเวลารอบ</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.24,0.46">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 3: Operating Window</text>
-          <rect x="90" y="120" width="620" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">x₁ = 0.30 → 206 °C (Window: 205–207 °C)</text>
-          <text x="400" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">x₂ = 0.23 → 83.5 MPa</text>
-          <text x="400" y="285" text-anchor="middle" font-size="19" fill="#334155">Predicted: Warpage 11.96 mm (≤ 12.0) · Cycle 31.4 s (≤ 33)</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เฟส 3: เลือกจุดตั้ง</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="710" height="86" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="119" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">จาก S12 (น้ำหนัก warpage 0.7) → (x₁, x₂) ≈ (0.30, 0.23)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="176" width="340" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="215" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">warpage ทำนาย 11.96 mm</text>
+            <text x="215" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">(สเปก ≤ 12.0)</text>
+            <rect x="415" y="176" width="340" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="585" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">เวลารอบ 31.4 s</text>
+            <text x="585" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">(เพดาน 33)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="316" width="710" height="96" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="372" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">รายงานเป็นช่วง: x₁ 0.25–0.35 (205–207 °C) → ตั้งเครื่องได้จริง ทน drift</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.43">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Phase 4: Confirm Run + Cpk(JEDEC) 1.669</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="130" y="170" font-size="20" font-weight="700" fill="#1e3a8a">1. Confirm Run (3–5 trials): inside ±2SD prediction</text>
-          <text x="130" y="225" font-size="20" font-weight="700" fill="#1e3a8a">2. 20-pc Sample: mean 10.0000 · SD 0.03995 mm</text>
-          <text x="130" y="280" font-size="22" font-weight="700" fill="#1d4ed8">3. Cpk(JEDEC) = 1.669 (Passes ≥ 1.50)</text>
-          <text x="130" y="322" font-size="17" fill="#334155">Note: Centering fixed mean (10.10 → 10.00); SD unchanged</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เฟส 4: เทียบก่อน / หลัง</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="710" height="68" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="109" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">mean 10.10 → 10.00 (แก้การเยื้องศูนย์)</text>
+            <rect x="45" y="148" width="710" height="68" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="400" y="189" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">SD 0.0389 → 0.03995 (การกระจายไม่ลดลง)</text>
+            <rect x="45" y="228" width="710" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="269" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">Cpk(JEDEC) 0.857 → 1.669</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="314" width="710" height="104" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="354" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">ถ้าต้องการ Cpk(JEDEC) สูงกว่านี้ ต้องลด variation</text>
+            <text x="400" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">→ เป็นคนละโครงการ (เครื่องจักร / วัตถุดิบ / การวัด)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.3,0.68">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S13 Simulator: Cpk(JEDEC) Before vs After</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Compare Baseline (0.857) vs Post-DOE (1.669)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="18" fill="#334155">Verify how centering mean at 10.00 mm lifts Cpk(JEDEC) past 1.50</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ตัวจำลอง S13</text>
+          <g data-cue="1">
+            <rect x="45" y="68" width="440" height="82" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="265" y="116" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ก่อนปรับ (baseline) ⇄ หลังปรับ (confirm)</text>
+            <rect x="505" y="68" width="250" height="82" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="630" y="116" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">จำนวนตัวอย่าง n</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="176" width="270" height="122" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <text x="180" y="244" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ค่าเฉลี่ย · SD · Cpk(JEDEC)</text>
+            <rect x="335" y="176" width="420" height="122" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="545" y="224" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">โอกาสเจอของเสียเมื่อสุ่มวัด n ชิ้น</text>
+            <text x="545" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">เทียบกับของเสียที่คาดการณ์จากพื้นที่ใต้กราฟ</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="322" width="710" height="90" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="375" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">หลังปรับ: ค่าเฉลี่ยเข้าเป้า · Cpk(JEDEC) ผ่านเกณฑ์</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.09,0.2,0.29,0.42,0.52,0.62,0.77">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">8-Section DOE Report</text>
-          <rect x="70" y="105" width="315" height="250" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="95" y="150" font-size="18" font-weight="700" fill="#1e3a8a">1. Problem &amp; Impact</text>
-          <text x="95" y="195" font-size="18" font-weight="700" fill="#1e3a8a">2. Baseline (Cpk(JEDEC) 0.857)</text>
-          <text x="95" y="240" font-size="18" font-weight="700" fill="#1e3a8a">3. 10 Suspect Factors</text>
-          <text x="95" y="285" font-size="18" font-weight="700" fill="#1e3a8a">4. Design &amp; Blocking</text>
-          <rect x="415" y="105" width="315" height="250" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
-          <text x="440" y="150" font-size="18" font-weight="700" fill="#1e3a8a">5. Effects &amp; Contour</text>
-          <text x="440" y="195" font-size="18" font-weight="700" fill="#1e3a8a">6. Confirm Run (±2SD)</text>
-          <text x="440" y="240" font-size="17" font-weight="700" fill="#1d4ed8">7. Business (Cpk(JEDEC) 1.669)</text>
-          <text x="440" y="285" font-size="18" font-weight="700" fill="#334155">8. Limits &amp; Next Steps</text>
+          <g data-cue="1">
+            <text x="400" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">รายงาน DOE 8 หัวข้อ</text>
+            <rect x="35" y="52" width="355" height="88" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="53" y="86" font-size="18" font-weight="700" fill="#0369a1">1. ปัญหาและผลกระทบ</text>
+            <text x="53" y="118" font-size="18" font-weight="500" fill="#0f172a">ลูกค้าพบอะไร เสียเท่าไร</text>
+          </g>
+          <g data-cue="2">
+            <rect x="35" y="150" width="355" height="88" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="53" y="184" font-size="18" font-weight="700" fill="#0f172a">2. baseline</text>
+            <text x="53" y="216" font-size="18" font-weight="500" fill="#334155">mean, SD, Cpk(JEDEC), n</text>
+          </g>
+          <g data-cue="3">
+            <rect x="35" y="248" width="355" height="88" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="53" y="282" font-size="18" font-weight="700" fill="#0f172a">3. ปัจจัย 10 ตัว</text>
+            <text x="53" y="314" font-size="18" font-weight="500" fill="#334155">หน่วยและช่วง</text>
+          </g>
+          <g data-cue="4">
+            <rect x="35" y="346" width="355" height="88" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="53" y="380" font-size="18" font-weight="700" fill="#0f172a">4. ดีไซน์ที่ใช้</text>
+            <text x="53" y="412" font-size="18" font-weight="500" fill="#334155">ชนิด, รัน, block, center</text>
+          </g>
+          <g data-cue="5">
+            <rect x="410" y="52" width="355" height="88" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="428" y="86" font-size="18" font-weight="700" fill="#047857">5. ผล</text>
+            <text x="428" y="118" font-size="18" font-weight="500" fill="#065f46">effect, interaction, contour</text>
+          </g>
+          <g data-cue="6">
+            <rect x="410" y="150" width="355" height="88" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="428" y="184" font-size="18" font-weight="700" fill="#047857">6. confirm run</text>
+            <text x="428" y="216" font-size="18" font-weight="500" fill="#065f46">รัน, ค่า, เทียบช่วงทำนาย</text>
+          </g>
+          <g data-cue="7">
+            <rect x="410" y="248" width="355" height="88" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="428" y="282" font-size="18" font-weight="700" fill="#047857">7. ผลลัพธ์ทางธุรกิจ</text>
+            <text x="428" y="314" font-size="18" font-weight="500" fill="#065f46">Cpk(JEDEC), ของเสีย, เวลารอบ</text>
+          </g>
+          <g data-cue="8">
+            <rect x="410" y="346" width="355" height="88" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="428" y="380" font-size="18" font-weight="700" fill="#b45309">8. ข้อจำกัดและขั้นต่อไป</text>
+            <text x="428" y="412" font-size="18" font-weight="500" fill="#92400e">ช่วงทดลอง, แผนติดตาม</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.36,0.73">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">DOE Course Summary (D1–D6)</text>
-          <rect x="90" y="110" width="620" height="55" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="120" y="145" font-size="18" font-weight="700" fill="#334155">D1–D2: DOE Mindset, Randomize, Block, Center Points</text>
-          <rect x="90" y="177" width="620" height="55" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="212" font-size="18" font-weight="700" fill="#1e3a8a">D3–D4: Full Factorial, Interactions, Fractional &amp; Alias</text>
-          <rect x="90" y="244" width="620" height="55" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="279" font-size="18" font-weight="700" fill="#1e3a8a">D5: RSM, Contour Plots, Optimizer &amp; Confirm Run</text>
-          <rect x="90" y="311" width="620" height="55" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="120" y="346" font-size="18" font-weight="700" fill="#1d4ed8">D6: Full-Cycle Capstone (0.857 → 1.669) &amp; Report</text>
+          <g data-cue="1">
+            <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ขั้นต่อไปของคุณ</text>
+            <rect x="45" y="68" width="710" height="96" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="72" y="122" font-size="20" font-weight="700" fill="#0369a1">1. เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline แล้วทำตาม 4 เฟส</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="184" width="710" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="72" y="230" font-size="20" font-weight="700" fill="#047857">2. เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ (ตัวเลขสาธิตในบท)</text>
+            <text x="100" y="268" font-size="20" font-weight="700" fill="#0f172a">ระบุ 2 ข้อจำกัดและผลกระทบ</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="322" width="710" height="96" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="72" y="376" font-size="20" font-weight="700" fill="#b45309">3. เสนอโครงการถัดไปเพื่อลด variation</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.6">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Centering Lifted Cpk(JEDEC) to 1.669 (Next: Reduce SD)</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Document all 8 sections so results stay repeatable</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D6.3</text>
+          <g data-cue="1">
+            <rect x="45" y="64" width="710" height="104" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง</text>
+            <text x="400" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">แล้ววัด Cpk(JEDEC) ใหม่จากชุดข้อมูลใหม่</text>
+          </g>
+          <g data-cue="2">
+            <rect x="45" y="184" width="710" height="104" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เคสนี้: Cpk(JEDEC) 0.857 → 1.669</text>
+            <text x="400" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">(mean 10.1000 → 10.0000, SD 0.0389 → 0.03995)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="304" width="710" height="110" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">รายงาน DOE ที่ดีมี 8 หัวข้อ</text>
+            <text x="400" y="384" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd6-3' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D6.3: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Phase 3–4 · Cpk(JEDEC) 1.669 · Centering vs SD · Report</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D6.3</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
     </div>
