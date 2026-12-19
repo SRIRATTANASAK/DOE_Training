@@ -451,32 +451,32 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd5-2': {
     intro: {
-      alt: 'Contour plot overview: isoline rings showing warpage from 16.6 mm at (-1,-1) down to 11.8 mm basin.',
-      caption: 'Contour plot: เห็นพื้นผิวทั้งใบในภาพเดียว จากมุมแย่สุด ~16.6 mm สู่แอ่งต่ำสุด ~11.8 mm',
+      alt: 'Contour plot and response surface overview with nested ellipses around the minimum and an arrow to where the best answer lies in the experimental space.',
+      caption: 'Contour plot · response surface: คำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง?',
     },
     '1': {
-      alt: 'Contour isoline map: closely spaced lines mean steep slope, wide spacing means flat; diagonal descent from (-1,-1) to basin.',
-      caption: 'เส้น contour = เส้นค่าผลตอบเท่ากัน · เส้นชิด = ชัน · เส้นห่าง = ราบ · ลาดลงแนวทแยง',
+      alt: 'Warpage contour map across x1 and x2 from -1 to +1 showing isolines, worst corner (-1,-1) at ~16.6 mm in red, minimum basin ~11.8 mm in green, and diagonal steepest descent with interaction x1x2 = 0.62.',
+      caption: 'เส้น contour = ค่าผลตอบเท่ากัน (isoline) · ชิด = เปลี่ยนเร็ว · ห่าง = เปลี่ยนช้า · ลาดลงแนวทแยง (x₁x₂ = 0.62)',
     },
     sim: {
-      alt: 'S11 Contour Explorer simulator: click points on the 41x41 grid to read predicted warpage and robust window.',
-      caption: 'ตัวจำลอง S11: คลิกสำรวจแผนที่ contour 41×41 เพื่อหาจุดต่ำสุดและช่วงตั้งค่าที่ทนทาน',
+      alt: 'S11 Contour Explorer guide: click map to pick a point, green color bar for low warpage, 41x41 grid minimum 11.827 mm at x1 0.550, x2 0.450, and selected point in real units (~211 C, ~87 MPa).',
+      caption: 'ตัวจำลอง S11: คลิกบนแผนที่เพื่อเลือกจุด · ต่ำสุดบน grid 41×41 = 11.827 mm (x₁ 0.550, x₂ 0.450)',
     },
     '2': {
-      alt: 'Grid 41x41 minimum: 11.8272 mm at x1 = 0.550 (211 C) and x2 = 0.450 (86.8 MPa), with robust operating window.',
-      caption: 'จุดต่ำสุดบน grid 41×41: 11.8272 mm ที่ 211 °C และ 86.8 MPa (ควรเลือกเป็นช่วงที่ทนทาน)',
+      alt: 'Three cards: real units (mold temp 211 C, injection pressure 86.8 MPa), robust window (warpage 11.83-11.85 mm, x1 0.4-0.7 at x2 0.450) on x1 axis, and trap warning against reading green without checking scale.',
+      caption: 'แปลงเป็นหน่วยจริง (211 °C, 86.8 MPa) · เลือก window 11.83–11.85 mm ทนต่อ drift · ระวังอ่านสีเขียวโดยไม่ดูสเกล',
     },
     '3': {
-      alt: 'Exercise guide: click 3 points on contour map, pick warpage <= 12.0 mm in real units, and explain window vs single point.',
-      caption: 'แบบฝึกหัด: คลิก 3 จุดบนแผนที่ แปลงจุด warpage ≤ 12.0 mm เป็นหน่วยจริง และอธิบายการเลือกช่วง',
+      alt: 'Three exercise steps: click 3 points on the map (edge, center, near minimum), pick a point with warpage <= 12.0 mm and convert to 2 real units, and explain in 2 lines why a window is better than a single point.',
+      caption: 'แบบฝึกหัด: คลิก 3 จุดบนแผนที่ · เลือก warpage ≤ 12.0 mm แปลงเป็นหน่วยจริง · อธิบายเหตุผลที่เลือกเป็นช่วง',
     },
     summary: {
-      alt: 'Summary of D5.2: contour plots reveal steepness, interaction tilt, and robust operating windows.',
-      caption: 'สรุป: contour plot บอกความชัน ทิศทาง interaction และช่วยเลือกช่วงตั้งค่าที่ทนทานต่อ drift',
+      alt: 'Summary of D5.2: contour isolines and spacing as slope, 41x41 grid minimum 11.827 mm at x1 = 0.550, x2 = 0.450, and converting optimal point to real units before machine setup.',
+      caption: 'สรุป: contour = เส้นค่าผลตอบเท่ากัน · ต่ำสุด 11.827 mm · แปลงเป็นหน่วยจริงก่อนตั้งเครื่อง',
     },
     quiz: {
-      alt: '6-question understanding check covering isolines, steepness, robust window, and boundary risk.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่านเส้น contour, ช่วงตั้งค่าที่ทนทาน และความเสี่ยงจุดติดขอบ',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd5-3': {
@@ -3683,92 +3683,198 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd5-2' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.6">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2: Contour Plot (Response Surface)</text>
-          <ellipse cx="480" cy="210" rx="180" ry="120" fill="none" stroke="#94a3b8" stroke-width="2.5" />
-          <ellipse cx="480" cy="210" rx="125" ry="82" fill="none" stroke="#3b82f6" stroke-width="2.5" />
-          <ellipse cx="480" cy="210" rx="70" ry="45" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" />
-          <circle cx="480" cy="210" r="7" fill="#1d4ed8" />
-          <text x="480" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">11.83 mm (min)</text>
-          <text x="170" y="340" font-size="18" font-weight="700" fill="#475569">16.6 mm (−1, −1)</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2: Contour Plot</text>
+          <g data-cue="1">
+            <rect x="65" y="75" width="350" height="295" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <ellipse cx="240" cy="215" rx="145" ry="105" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+            <ellipse cx="240" cy="215" rx="105" ry="75" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+            <ellipse cx="240" cy="215" rx="68" ry="48" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <ellipse cx="240" cy="215" rx="34" ry="24" fill="#d1fae5" stroke="#059669" stroke-width="3" />
+            <circle cx="240" cy="215" r="7" fill="#047857" />
+            <text x="240" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">contour plot · response surface</text>
+          </g>
+          <g data-cue="2">
+            <line x1="425" y1="220" x2="470" y2="220" stroke="#0284c7" stroke-width="4" />
+            <polygon points="470,211 486,220 470,229" fill="#0284c7" />
+            <rect x="495" y="135" width="250" height="170" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="620" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">คำตอบที่ดีที่สุด</text>
+            <text x="620" y="232" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">อยู่ตรงไหนของ</text>
+            <text x="620" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">พื้นที่ทดลอง?</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.19,0.36,0.65">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Reading Contour Isolines</text>
-          <rect x="80" y="120" width="290" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="225" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Close Lines = Steep</text>
-          <line x1="120" y1="210" x2="330" y2="210" stroke="#2563eb" stroke-width="3" />
-          <line x1="120" y1="230" x2="330" y2="230" stroke="#2563eb" stroke-width="3" />
-          <line x1="120" y1="250" x2="330" y2="250" stroke="#2563eb" stroke-width="3" />
-          <text x="225" y="305" text-anchor="middle" font-size="18" fill="#334155">Response changes fast</text>
-          <rect x="430" y="120" width="290" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="575" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Wide Lines = Flat</text>
-          <line x1="470" y1="205" x2="680" y2="205" stroke="#60a5fa" stroke-width="3" />
-          <line x1="470" y1="265" x2="680" y2="265" stroke="#60a5fa" stroke-width="3" />
-          <text x="575" y="305" text-anchor="middle" font-size="18" fill="#1e3a8a">Robust operating zone</text>
+          <g data-cue="1">
+            {/* พื้นที่แผนที่ contour */}
+            <rect x="65" y="45" width="330" height="315" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <text x="230" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">x₁ (−1 ถึง +1)</text>
+            <text x="36" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#334155" transform="rotate(-90 36 205)">x₂ (−1 ถึง +1)</text>
+            {/* เส้น contour หลายชั้น */}
+            <ellipse cx="295" cy="145" rx="121" ry="96" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="295" cy="145" rx="93" ry="73" fill="none" stroke="#94a3b8" stroke-width="2" />
+            <ellipse cx="295" cy="145" rx="68" ry="53" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+            <ellipse cx="295" cy="145" rx="46" ry="36" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <ellipse cx="295" cy="145" rx="25" ry="19" fill="#d1fae5" stroke="#059669" stroke-width="3" />
+            {/* ป้ายนิยาม isoline */}
+            <rect x="425" y="45" width="335" height="82" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="592" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">เส้น = ค่าผลตอบเท่ากัน</text>
+            <text x="592" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#0284c7">(isoline)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="425" y="142" width="335" height="88" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="592" y="178" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">เส้นชิด = เปลี่ยนเร็ว</text>
+            <text x="592" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">เส้นห่าง = เปลี่ยนช้า</text>
+          </g>
+          <g data-cue="3">
+            {/* มุมล่างซ้ายแย่สุด */}
+            <circle cx="95" cy="345" r="8" fill="#e11d48" />
+            <rect x="75" y="250" width="195" height="76" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <text x="172" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">(x₁ −1, x₂ −1)</text>
+            <text x="172" y="312" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">แย่สุด ≈ 16.6 mm</text>
+            {/* แอ่งต่ำสุด */}
+            <circle cx="295" cy="145" r="8" fill="#059669" />
+            <rect x="200" y="52" width="180" height="70" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="290" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">แอ่งต่ำสุด</text>
+            <text x="290" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">≈ 11.8 mm</text>
+          </g>
+          <g data-cue="4">
+            {/* ลูกศรแนวทแยง */}
+            <line x1="120" y1="248" x2="274" y2="164" stroke="#d97706" stroke-width="4" stroke-dasharray="7 5" />
+            <polygon points="266,158 284,155 278,172" fill="#d97706" />
+            <rect x="425" y="246" width="335" height="114" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="592" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ลาดลงเร็วสุดตามแนวทแยง</text>
+            <text x="592" y="318" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">(interaction x₁x₂ = 0.62)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.27,0.47">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S11 Simulator: Contour Explorer</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Click Anywhere on the 41×41 Contour Grid</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Read coded (x₁, x₂), real units (°C, MPa), and warpage</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ตัวจำลอง S11: Contour Explorer</text>
+          <g data-cue="1">
+            <rect x="65" y="72" width="340" height="90" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="235" y="124" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">คลิกบนแผนที่เพื่อเลือกจุด</text>
+            <text x="425" y="126" text-anchor="middle" font-size="26" font-weight="700" fill="#059669">→</text>
+            <rect x="445" y="72" width="290" height="90" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <rect x="470" y="90" width="240" height="16" rx="8" fill="#10b981" />
+            <text x="590" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">เขียว = warpage ต่ำ (ดี)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="184" width="670" height="96" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="224" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ค่าต่ำสุดบน grid 41×41 = 11.827 mm</text>
+            <text x="400" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">ที่ x₁ 0.550, x₂ 0.450</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="302" width="670" height="110" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">จุดที่เลือก: x₁ 0.550, x₂ 0.450 → 11.827 mm</text>
+            <text x="400" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">mold temp ≈ 211 °C · pressure ≈ 87</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.21,0.73">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Grid Minimum &amp; Robust Window</text>
-          <rect x="90" y="120" width="620" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Min = 11.8272 mm at (x₁ = 0.550, x₂ = 0.450)</text>
-          <text x="400" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Mold Temp = 211 °C  ·  Pressure = 86.8 MPa</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#1e3a8a">Pick a robust window (11.83–11.85 mm) rather than a single point</text>
+          <g data-cue="1">
+            <rect x="55" y="26" width="690" height="96" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">แปลงกลับเป็นหน่วยจริง:</text>
+            <text x="400" y="100" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">mold temperature = 211 °C · injection pressure = 86.8 MPa</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="140" width="690" height="175" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="178" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เลือก window ไม่ใช่จุดเดียว: warpage 11.83–11.85 mm</text>
+            <text x="400" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">(เช่น x₁ 0.4–0.7 ที่ x₂ 0.450) ทนทานต่อ drift กว่าตั้งจุดเดียว 11.827</text>
+            {/* แถบแสดงช่วงบนเส้นแกน x1 */}
+            <line x1="160" y1="262" x2="640" y2="262" stroke="#94a3b8" stroke-width="4" />
+            <rect x="330" y="250" width="160" height="24" rx="8" fill="#10b981" fill-opacity="0.35" stroke="#059669" stroke-width="2.5" />
+            <circle cx="410" cy="262" r="6" fill="#047857" />
+            <text x="410" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">ช่วง x₁ 0.4–0.7</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="334" width="690" height="84" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="384" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">⚠ กับดัก: อ่านสีเขียวว่า "ดี" โดยไม่ดูสเกล</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.46,0.71">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Click 3 points (edge, center, near minimum)</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Pick a point ≤ 12.0 mm &amp; convert to °C / MPa</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Explain why a robust window beats a single point</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D5.2</text>
+          <g data-cue="1">
+            <rect x="55" y="72" width="690" height="96" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="112" font-size="20" font-weight="700" fill="#0369a1">1. คลิก 3 จุดบนแผนที่ (ใกล้ขอบ · กลาง · ใกล้จุดต่ำสุด)</text>
+            <text x="112" y="146" font-size="19" fill="#334155">บันทึกค่า warpage</text>
+          </g>
+          <g data-cue="2">
+            <rect x="55" y="186" width="690" height="96" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="85" y="226" font-size="20" font-weight="700" fill="#0369a1">2. เลือกจุดที่ให้ warpage ≤ 12.0 mm</text>
+            <text x="112" y="260" font-size="19" fill="#334155">แล้วแปลงเป็นหน่วยจริง 2 ค่า</text>
+          </g>
+          <g data-cue="3">
+            <rect x="55" y="300" width="690" height="106" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="85" y="344" font-size="20" font-weight="700" fill="#047857">3. อธิบายหัวหน้ากะ 2 บรรทัด:</text>
+            <text x="112" y="380" font-size="20" font-weight="700" fill="#059669">ทำไมเลือกเป็น "ช่วง" ไม่ใช่ "จุด"</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.2,0.49">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Contour Plots Show Slope, Tilt &amp; Operating Window</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Always check the numeric scale, not just color</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D5.2: Contour Plot</text>
+          <g data-cue="1">
+            <rect x="50" y="72" width="700" height="90" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">contour = เส้นที่ค่าผลตอบเท่ากันทุกจุด · ระยะห่างเส้น = ความชัน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="180" width="700" height="94" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="234" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">ค่าต่ำสุดบน grid 41×41 = 11.827 mm ที่ x₁ = 0.550, x₂ = 0.450</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="292" width="700" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="336" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง</text>
+            <text x="400" y="378" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">contour plot · response surface · grid search</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd5-2' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D5.2: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Isolines · Steepness · Robust Window · Boundary Risk</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D5.2</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
