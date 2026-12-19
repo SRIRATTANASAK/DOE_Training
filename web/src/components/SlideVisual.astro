@@ -333,40 +333,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
   },
   'd4-2': {
     intro: {
-      alt: 'Alias and confounding overview: identical columns produce identical effects, traced via defining relation I = ABCD.',
-      caption: 'Alias & Confounding: พจน์ที่คอลัมน์เหมือนกันจะคำนวณได้ effect ชุดเดียวกันเสมอ',
+      alt: 'Overview of Alias and Confounding: Resolution III, IV, and V capabilities and what cannot be concluded.',
+      caption: 'Alias & Confounding: เข้าใจ Resolution III / IV / V ว่าให้อะไรได้ และห้ามสรุปอะไร',
     },
     '1': {
-      alt: 'Two terms aliasing means every row of their coded columns matches, making their effects inseparable in that dataset.',
-      caption: 'Alias = คอลัมน์เหมือนกันทุกแถว ⇒ แยกผลออกจากข้อมูลชุดนี้ไม่ได้เลย',
+      alt: 'Two identical coded columns (+ and - bars) showing that matching columns always produce the exact same effect numbers and cannot be separated from this dataset.',
+      caption: 'คอลัมน์เหมือนกันทุกแถว ⇒ effect ได้ค่าชุดเดียวกันเสมอ (แยกจากข้อมูลชุดนี้ไม่ได้เลย)',
     },
     '2': {
-      alt: 'Three-step alias derivation for 2^(4-1) with D = ABC, I = ABCD: main effects alias with 3-factor interactions, 2fi alias in pairs.',
-      caption: '3 ขั้นหา alias (I = ABCD): main effect ปนกับ 3fi · ส่วน 2fi ปนกันเป็นคู่ (Res IV)',
+      alt: 'Three-step alias derivation: 1. generator D = ABC, 2. defining relation I = ABCD, 3. multiply A x ABCD = BCD so A = BCD, with 2^(4-1) 8-run Res IV example.',
+      caption: '3 ขั้นหา alias (D = ABC → I = ABCD → A = BCD): ตัวอย่าง 2⁴⁻¹ (8 รัน, res IV)',
     },
     sim: {
-      alt: 'S08 Alias Explorer simulator: inspect generators, defining relations, and alias chains.',
-      caption: 'ตัวจำลอง S08: สำรวจ generator, defining relation และสายโซ่ alias ของแต่ละดีไซน์',
+      alt: 'S08 Alias Explorer diagram: pick design to see main effect sums, defining relation I = ABCD, Resolution IV, computed from real generators.',
+      caption: 'ตัวจำลอง S08: เลือกดีไซน์ → ดูผลรวม main effect, I = ABCD และ Resolution IV (คำนวณจาก generator จริง)',
     },
     '3': {
-      alt: 'Resolution III example 2^(5-2) with D = AB and E = AC, giving I = ABD = ACE = BCDE where A aliases with BD and CE.',
-      caption: 'ตัวอย่าง Res III (I = ABD = ACE = BCDE): A ปนกับ BD และ CE จนอาจหลงทางได้',
+      alt: 'Resolution III example 2^(5-2) with D = AB, E = AC giving I = ABD = ACE = BCDE (shortest word 3), A aliased with BD and CE, plus Res III/IV/V memory bar.',
+      caption: 'ตัวอย่าง Res III (2⁵⁻², D = AB, E = AC): A ปน BD และ CE · Res III คัดปัจจัย · Res IV ดู main effect · Res V ดู 2fi',
     },
     '4': {
-      alt: 'Solutions when aliases block decisions: foldover (+16 runs), targeted full factorial (8-16 runs), and confirmation (3-5 runs).',
-      caption: 'ทางแก้เมื่อ alias บังทาง: foldover (+16 รัน) · full factorial เฉพาะตัว · หรือรันยืนยัน',
+      alt: 'Trap warning diagram: an alias set (Term 1, Term 2, Term 3) where software reports only the largest name, risking wrong root cause conclusions.',
+      caption: 'ระวังกับดัก: ซอฟต์แวร์รายงานแค่ชื่อที่ใหญ่ที่สุดใน alias set → อ่านชื่อเดียวอาจแก้ผิดปัจจัย',
     },
     '5': {
-      alt: 'Exercise guide: build 8-run matrix for C = AB, verify I = ABCD aliases, and plan confirmation in the simulator.',
-      caption: 'แบบฝึกหัด: เขียนตาราง C = AB ด้วยมือ หา alias ของ AB/CD และวางแผนยืนยันผล',
+      alt: 'Three-task exercise: 1. build 8-run matrix for C = AB by hand, 2. find aliases of AB and CD from I = ABCD, 3. explain Res IV and write a 2-line confirmation plan.',
+      caption: 'แบบฝึกหัด 3 ข้อ: เขียนตาราง 8 รัน C = AB · หา alias ของ AB และ CD (I = ABCD) · วางแผนยืนยันผล',
     },
     summary: {
-      alt: 'Summary of alias and resolution: defining relation reveals every alias chain; Res III screens, Res IV clears main effects, Res V clears 2fi.',
-      caption: 'สรุป: defining relation บอกสายโซ่ alias ทั้งหมด · Res สูงขึ้น = แยกพจน์ได้ชัดขึ้น',
+      alt: 'Three summary cards: alias means identical columns and effects, defining relation lists words equal to I with resolution as shortest word, and foldover separates aliases.',
+      caption: 'สรุป: alias = คอลัมน์เหมือนกัน · defining relation = คำที่เท่ากับ I · foldover ช่วยแยก alias ได้',
     },
     quiz: {
-      alt: '6-question understanding check covering alias meaning, defining relation, Resolution III vs IV, and foldover.',
-      caption: 'เช็กความเข้าใจ 6 ข้อ: อ่าน defining relation, สายโซ่ alias และวิธีแก้ด้วยการทำ foldover',
+      alt: '6-question understanding check with three tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 6 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
   'd4-3': {
@@ -2932,120 +2932,251 @@ const spec = visuals[lessonId]?.[key];
       )}
 
       {lessonId === 'd4-2' && key === 'intro' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.57,0.92">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2: Alias &amp; Confounding</text>
-          <rect x="90" y="125" width="620" height="205" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Defining Relation: I = ABCD</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Identical coded columns → Identical calculated effects</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Trace every alias chain before concluding</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2: Alias &amp; Confounding</text>
+          <g data-cue="1">
+            <rect x="110" y="82" width="580" height="104" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">Alias · Confounding</text>
+            <text x="400" y="164" text-anchor="middle" font-size="19" fill="#334155">ภาษาคนทำงาน: พจน์ที่ปนกันจนแยกไม่ออก</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="214" width="670" height="92" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="254" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Resolution III / IV / V ให้อะไรได้</text>
+            <rect x="120" y="270" width="160" height="24" rx="6" fill="#fef3c7" />
+            <text x="200" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">Res III</text>
+            <rect x="320" y="270" width="160" height="24" rx="6" fill="#e0f2fe" />
+            <text x="400" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">Res IV</text>
+            <rect x="520" y="270" width="160" height="24" rx="6" fill="#d1fae5" />
+            <text x="600" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">Res V</text>
+          </g>
+          <g data-cue="3">
+            <rect x="140" y="334" width="520" height="76" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="380" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">⚠ และห้ามสรุปอะไร</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === '1' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.45,0.64">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">What Alias Means</text>
-          <rect x="100" y="125" width="240" height="205" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="220" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Column A</text>
-          <text x="220" y="225" text-anchor="middle" font-size="19" fill="#334155">−, +, −, +, ...</text>
-          <text x="400" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#2563eb">=</text>
-          <rect x="460" y="125" width="240" height="205" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="580" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Column BCD</text>
-          <text x="580" y="225" text-anchor="middle" font-size="19" fill="#334155">−, +, −, +, ...</text>
-          <text x="400" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Exact same numbers → Inseparable in this dataset</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Alias คืออะไร?</text>
+          <g data-cue="1">
+            {/* คอลัมน์ 1 */}
+            <rect x="85" y="66" width="130" height="196" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="150" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">พจน์ 1</text>
+            <rect x="108" y="110" width="84" height="28" rx="6" fill="#e0f2fe" />
+            <text x="150" y="131" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">−</text>
+            <rect x="108" y="146" width="84" height="28" rx="6" fill="#d1fae5" />
+            <text x="150" y="167" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">+</text>
+            <rect x="108" y="182" width="84" height="28" rx="6" fill="#e0f2fe" />
+            <text x="150" y="203" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">−</text>
+            <rect x="108" y="218" width="84" height="28" rx="6" fill="#d1fae5" />
+            <text x="150" y="239" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">+</text>
+
+            <text x="242" y="172" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">=</text>
+
+            {/* คอลัมน์ 2 */}
+            <rect x="270" y="66" width="130" height="196" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="335" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">พจน์ 2</text>
+            <rect x="293" y="110" width="84" height="28" rx="6" fill="#e0f2fe" />
+            <text x="335" y="131" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">−</text>
+            <rect x="293" y="146" width="84" height="28" rx="6" fill="#d1fae5" />
+            <text x="335" y="167" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">+</text>
+            <rect x="293" y="182" width="84" height="28" rx="6" fill="#e0f2fe" />
+            <text x="335" y="203" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">−</text>
+            <rect x="293" y="218" width="84" height="28" rx="6" fill="#d1fae5" />
+            <text x="335" y="239" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">+</text>
+
+            <rect x="430" y="98" width="305" height="132" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="582" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">คอลัมน์เหมือนกันทุกแถว</text>
+            <text x="582" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#0284c7">⇒ effect ได้ค่าเดียวกันเสมอ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="284" width="650" height="62" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="410" y="322" text-anchor="middle" font-size="21" font-weight="700" fill="#b45309">ไม่ใช่ "ใกล้กัน" แต่เป็น "ตัวเลขชุดเดียวกัน"</text>
+          </g>
+          <g data-cue="3">
+            <rect x="140" y="364" width="540" height="58" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="410" y="400" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">แยกจากข้อมูลชุดนี้ไม่ได้เลย</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === '2' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.08,0.33,0.52">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3-Step Alias Derivation (2⁴⁻¹ Res IV)</text>
-          <rect x="80" y="95" width="640" height="105" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="110" y="135" font-size="19" font-weight="700" fill="#1e3a8a">1. Generator: D = ABC  →  2. Relation: I = ABCD</text>
-          <text x="110" y="172" font-size="18" fill="#334155">3. Multiply: A × ABCD = BCD  ⇒  A = BCD</text>
-          <rect x="80" y="225" width="305" height="145" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="232" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">Main Effects Clear</text>
-          <text x="232" y="305" text-anchor="middle" font-size="18" fill="#334155">A=BCD · B=ACD</text>
-          <text x="232" y="335" text-anchor="middle" font-size="18" fill="#334155">C=ABD · D=ABC</text>
-          <rect x="415" y="225" width="305" height="145" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="567" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">2fi Alias Pairs</text>
-          <text x="567" y="305" text-anchor="middle" font-size="18" fill="#475569">AB=CD · AC=BD</text>
-          <text x="567" y="335" text-anchor="middle" font-size="18" fill="#475569">AD=BC</text>
+          <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3 ขั้นหา Alias</text>
+          <g data-cue="1">
+            <rect x="65" y="64" width="670" height="72" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="95" y="107" font-size="20" font-weight="700" fill="#0369a1">1. เขียน generator เช่น D = ABC</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="152" width="670" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="95" y="195" font-size="20" font-weight="700" fill="#0369a1">2. คูณทั้งสองข้างด้วย D ⇒ I = ABCD (defining relation)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="240" width="670" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="95" y="276" font-size="19" font-weight="700" fill="#0f172a">3. คูณพจน์ที่สนใจด้วยทุกคำใน relation</text>
+            <text x="95" y="306" font-size="19" font-weight="700" fill="#0284c7">เช่น A × ABCD = BCD ⇒ A = BCD</text>
+          </g>
+          <g data-cue="4">
+            <rect x="65" y="342" width="670" height="76" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="376" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">ตัวอย่าง 2⁴⁻¹ (8 รัน, res IV): main effect ไม่ปนกับ 2fi</text>
+            <text x="400" y="404" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">· 2fi ปนกันเป็นคู่ ๆ</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === 'sim' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.09,0.49">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S08 Simulator: Alias Explorer</text>
-          <rect x="110" y="120" width="580" height="215" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Pick Design → See Defining Relation &amp; Aliases</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Check which 2-factor interactions confound with main effects</text>
+          <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">S08: Alias Explorer</text>
+          <g data-cue="1">
+            <rect x="75" y="84" width="215" height="96" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="182" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">เลือกดีไซน์</text>
+            <text x="320" y="139" text-anchor="middle" font-size="28" font-weight="700" fill="#0284c7">→</text>
+            <rect x="350" y="84" width="375" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="537" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">main effect ที่อ่านได้</text>
+            <text x="537" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0284c7">= ผลรวมของอะไรบ้าง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="75" y="210" width="390" height="86" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <text x="270" y="260" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">defining relation: I = ABCD</text>
+            <rect x="490" y="210" width="235" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="607" y="260" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">Resolution IV</text>
+          </g>
+          <g data-cue="3">
+            <rect x="115" y="330" width="570" height="72" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="373" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">คำนวณจาก generator จริง ไม่ใช่ตารางสำเร็จรูป</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === '3' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.14,0.31,0.56">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Res III Trap: 2⁵⁻² (D = AB, E = AC)</text>
-          <rect x="90" y="120" width="620" height="220" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
-          <text x="400" y="175" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">I = ABD = ACE = BCDE (Shortest word = 3)</text>
-          <text x="400" y="235" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">Main Effect A = A + BD + CE</text>
-          <text x="400" y="285" text-anchor="middle" font-size="18" fill="#475569">If B×D is real, A looks large even if A has zero effect</text>
+          <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ตัวอย่าง Res III</text>
+          <g data-cue="1">
+            <rect x="65" y="58" width="670" height="58" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="95" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">2⁵⁻² · D = AB · E = AC</text>
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="130" width="670" height="82" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="164" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">I = ABD = ACE = BCDE</text>
+            <text x="400" y="196" text-anchor="middle" font-size="19" font-weight="700" fill="#0284c7">คำสั้นสุดยาว 3 ⇒ Resolution III</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="226" width="670" height="92" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="260" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">A ปนกับ BD และ CE</text>
+            <text x="400" y="294" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">ถ้า B×D มีจริง (B = แรงกด, D = ความเร็ว) จะเห็น A ใหญ่ทั้งที่ A ไม่มีผล</text>
+          </g>
+          <g data-cue="4">
+            <rect x="65" y="334" width="670" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="400" y="368" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">Res III = คัดปัจจัย · Res IV = ดู main effect</text>
+            <text x="400" y="398" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Res V = ดู interaction 2 ปัจจัย (resolution สูง = รันมาก)</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === '4' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.41">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">How to Break Alias Chains</text>
-          <rect x="90" y="115" width="620" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="155" font-size="19" font-weight="700" fill="#1e3a8a">Foldover (+16 runs) → Separates main effects from 2fi</text>
-          <rect x="90" y="198" width="620" height="65" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-          <text x="120" y="238" font-size="19" font-weight="700" fill="#1e3a8a">Targeted Full Factorial (8–16 runs) → Definitive answer</text>
-          <rect x="90" y="281" width="620" height="65" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-          <text x="120" y="321" font-size="19" font-weight="700" fill="#334155">Confirmation (3–5 runs) → Verify optimum on the line</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ระวังกับดักการอ่านผล</text>
+          <g data-cue="1">
+            <rect x="90" y="92" width="620" height="175" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">Alias set</text>
+            <rect x="135" y="152" width="150" height="48" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="210" y="183" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">พจน์ 1</text>
+            <rect x="325" y="152" width="150" height="48" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+            <text x="400" y="183" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">พจน์ 2</text>
+            <rect x="515" y="152" width="150" height="48" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+            <text x="590" y="183" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">พจน์ 3</text>
+            <text x="400" y="240" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">ซอฟต์แวร์รายงานแค่: ชื่อที่ใหญ่ที่สุด</text>
+          </g>
+          <g data-cue="2">
+            <rect x="90" y="302" width="620" height="88" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="354" text-anchor="middle" font-size="21" font-weight="700" fill="#be123c">⚠ อ่านชื่อเดียวแล้วสรุปสาเหตุ → อาจแก้ผิดปัจจัย</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === '5' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.42,0.73">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2 Exercise</text>
-          <rect x="90" y="115" width="620" height="235" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="130" y="175" font-size="20" font-weight="700" fill="#1e3a8a">1. Build 8-run matrix for C = AB by hand</text>
-          <text x="130" y="230" font-size="20" font-weight="700" fill="#1e3a8a">2. Find aliases of AB &amp; CD from I = ABCD</text>
-          <text x="130" y="285" font-size="20" font-weight="700" fill="#334155">3. Pick a design in S08 &amp; write confirmation plan</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด D4.2</text>
+          <g data-cue="1">
+            <rect x="60" y="72" width="680" height="104" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="90" y="114" font-size="19" font-weight="700" fill="#0369a1">1. เขียน design matrix 8 รันของ C = AB ด้วยมือ</text>
+            <text x="115" y="148" font-size="19" fill="#334155">แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว</text>
+          </g>
+          <g data-cue="2">
+            <rect x="60" y="192" width="680" height="88" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="90" y="244" font-size="20" font-weight="700" fill="#0369a1">2. จาก I = ABCD หา alias ของ AB และของ CD</text>
+          </g>
+          <g data-cue="3">
+            <rect x="60" y="296" width="680" height="114" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="90" y="340" font-size="19" font-weight="700" fill="#047857">3. ทำไม res IV แยก main effect ได้? เลือกดีไซน์ในตัวจำลอง</text>
+            <text x="115" y="376" font-size="19" fill="#334155">แล้วเขียน 2 บรรทัดว่าจะยืนยันผลด้วยวิธีใดก่อนลงทุน</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === 'summary' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.32,0.75">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2 One-Page Summary</text>
-          <rect x="90" y="120" width="620" height="215" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="185" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Defining Relation Reveals Every Alias Chain</text>
-          <text x="400" y="240" text-anchor="middle" font-size="19" fill="#334155">Res III: Screen · Res IV: Main Clear · Res V: 2fi Clear</text>
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D4.2</text>
+          <g data-cue="1">
+            <rect x="60" y="72" width="680" height="96" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">alias = effect สองพจน์ได้ค่าเดียวกันเสมอ</text>
+            <text x="400" y="144" text-anchor="middle" font-size="19" fill="#334155">(คอลัมน์เหมือนกันทุกแถว)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="60" y="186" width="680" height="110" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="228" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">defining relation = รายการคำที่เท่ากับ I ใช้ตรวจทุก alias</text>
+            <text x="400" y="264" text-anchor="middle" font-size="19" font-weight="700" fill="#0284c7">· resolution = ความยาวคำที่สั้นที่สุด</text>
+          </g>
+          <g data-cue="3">
+            <rect x="60" y="314" width="680" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="365" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">foldover ช่วยแยก alias ได้</text>
+          </g>
         </svg>
       )}
 
       {lessonId === 'd4-2' && key === 'quiz' && (
-        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
           <title>{spec.alt}</title>
           <rect width="800" height="450" fill="#f8fafc" />
-          <text x="400" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">D4.2: 6-Question Check</text>
-          <rect x="120" y="130" width="560" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
-          <text x="400" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">Alias · Defining Relation · Res III/IV · Foldover</text>
-          <text x="400" y="245" text-anchor="middle" font-size="18" fill="#334155">Read each question carefully before selecting your answer</text>
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เช็กความเข้าใจ D4.2</text>
+          <g data-cue="1">
+            <rect x="260" y="95" width="280" height="120" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#0369a1">6 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="180" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="260" width="190" height="82" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="620" y="309" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
         </svg>
       )}
 
