@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="เช็กลิสต์ก่อนเริ่ม DOE บนไลน์ผลิตจริง">
+  <div class="no-print flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">เช็กลิสต์ก่อนเริ่ม DOE บนไลน์ผลิตจริง</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        ใช้คู่กับใบวางแผน A4 (ช่อง 8 และ 9) · ติ๊กให้ครบทุกข้อก่อนเริ่มรันจริง
+      </p>
+    </div>
+    <button
+      id="print-btn"
+      type="button"
+      class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+    >
+      พิมพ์ / บันทึกเป็น PDF
+    </button>
+  </div>
+
+  <article class="mt-4 rounded-xl border border-slate-300 bg-white p-6 text-[10.5pt] leading-snug text-slate-800 print:mt-0 print:border-0 print:p-0">
+    <header class="border-b-2 border-slate-800 pb-2">
+      <p class="text-[10pt] uppercase tracking-widest text-slate-500">Design of Experiments · line checklist</p>
+      <h2 class="text-lg font-bold text-slate-900">เช็กลิสต์ก่อนเริ่ม DOE บนไลน์ผลิตจริง</h2>
+      <p class="mt-0.5 text-[10pt] text-slate-600">ใช้คู่กับใบวางแผน A4 (ช่อง 8 และ 9)</p>
+      <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[10pt] text-slate-700">
+        <span>ชื่อโครงการ ______________________</span>
+        <span>ผู้รับผิดชอบ ______________________</span>
+        <span>วันที่ ______ / ______ / ______</span>
+      </div>
+    </header>
+
+    <div class="mt-3 space-y-3">
+      <section>
+        <h3 class="font-bold text-slate-900">ก. อนุมัติและความปลอดภัย</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ หัวหน้าไลน์/ผู้มีอำนาจอนุมัติให้ทดลอง และรู้ช่วงเวลาที่จะทดลอง</li>
+          <li>☐ ประเมินความเสี่ยงด้านความปลอดภัยของระดับสูงสุดและต่ำสุดของทุกปัจจัยแล้ว (ไม่เกินพิกัดเครื่อง/สารเคมี/กระบวนการ)</li>
+          <li>☐ ตกลงแล้วว่างานที่ผลิตระหว่างทดลองไปไหน (กักกัน/คัดแยก/ส่งต่อ) และใครตัดสินใจ</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">ข. ระบบวัด</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ ตรวจระบบวัดแล้วก่อนเริ่ม (Gauge R&amp;R / MSA) ว่าแยกความต่างระหว่างชิ้นงานได้ ไม่ใช่วัดแล้วได้ความผันผวนจากเครื่องมือวัดเป็นหลัก</li>
+          <li>☐ ความละเอียดของเครื่องมือวัดเพียงพอเมื่อเทียบกับผลต่างที่อยากเห็น</li>
+          <li>☐ ผู้วัด วิธีวัด และตำแหน่งที่วัด กำหนดตายตัวทุกรัน</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">ค. ปัจจัยและการจัดรัน</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ ระบุปัจจัยที่ปรับยาก/ปรับช้า (เช่น อุณหภูมิเตา) แล้ว และตกลงวิธีจัดลำดับที่ยังสุ่มได้มากที่สุด บันทึกข้อจำกัดไว้</li>
+          <li>☐ ระดับของทุกปัจจัยตั้งและยืนยันค่าจริงได้ (ไม่ใช่แค่ตั้งตามหน้าปัด)</li>
+          <li>☐ สุ่มลำดับรันแล้วและบันทึกลงใบวางแผน ห้ามเรียงตามระดับ</li>
+          <li>☐ ระบุตัวกวนที่ต้อง block หรือทำให้คงที่ (ล็อตวัตถุดิบ กะ เครื่อง ผู้ปฏิบัติงาน)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">ง. วัสดุและทรัพยากร</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ เตรียมวัตถุดิบจากล็อตเดียวกันพอสำหรับทุกรัน (หรือกำหนดเป็น block)</li>
+          <li>☐ คำนวณต้นทุน เวลา และจำนวนชิ้นต่อรันแล้ว (ตรงกับช่อง 9 ของใบวางแผน)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">จ. ระหว่างทดลอง</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ บันทึกลำดับรันจริง เวลา ผู้ปฏิบัติงาน และทุกการเบี่ยงเบนจากแผน (เช่น เครื่องหยุด เปลี่ยนล็อต)</li>
+          <li>☐ ถ้าเปลี่ยนระดับกลางทาง ให้หยุดและบันทึก ห้ามแก้ใบวางแผนย้อนหลัง</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">ฉ. หลังทดลอง</h3>
+        <ul class="mt-1 space-y-1">
+          <li>☐ มีแผนย้อนกลับสู่ค่าตั้งเดิมถ้าผลไม่เป็นไปตามคาด</li>
+          <li>☐ ตกลงเกณฑ์ผ่านก่อนเห็นข้อมูล (ช่อง 10) และจะทำ confirm run ก่อนเปลี่ยนค่าตั้งจริงบนไลน์</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="mt-4 flex flex-wrap justify-between gap-4 border-t border-slate-300 pt-3 text-[10pt] text-slate-600">
+      <p>ลงชื่อผู้รับผิดชอบ ______________________</p>
+      <p>ลงชื่อหัวหน้าไลน์ ______________________</p>
+    </footer>
+  </article>
+
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+
+  <script>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</Layout>

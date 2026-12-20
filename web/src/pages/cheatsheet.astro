@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { modulePath } from '../lib/urls';
+---
+
+<Layout title="ใบสรุป DOE สำหรับงานโรงงาน (A4)">
+  <div class="no-print flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">ใบสรุป DOE สำหรับงานโรงงาน (A4)</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        สรุป 1 หน้า A4 แนวตั้ง สำหรับพกติดตัวหน้างานและใช้คู่กับใบวางแผน DOE
+      </p>
+    </div>
+    <button
+      id="print-btn"
+      type="button"
+      class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+    >
+      พิมพ์ / บันทึกเป็น PDF
+    </button>
+  </div>
+
+  <article class="cheatsheet-page mt-4 rounded-xl border border-slate-300 bg-white p-6 print:mt-0 print:border-0 print:p-0">
+    <header class="flex flex-wrap items-end justify-between gap-2 border-b-2 border-slate-800 pb-1.5">
+      <div>
+        <p class="text-[10pt] uppercase tracking-widest text-slate-500">Design of Experiments · cheat sheet</p>
+        <h2 class="text-lg font-bold text-slate-900">ใบสรุป DOE สำหรับงานโรงงาน (A4)</h2>
+      </div>
+      <p class="text-[10pt] text-slate-600">1 หน้า A4 แนวตั้ง</p>
+    </header>
+
+    <div class="mt-3 space-y-2.5 text-[10pt] leading-snug text-slate-800">
+      <section>
+        <h3 class="font-bold text-slate-900">1. ลำดับงาน 3 เฟส</h3>
+        <p>
+          <strong>Screening</strong> (คัดปัจจัย) → <strong>Optimization</strong> (หาจุดตั้งที่ดีที่สุด) → <strong>Confirmation</strong> (ยืนยันก่อนใช้จริง)
+        </p>
+        <p class="mt-0.5">
+          <strong>เครื่องมือ 3 อย่างทุกครั้ง:</strong> Randomize (สุ่มลำดับรัน), Block (แบ่งกลุ่มเมื่อสภาวะเดียวกันทำครบไม่ได้), Center point (จุดกลาง 3–5 จุด ใช้ดูความโค้งและประเมินนอยซ์)
+        </p>
+        <p class="mt-0.5">
+          กรอกใบวางแผน A4 ก่อนเริ่มเสมอ (<a href={modulePath('plan-sheet/')} class="text-sky-700 underline">plan-sheet/</a>)
+        </p>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">2. จำนวนรัน</h3>
+        <table class="mt-1 w-full border-collapse text-[10pt]">
+          <thead>
+            <tr class="bg-slate-100 text-left text-slate-700">
+              <th class="border border-slate-300 px-2 py-0.5 w-[45%]">ดีไซน์</th>
+              <th class="border border-slate-300 px-2 py-0.5 w-[55%]">จำนวนรัน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-300 px-2 py-0.5">2³ full factorial (3 ปัจจัย)</td>
+              <td class="border border-slate-300 px-2 py-0.5">8 รัน (+ 3 center = 11 รัน)</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-2 py-0.5">2⁷ full factorial (7 ปัจจัย)</td>
+              <td class="border border-slate-300 px-2 py-0.5">128 รัน</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-2 py-0.5">2¹⁰ full factorial (10 ปัจจัย)</td>
+              <td class="border border-slate-300 px-2 py-0.5">1,024 รัน (ทำไม่ได้ในโรงงาน)</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-2 py-0.5">2^(10−6) fractional (10 ปัจจัย)</td>
+              <td class="border border-slate-300 px-2 py-0.5">16 รัน · resolution III</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-2 py-0.5">CCD สำหรับ RSM</td>
+              <td class="border border-slate-300 px-2 py-0.5">13 รัน (2 ปัจจัย) · 19 รัน (3 ปัจจัย)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">3. สูตรที่ต้องจำ</h3>
+        <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+          <li>effect = (Σy ฝั่ง +1 − Σy ฝั่ง −1) ÷ (n ÷ 2) · interaction ใช้คอลัมน์ผลคูณ (AB = A × B)</li>
+          <li>effect = 2 × สัมประสิทธิ์ในสมการถดถอย</li>
+          <li>Resolution = ความยาวของคำที่สั้นที่สุดใน defining relation · Res III: main effect ปนกับ 2fi · Res IV: main effect ไม่ปนกับ 2fi แต่ 2fi ปนกันเป็นคู่ · Res V: main effect และ 2fi ไม่ปนกัน</li>
+          <li>Cpk(JEDEC) = min(USL − mean, mean − LSL) ÷ (3 × SD) ผ่านเมื่อ ≥ 1.50 (เทียบที่ทศนิยม 2 ตำแหน่ง)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">4. ตัวเลขอ้างอิงจากบทเรียน</h3>
+        <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+          <li>2³ แรงดึงรอยเชื่อม: A +10.625 · B +5.725 · C −0.525 · AB +2.475 · AC −0.075 · BC +0.125 · ABC −0.025 N · เฉลี่ยมุม 48.74 N · เฉลี่ย center 50.74 N · ความโค้ง +2.00 N · SD ของ center 0.21 N</li>
+          <li>OFAT พลาด: ทำนาย 58.9 HV แต่จริง 51.1 HV (ต่าง −7.8) · 2² factorial: AB = −16.25 HV ได้จุดดีสุด 65.0 HV</li>
+          <li>Capstone gap: baseline Cpk(JEDEC) 0.857 (mean 10.1000, SD 0.0389) → หลังปรับ 1.669 (mean 10.0000, SD 0.03995)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-bold text-slate-900">5. กับดัก 5 ข้อ</h3>
+        <ol class="mt-0.5 list-decimal space-y-0.5 pl-4">
+          <li>ลองทีละปัจจัย (OFAT) มองไม่เห็น interaction</li>
+          <li>กรอกใบวางแผนหลังทดลองเสร็จ</li>
+          <li>เรียงลำดับรันตามระดับแทนการสุ่ม</li>
+          <li>ปัจจัยที่ใหญ่อาจเป็นตัวลวงจาก alias (เช่น J = A×B = C×E) ต้องยืนยันก่อนลงทุนปรับไลน์</li>
+          <li>Pareto ใช้จัดลำดับ ไม่ใช่การทดสอบนัยสำคัญ ต้องเทียบกับนอยซ์ด้วย</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      .cheatsheet-page {
+        font-size: 10pt;
+      }
+    }
+  </style>
+
+  <script>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</Layout>

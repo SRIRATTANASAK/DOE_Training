@@ -281,6 +281,9 @@ export async function initDeck() {
           <p class="lp-panel-title">เครื่องมือใช้บ่อย</p>
           <ul class="lp-links">
             <li><a href="${base}plan-sheet/">ใบวางแผน DOE (A4 พิมพ์ได้)</a></li>
+            <li><a href="${base}cheatsheet/">ใบสรุป DOE หนึ่งหน้า (A4 พิมพ์ได้)</a></li>
+            <li><a href="${base}line-checklist/">เช็กลิสต์ก่อนเริ่ม DOE บนไลน์จริง</a></li>
+            <li><a href="${base}downloads/DOE_workbook.xlsx">สมุด Excel ตัวอย่าง (ใช้สูตร)</a></li>
             <li><a href="${base}glossary/">คำศัพท์และตัวย่อ</a></li>
             <li><a href="${base}certificate/">ใบประกาศจบหลักสูตร</a></li>
             <li><a href="${base}path/">ลำดับการเรียนที่แนะนำ</a></li>
