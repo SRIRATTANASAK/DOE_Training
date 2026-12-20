@@ -18,7 +18,7 @@
    "title": "เฟส 3: เลือกจุดตั้ง",
    "displayScriptTh": "จาก S12 (น้ำหนัก warpage 0.7) จุดที่แนะนำคือ (x₁, x₂) ≈ (0.30, 0.23) warpage ทำนาย 11.96 mm (สเปก ≤ 12.0), เวลารอบ 31.4 s (เพดาน 33) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น x₁ 0.25–0.35 (205–207 °C) เพื่อให้ตั้งเครื่องได้จริงและทน drift จากนั้นไปต่อที่หน้า “เฟส 4: confirm run + Cpk(JEDEC)” กัน",
    "ttsCleanTh": "จาก เอสหนึ่งสอง (น้ำหนัก วอร์เพจ ศูนย์ จุด เจ็ด) จุดที่แนะนำคือ (เอ็กซ์ หนึ่ง , เอ็กซ์ สอง ) ประมาณ (ศูนย์ จุด สาม ศูนย์, ศูนย์ จุด สอง สาม) วอร์เพจ ทำนาย สิบเอ็ด จุด เก้า หก มิลลิเมตร (สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์), เวลารอบ สามสิบเอ็ด จุด สี่ เอส (เพดาน สามสิบสาม) ต้องรายงานเป็น ช่วง: ตัวอย่างเช่น เอ็กซ์ หนึ่ง ศูนย์ จุด สอง ห้า ถึง ศูนย์ จุด สาม ห้า (สองร้อยห้า ถึง สองร้อยเจ็ด องศาเซลเซียส ) เพื่อให้ตั้งเครื่องได้จริงและทน ดริฟต์ จากนั้นไปต่อที่หน้า “เฟส สี่: คอนเฟิร์ม รัน บวก ซีพีเค เจเดค” กัน",
-   "seconds": 23,
+   "seconds": 39,
    "enReference": "From S12 (warpage weight 0.7), the recommended point is (x1, x2) about (0.30, 0.23), predicting 11.96 mm warpage (spec at most 12.0) and 31.4 s cycle time (ceiling 33). Report it as a window, such as x1 0.25 to 0.35 (205 to 207 °C), so operators can set the machine and tolerate drift. Next, go to Phase 4: Confirm Run plus Cpk(JEDEC).",
    "audioId": "AUD-63-02",
    "audioFile": "/audio/6-3/AUD-63-02.mp3"
@@ -28,7 +28,7 @@
    "title": "เฟส 4: confirm run + Cpk(JEDEC)",
    "displayScriptTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (mean 10.10 → 10.00) ไม่ได้ลดการกระจายตัวเลย (SD 0.0389 → 0.03995) ถ้าต้องการ Cpk(JEDEC) สูงกว่านี้อีก ต้องลด variation ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร/วัตถุดิบ/การวัด) จากนั้นไปต่อที่หน้า “S13, จากผล DOE สู่ Cpk(JEDEC)” กัน",
    "ttsCleanTh": "ข้อสังเกตที่สำคัญ: การปรับครั้งนี้แก้ “การเยื้องศูนย์” (มีน สิบ จุด หนึ่ง ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์) ไม่ได้ลดการกระจายตัวเลย (เอสดี ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สาม เก้า เก้า ห้า) ถ้าต้องการ ซีพีเค เจเดค สูงกว่านี้อีก ต้องลด เวริเอชัน ซึ่งเป็นคนละโครงการ (เช่น เครื่องจักร หรือ วัตถุดิบ หรือ การวัด) จากนั้นไปต่อที่หน้า “เอสหนึ่งสาม, จากผล ดีโออี สู่ ซีพีเค เจเดค” กัน",
-   "seconds": 23,
+   "seconds": 32,
    "enReference": "Important observation: this adjustment fixed off-center mean (10.10 to 10.00), but did not reduce spread at all (SD 0.0389 to 0.03995). To push Cpk(JEDEC) even higher, you must reduce variation, which is a separate project on machine, material, or measurement. Next, go to S13, From DOE Results to Cpk(JEDEC).",
    "audioId": "AUD-63-03",
    "audioFile": "/audio/6-3/AUD-63-03.mp3"
@@ -48,7 +48,7 @@
    "title": "รายงาน DOE 8 หัวข้อ",
    "displayScriptTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร baseline mean, SD, Cpk(JEDEC), จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา 10 ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม block และ center point ผล effect, interaction, รูป contour, จุดที่เลือก confirm run จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ Cpk(JEDEC) ก่อนและหลัง ของเสียคาดการณ์ และเวลารอบ ข้อจำกัดและขั้นต่อไป ช่วงที่ทดลอง ตัวแปรที่ควบคุมไม่ได้ และแผนติดตามผล จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
    "ttsCleanTh": "ปัญหาและผลกระทบ ลูกค้าพบอะไร เสียเท่าไร เบสไลน์ มีน, เอสดี, ซีพีเค เจเดค, จำนวนตัวอย่าง, วิธีวัด ปัจจัยที่พิจารณา สิบ ตัว พร้อมหน่วยและช่วง ดีไซน์ที่ใช้ ชนิด จำนวนรัน การสุ่ม บล็อก และ เซนเตอร์ พอยต์ ผล เอฟเฟกต์, อินเทอร์แอกชัน, รูป คอนทัวร์, จุดที่เลือก คอนเฟิร์ม รัน จำนวนรัน ค่าที่ได้ เทียบช่วงทำนาย ผลลัพธ์ทางธุรกิจ ซีพีเค เจเดค ก่อนและหลัง ของเสียคาดการณ์ และเวลารอบ ข้อจำกัดและขั้นต่อไป ช่วงที่ทดลอง ตัวแปรที่ควบคุมไม่ได้ และแผนติดตามผล จากนั้นไปต่อที่หน้า “สรุปหลักสูตร” กัน",
-   "seconds": 39,
+   "seconds": 52,
    "enReference": "Problem and impact: what the customer saw and what it cost. Baseline: mean, SD, Cpk(JEDEC), sample size, and measurement method. Factors considered: all 10 with units and ranges. Design used: type, run count, randomization, blocking, and center points. Results: effects, interactions, contour plots, and chosen point. Confirm run: run count, actual values vs prediction interval. Business results: Cpk(JEDEC) before and after, expected defects, and cycle time. Limitations and next steps: tested range, uncontrolled variables, and follow-up plan. Next, go to Course Summary.",
    "audioId": "AUD-63-05",
    "audioFile": "/audio/6-3/AUD-63-05.mp3"
@@ -58,7 +58,7 @@
    "title": "สรุปหลักสูตร",
    "displayScriptTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด baseline ให้ได้ แล้วทำตาม 4 เฟสนี้ เขียนรายงาน DOE 8 หัวข้อจากเคสนี้ โดยใช้ตัวเลขสาธิตในบท ระบุ 2 ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด variation ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ หลักสูตร ขั้นต่อไปของคุณ: เลือกปัญหาหนึ่งในไลน์ตัวเอง วัด เบสไลน์ ให้ได้ แล้วทำตาม สี่ เฟสนี้ เขียนรายงาน ดีโออี แปด หัวข้อจากเคสนี้ โดยใช้ตัวเลขสาธิตในบท ระบุ สอง ข้อจำกัดของเคสนี้ และผลกระทบต่อการนำไปใช้ เสนอโครงการถัดไปที่จะลด เวริเอชัน ถ้าพร้อมแล้วไปต่อที่หน้า “สรุปหนึ่งหน้า” กัน",
-   "seconds": 24,
+   "seconds": 30,
    "enReference": "Quick course summary. Your next step: pick one problem on your own line, measure the baseline, and follow these 4 phases. Write an 8-section DOE report from this case using the demo numbers in the lesson. List 2 limitations of this case and their impact on deployment, and propose the next project to cut variation. When ready, go to the One-Page Summary.",
    "audioId": "AUD-63-06",
    "audioFile": "/audio/6-3/AUD-63-06.mp3"
@@ -68,7 +68,7 @@
    "title": "สรุปหนึ่งหน้า",
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง optimize ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด Cpk(JEDEC) ใหม่จากชุดข้อมูลใหม่ เคสนี้: Cpk(JEDEC) 0.857 → 1.669 (mean 10.1000 → 10.0000, SD 0.0389 → 0.03995) รายงาน DOE ที่ดีมี 8 หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ หลัง ออปติไมซ์ ต้องรันยืนยันที่จุดนั้นจริง แล้วจึงวัด ซีพีเค เจเดค ใหม่จากชุดข้อมูลใหม่ เคสนี้: ซีพีเค เจเดค ศูนย์ จุด แปด ห้า เจ็ด ไปยัง หนึ่ง จุด หก หก เก้า (มีน สิบ จุด หนึ่ง ศูนย์ ศูนย์ ศูนย์ ไปยัง สิบ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์, เอสดี ศูนย์ จุด ศูนย์ สาม แปด เก้า ไปยัง ศูนย์ จุด ศูนย์ สาม เก้า เก้า ห้า) รายงาน ดีโออี ที่ดีมี แปด หัวข้อ ตั้งแต่ปัญหา ดีไซน์ ข้อมูล ไปจนถึงข้อจำกัด ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 25,
+   "seconds": 37,
    "enReference": "Quick recap before moving on. After optimizing, run a real confirmation at that point and measure new Cpk(JEDEC) from fresh data. In this case, Cpk(JEDEC) rose from 0.857 to 1.669 (mean 10.1000 to 10.0000, SD 0.0389 to 0.03995). A good DOE report has 8 sections from problem, design, and data to limitations. When ready, go to the 6-Question Understanding Check.",
    "audioId": "AUD-63-07",
    "audioFile": "/audio/6-3/AUD-63-07.mp3"

@@ -18,7 +18,7 @@
    "title": "กล่องทดลองที่เรียกว่า 2^k",
    "displayScriptTh": "การทดลอง factorial วางจุดทดลองไว้ที่ มุมของกล่อง ที่มี k มิติ ปัจจัยละ 2 ระดับ หน่วยจริงแปลงเป็น coded level เสมอ: ระดับต่ำ = −1, ระดับสูง = +1, จุดกลาง = 0 การแปลงนี้ทำให้เทียบ effect ระหว่างปัจจัยที่หน่วยต่างกันได้ (เช่น °C กับ bar) จากนั้นไปต่อที่หน้า “ตัวอย่างสาธิต: แรงดึงรอยเชื่อม” กัน",
    "ttsCleanTh": "การทดลอง แฟกทอเรียล วางจุดทดลองไว้ที่ มุมของกล่อง ที่มี เค มิติ ปัจจัยละ สอง ระดับ หน่วยจริงแปลงเป็น โค้ด เลเวล เสมอ: ระดับต่ำ เท่ากับ ลบ หนึ่ง, ระดับสูง เท่ากับ บวก หนึ่ง, จุดกลาง เท่ากับ ศูนย์ การแปลงนี้ทำให้เทียบ เอฟเฟกต์ ระหว่างปัจจัยที่หน่วยต่างกันได้ (เช่น องศาเซลเซียส กับ บาร์) จากนั้นไปต่อที่หน้า “ตัวอย่างสาธิต: แรงดึงรอยเชื่อม” กัน",
-   "seconds": 24,
+   "seconds": 30,
    "enReference": "A factorial experiment places test points at the corners of a k-dimensional box, with 2 levels per factor. Real units are always converted to coded levels: low = -1, high = +1, center = 0. This lets you compare effects across factors with different units like °C and bar. Next, let us go to Demo Example: Weld Tensile Strength.",
    "audioId": "AUD-31-02",
    "audioFile": "/audio/3-1/AUD-31-02.mp3"
@@ -28,7 +28,7 @@
    "title": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม",
    "displayScriptTh": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม มุม + 3 center point = 11 รัน (ดูในใบวางแผน A4 ของ D2.2) อ่านลูกบาศก์ให้เป็น: แต่ละจุดคือ “สภาพการรันหนึ่งครั้ง” ไม่ใช่ “การลองผิดลองถูก” เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว จึงเปรียบเทียบกันได้อย่างยุติธรรม จากนั้นไปต่อที่หน้า “S04, ลูกบาศก์การทดลอง (DOE Cube)” กัน",
    "ttsCleanTh": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม มุม บวก สาม เซนเตอร์ พอยต์ เท่ากับ สิบเอ็ด รัน (ดูในใบวางแผน เอสี่ ของ ดีสอง.สอง) อ่านลูกบาศก์ให้เป็น: แต่ละจุดคือ “สภาพการรันหนึ่งครั้ง” ไม่ใช่ “การลองผิดลองถูก” เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว จึงเปรียบเทียบกันได้อย่างยุติธรรม จากนั้นไปต่อที่หน้า “เอสศูนย์สี่, ลูกบาศก์การทดลอง (ดีโออี คิวบ์)” กัน",
-   "seconds": 26,
+   "seconds": 28,
    "enReference": "Real example: weld tensile strength, 8 corners plus 3 center points equals 11 runs, matching the D2.2 A4 planning sheet. Learn to read the cube: each point is a planned run condition, not trial and error, because every point was chosen upfront and randomized for a fair comparison. Next, let us go to S04, DOE Cube.",
    "audioId": "AUD-31-03",
    "audioFile": "/audio/3-1/AUD-31-03.mp3"
@@ -38,7 +38,7 @@
    "title": "S04 · ลูกบาศก์การทดลอง (DOE Cube)",
    "displayScriptTh": "มาลองเล่นลูกบาศก์การทดลองกัน การทดลอง 2³ คือ “มุมทั้ง 8 ของลูกบาศก์” สีบอกแรงดึง (ส้ม = สูง), คลิกที่จุดเพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น จุดที่เลือก 57.9 N (+, +, +) 190 °C, 6 bar, 15 mm/s เฉลี่ยมุม = 48.74 N, เฉลี่ย center = 50.74 N แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ผลสาธิตจาก 8 มุม + center” กัน",
    "ttsCleanTh": "มาลองเล่นลูกบาศก์การทดลองกัน การทดลอง สอง กำลังสาม คือ “มุมทั้ง แปด ของลูกบาศก์” สีบอกแรงดึง (ส้ม เท่ากับ สูง), คลิกที่จุดเพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น จุดที่เลือก ห้าสิบเจ็ด จุด เก้า เอ็น ( บวก , บวก , บวก ) หนึ่งร้อยเก้าสิบ องศาเซลเซียส , หก บาร์, สิบห้า มิลลิเมตร หรือ เอส เฉลี่ยมุม เท่ากับ สี่สิบแปด จุด เจ็ด สี่ เอ็น, เฉลี่ย เซนเตอร์ เท่ากับ ห้าสิบ จุด เจ็ด สี่ เอ็น แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ผลสาธิตจาก แปด มุม บวก เซนเตอร์” กัน",
-   "seconds": 27,
+   "seconds": 37,
    "enReference": "Let us try the DOE Cube simulator. A 2-cubed experiment is the 8 corners of a cube. Color shows tensile strength, with orange meaning high. Click a point to see the settings and results of that demo run. Selected point: 57.9 N at (+, +, +), 190 °C, 6 bar, 15 mm/s. Corner average = 48.74 N, center average = 50.74 N. Observe how the results change. Once you get it, go to Demo Results from 8 Corners plus Center.",
    "audioId": "AUD-31-04",
    "audioFile": "/audio/3-1/AUD-31-04.mp3"
@@ -48,7 +48,7 @@
    "title": "ผลสาธิตจาก 8 มุม + center",
    "displayScriptTh": "ผลสาธิตจาก 8 มุม + center เฉลี่ยมุม = 48.74 N, เฉลี่ย center = 50.74 N ความโค้ง = +2.00 N ใหญ่กว่า noise (SD ≈0.21 N) ชัดเจน แต่ยังเล็กเมื่อเทียบ main effect A (10.6 N) ⇒ ใช้แบบจำลองเส้นตรงได้ในเบื้องต้น แต่ถ้าต้องการละเอียดต้องไป RSM จากนั้นไปต่อที่หน้า “ทำไม center point ถึงสำคัญ” กัน",
    "ttsCleanTh": "ผลสาธิตจาก แปด มุม บวก เซนเตอร์ เฉลี่ยมุม เท่ากับ สี่สิบแปด จุด เจ็ด สี่ เอ็น, เฉลี่ย เซนเตอร์ เท่ากับ ห้าสิบ จุด เจ็ด สี่ เอ็น ความโค้ง เท่ากับ บวก สอง จุด ศูนย์ ศูนย์ เอ็น ใหญ่กว่า นอยซ์ (เอสดี ประมาณ ศูนย์ จุด สอง หนึ่ง เอ็น) ชัดเจน แต่ยังเล็กเมื่อเทียบ เมน เอฟเฟกต์ เอ (สิบ จุด หก เอ็น) แปลว่า ใช้แบบจำลองเส้นตรงได้ในเบื้องต้น แต่ถ้าต้องการละเอียดต้องไป อาร์เอสเอ็ม จากนั้นไปต่อที่หน้า “ทำไม เซนเตอร์ พอยต์ ถึงสำคัญ” กัน",
-   "seconds": 24,
+   "seconds": 35,
    "enReference": "Real results from 8 corners plus center: corner average = 48.74 N, center average = 50.74 N. Curvature = +2.00 N, clearly larger than noise (SD about 0.21 N), yet still small compared to main effect A (10.6 N). So a linear model works initially, but for finer detail we move to RSM. Next, let us go to Why Center Points Matter.",
    "audioId": "AUD-31-05",
    "audioFile": "/audio/3-1/AUD-31-05.mp3"
@@ -58,7 +58,7 @@
    "title": "ทำไม center point ถึงสำคัญ",
    "displayScriptTh": "มุมทั้ง 8 บอกได้แค่ว่า “เอียงไปทางไหน” แต่บอกไม่ได้ว่า “กลางสูงหรือต่ำกว่าที่เส้นตรงทำนาย” ถ้า center สูงกว่ามาก แปลว่าค่าที่ดีที่สุดอาจอยู่ตรงกลางช่วง ไม่ใช่ที่มุม ต้องไปใช้ RSM (D5) ข้อผิดพลาดที่พบบ่อย: ทำ center point จุดเดียวแล้วสรุปว่ามี/ไม่มีความโค้ง จุดเดียวแยก “ความโค้งจริง” ออกจาก “ค่าที่วัดเพี้ยน” ไม่ได้ ควรมี 3 จุดขึ้นไป จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
    "ttsCleanTh": "มุมทั้ง แปด บอกได้แค่ว่า “เอียงไปทางไหน” แต่บอกไม่ได้ว่า “กลางสูงหรือต่ำกว่าที่เส้นตรงทำนาย” ถ้า เซนเตอร์ สูงกว่ามาก แปลว่าค่าที่ดีที่สุดอาจอยู่ตรงกลางช่วง ไม่ใช่ที่มุม ต้องไปใช้ อาร์เอสเอ็ม (ดีห้า) ข้อผิดพลาดที่พบบ่อย: ทำ เซนเตอร์ พอยต์ จุดเดียวแล้วสรุปว่ามี หรือ ไม่มีความโค้ง จุดเดียวแยก “ความโค้งจริง” ออกจาก “ค่าที่วัดเพี้ยน” ไม่ได้ ควรมี สาม จุดขึ้นไป จากนั้นไปต่อที่หน้า “แบบฝึกหัด” กัน",
-   "seconds": 30,
+   "seconds": 37,
    "enReference": "The 8 corners only tell you which way the surface tilts, not whether the middle is higher or lower than a straight line predicts. If the center is much higher, the best setting may lie in the middle rather than at a corner, so you need RSM in D5. Common mistake: running only one center point and claiming curvature or no curvature. One point cannot separate real curvature from noise; you should have at least 3 points. Next, go to the Exercise.",
    "audioId": "AUD-31-06",
    "audioFile": "/audio/3-1/AUD-31-06.mp3"

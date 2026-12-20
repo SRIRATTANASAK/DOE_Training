@@ -38,7 +38,7 @@
    "title": "กลไก: สร้างปัจจัยใหม่จากผลคูณ",
    "displayScriptTh": "เอา 4 ปัจจัยฐาน (A, B, C, D) ทำ full factorial 16 รัน แล้ว กำหนดปัจจัยที่ 5 จากผลคูณ: ผลคือ E ไม่ได้ถูกทดลองอย่างอิสระ ค่า E ของแต่ละรันถูกกำหนดจาก A×B×C×D จึงเกิดความสัมพันธ์ I = ABCDE (เรียก defining relation) ผลที่ตามมา: effect ของ E กับ ABCD คำนวณได้ค่าเดียวกันเสมอ → alias กัน นี่คือการแลก: ลดรันจาก 32 เหลือ 16 แลกกับ E ปนกับ ABCD ซึ่งถ้า interaction 4 ตัวไม่มีผล การแลกนี้คุ้มมาก จากนั้นไปต่อที่หน้า “Resolution: บอกว่ารุนแรงแค่ไหน” กัน",
    "ttsCleanTh": "เอา สี่ ปัจจัยฐาน (เอ, บี, ซี, ดี) ทำ ฟูล แฟกทอเรียล สิบหก รัน แล้ว กำหนดปัจจัยที่ ห้า จากผลคูณ: ผลคือ อี ไม่ได้ถูกทดลองอย่างอิสระ ค่า อี ของแต่ละรันถูกกำหนดจาก เอ คูณ บี คูณ ซี คูณ ดี จึงเกิดความสัมพันธ์ ไอ เท่ากับ เอ บี ซี ดี อี (เรียก ดีไฟน์นิง รีเลชัน) ผลที่ตามมา: เอฟเฟกต์ ของ อี กับ เอ บี ซี ดี คำนวณได้ค่าเดียวกันเสมอ ไปยัง อะเลียส กัน นี่คือการแลก: ลดรันจาก สามสิบสอง เหลือ สิบหก แลกกับ อี ปนกับ เอ บี ซี ดี ซึ่งถ้า อินเทอร์แอกชัน สี่ ตัวไม่มีผล การแลกนี้คุ้มมาก จากนั้นไปต่อที่หน้า “เรโซลูชัน: บอกว่ารุนแรงแค่ไหน” กัน",
-   "seconds": 37,
+   "seconds": 48,
    "enReference": "Take 4 base factors (A, B, C, D) in a 16-run full factorial, then define a 5th factor from their product. As a result, E is not tested independently; its value in each run is set by A times B times C times D. This creates the defining relation I = ABCDE. Consequently, the effects of E and ABCD always compute to the exact same number, meaning they alias. The trade-off: runs drop from 32 to 16, aliasing E with ABCD, which is worth it if 4-factor interactions are negligible. Next, go to Resolution: Measuring Severity.",
    "audioId": "AUD-41-04",
    "audioFile": "/audio/4-1/AUD-41-04.mp3"
@@ -48,7 +48,7 @@
    "title": "Resolution: บอกว่ารุนแรงแค่ไหน",
    "displayScriptTh": "Resolution บอกว่ารุนแรงแค่ไหนโดยดูจากคำที่สั้นที่สุดใน defining relation: Resolution III คำที่สั้นที่สุด 3 หมายถึง main effect ปนกับ 2-factor interaction จึงใช้คัดปัจจัยเท่านั้น, Resolution IV คำที่สั้นที่สุด 4 หมายถึง main effect ปลอด 2fi แต่ 2fi ปนกันเอง, และ Resolution V คำที่สั้นที่สุด 5 หมายถึง main effect และ 2fi แยกกันได้ จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
    "ttsCleanTh": "เรโซลูชัน บอกว่ารุนแรงแค่ไหนโดยดูจากคำที่สั้นที่สุดใน ดีไฟน์นิง รีเลชัน: เรโซลูชัน สาม คำที่สั้นที่สุด สาม หมายถึง เมน เอฟเฟกต์ ปนกับ ทู แฟกเตอร์ อินเทอร์แอกชัน จึงใช้คัดปัจจัยเท่านั้น, เรโซลูชัน สี่ คำที่สั้นที่สุด สี่ หมายถึง เมน เอฟเฟกต์ ปลอด สองเอฟไอ แต่ สองเอฟไอ ปนกันเอง, และ เรโซลูชัน ห้า คำที่สั้นที่สุด ห้า หมายถึง เมน เอฟเฟกต์ และ สองเอฟไอ แยกกันได้ จากนั้นไปต่อที่หน้า “คำถามก่อนเลือก” กัน",
-   "seconds": 31,
+   "seconds": 35,
    "enReference": "Resolution tells you how severe the aliasing is based on the shortest word in the defining relation: Resolution III (shortest word 3) means main effects alias with 2-factor interactions, so use it only for screening; Resolution IV (shortest word 4) means main effects are clear of 2fi, though 2fi alias with each other; and Resolution V (shortest word 5) keeps main effects and 2fi separable. Next, go to Questions Before Choosing.",
    "audioId": "AUD-41-05",
    "audioFile": "/audio/4-1/AUD-41-05.mp3"
@@ -68,7 +68,7 @@
    "title": "แบบฝึกหัด",
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก k = 7 เทียบ full กับ res IV แล้วคำนวณส่วนต่างงบ (รันละ 1,200 บาท) ถ้าต้องการดู interaction 2 ปัจจัยที่ 9 ปัจจัย ต้องใช้ resolution ใด และกี่รัน เขียนแผน 3 บรรทัด: screening 16 รัน → full factorial 8 รัน → ยืนยันผล",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน ใช้ตัวจำลองด้านบน เลือก เค เท่ากับ เจ็ด เทียบ ฟูล กับ เรส สี่ แล้วคำนวณส่วนต่างงบ (รันละ หนึ่งพันสองร้อย บาท) ถ้าต้องการดู อินเทอร์แอกชัน สอง ปัจจัยที่ เก้า ปัจจัย ต้องใช้ เรโซลูชัน ใด และกี่รัน เขียนแผน สาม บรรทัด: สกรีนนิง สิบหก รัน ไปยัง ฟูล แฟกทอเรียล แปด รัน ไปยัง ยืนยันผล",
-   "seconds": 22,
+   "seconds": 25,
    "enReference": "Time for this exercise. Use the simulator above, pick k = 7, compare full versus resolution IV, and calculate the budget difference at 1,200 baht per run. If you need 2-factor interactions with 9 factors, which resolution and how many runs are needed? Write a 3-line plan: 16-run screening, then 8-run full factorial, then confirmation.",
    "audioId": "AUD-41-07",
    "audioFile": "/audio/4-1/AUD-41-07.mp3"

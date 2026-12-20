@@ -38,7 +38,7 @@
    "title": "ผลที่คำนวณได้จาก 16 รัน",
    "displayScriptTh": "ผลที่คำนวณได้จาก 16 รันในหน่วยไมโครเมตร: A อุณหภูมิอ่างชุบ = −0.654 µm ผิวดีขึ้นชัด, F ปริมาณสารเติมแต่ง = −0.512 µm ผิวดีขึ้น, G ความหนาแน่นกระแส = +0.381 µm ผิวแย่ลง, J ตำแหน่งชิ้นงานในแร็ค = +0.458 µm ดูใหญ่ แต่ต้องระวัง, ส่วน B, C, D, E, H, I อยู่ที่ ±0.03 µm ซึ่งเป็นระดับ noise",
    "ttsCleanTh": "ผลที่คำนวณได้จาก สิบหก รันในหน่วยไมโครเมตร: เอ อุณหภูมิอ่างชุบ เท่ากับ ลบ ศูนย์ จุด หก ห้า สี่ ไมโครเมตร ผิวดีขึ้นชัด, เอฟ ปริมาณสารเติมแต่ง เท่ากับ ลบ ศูนย์ จุด ห้า หนึ่ง สอง ไมโครเมตร ผิวดีขึ้น, จี ความหนาแน่นกระแส เท่ากับ บวก ศูนย์ จุด สาม แปด หนึ่ง ไมโครเมตร ผิวแย่ลง, เจ ตำแหน่งชิ้นงานในแร็ค เท่ากับ บวก ศูนย์ จุด สี่ ห้า แปด ไมโครเมตร ดูใหญ่ แต่ต้องระวัง, ส่วน บี, ซี, ดี, อี, เอช, ไอ อยู่ที่ บวกลบ ศูนย์ จุด ศูนย์ สาม ไมโครเมตร ซึ่งเป็นระดับ นอยซ์",
-   "seconds": 24,
+   "seconds": 38,
    "enReference": "Results calculated from 16 runs in micrometers: A (bath temperature) is -0.654 µm (clearly smoother surface), F (additive dose) is -0.512 µm (smoother surface), G (current density) is +0.381 µm (rougher surface), J (rack position) is +0.458 µm (looks large, but be careful), and B, C, D, E, H, I are within ±0.03 µm (noise level).",
    "audioId": "AUD-43-04",
    "audioFile": "/audio/4-3/AUD-43-04.mp3"
@@ -58,7 +58,7 @@
    "title": "ตัวลวง: J ใหญ่ทั้งที่ไม่มีผล",
    "displayScriptTh": "ตัวลวง: J ใหญ่ทั้งที่ไม่มีผล คอลัมน์ของ J = A × B ⇒ J alias กับ C×E ในกระบวนการนี้มี interaction C×E = +0.44 µm จริง (สารสองตัวทำปฏิกิริยากัน) ดังนั้น effect ที่อ่านได้ของ J = ผลของ C×E (ไม่ใช่ของ J) บทเรียน: “effect ใหญ่” ใน res III ไม่ได้แปลว่า “ปัจจัยนั้นมีผล” มันแปลว่า “มีอะไรบางอย่างในกลุ่ม alias ของปัจจัยนั้นมีผล” และเรายังไม่รู้ว่าคือตัวไหน จากนั้นไปต่อที่หน้า “แผนที่ควรทำต่อ (3 ขั้น)” กัน",
    "ttsCleanTh": "ตัวลวง: เจ ใหญ่ทั้งที่ไม่มีผล คอลัมน์ของ เจ เท่ากับ เอ คูณ บี แปลว่า เจ อะเลียส กับ ซี คูณ อี ในกระบวนการนี้มี อินเทอร์แอกชัน ซี คูณ อี เท่ากับ บวก ศูนย์ จุด สี่ สี่ ไมโคร เอ็ม จริง (สารสองตัวทำปฏิกิริยากัน) ดังนั้น เอฟเฟกต์ ที่อ่านได้ของ เจ เท่ากับ ผลของ ซี คูณ อี (ไม่ใช่ของ เจ) บทเรียน: “เอฟเฟกต์ ใหญ่” ใน เรส สาม ไม่ได้แปลว่า “ปัจจัยนั้นมีผล” มันแปลว่า “มีอะไรบางอย่างในกลุ่ม อะเลียส ของปัจจัยนั้นมีผล” และเรายังไม่รู้ว่าคือตัวไหน จากนั้นไปต่อที่หน้า “แผนที่ควรทำต่อ (สาม ขั้น)” กัน",
-   "seconds": 33,
+   "seconds": 40,
    "enReference": "The decoy: J looks big with zero effect. Column J = A times B, which means J aliases with C times E. In this process, there is a real C times E interaction of +0.44 micrometers as two chemicals react. So the apparent effect of J is actually C times E, not J. Lesson: a big effect in resolution III does not mean that factor matters; it means something in that alias group does. Next, go to Recommended Next Plan (3 Steps).",
    "audioId": "AUD-43-06",
    "audioFile": "/audio/4-3/AUD-43-06.mp3"
