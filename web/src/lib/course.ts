@@ -1,4 +1,4 @@
-/** แคตตาล็อกหลักสูตร DOE (D0–D6, 17 บท) — ที่เดียวที่หน้าเว็บอ่านโครงสร้าง */
+/** แคตตาล็อกหลักสูตร DOE (D0–D6, 18 บท) — ที่เดียวที่หน้าเว็บอ่านโครงสร้าง */
 
 export interface Lesson {
   id: string;
@@ -79,7 +79,7 @@ export const MODULES: Module[] = [
     title: 'Design Strategy — วางแผนก่อนเสียเงิน',
     goal: 'เลือกดีไซน์ จำนวนรัน การสุ่ม และ blocking ภายในงบประมาณจริง พร้อมใบวางแผน A4',
     goalEn: 'Choose the design, the number of runs, randomization and blocking within the real budget, with an A4 planning sheet',
-    minutes: 50,
+    minutes: 75,
     lessons: [
       {
         id: 'd2-1',
@@ -98,6 +98,15 @@ export const MODULES: Module[] = [
         sims: ['S03'],
         data: 'doe_plan_template.csv',
         quizCount: 5,
+      },
+      {
+        id: 'd2-3',
+        number: '2.3',
+        title: 'ลงมือจริงบนไลน์ผลิต',
+        minutes: 25,
+        sims: [],
+        data: null,
+        quizCount: 6,
       },
     ],
   },

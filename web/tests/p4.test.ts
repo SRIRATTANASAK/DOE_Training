@@ -127,10 +127,10 @@ describe('S13 — Ppk จากข้อมูลจริง', () => {
 });
 
 describe('P5 — โครงหลักสูตรและอภิธานศัพท์', () => {
-  it('มี 7 โมดูล และ 17 บทครบ', () => {
+  it('มี 7 โมดูล และ 18 บทครบ', () => {
     expect(MODULES).toHaveLength(7);
-    expect(TOTAL_LESSONS).toBe(17);
-    expect(ALL_LESSONS.map((l) => l.id)).toHaveLength(17);
+    expect(TOTAL_LESSONS).toBe(18);
+    expect(ALL_LESSONS.map((l) => l.id)).toHaveLength(18);
   });
 
   it('quiz รวมตรงกับผลบวกของทุกบท', () => {

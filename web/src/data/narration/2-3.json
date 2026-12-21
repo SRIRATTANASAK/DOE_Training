@@ -1,0 +1,87 @@
+{
+ "lesson": "2-3",
+ "code": "2.3",
+ "title": "ลงมือจริงบนไลน์ผลิต",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 2.3 ลงมือจริงบนไลน์ผลิต ใบวางแผนเสร็จสวยแล้ว แต่พอเดินไปหน้าเครื่อง ไลน์ไม่ให้รันเพราะติดคำสั่งผลิต ไม่มีคนอนุมัติ และยังไม่รู้ว่าเครื่องวัดพร้อมใช้หรือไม่ บทนี้จะพาเตรียมตัวก่อนแตะเครื่องจนถึงหลังรัน",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สอง จุด สาม ลงมือจริงบนไลน์ผลิต ใบวางแผนเสร็จสวยแล้ว แต่พอเดินไปหน้าเครื่อง ไลน์ไม่ให้รันเพราะติดคำสั่งผลิต ไม่มีคนอนุมัติ และยังไม่รู้ว่าเครื่องวัดพร้อมใช้หรือไม่ บทนี้จะพาเตรียมตัวก่อนแตะเครื่องจนถึงหลังรัน",
+   "seconds": 21,
+   "enReference": "Welcome to Lesson 2.3, Shop-Floor Execution. Your planning sheet looks great, but at the machine the line refuses to run due to production orders, missing sign-off, and an unverified gauge. This lesson walks you from pre-run prep to post-run.",
+   "audioId": "AUD-23-01",
+   "audioFile": "/audio/2-3/AUD-23-01.mp3"
+  },
+  {
+   "index": 1,
+   "title": "วัตถุประสงค์ 3 ข้อ",
+   "displayScriptTh": "บทนี้มีวัตถุประสงค์ 3 ข้อ คือ 1. เตรียมความพร้อมก่อนรันจริง ทั้งการอนุมัติ ความปลอดภัย และงานระหว่างทดลอง 2. ยืนยันระบบวัดให้ผ่านเกณฑ์ก่อนเริ่ม 3. จัดการปัจจัยที่ปรับยาก บันทึกเหตุการณ์ระหว่างรัน และมีแผนย้อนกลับค่าตั้งเดิม",
+   "ttsCleanTh": "บทนี้มีวัตถุประสงค์ สาม ข้อ คือ หนึ่ง เตรียมความพร้อมก่อนรันจริง ทั้งการอนุมัติ ความปลอดภัย และงานระหว่างทดลอง สอง ยืนยันระบบวัดให้ผ่านเกณฑ์ก่อนเริ่ม สาม จัดการปัจจัยที่ปรับยาก บันทึกเหตุการณ์ระหว่างรัน และมีแผนย้อนกลับค่าตั้งเดิม",
+   "seconds": 22,
+   "enReference": "This lesson has 3 objectives: 1) prepare for the actual run including sign-off, safety, and trial parts; 2) verify the measurement system before starting; 3) manage hard-to-change factors, log run events, and keep a rollback plan.",
+   "audioId": "AUD-23-02",
+   "audioFile": "/audio/2-3/AUD-23-02.mp3"
+  },
+  {
+   "index": 2,
+   "title": "ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม",
+   "displayScriptTh": "ก่อนแตะเครื่องต้องเช็ก 3 กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
+   "ttsCleanTh": "ก่อนแตะเครื่องต้องเช็ก สาม กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
+   "seconds": 22,
+   "enReference": "Before touching the machine, check 3 boxes: first, who approved machine time; second, are extreme factor levels safe for people and equipment; third, how trial parts will be segregated. Note that safety content here does not replace plant safety regulations.",
+   "audioId": "AUD-23-03",
+   "audioFile": "/audio/2-3/AUD-23-03.mp3"
+  },
+  {
+   "index": 3,
+   "title": "ระบบวัดต้องผ่านก่อน (%GRR)",
+   "displayScriptTh": "เกณฑ์ Variable MSA ของโรงงาน: %GRR น้อยกว่า 10% คือผ่านและใช้ได้ ช่วง 10% ถึง 30% ใช้ด้วยความระวังและต้องมี Verification จาก Management ก่อนใช้งาน ถ้ามากกว่า 30% คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ effect จะจมใน noise",
+   "ttsCleanTh": "เกณฑ์ แวริเอเบิล เอ็มเอสเอ ของโรงงาน: เปอร์เซ็นต์ จีอาร์อาร์ น้อยกว่า สิบ เปอร์เซ็นต์ คือผ่านและใช้ได้ ช่วง สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ด้วยความระวังและต้องมี เวริฟิเคชัน จาก แมเนจเมนต์ ก่อนใช้งาน ถ้ามากกว่า สามสิบ เปอร์เซ็นต์ คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ เอฟเฟกต์ จะจมใน นอยส์",
+   "seconds": 25,
+   "enReference": "Plant Variable MSA criteria: %GRR under 10% is acceptable; 10% to 30% is usable with caution and requires Management Verification before use; over 30% fails, tag out and remove from the line, because large gauge noise buries the real effect.",
+   "audioId": "AUD-23-04",
+   "audioFile": "/audio/2-3/AUD-23-04.mp3"
+  },
+  {
+   "index": 4,
+   "title": "ปัจจัยที่ปรับยากและการสุ่ม",
+   "displayScriptTh": "ตัวอย่างปัจจัยที่ปรับยาก เช่น อุณหภูมิเตา ปรับครั้งหนึ่งใช้เวลา 2 ชั่วโมง จึงต้องรันเป็นกลุ่มตามระดับอุณหภูมิ ทำให้สุ่มไม่สมบูรณ์และ effect อาจปนกับการเปลี่ยนตามเวลา วิธีลดความเสี่ยงคือทำซ้ำชุดโดยสุ่มลำดับของระดับ ใส่ center point กลางชุด และบันทึกข้อจำกัดให้ชัด",
+   "ttsCleanTh": "ตัวอย่างปัจจัยที่ปรับยาก เช่น อุณหภูมิเตา ปรับครั้งหนึ่งใช้เวลา สอง ชั่วโมง จึงต้องรันเป็นกลุ่มตามระดับอุณหภูมิ ทำให้สุ่มไม่สมบูรณ์และ เอฟเฟกต์ อาจปนกับการเปลี่ยนตามเวลา วิธีลดความเสี่ยงคือทำซ้ำชุดโดยสุ่มลำดับของระดับ ใส่ เซนเตอร์ พอยต์ กลางชุด และบันทึกข้อจำกัดให้ชัด",
+   "seconds": 24,
+   "enReference": "An example hard-to-change factor is furnace temperature, taking 2 hours per change, so runs must be grouped by level. Randomization is incomplete and effects may mix with time drift. Reduce risk by replicating blocks with randomized level order, adding center points mid-block, and logging the constraint.",
+   "audioId": "AUD-23-05",
+   "audioFile": "/audio/2-3/AUD-23-05.mp3"
+  },
+  {
+   "index": 5,
+   "title": "ระหว่างรันและหลังรัน",
+   "displayScriptTh": "ระหว่างรันให้บันทึกลำดับจริง ผู้ปฏิบัติงาน เวลา และการเบี่ยงเบน ห้ามแก้แผนย้อนหลังเด็ดขาด ต้องมีแผนย้อนกลับค่าตั้งเดิม ตกลงเกณฑ์ผ่านให้ชัดก่อนเห็นข้อมูล และทำ confirm run ยืนยันผลก่อนเปลี่ยนค่าตั้งจริงบนไลน์",
+   "ttsCleanTh": "ระหว่างรันให้บันทึกลำดับจริง ผู้ปฏิบัติงาน เวลา และการเบี่ยงเบน ห้ามแก้แผนย้อนหลังเด็ดขาด ต้องมีแผนย้อนกลับค่าตั้งเดิม ตกลงเกณฑ์ผ่านให้ชัดก่อนเห็นข้อมูล และทำ คอนเฟิร์ม รัน ยืนยันผลก่อนเปลี่ยนค่าตั้งจริงบนไลน์",
+   "seconds": 20,
+   "enReference": "During the run, record actual order, operator, time, and deviations. Never edit the plan retroactively. Keep a rollback plan ready, agree on pass criteria before seeing data, and run a confirmation run before changing standard line settings.",
+   "audioId": "AUD-23-06",
+   "audioFile": "/audio/2-3/AUD-23-06.mp3"
+  },
+  {
+   "index": 6,
+   "title": "แบบฝึกหัด",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัด 2 ระดับ แบบ Guided ให้เปิดเช็กลิสต์ไลน์จริงแล้วกาข้อที่ต้องทำก่อนทดลอง DOE แรงดึงรอยเชื่อม 11 รัน ส่วนแบบ Independent ให้เขียนแผนรัน 5 บรรทัดเมื่ออุณหภูมิเตาปรับยาก",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัด สอง ระดับ แบบ ไกเดด ให้เปิดเช็กลิสต์ไลน์จริงแล้วกาข้อที่ต้องทำก่อนทดลอง ดีโออี แรงดึงรอยเชื่อม สิบเอ็ด รัน ส่วนแบบ อินดิเพนเดนต์ ให้เขียนแผนรัน ห้า บรรทัดเมื่ออุณหภูมิเตาปรับยาก",
+   "seconds": 18,
+   "enReference": "Time for the 2-level exercise. For Guided, open the shop-floor checklist and check off items needed before an 11-run weld tensile DOE. For Independent, write a 5-line run plan when furnace temperature is hard to change.",
+   "audioId": "AUD-23-07",
+   "audioFile": "/audio/2-3/AUD-23-07.mp3"
+  },
+  {
+   "index": 7,
+   "title": "เช็กความเข้าใจ 6 ข้อ",
+   "displayScriptTh": "ทดสอบความเข้าใจบทที่ 2.3 จำนวน 6 ข้อ อ่านโจทย์ให้ดีทั้งเรื่องลำดับก่อนรัน เกณฑ์ %GRR ปัจจัยที่ปรับยาก และสิ่งที่ต้องทำระหว่างรัน แล้วค่อยเลือกคำตอบ",
+   "ttsCleanTh": "ทดสอบความเข้าใจบทที่ สอง จุด สาม จำนวน หก ข้อ อ่านโจทย์ให้ดีทั้งเรื่องลำดับก่อนรัน เกณฑ์ เปอร์เซ็นต์ จีอาร์อาร์ ปัจจัยที่ปรับยาก และสิ่งที่ต้องทำระหว่างรัน แล้วค่อยเลือกคำตอบ",
+   "seconds": 14,
+   "enReference": "This is a 6-question understanding check for Lesson 2.3. Read each question carefully on pre-run order, %GRR criteria, hard-to-change factors, and in-run actions before choosing your answer.",
+   "audioId": "AUD-23-08",
+   "audioFile": "/audio/2-3/AUD-23-08.mp3"
+  }
+ ]
+}
