@@ -15,7 +15,7 @@ objectivesEn:
   - 'Manage hard-to-change factors, log events during runs, and prepare a rollback plan.'
 keywords:
   - shop-floor execution
-  - %GRR
+  - '%GRR'
   - hard-to-change factor
   - rollback plan
   - confirmation run
@@ -129,10 +129,13 @@ quiz:
 ---
 
 import En from '../../components/En.astro';
+import SlideVisual from '../../components/SlideVisual.astro';
 
 ## ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม
 
 <En>Before touching the machine: 3 boxes must be ready</En>
+
+<SlideVisual lessonId="d2-3" slideIndex={1} />
 
 เมื่อใบวางแผน A4 เสร็จแล้ว อย่าเพิ่งเดินไปปรับเครื่องทันที ต้องเช็ก 3 กล่องนี้ให้ครบก่อน:
 
@@ -160,6 +163,8 @@ import En from '../../components/En.astro';
 
 <En>Measurement system must pass first (%GRR)</En>
 
+<SlideVisual lessonId="d2-3" slideIndex={2} />
+
 ถ้าเสียงรบกวนจากเครื่องวัดใหญ่เกินไป effect จริงของปัจจัยจะจมหายไปใน noise จึงต้องตรวจเกณฑ์ Variable MSA ของโรงงานก่อนเริ่มรัน:
 
 <En>If measurement noise is too large, real factor effects get buried in noise. Verify the plant Variable MSA criteria before starting:</En>
@@ -180,6 +185,8 @@ import En from '../../components/En.astro';
 
 <En>Hard-to-change factors and randomization</En>
 
+<SlideVisual lessonId="d2-3" slideIndex={3} />
+
 บางปัจจัยปรับเปลี่ยนช้า เช่น **อุณหภูมิเตา ปรับครั้งหนึ่งใช้เวลา 2 ชั่วโมง** ทำให้ต้องรันเป็นกลุ่มตามระดับอุณหภูมิ ผลคือสุ่มไม่สมบูรณ์ และ effect ของปัจจัยนั้นอาจปนกับการเปลี่ยนตามเวลา
 
 <En>Some factors change slowly—for example, **furnace temperature takes 2 hours per adjustment**—forcing runs to be grouped by temperature level. Randomization is incomplete, and the factor effect may mix with time drift.</En>
@@ -195,6 +202,8 @@ import En from '../../components/En.astro';
 
 <En>During and after the run</En>
 
+<SlideVisual lessonId="d2-3" slideIndex={4} />
+
 - **บันทึกลำดับจริง** ผู้ปฏิบัติงาน เวลา และการเบี่ยงเบนที่เกิดขึ้นหน้างาน
 - **ห้ามแก้แผนย้อนหลัง** หากค่าตั้งเปลี่ยนกลางทาง ให้หยุดและบันทึกเหตุการณ์จริง
 - **มีแผนย้อนกลับค่าตั้งเดิม** พร้อมใช้ทันทีเมื่อจบการทดลองหรือเกิดปัญหา
@@ -206,6 +215,8 @@ import En from '../../components/En.astro';
 ## แบบฝึกหัด
 
 <En>Exercise</En>
+
+<SlideVisual lessonId="d2-3" slideIndex={5} />
 
 1. **Guided:** เปิดเช็กลิสต์ไลน์จริง แล้วกาข้อที่ต้องทำก่อนทดลอง DOE เรื่องแรงดึงรอยเชื่อม $2^3$ (11 รัน)
 2. **Independent:** เขียนแผนรัน 5 บรรทัดเมื่ออุณหภูมิเตาปรับยาก (ระบุการจัดกลุ่ม การสุ่มระดับ center point และการบันทึกข้อจำกัด)

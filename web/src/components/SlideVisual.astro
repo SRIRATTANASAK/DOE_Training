@@ -179,6 +179,40 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'เช็กความเข้าใจ 5 ข้อ: นิยาม · การคำนวณ · การตีความ',
     },
   },
+  'd2-3': {
+    intro: {
+      alt: '4-step pre-run sequence on the production line: 1. Sign-off and safety, 2. Verify measurement system (%GRR), 3. Agree on pass criteria before seeing data, 4. Start run (highlighted).',
+      caption: 'ก่อนรันจริงบนไลน์ผลิต: 1. อนุมัติ+ความปลอดภัย → 2. ยืนยันระบบวัด (%GRR) → 3. ตกลงเกณฑ์ผ่าน → 4. เริ่มรัน',
+    },
+    '1': {
+      alt: 'Three readiness boxes before touching the machine: Who approves, Are extreme levels safe, and Where do trial parts go, with bottom banner stating this does not replace plant safety regulations.',
+      caption: 'ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม (ไม่แทนระเบียบความปลอดภัยของโรงงาน)',
+    },
+    '2': {
+      alt: 'Three %GRR bands from left to right: green under 10% pass/acceptable, yellow 10% to 30% use with caution with Management Verification, red over 30% fail tag out and remove from line, plus bottom box noting large gauge noise buries the effect.',
+      caption: 'เกณฑ์ %GRR ของโรงงาน: < 10% ผ่าน · 10%–30% Verification · > 30% นำออกจากไลน์',
+    },
+    '3': {
+      alt: 'Timeline of 3 run blocks grouped by Low, Medium, High furnace temperature (2 hours per change), red warning on incomplete randomization mixing effect with time drift, and 2 mitigation methods: replicate blocks in random order, center point mid-block, and log constraints.',
+      caption: 'ปัจจัยที่ปรับยาก (อุณหภูมิเตา): รันเป็นกลุ่มเสี่ยงปนเวลา → ทำซ้ำแบบสุ่มลำดับ + center point + บันทึกข้อจำกัด',
+    },
+    '4': {
+      alt: 'Run log sheet with 4 fields (actual order, operator, time, deviations), prohibition sign against retroactive edits and agree on pass criteria before seeing data, plus rollback plan and confirmation run before changing standard settings.',
+      caption: 'ระหว่างรันและหลังรัน: บันทึกจริง · ห้ามแก้แผนย้อนหลัง · มีแผนย้อนกลับและ confirm run',
+    },
+    '5': {
+      alt: 'Two exercise cards without answers: Guided (check off shop-floor checklist items before 2-cubed weld tensile DOE, 11 runs) and Independent (write a 5-line run plan when furnace temperature is hard to change).',
+      caption: 'แบบฝึกหัด 2 ระดับ: Guided (เช็กลิสต์ไลน์จริง 11 รัน) และ Independent (แผนรัน 5 บรรทัด)',
+    },
+    summary: {
+      alt: 'Three summary cards: Sign-off and safety before touching machine, %GRR criteria (<10% pass, 10%-30% Verification, >30% remove), and hard-to-change factors (log constraints and never edit plan retroactively).',
+      caption: 'สรุป 2.3: อนุมัติ+ปลอดภัย · เกณฑ์ %GRR · บันทึกข้อจำกัดและห้ามแก้แผนย้อนหลัง',
+    },
+    quiz: {
+      alt: '6-question understanding check for Lesson 2.3 with three question type tags: definition, calculation, and interpretation.',
+      caption: 'เช็กความเข้าใจ 2.3 (6 ข้อ): นิยาม · การคำนวณ · การตีความ',
+    },
+  },
   'd3-1': {
     intro: {
       alt: '2-to-the-k DOE cube showing 8 corner runs, center point, A/B/C axes, (-,-,-) and (+,+,+) labels, and 1 run = 1 corner of the space.',
@@ -1849,6 +1883,236 @@ const spec = visuals[lessonId]?.[key];
           <rect width="800" height="450" fill="#f8fafc" />
           <g data-cue="1">
             <text x="400" y="105" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">เช็กความเข้าใจ 5 ข้อ</text>
+          </g>
+          <g data-cue="2">
+            <rect x="85" y="185" width="190" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="180" y="249" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">นิยาม</text>
+            <rect x="305" y="185" width="190" height="110" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="249" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">การคำนวณ</text>
+            <rect x="525" y="185" width="190" height="110" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="620" y="249" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">การตีความ</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.5,0.75">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ก่อนรันจริงบนไลน์ผลิต</text>
+          <g data-cue="1">
+            <rect x="30" y="140" width="165" height="170" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="112" y="188" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">1</text>
+            <text x="112" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">อนุมัติ +</text>
+            <text x="112" y="254" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">ความปลอดภัย</text>
+            <line x1="195" y1="225" x2="218" y2="225" stroke="#64748b" stroke-width="3" />
+            <polygon points="215,218 225,225 215,232" fill="#64748b" />
+          </g>
+          <g data-cue="2">
+            <rect x="225" y="140" width="165" height="170" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="307" y="188" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">2</text>
+            <text x="307" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">ยืนยันระบบวัด</text>
+            <text x="307" y="254" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">(%GRR)</text>
+            <line x1="390" y1="225" x2="413" y2="225" stroke="#64748b" stroke-width="3" />
+            <polygon points="410,218 420,225 410,232" fill="#64748b" />
+          </g>
+          <g data-cue="3">
+            <rect x="420" y="140" width="175" height="170" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="507" y="188" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">3</text>
+            <text x="507" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">ตกลงเกณฑ์ผ่าน</text>
+            <text x="507" y="254" text-anchor="middle" font-size="18" fill="#334155">ก่อนเห็นข้อมูล</text>
+            <line x1="595" y1="225" x2="618" y2="225" stroke="#64748b" stroke-width="3" />
+            <polygon points="615,218 625,225 615,232" fill="#64748b" />
+          </g>
+          <g data-cue="4">
+            <rect x="625" y="140" width="145" height="170" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="3.5" />
+            <text x="697" y="188" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">4</text>
+            <text x="697" y="234" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เริ่มรัน</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === '1' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34,0.68">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม</text>
+          <g data-cue="1">
+            <rect x="40" y="90" width="225" height="230" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="152" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">ใครอนุมัติ</text>
+            <text x="152" y="205" text-anchor="middle" font-size="18" fill="#334155">หัวหน้าไลน์ / วิศวกร</text>
+            <text x="152" y="238" text-anchor="middle" font-size="18" fill="#334155">QA เซ็นรับรู้</text>
+          </g>
+          <g data-cue="2">
+            <rect x="287" y="90" width="225" height="230" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ระดับสุดขั้ว</text>
+            <text x="400" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ปลอดภัยไหม</text>
+            <text x="400" y="222" text-anchor="middle" font-size="18" fill="#334155">เช็กขีดจำกัดเครื่อง</text>
+            <text x="400" y="255" text-anchor="middle" font-size="18" fill="#334155">PPE และ E-stop</text>
+          </g>
+          <g data-cue="3">
+            <rect x="535" y="90" width="225" height="230" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="647" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">งานระหว่างทดลอง</text>
+            <text x="647" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ไปไหน</text>
+            <text x="647" y="222" text-anchor="middle" font-size="18" fill="#334155">แยกเก็บ + ติดป้าย</text>
+            <text x="647" y="255" text-anchor="middle" font-size="18" fill="#334155">ไม่ปนงานปกติ</text>
+            <rect x="70" y="355" width="660" height="58" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="391" text-anchor="middle" font-size="19" font-weight="700" fill="#be123c">ไม่แทนระเบียบความปลอดภัยของโรงงาน</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === '2' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.5,0.75">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">เกณฑ์ %GRR ของโรงงาน</text>
+          <g data-cue="1">
+            <rect x="35" y="90" width="225" height="225" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="147" y="145" text-anchor="middle" font-size="24" font-weight="700" fill="#047857">&lt; 10%</text>
+            <text x="147" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">ผ่าน / ใช้ได้</text>
+          </g>
+          <g data-cue="2">
+            <rect x="275" y="90" width="250" height="225" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="145" text-anchor="middle" font-size="24" font-weight="700" fill="#b45309">10%–30%</text>
+            <text x="400" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">ใช้ด้วยความระวัง</text>
+            <text x="400" y="232" text-anchor="middle" font-size="18" fill="#334155">ต้องมี Verification</text>
+            <text x="400" y="264" text-anchor="middle" font-size="18" fill="#334155">จาก Management</text>
+          </g>
+          <g data-cue="3">
+            <rect x="540" y="90" width="225" height="225" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="652" y="145" text-anchor="middle" font-size="24" font-weight="700" fill="#be123c">&gt; 30%</text>
+            <text x="652" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">ไม่ผ่าน</text>
+            <text x="652" y="232" text-anchor="middle" font-size="18" fill="#334155">แขวนป้ายห้ามใช้</text>
+            <text x="652" y="264" text-anchor="middle" font-size="18" fill="#334155">นำออกจากไลน์</text>
+          </g>
+          <g data-cue="4">
+            <rect x="90" y="345" width="620" height="65" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="385" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">เสียงเครื่องวัดใหญ่ → effect จมใน noise</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === '3' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.7">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ปัจจัยที่ปรับยาก: อุณหภูมิเตา (ปรับครั้งละ 2 ชม.)</text>
+          <g data-cue="1">
+            <line x1="65" y1="155" x2="735" y2="155" stroke="#64748b" stroke-width="2.5" />
+            <polygon points="730,148 742,155 730,162" fill="#64748b" />
+            <rect x="90" y="85" width="160" height="55" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="170" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">บล็อก: ต่ำ</text>
+            <rect x="315" y="85" width="160" height="55" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="395" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">บล็อก: กลาง</text>
+            <rect x="540" y="85" width="160" height="55" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="620" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#0369a1">บล็อก: สูง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="90" y="185" width="620" height="65" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="400" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#be123c">สุ่มไม่สมบูรณ์ → effect อาจปนกับเวลา</text>
+          </g>
+          <g data-cue="3">
+            <rect x="65" y="280" width="320" height="125" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="225" y="330" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">ทำซ้ำชุด สุ่มลำดับระดับ</text>
+            <text x="225" y="368" text-anchor="middle" font-size="18" fill="#334155">ลดผลจากเวลา</text>
+            <rect x="415" y="280" width="320" height="125" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="575" y="330" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">center point กลางชุด</text>
+            <text x="575" y="368" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">+ บันทึกข้อจำกัด</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === '4' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.7">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ระหว่างรันและหลังรัน</text>
+          <g data-cue="1">
+            <rect x="45" y="85" width="340" height="215" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="215" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#0369a1">ใบบันทึกการรัน</text>
+            <text x="215" y="175" text-anchor="middle" font-size="18" fill="#334155">1. ลำดับจริง</text>
+            <text x="215" y="208" text-anchor="middle" font-size="18" fill="#334155">2. ผู้ปฏิบัติงาน</text>
+            <text x="215" y="241" text-anchor="middle" font-size="18" fill="#334155">3. เวลา · 4. การเบี่ยงเบน</text>
+          </g>
+          <g data-cue="2">
+            <rect x="415" y="85" width="340" height="215" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5" />
+            <text x="585" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">ห้ามแก้แผนย้อนหลัง</text>
+            <text x="585" y="210" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">ตกลงเกณฑ์ผ่าน</text>
+            <text x="585" y="244" text-anchor="middle" font-size="19" fill="#334155">ก่อนเห็นข้อมูล</text>
+          </g>
+          <g data-cue="3">
+            <rect x="45" y="330" width="340" height="80" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="215" y="378" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">แผนย้อนกลับค่าตั้งเดิม</text>
+            <rect x="415" y="330" width="340" height="80" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="585" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">confirm run</text>
+            <text x="585" y="394" text-anchor="middle" font-size="18" fill="#334155">ก่อนเปลี่ยนค่าตั้งจริง</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === '5' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.5">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">แบบฝึกหัด 2 ระดับ</text>
+          <g data-cue="1">
+            <rect x="45" y="95" width="340" height="295" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="215" y="148" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">Guided</text>
+            <text x="215" y="205" text-anchor="middle" font-size="18" fill="#334155">กาข้อที่ต้องทำก่อนทดลอง</text>
+            <text x="215" y="242" text-anchor="middle" font-size="18" fill="#334155">ใช้เช็กลิสต์ไลน์จริง</text>
+            <text x="215" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">DOE แรงดึงรอยเชื่อม 2³ (11 รัน)</text>
+          </g>
+          <g data-cue="2">
+            <rect x="415" y="95" width="340" height="295" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="585" y="148" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">Independent</text>
+            <text x="585" y="205" text-anchor="middle" font-size="18" fill="#334155">เขียนแผนรัน 5 บรรทัด</text>
+            <text x="585" y="242" text-anchor="middle" font-size="18" fill="#334155">เมื่ออุณหภูมิเตาปรับยาก</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34,0.68">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <text x="400" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">สรุป D2.3: ลงมือจริงบนไลน์ผลิต</text>
+          <g data-cue="1">
+            <rect x="40" y="90" width="225" height="290" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="152" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#0369a1">ก่อนแตะเครื่อง</text>
+            <text x="152" y="210" text-anchor="middle" font-size="18" fill="#334155">อนุมัติ + ความปลอดภัย</text>
+            <text x="152" y="248" text-anchor="middle" font-size="18" fill="#334155">ก่อนแตะเครื่อง</text>
+          </g>
+          <g data-cue="2">
+            <rect x="287" y="90" width="225" height="290" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">เกณฑ์ %GRR</text>
+            <text x="400" y="205" text-anchor="middle" font-size="18" fill="#047857">&lt; 10% ผ่าน</text>
+            <text x="400" y="242" text-anchor="middle" font-size="18" fill="#b45309">10%–30% Verification</text>
+            <text x="400" y="279" text-anchor="middle" font-size="18" fill="#be123c">&gt; 30% นำออก</text>
+          </g>
+          <g data-cue="3">
+            <rect x="535" y="90" width="225" height="290" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+            <text x="647" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">ปัจจัยที่ปรับยาก</text>
+            <text x="647" y="210" text-anchor="middle" font-size="18" fill="#334155">บันทึกข้อจำกัด</text>
+            <text x="647" y="248" text-anchor="middle" font-size="18" font-weight="700" fill="#be123c">ห้ามแก้แผนย้อนหลัง</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'd2-3' && key === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.34">
+          {/* cue-at ชั่วคราว */}
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <text x="400" y="105" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">เช็กความเข้าใจ 2.3 (6 ข้อ)</text>
           </g>
           <g data-cue="2">
             <rect x="85" y="185" width="190" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
