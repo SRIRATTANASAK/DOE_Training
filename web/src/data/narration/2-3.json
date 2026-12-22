@@ -16,10 +16,10 @@
   {
    "index": 1,
    "title": "ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม",
-   "displayScriptTh": "ก่อนแตะเครื่องต้องเช็ก 3 กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
-   "ttsCleanTh": "ก่อนแตะเครื่องต้องเช็ก สาม กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
+   "displayScriptTh": "ก่อนแตะเครื่องต้องเช็ก 3 กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ตัวอย่างในหน้านี้ใช้ประกอบการเรียนเท่านั้น แต่ละโรงงานมีข้อกำหนดต่างกัน ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
+   "ttsCleanTh": "ก่อนแตะเครื่องต้องเช็ก สาม กล่องให้ครบ หนึ่ง ใครอนุมัติให้ใช้เครื่อง สอง ระดับสุดขั้วของปัจจัยปลอดภัยต่อคนและเครื่องไหม สาม งานระหว่างทดลองจะแยกเก็บหรือจัดการอย่างไร ตัวอย่างในหน้านี้ใช้ประกอบการเรียนเท่านั้น แต่ละโรงงานมีข้อกำหนดต่างกัน ทั้งนี้เนื้อหาความปลอดภัยในบทนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน",
    "seconds": 22,
-   "enReference": "Before touching the machine, check 3 boxes: first, who approved machine time; second, are extreme factor levels safe for people and equipment; third, how trial parts will be segregated. Note that safety content here does not replace plant safety regulations.",
+   "enReference": "Before touching the machine, check 3 boxes: first, who approved machine time; second, are extreme factor levels safe for people and equipment; third, how trial parts will be segregated. The examples on this page are for illustrating the lesson only, and each plant has its own requirements. Note that safety content here does not replace plant safety regulations.",
    "audioId": "AUD-23-02",
    "audioFile": "/audio/2-3/AUD-23-02.mp3"
   },
