@@ -38,7 +38,7 @@
    "title": "S04 · ลูกบาศก์การทดลอง (DOE Cube)",
    "displayScriptTh": "มาลองเล่นลูกบาศก์การทดลองกัน การทดลอง 2³ คือ “มุมทั้ง 8 ของลูกบาศก์” สีบอกแรงดึง (ส้ม = สูง), คลิกที่จุดเพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น จุดที่เลือก 57.9 N (+, +, +) 190 °C, 6 bar, 15 mm/s เฉลี่ยมุม = 48.74 N, เฉลี่ย center = 50.74 N แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ผลสาธิตจาก 8 มุม + center” กัน",
    "ttsCleanTh": "มาลองเล่นลูกบาศก์การทดลองกัน การทดลอง สอง กำลังสาม คือ “มุมทั้ง แปด ของลูกบาศก์” สีบอกแรงดึง (ส้ม เท่ากับ สูง), คลิกที่จุดเพื่อดูค่าที่ตั้งและผลของรันสาธิตจุดนั้น จุดที่เลือก ห้าสิบเจ็ด จุด เก้า เอ็น ( บวก , บวก , บวก ) หนึ่งร้อยเก้าสิบ องศาเซลเซียส , หก บาร์, สิบห้า มิลลิเมตร ต่อ วินาที เฉลี่ยมุม เท่ากับ สี่สิบแปด จุด เจ็ด สี่ เอ็น, เฉลี่ย เซนเตอร์ เท่ากับ ห้าสิบ จุด เจ็ด สี่ เอ็น แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ผลสาธิตจาก แปด มุม บวก เซนเตอร์” กัน",
-   "seconds": 37,
+   "seconds": 39,
    "enReference": "Let us try the DOE Cube simulator. A 2-cubed experiment is the 8 corners of a cube. Color shows tensile strength, with orange meaning high. Click a point to see the settings and results of that demo run. Selected point: 57.9 N at (+, +, +), 190 °C, 6 bar, 15 mm/s. Corner average = 48.74 N, center average = 50.74 N. Observe how the results change. Once you get it, go to Demo Results from 8 Corners plus Center.",
    "audioId": "AUD-31-04",
    "audioFile": "/audio/3-1/AUD-31-04.mp3"

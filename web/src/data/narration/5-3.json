@@ -18,7 +18,7 @@
    "title": "เป้าหมายเดียว → หลายเป้าหมาย",
    "displayScriptTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: warpage ต่ำ สเปก ≤ 12.0 mm (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน ≤ 33 s สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด warpage แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “desirability รวมเป็นคะแนนเดียว” กัน",
    "ttsCleanTh": "ในเคสนี้เราอยากได้สองอย่างพร้อมกัน: วอร์เพจ ต่ำ สเปก น้อยกว่าหรือเท่ากับ สิบสอง จุด ศูนย์ มิลลิเมตร (ยิ่งต่ำยิ่งดี) เวลารอบสั้น เพดาน น้อยกว่าหรือเท่ากับ สามสิบสาม วินาที สองอย่างนี้ขัดกันจริง: เพิ่มอุณหภูมิแม่พิมพ์ช่วยลด วอร์เพจ แต่ต้องรอเย็นนานขึ้น (เวลารอบยาว) จากนั้นไปต่อที่หน้า “ดีไซเรอบิลิตี รวมเป็นคะแนนเดียว” กัน",
-   "seconds": 27,
+   "seconds": 29,
    "enReference": "Here we want two things at once: low warpage with spec at most 12.0 mm (lower is better), and short cycle time with a ceiling of 33 s. These two conflict: raising mold temperature cuts warpage, but requires longer cooling, which lengthens cycle time. Next, let us go to Desirability Combined into One Score.",
    "audioId": "AUD-53-02",
    "audioFile": "/audio/5-3/AUD-53-02.mp3"
@@ -38,7 +38,7 @@
    "title": "S12 · Optimizer Challenge",
    "displayScriptTh": "มาลองเล่น Optimizer Challenge กัน เป้าหมายคู่: warpage ต่ำ (≤ 12 mm) และเวลารอบ ≤ 33 s หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย warpage ทำนาย 12.277 mm (ช่วง ±2SD 12.177 ถึง 12.377 ), เวลารอบ 31.2 s, warpage ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “confirm run: ขั้นที่คนมักข้าม” กัน",
    "ttsCleanTh": "มาลองเล่น ออปติไมเซอร์ แชลเลนจ์ กัน เป้าหมายคู่: วอร์เพจ ต่ำ ( น้อยกว่าหรือเท่ากับ สิบสอง มิลลิเมตร) และเวลารอบ น้อยกว่าหรือเท่ากับ สามสิบสาม วินาที หาจุดที่ “ผ่านทั้งสองข้อ” ยังไม่ผ่านเป้าหมาย วอร์เพจ ทำนาย สิบสอง จุด สอง เจ็ด เจ็ด มิลลิเมตร (ช่วง บวกลบ สองเอสดี สิบสอง จุด หนึ่ง เจ็ด เจ็ด ถึง สิบสอง จุด สาม เจ็ด เจ็ด ), เวลารอบ สามสิบเอ็ด จุด สอง วินาที, วอร์เพจ ยังเกินเป้า แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “คอนเฟิร์ม รัน: ขั้นที่คนมักข้าม” กัน",
-   "seconds": 35,
+   "seconds": 37,
    "enReference": "Let us try the Optimizer Challenge. Dual goal: low warpage (at most 12 mm) and cycle time at most 33 s. Find a point that passes both. Not passing yet: predicted warpage 12.277 mm (plus/minus 2SD interval 12.177 to 12.377), cycle time 31.2 s, warpage still over target. Observe how the results change. Once you get it, go to Confirm Run: The Step People Skip.",
    "audioId": "AUD-53-04",
    "audioFile": "/audio/5-3/AUD-53-04.mp3"
