@@ -18,7 +18,7 @@
    "title": "กราฟที่ต้องดูทุกครั้งที่มีปัจจัยตั้งแต่ 2 ตัว",
    "displayScriptTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น A กับ B) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย y ของทุกวันที่ A อยู่ระดับนั้นและ B อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน x = ระดับของ B สองเส้น = A ต่ำ / A สูง จากนั้นไปต่อที่หน้า “S06, วาดกราฟ interaction เอง” กัน",
    "ttsCleanTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น เอ กับ บี) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย วาย ของทุกวันที่ เอ อยู่ระดับนั้นและ บี อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน เอ็กซ์ เท่ากับ ระดับของ บี สองเส้น เท่ากับ เอ ต่ำ หรือ เอ สูง จากนั้นไปต่อที่หน้า “เอสศูนย์หก, วาดกราฟ อินเทอร์แอกชัน เอง” กัน",
-   "seconds": 20,
+   "seconds": 26,
    "enReference": "How to draw it: pick a factor pair like A and B, and calculate cell means by averaging y for every run at each A and B combination, collapsing other factors. Put B's levels on the x-axis, and draw two lines for low A and high A. Next, let us go to S06, Draw Your Own Interaction Plot.",
    "audioId": "AUD-33-02",
    "audioFile": "/audio/3-3/AUD-33-02.mp3"
@@ -38,7 +38,7 @@
    "title": "ตัวเลขสาธิตจาก 8 รัน",
    "displayScriptTh": "เส้น A ต่ำ: 41.80 → 45.05 (ชัน +3.25) เส้น A สูง: 49.95 → 58.15 (ชัน +8.20) ขนาด interaction = (58.15 + 41.80)/2 − (45.05 + 49.95)/2 = +2.475 N ชันไม่เท่ากัน ⇒ มี interaction แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง จากนั้นไปต่อที่หน้า “เทียบคู่ที่ไม่มี interaction” กัน",
    "ttsCleanTh": "เส้น เอ ต่ำ: สี่สิบเอ็ด จุด แปด ศูนย์ ไปยัง สี่สิบห้า จุด ศูนย์ ห้า (ชัน บวก สาม จุด สอง ห้า) เส้น เอ สูง: สี่สิบเก้า จุด เก้า ห้า ไปยัง ห้าสิบแปด จุด หนึ่ง ห้า (ชัน บวก แปด จุด สอง ศูนย์) ขนาด อินเทอร์แอกชัน เท่ากับ (ห้าสิบแปด จุด หนึ่ง ห้า บวก สี่สิบเอ็ด จุด แปด ศูนย์) หาร สอง ลบ (สี่สิบห้า จุด ศูนย์ ห้า บวก สี่สิบเก้า จุด เก้า ห้า) หาร สอง เท่ากับ บวก สอง จุด สี่ เจ็ด ห้า เอ็น ชันไม่เท่ากัน แปลว่า มี อินเทอร์แอกชัน แรงกดช่วยได้มากกว่าตอนอุณหภูมิสูง จากนั้นไปต่อที่หน้า “เทียบคู่ที่ไม่มี อินเทอร์แอกชัน” กัน",
-   "seconds": 22,
+   "seconds": 42,
    "enReference": "Low A line goes from 41.80 to 45.05, slope +3.25. High A line goes from 49.95 to 58.15, slope +8.20. Interaction size = (58.15 + 41.80)/2 minus (45.05 + 49.95)/2 = +2.475 N. Unequal slopes mean interaction exists: pressure helps much more at high temperature. Next, let us go to Comparing Pairs Without Interaction.",
    "audioId": "AUD-33-04",
    "audioFile": "/audio/3-3/AUD-33-04.mp3"

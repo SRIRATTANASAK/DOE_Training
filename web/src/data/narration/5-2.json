@@ -58,7 +58,7 @@
    "title": "สรุปหนึ่งหน้า",
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ contour คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน grid 41×41 คือ 11.827 mm ที่ x₁ = 0.550, x₂ = 0.450 จุด optimal ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: contour plot response surface grid search ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 6 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ คอนทัวร์ คือเส้นที่ค่าผลตอบเท่ากันทุกจุด ระยะห่างของเส้นบอกความชัน ค่าต่ำสุดบน กริด สี่สิบเอ็ด คูณ สี่สิบเอ็ด คือ สิบเอ็ด จุด แปด สอง เจ็ด มิลลิเมตร ที่ เอ็กซ์ หนึ่ง เท่ากับ ศูนย์ จุด ห้า ห้า ศูนย์, เอ็กซ์ สอง เท่ากับ ศูนย์ จุด สี่ ห้า ศูนย์ จุด ออปทิมอล ต้องแปลงกลับเป็นหน่วยจริงก่อนตั้งเครื่อง คำสำคัญ: คอนทัวร์ พลอต รีสปอนส์ เซอร์เฟซ กริด เสิร์ช ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ หก ข้อ” กัน",
-   "seconds": 26,
+   "seconds": 30,
    "enReference": "Quick recap before moving on. A contour is a line of equal response everywhere along it, and spacing shows slope. The minimum on the 41-by-41 grid is 11.827 mm at x1 = 0.550, x2 = 0.450. Optimal points must be converted back to real units before setting the machine. Key terms: contour plot, response surface, grid search. When ready, go to the 6-Question Understanding Check.",
    "audioId": "AUD-52-06",
    "audioFile": "/audio/5-2/AUD-52-06.mp3"
@@ -68,7 +68,7 @@
    "title": "เช็กความเข้าใจ 6 ข้อ",
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
+   "seconds": 10,
    "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-52-07",
    "audioFile": "/audio/5-2/AUD-52-07.mp3"

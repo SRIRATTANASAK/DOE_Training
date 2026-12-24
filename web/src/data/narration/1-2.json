@@ -78,7 +78,7 @@
    "title": "เช็กความเข้าใจ 6 ข้อ",
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
+   "seconds": 11,
    "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-12-08",
    "audioFile": "/audio/1-2/AUD-12-08.mp3"

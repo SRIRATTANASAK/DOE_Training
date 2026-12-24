@@ -8,7 +8,7 @@
    "title": "เริ่มบทเรียน",
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 5.1 เมื่อรู้แล้วว่าปัจจัยไหนสำคัญ คำถามต่อไปคือตั้งค่าเท่าไร บทนี้พาคุณอ่าน dashboard ของ main effect และ interaction เพื่อตอบคำถามนั้น",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ ห้า จุด หนึ่ง เมื่อรู้แล้วว่าปัจจัยไหนสำคัญ คำถามต่อไปคือตั้งค่าเท่าไร บทนี้พาคุณอ่าน แดชบอร์ด ของ เมน เอฟเฟกต์ และ อินเทอร์แอกชัน เพื่อตอบคำถามนั้น",
-   "seconds": 13,
+   "seconds": 11,
    "enReference": "Welcome to Lesson 5.1. Once you know which factors matter, the next question is what values to set. This lesson teaches you to read a main effect and interaction dashboard to answer that.",
    "audioId": "AUD-51-01",
    "audioFile": "/audio/5-1/AUD-51-01.mp3"
@@ -18,7 +18,7 @@
    "title": "จาก “ปัจจัยไหนสำคัญ” สู่ “ตั้งเท่าไร”",
    "displayScriptTh": "หลัง D3–D4 เรารู้ว่า A, B สำคัญและมี interaction แต่ยังไม่รู้ว่าจุดที่ดีที่สุดอยู่ตรงไหน เพราะ factorial 2 ระดับได้แค่ ระนาบ (เส้นตรง) ไม่ใช่ พื้นผิวโค้ง สัญญาณที่บอกว่าต้องเปลี่ยน: center point สูง/ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง +2.00 N) จากนั้นไปต่อที่หน้า “CCD: ดีไซน์สำหรับ fit กำลังสอง” กัน",
    "ttsCleanTh": "หลัง ดีสาม ถึง ดีสี่ เรารู้ว่า เอ, บี สำคัญและมี อินเทอร์แอกชัน แต่ยังไม่รู้ว่าจุดที่ดีที่สุดอยู่ตรงไหน เพราะ แฟกทอเรียล สอง ระดับได้แค่ ระนาบ (เส้นตรง) ไม่ใช่ พื้นผิวโค้ง สัญญาณที่บอกว่าต้องเปลี่ยน: เซนเตอร์ พอยต์ สูง หรือ ต่ำกว่าค่าเฉลี่ยมุมอย่างชัดเจน (ในเคสแรงดึง ความโค้ง บวก สอง จุด ศูนย์ ศูนย์ เอ็น) จากนั้นไปต่อที่หน้า “ซีซีดี: ดีไซน์สำหรับ ฟิต กำลังสอง” กัน",
-   "seconds": 26,
+   "seconds": 32,
    "enReference": "After D3 and D4, we know A and B matter and interact, but not where the optimum lies, because a 2-level factorial only gives a flat plane, not a curved surface. Signal to switch: center point is clearly above or below the corner average, like +2.00 N curvature in the tensile case. Next, let us go to CCD: Design for Quadratic Fit.",
    "audioId": "AUD-51-02",
    "audioFile": "/audio/5-1/AUD-51-02.mp3"
@@ -28,7 +28,7 @@
    "title": "CCD: ดีไซน์สำหรับ fit กำลังสอง",
    "displayScriptTh": "CCD: ดีไซน์สำหรับ fit กำลังสอง รวม 13 รัน สำหรับ 2 ปัจจัย ถ้าใช้ 3 ปัจจัยจะเป็น 8 + 6 + 5 = 19 รัน จากนั้นไปต่อที่หน้า “S10, แดชบอร์ด effect ของพื้นผิว” กัน",
    "ttsCleanTh": "ซีซีดี: ดีไซน์สำหรับ ฟิต กำลังสอง รวม สิบสาม รัน สำหรับ สอง ปัจจัย ถ้าใช้ สาม ปัจจัยจะเป็น แปด บวก หก บวก ห้า เท่ากับ สิบเก้า รัน จากนั้นไปต่อที่หน้า “เอสหนึ่งศูนย์, แดชบอร์ด เอฟเฟกต์ ของพื้นผิว” กัน",
-   "seconds": 13,
+   "seconds": 15,
    "enReference": "CCD: design for quadratic fit, totaling 13 runs for 2 factors. With 3 factors, it takes 8 + 6 + 5 = 19 runs. Next, let us go to S10, Surface Effect Dashboard.",
    "audioId": "AUD-51-03",
    "audioFile": "/audio/5-1/AUD-51-03.mp3"
@@ -78,7 +78,7 @@
    "title": "สรุปหนึ่งหน้า",
    "displayScriptTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี center point แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด axial เพื่อ fit แบบจำลองกำลังสอง CCD = 2^k factorial + 2k axial (±1.414) + center 5 จุด รวม 13 รันสำหรับ 2 ปัจจัย (3 ปัจจัย = 8 + 6 + 5 = 19 รัน) ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน (±2SD) เสมอ คำสำคัญ: RSM ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ 5 ข้อ” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ ก่อนไปต่อ เมื่อมี เซนเตอร์ พอยต์ แล้วพบว่าพื้นผิวโค้ง ต้องเพิ่มจุด แอกเซียล เพื่อ ฟิต แบบจำลองกำลังสอง ซีซีดี เท่ากับ สอง กำลัง เค แฟกทอเรียล บวก สองเค แอกเซียล ( บวกลบ หนึ่ง จุด สี่ หนึ่ง สี่) บวก เซนเตอร์ ห้า จุด รวม สิบสาม รันสำหรับ สอง ปัจจัย (สาม ปัจจัย เท่ากับ แปด บวก หก บวก ห้า เท่ากับ สิบเก้า รัน) ค่าทำนายต้องมาพร้อมช่วงความไม่แน่นอน ( บวกลบ สองเอสดี) เสมอ คำสำคัญ: อาร์เอสเอ็ม ถ้าพร้อมแล้วไปต่อที่หน้า “เช็กความเข้าใจ ห้า ข้อ” กัน",
-   "seconds": 28,
+   "seconds": 39,
    "enReference": "Quick recap before moving on. When center points reveal a curved surface, add axial points to fit a quadratic model. CCD equals 2-to-the-k factorial plus 2k axial points at plus/minus 1.414 plus 5 center points, totaling 13 runs for 2 factors (3 factors take 8 plus 6 plus 5, so 19 runs). Predictions must always include an uncertainty interval of plus/minus 2SD. Key term: RSM. When ready, go to the 5-Question Understanding Check.",
    "audioId": "AUD-51-08",
    "audioFile": "/audio/5-1/AUD-51-08.mp3"
@@ -88,7 +88,7 @@
    "title": "เช็กความเข้าใจ 5 ข้อ",
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 5 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน ห้า ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
+   "seconds": 10,
    "enReference": "This is a 5-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-51-09",
    "audioFile": "/audio/5-1/AUD-51-09.mp3"

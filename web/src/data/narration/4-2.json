@@ -8,7 +8,7 @@
    "title": "เริ่มบทเรียน",
    "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 4.2 บทนี้อธิบายคำว่า Alias และ confounding ด้วยภาษาคนทำงาน พร้อมบอกว่า resolution III, IV และ V ให้อะไรได้ และห้ามสรุปอะไร",
    "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ สี่ จุด สอง บทนี้อธิบายคำว่า อะเลียส และ คอนฟาวนดิง ด้วยภาษาคนทำงาน พร้อมบอกว่า เรโซลูชัน สาม, สี่ และ ห้า ให้อะไรได้ และห้ามสรุปอะไร",
-   "seconds": 12,
+   "seconds": 14,
    "enReference": "Welcome to Lesson 4.2. This lesson explains alias and confounding in plain shop-floor language, and shows what resolution III, IV, and V can tell you and what you must never conclude.",
    "audioId": "AUD-42-01",
    "audioFile": "/audio/4-2/AUD-42-01.mp3"
@@ -38,7 +38,7 @@
    "title": "S08 · Alias Explorer",
    "displayScriptTh": "มาลองเล่น Alias Explorer กัน เลือกดีไซน์ แล้วดูว่า “main effect ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก generator จริง ไม่ใช่ตารางสำเร็จรูป defining relation: I = ABCD resolution 4 resolution IV main แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง res III ที่ต้องระวัง” กัน",
    "ttsCleanTh": "มาลองเล่น อะเลียส เอ็กซ์พลอเรอร์ กัน เลือกดีไซน์ แล้วดูว่า “เมน เอฟเฟกต์ ที่คุณอ่านได้” จริง ๆ แล้วเป็นผลรวมของอะไรบ้าง คำนวณจาก เจเนอเรเตอร์ จริง ไม่ใช่ตารางสำเร็จรูป ดีไฟน์นิง รีเลชัน: ไอ เท่ากับ เอ บี ซี ดี เรโซลูชัน สี่ เรโซลูชัน สี่ เมน แล้วสังเกตดูว่าผลลัพธ์เปลี่ยนไปอย่างไร เล่นจนเข้าใจแล้วไปต่อที่หน้า “ตัวอย่าง เรส สาม ที่ต้องระวัง” กัน",
-   "seconds": 27,
+   "seconds": 31,
    "enReference": "Let us try the Alias Explorer. Pick a design and see what the main effect you read is actually a sum of, calculated from the real generator rather than a lookup table. Defining relation: I = ABCD, resolution 4, resolution IV. Observe how the results change. Once you get it, go to A Resolution III Example to Watch Out For.",
    "audioId": "AUD-42-04",
    "audioFile": "/audio/4-2/AUD-42-04.mp3"

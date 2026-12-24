@@ -18,7 +18,7 @@
    "title": "เคส capstone: ระยะห่าง (gap) ของชิ้นงานประกอบ",
    "displayScriptTh": "สเปก: 10.00 ± 0.20 mm (LSL 9.80, USL 10.20) ลูกค้าบ่นว่า “ระยะไม่คงที่” ทำให้ประกอบยาก วัดล่าสุด 20 ชิ้น: ไม่มีชิ้นใดหลุดสเปก แต่ค่าเฉลี่ยอยู่ที่ 10.10 mm จากนั้นไปต่อที่หน้า “คำนวณ baseline” กัน",
    "ttsCleanTh": "สเปก: สิบ จุด ศูนย์ ศูนย์ บวกลบ ศูนย์ จุด สอง ศูนย์ มิลลิเมตร (แอลเอสแอล เก้า จุด แปด ศูนย์, ยูเอสแอล สิบ จุด สอง ศูนย์) ลูกค้าบ่นว่า “ระยะไม่คงที่” ทำให้ประกอบยาก วัดล่าสุด ยี่สิบ ชิ้น: ไม่มีชิ้นใดหลุดสเปก แต่ค่าเฉลี่ยอยู่ที่ สิบ จุด หนึ่ง ศูนย์ มิลลิเมตร จากนั้นไปต่อที่หน้า “คำนวณ เบสไลน์” กัน",
-   "seconds": 16,
+   "seconds": 23,
    "enReference": "Spec: 10.00 plus/minus 0.20 mm (LSL 9.80, USL 10.20). The customer complains of inconsistent spacing making assembly hard. Latest 20 parts measured: none out of spec, but the mean sits at 10.10 mm. Next, let us go to Calculate Baseline.",
    "audioId": "AUD-61-02",
    "audioFile": "/audio/6-1/AUD-61-02.mp3"
@@ -88,7 +88,7 @@
    "title": "เช็กความเข้าใจ 6 ข้อ",
    "displayScriptTh": "ทดสอบความเข้าใจชุดนี้ จำนวน 6 ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจชุดนี้ จำนวน หก ข้อ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
-   "seconds": 8,
+   "seconds": 11,
    "enReference": "This is a 6-question understanding check. Read each question carefully to see if it asks for a definition, a calculation, or an interpretation, then pick your answer.",
    "audioId": "AUD-61-09",
    "audioFile": "/audio/6-1/AUD-61-09.mp3"
