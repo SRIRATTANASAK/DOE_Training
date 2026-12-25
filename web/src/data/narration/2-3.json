@@ -26,10 +26,10 @@
   {
    "index": 2,
    "title": "ระบบวัดต้องผ่านก่อน (%GRR)",
-   "displayScriptTh": "เกณฑ์ Variable MSA ของโรงงาน: %GRR น้อยกว่า 10% คือผ่านและใช้ได้ ช่วง 10% ถึง 30% ใช้ด้วยความระวังและต้องมี Verification จาก Management ก่อนใช้งาน ถ้ามากกว่า 30% คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ effect จะจมใน noise",
-   "ttsCleanTh": "เกณฑ์ แวริเอเบิล เอ็มเอสเอ ของโรงงาน: เปอร์เซ็นต์ จีอาร์อาร์ น้อยกว่า สิบ เปอร์เซ็นต์ คือผ่านและใช้ได้ ช่วง สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ด้วยความระวังและต้องมี เวริฟิเคชัน จาก แมเนจเมนต์ ก่อนใช้งาน ถ้ามากกว่า สามสิบ เปอร์เซ็นต์ คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ เอฟเฟกต์ จะจมใน นอยส์",
-   "seconds": 22,
-   "enReference": "Plant Variable MSA criteria: %GRR under 10% is acceptable; 10% to 30% is usable with caution and requires Management Verification before use; over 30% fails, tag out and remove from the line, because large gauge noise buries the real effect.",
+   "displayScriptTh": "เกณฑ์ Variable MSA ของโรงงาน: %GRR ไม่เกิน 10% คือผ่านและใช้ได้ มากกว่า 10% ถึง 30% ใช้ด้วยความระวังและต้องมี Verification จาก Management ก่อนใช้งาน ถ้ามากกว่า 30% คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ effect จะจมใน noise และต้องมี ndc ไม่น้อยกว่า 5 ด้วย ผ่านตัวใดตัวหนึ่งไม่ได้ ถ้ามีทั้ง %Tolerance และ %SV ให้ยึด %Tolerance",
+   "ttsCleanTh": "เกณฑ์ แวริเอเบิล เอ็มเอสเอ ของโรงงาน: เปอร์เซ็นต์ จีอาร์อาร์ ไม่เกิน สิบ เปอร์เซ็นต์ คือผ่านและใช้ได้ มากกว่า สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ด้วยความระวังและต้องมี เวริฟิเคชัน จาก แมเนจเมนต์ ก่อนใช้งาน ถ้ามากกว่า สามสิบ เปอร์เซ็นต์ คือไม่ผ่าน ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ เพราะถ้าเสียงเครื่องวัดใหญ่ เอฟเฟกต์ จะจมใน นอยส์ และต้องมี เอ็นดีซี ไม่น้อยกว่า ห้า ด้วย ผ่านตัวใดตัวหนึ่งไม่ได้ ถ้ามีทั้ง เปอร์เซ็นต์ ทอเลอแรนซ์ และ เปอร์เซ็นต์ เอสวี ให้ยึด เปอร์เซ็นต์ ทอเลอแรนซ์",
+   "seconds": 33,
+   "enReference": "Plant Variable MSA criteria: %GRR of 10% or less passes and is acceptable; over 10% up to 30% is usable with caution and requires Management Verification before use; over 30% fails, so tag it out and remove it from the line, because large gauge noise buries the real effect. An ndc of at least 5 is also required; passing only one of the two is not acceptable. When both %Tolerance and %SV exist, use %Tolerance.",
    "audioId": "AUD-23-03",
    "audioFile": "/audio/2-3/AUD-23-03.mp3"
   },
@@ -66,10 +66,10 @@
   {
    "index": 6,
    "title": "สรุปหนึ่งหน้า",
-   "displayScriptTh": "สรุปบทที่ 2.3 ก่อนแตะเครื่องต้องมีผู้อนุมัติและเช็กความปลอดภัยให้พร้อม เกณฑ์ %GRR ของโรงงานคือน้อยกว่า 10% ใช้ได้ 10% ถึง 30% ใช้ด้วยความระวังและต้องมี Verification จาก Management มากกว่า 30% ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ ส่วนปัจจัยที่ปรับยากต้องบันทึกข้อจำกัดให้ชัด และห้ามแก้แผนย้อนหลังเด็ดขาด",
-   "ttsCleanTh": "สรุปบทที่ สอง จุด สาม ก่อนแตะเครื่องต้องมีผู้อนุมัติและเช็กความปลอดภัยให้พร้อม เกณฑ์ เปอร์เซ็นต์ จีอาร์อาร์ ของโรงงานคือน้อยกว่า สิบ เปอร์เซ็นต์ ใช้ได้ สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ด้วยความระวังและต้องมี เวริฟิเคชัน จาก แมเนจเมนต์ มากกว่า สามสิบ เปอร์เซ็นต์ ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ ส่วนปัจจัยที่ปรับยากต้องบันทึกข้อจำกัดให้ชัด และห้ามแก้แผนย้อนหลังเด็ดขาด",
-   "seconds": 28,
-   "enReference": "Summary of Lesson 2.3: Before touching the machine, get sign-off and check safety. Plant %GRR criteria: under 10% is acceptable, 10% to 30% requires caution and Management Verification, and over 30% must be tagged out and removed from the line. For hard-to-change factors, log the constraint clearly, and never edit the plan retroactively.",
+   "displayScriptTh": "สรุปบทที่ 2.3 ก่อนแตะเครื่องต้องมีผู้อนุมัติและเช็กความปลอดภัยให้พร้อม เกณฑ์ %GRR ของโรงงานคือไม่เกิน 10% ใช้ได้ มากกว่า 10% ถึง 30% ใช้ด้วยความระวังและต้องมี Verification จาก Management มากกว่า 30% ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ และ ndc ต้องไม่น้อยกว่า 5 ส่วนปัจจัยที่ปรับยากต้องบันทึกข้อจำกัดให้ชัด และห้ามแก้แผนย้อนหลังเด็ดขาด",
+   "ttsCleanTh": "สรุปบทที่ สอง จุด สาม ก่อนแตะเครื่องต้องมีผู้อนุมัติและเช็กความปลอดภัยให้พร้อม เกณฑ์ เปอร์เซ็นต์ จีอาร์อาร์ ของโรงงานคือไม่เกิน สิบ เปอร์เซ็นต์ ใช้ได้ มากกว่า สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ด้วยความระวังและต้องมี เวริฟิเคชัน จาก แมเนจเมนต์ มากกว่า สามสิบ เปอร์เซ็นต์ ให้แขวนป้ายห้ามใช้และนำออกจากไลน์ และ เอ็นดีซี ต้องไม่น้อยกว่า ห้า ส่วนปัจจัยที่ปรับยากต้องบันทึกข้อจำกัดให้ชัด และห้ามแก้แผนย้อนหลังเด็ดขาด",
+   "seconds": 31,
+   "enReference": "Summary of Lesson 2.3: Before touching the machine, get sign-off and check safety. Plant %GRR criteria: 10% or less is acceptable; over 10% up to 30% requires caution and Management Verification; over 30% must be tagged out and removed from the line; and ndc must be at least 5. For hard-to-change factors, log the constraint clearly, and never edit the plan retroactively.",
    "audioId": "AUD-23-07",
    "audioFile": "/audio/2-3/AUD-23-07.mp3"
   },
