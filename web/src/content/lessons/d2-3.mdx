@@ -21,12 +21,12 @@ keywords:
   - confirmation run
 summary:
   - 'ก่อนแตะเครื่องต้องมีผู้อนุมัติ ตรวจความปลอดภัยที่ระดับสุดขั้ว และตกลงวิธีจัดการงานระหว่างทดลอง (เนื้อหาความปลอดภัยนี้ไม่แทนระเบียบความปลอดภัยของโรงงาน)'
-  - 'เกณฑ์ Variable MSA ของโรงงาน: %GRR < 10% ใช้ได้ · 10%–30% ใช้ด้วยความระวังโดยต้องมี Verification จาก Management · > 30% ไม่ผ่าน แขวนป้ายห้ามใช้และนำออกจากไลน์'
+  - 'เกณฑ์ Variable MSA ของโรงงาน: %GRR ≤ 10% ใช้ได้ · > 10%–30% ใช้ด้วยความระวังโดยต้องมี Verification จาก Management · > 30% ไม่ผ่าน แขวนป้ายห้ามใช้และนำออกจากไลน์ · ต้องมี ndc ≥ 5 ด้วย · มีทั้ง %Tolerance และ %SV ให้ยึด %Tolerance'
   - 'ปัจจัยที่ปรับยากทำให้สุ่มไม่สมบูรณ์ effect อาจปนกับการเปลี่ยนตามเวลา จึงต้องทำซ้ำชุดแบบสุ่มลำดับระดับ ใส่ center point กลางชุด และบันทึกข้อจำกัด'
   - 'ระหว่างรันห้ามแก้แผนย้อนหลัง ตกลงเกณฑ์ผ่านก่อนเห็นข้อมูล เตรียมแผนย้อนกลับ และทำ confirm run ก่อนเปลี่ยนค่าตั้งจริง'
 summaryEn:
   - 'Before touching the machine, get sign-off, check safety at extreme levels, and agree on how to handle trial parts (this safety content does not replace plant safety regulations).'
-  - 'Plant Variable MSA criteria: %GRR < 10% acceptable · 10%–30% use with caution with Management Verification · > 30% fail, tag out and remove from the line.'
+  - 'Plant Variable MSA criteria: %GRR ≤ 10% acceptable · > 10%–30% use with caution with Management Verification · > 30% fail, tag out and remove from the line · ndc ≥ 5 is also required · when both %Tolerance and %SV exist, use %Tolerance.'
   - 'Hard-to-change factors limit randomization so effects may mix with time drift; replicate blocks in random level order, add center points, and log the constraint.'
   - 'During runs, never edit the plan retroactively, agree on pass criteria before seeing data, keep a rollback plan, and run a confirmation run before changing standard settings.'
 quiz:
@@ -63,8 +63,8 @@ quiz:
     why: 'เมื่อความแปรปรวนจากเครื่องวัดสูง ความแตกต่างจริงของปัจจัยจะถูกกลบด้วยความคลาดเคลื่อนของการวัด'
     whyEn: 'When measurement variation is high, real factor differences are masked by measurement error.'
   - id: d23-q3
-    question: 'ผลวัด %GRR ของเครื่องวัด 3 ตัว คือ 8%, 18%, และ 35% ข้อใดตัดสินตามเกณฑ์โรงงานได้ถูกต้อง'
-    questionEn: 'Three gauges have %GRR of 8%, 18%, and 35%. Which decision follows plant criteria?'
+    question: 'ผลวัด %GRR ของเครื่องวัด 3 ตัว คือ 8%, 18%, และ 35% โดยทุกตัวมี ndc ≥ 5 ข้อใดตัดสินตามเกณฑ์โรงงานได้ถูกต้อง'
+    questionEn: 'Three gauges have %GRR of 8%, 18%, and 35%, all with ndc ≥ 5. Which decision follows plant criteria?'
     choices:
       - '8% ใช้ได้ · 18% ใช้ได้เมื่อ Management ยืนยัน (Verification) · 35% แขวนป้ายห้ามใช้และนำออกจากไลน์'
       - '8% ใช้ได้ · 18% ใช้ได้เลยไม่ต้องยืนยัน · 35% ใช้ด้วยความระวัง'
@@ -76,8 +76,8 @@ quiz:
       - '8% use with caution · 18% fail · 35% remove from line'
       - '8% acceptable · 18% tag out · 35% usable with Management Verification'
     answer: 0
-    why: 'เกณฑ์โรงงาน: < 10% ผ่าน/ใช้ได้, 10%–30% ใช้ด้วยความระวังโดยต้องมี Verification จาก Management, > 30% ไม่ผ่านให้แขวนป้ายห้ามใช้และนำออกจากไลน์'
-    whyEn: 'Plant criteria: < 10% acceptable, 10%–30% use with caution with Management Verification, > 30% fail—tag out and remove from the line.'
+    why: 'เกณฑ์โรงงาน: ≤ 10% ผ่าน/ใช้ได้, > 10%–30% ใช้ด้วยความระวังโดยต้องมี Verification จาก Management, > 30% ไม่ผ่านให้แขวนป้ายห้ามใช้และนำออกจากไลน์ (ถ้า ndc < 5 ห้ามใช้)'
+    whyEn: 'Plant criteria: ≤ 10% acceptable, > 10%–30% use with caution with Management Verification, > 30% fail—tag out and remove from the line (if ndc < 5, do not use).'
   - id: d23-q4
     question: 'ปัจจัยที่ปรับยาก (เช่น อุณหภูมิเตา) ทำให้ต้องระวังเรื่องใดมากที่สุด'
     questionEn: 'What must you watch out for most with a hard-to-change factor (e.g., furnace temperature)?'
@@ -171,15 +171,21 @@ import SlideVisual from '../../components/SlideVisual.astro';
 
 | ค่า %GRR | การตัดสินใจตามเกณฑ์โรงงาน |
 |---|---|
-| `< 10%` | ผ่าน / ใช้ได้ |
-| `10% ถึง 30%` | ใช้ด้วยความระวัง ต้องมีการยืนยัน (Verification) จาก Management ก่อนใช้งาน |
+| `≤ 10%` | ผ่าน / ใช้ได้ |
+| `> 10% ถึง 30%` | ใช้ด้วยความระวัง ต้องมีการยืนยัน (Verification) จาก Management ก่อนใช้งาน |
 | `> 30%` | ไม่ผ่าน แขวนป้ายห้ามใช้และนำออกจากไลน์ผลิต |
+
+ต้องผ่านทั้ง `%GRR` และ `ndc ≥ 5` ถ้า `ndc < 5` ห้ามใช้ ไม่ว่า `%GRR` เท่าไร
+
+เมื่อมีทั้ง `%Tolerance` และ `%SV` ให้ยึด `%Tolerance`
 
 | %GRR | Plant decision criteria |
 |---|---|
-| `< 10%` | Acceptable / pass |
-| `10% to 30%` | Use with caution; requires Management Verification before use |
+| `≤ 10%` | Acceptable / pass |
+| `> 10% to 30%` | Use with caution; requires Management Verification before use |
 | `> 30%` | Fail; tag out and remove from the production line |
+
+<En>Must pass both `%GRR` and `ndc ≥ 5`; if `ndc < 5`, do not use regardless of `%GRR`. When both `%Tolerance` and `%SV` exist, use `%Tolerance`.</En>
 
 ## ปัจจัยที่ปรับยากและการสุ่ม
 

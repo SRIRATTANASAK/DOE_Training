@@ -189,8 +189,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'ก่อนแตะเครื่อง: 3 กล่องต้องพร้อม (ตัวอย่างประกอบการเรียน ไม่แทนระเบียบความปลอดภัยของโรงงาน)',
     },
     '2': {
-      alt: 'Three %GRR bands from left to right: green under 10% pass/acceptable, yellow 10% to 30% use with caution with Management Verification, red over 30% fail tag out and remove from line, plus bottom box noting large gauge noise buries the effect.',
-      caption: 'เกณฑ์ %GRR ของโรงงาน: < 10% ผ่าน · 10%–30% Verification · > 30% นำออกจากไลน์',
+      alt: 'Three %GRR bands from left to right: green ≤ 10% pass/acceptable, yellow >10% to 30% use with caution with Management Verification, red over 30% fail tag out and remove from line, plus bottom box noting large gauge noise buries the effect.',
+      caption: 'เกณฑ์ %GRR ของโรงงาน: ≤ 10% ผ่าน · >10%–30% Verification · > 30% นำออกจากไลน์ · ต้องมี ndc ≥ 5',
     },
     '3': {
       alt: 'Timeline of 3 run blocks grouped by Low, Medium, High furnace temperature (2 hours per change), red warning on incomplete randomization mixing effect with time drift, and 2 mitigation methods: replicate blocks in random order, center point mid-block, and log constraints.',
@@ -205,8 +205,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'แบบฝึกหัด 2 ระดับ: Guided (เช็กลิสต์ไลน์จริง 11 รัน) และ Independent (แผนรัน 5 บรรทัด)',
     },
     summary: {
-      alt: 'Three summary cards: Sign-off and safety before touching machine, %GRR criteria (<10% pass, 10%-30% Verification, >30% remove), and hard-to-change factors (log constraints and never edit plan retroactively).',
-      caption: 'สรุป 2.3: อนุมัติ+ปลอดภัย · เกณฑ์ %GRR · บันทึกข้อจำกัดและห้ามแก้แผนย้อนหลัง',
+      alt: 'Three summary cards: Sign-off and safety before touching machine, %GRR criteria (≤10% pass, >10%–30% Verification, >30% remove), and hard-to-change factors (log constraints and never edit plan retroactively).',
+      caption: 'สรุป 2.3: อนุมัติ+ปลอดภัย · เกณฑ์ %GRR · บันทึกข้อจำกัดและห้ามแก้แผนย้อนหลัง · ต้องมี ndc ≥ 5',
     },
     quiz: {
       alt: '6-question understanding check for Lesson 2.3 with three question type tags: definition, calculation, and interpretation.',
