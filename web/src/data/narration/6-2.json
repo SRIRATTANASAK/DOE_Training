@@ -16,7 +16,7 @@
   {
    "index": 1,
    "title": "เฟส 1: คัด 10 ปัจจัยด้วย 16 รัน",
-   "displayScriptTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.3): ค่าใช้จ่ายเฟส 1: 16 รัน × 1, 200 บาท = 19, 200 บาท, เวลาราว 2 วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)” กัน",
+   "displayScriptTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก D4.3): ค่าใช้จ่ายเฟส 1: 16 รัน × 1,200 บาท = 19,200 บาท, เวลาราว 2 วัน การตัดสินใจที่ถูก: เก็บ A, F, G ไว้ และ “เก็บ J ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า J เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)” กัน",
    "ttsCleanTh": "ตัวเลขที่ใช้ตัดสินใจ (จาก ดีสี่.สาม): ค่าใช้จ่ายเฟส หนึ่ง: สิบหก รัน คูณ หนึ่งพันสองร้อย บาท เท่ากับ หนึ่งหมื่นเก้าพันสองร้อย บาท, เวลาราว สอง วัน การตัดสินใจที่ถูก: เก็บ เอ, เอฟ, จี ไว้ และ “เก็บ เจ ไว้เป็นข้อสงสัย” ไม่ใช่ตัดทิ้ง เพราะถ้า เจ เป็นของจริง การตัดทิ้งจะทำให้แก้ปัญหาไม่ตรงจุด จากนั้นไปต่อที่หน้า “เฟส สอง: ฟูล แฟกทอเรียล กับ เอ, เอฟ, จี ( บวก เจ ถ้าจะแยก)” กัน",
    "seconds": 33,
    "enReference": "Numbers for the decision from D4.3: Phase 1 cost is 16 runs times 1,200 baht = 19,200 baht, taking about 2 days. Right decision: keep A, F, and G, and keep J as a suspect rather than dropping it, because if J is real, dropping it aims at the wrong target. Next, go to Phase 2: Full Factorial with A, F, G (plus J if separating).",
@@ -26,7 +26,7 @@
   {
    "index": 2,
    "title": "เฟส 2: full factorial กับ A, F, G (+ J ถ้าจะแยก)",
-   "displayScriptTh": "เฟส 2: full factorial กับ A, F, G 2³ full factorial = 8 รัน + 3 center = 11 รัน (13, 200 บาท) ถ้าต้องการแยก J ออกจาก C×E ด้วย: เพิ่ม foldover 16 รัน หรือ full factorial 2³ อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส 2: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
+   "displayScriptTh": "เฟส 2: full factorial กับ A, F, G 2³ full factorial = 8 รัน + 3 center = 11 รัน (13,200 บาท) ถ้าต้องการแยก J ออกจาก C×E ด้วย: เพิ่ม foldover 16 รัน หรือ full factorial 2³ อีกชุดกับ C, E, J สิ่งที่ได้จากเฟส 2: effect และ interaction ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
    "ttsCleanTh": "เฟส สอง: ฟูล แฟกทอเรียล กับ เอ, เอฟ, จี สอง กำลังสาม ฟูล แฟกทอเรียล เท่ากับ แปด รัน บวก สาม เซนเตอร์ เท่ากับ สิบเอ็ด รัน (หนึ่งหมื่นสามพันสองร้อย บาท) ถ้าต้องการแยก เจ ออกจาก ซี คูณ อี ด้วย: เพิ่ม โฟลโดเวอร์ สิบหก รัน หรือ ฟูล แฟกทอเรียล สอง กำลังสาม อีกชุดกับ ซี, อี, เจ สิ่งที่ได้จากเฟส สอง: เอฟเฟกต์ และ อินเทอร์แอกชัน ที่ไม่ปนกัน ใช้ตัดสินใจได้จริง จากนั้นไปต่อที่หน้า “ตัวแปรกวนที่ต้องจัดการ” กัน",
    "seconds": 38,
    "enReference": "Phase 2: full factorial with A, F, and G. A 2-cubed full factorial is 8 runs plus 3 center points = 11 runs (13,200 baht). To also separate J from C times E, add a 16-run foldover or another 2-cubed full factorial with C, E, and J. Phase 2 gives unconfounded effects and interactions for real decisions. Next, go to Nuisance Variables to Manage.",
@@ -46,7 +46,7 @@
   {
    "index": 4,
    "title": "แบบฝึกหัด",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส 1 + เฟส 2 (16 + 11 รัน) ที่ 1, 200 บาท/รัน เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2 จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: 6.3 เฟส 3–4",
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส 1 + เฟส 2 (16 + 11 รัน) ที่ 1,200 บาท/รัน เขียนแผน 4 บรรทัด: ถ้า J ยังสงสัยหลังเฟส 2 จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน 2 อย่างในไลน์ของคุณ และบอกว่าจะ block หรือทำให้คงที่ บทถัดไป: 6.3 เฟส 3–4",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน คำนวณงบรวมเฟส หนึ่ง บวก เฟส สอง (สิบหก บวก สิบเอ็ด รัน) ที่ หนึ่งพันสองร้อย บาท ต่อ รัน เขียนแผน สี่ บรรทัด: ถ้า เจ ยังสงสัยหลังเฟส สอง จะยืนยันอย่างไร ใช้กี่รัน ระบุตัวแปรกวน สอง อย่างในไลน์ของคุณ และบอกว่าจะ บล็อก หรือทำให้คงที่ บทถัดไป: หก จุด สาม เฟส สาม ถึง สี่",
    "seconds": 25,
    "enReference": "Time for this exercise. Calculate total budget for Phase 1 plus Phase 2 (16 + 11 runs) at 1,200 baht per run. Write a 4-line plan: if J is still suspect after Phase 2, how will you confirm it and in how many runs? Name 2 nuisance variables on your line and state whether to block or hold them constant. Next lesson: 6.3 Phases 3 to 4.",
