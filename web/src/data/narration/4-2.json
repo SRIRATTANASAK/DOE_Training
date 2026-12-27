@@ -68,7 +68,7 @@
    "title": "แบบฝึกหัด",
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน design matrix 4 รันของ C = AB ด้วยมือ แล้วตรวจว่าคอลัมน์ C ตรงกับ A×B ทุกแถว จาก I = ABCD หา alias ของ AB และของ CD ทำไมจึงสรุปได้ว่า res IV แยก main effect ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน 2 บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดชุดนี้กัน เขียน ดีไซน์ แมทริกซ์ สี่ รันของ ซี เท่ากับ เอ บี ด้วยมือ แล้วตรวจว่าคอลัมน์ ซี ตรงกับ เอ คูณ บี ทุกแถว จาก ไอ เท่ากับ เอ บี ซี ดี หา อะเลียส ของ เอ บี และของ ซี ดี ทำไมจึงสรุปได้ว่า เรส สี่ แยก เมน เอฟเฟกต์ ได้ เลือกดีไซน์ในตัวจำลอง แล้วเขียน สอง บรรทัดว่าคุณจะยืนยันผลด้วยวิธีใดก่อนลงทุน",
-   "seconds": 29,
+   "seconds": 23,
    "enReference": "Time for this exercise. Write out the 4-run design matrix for C = AB by hand and verify that column C matches A times B in every row. From I = ABCD, find the aliases of AB and CD. Why can resolution IV separate main effects? Pick a design in the simulator and write 2 lines on how you would confirm results before investing.",
    "audioId": "AUD-42-07",
    "audioFile": "/audio/4-2/AUD-42-07.mp3"
