@@ -18,7 +18,7 @@
    "title": "กราฟที่ต้องดูทุกครั้งที่มีปัจจัยตั้งแต่ 2 ตัว",
    "displayScriptTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น A กับ B) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย y ของทุกครั้งที่ A อยู่ระดับนั้นและ B อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน x = ระดับของ B สองเส้น = A ต่ำ / A สูง จากนั้นไปต่อที่หน้า “S06, วาดกราฟ interaction เอง” กัน",
    "ttsCleanTh": "หลักการวาด: เลือกคู่ปัจจัย (เช่น เอ กับ บี) คำนวณ ค่าเฉลี่ยรายช่อง เฉลี่ย วาย ของทุกครั้งที่ เอ อยู่ระดับนั้นและ บี อยู่ระดับนั้น (ปัจจัยอื่นยุบรวม) วาดแกน เอ็กซ์ เท่ากับ ระดับของ บี สองเส้น เท่ากับ เอ ต่ำ หรือ เอ สูง จากนั้นไปต่อที่หน้า “เอสศูนย์หก, วาดกราฟ อินเทอร์แอกชัน เอง” กัน",
-   "seconds": 26,
+   "seconds": 23,
    "enReference": "How to draw it: pick a factor pair like A and B, and calculate cell means by averaging y for every run at each A and B combination, collapsing other factors. Put B's levels on the x-axis, and draw two lines for low A and high A. Next, let us go to S06, Draw Your Own Interaction Plot.",
    "audioId": "AUD-33-02",
    "audioFile": "/audio/3-3/AUD-33-02.mp3"

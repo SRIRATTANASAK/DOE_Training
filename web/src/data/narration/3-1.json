@@ -28,7 +28,7 @@
    "title": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม",
    "displayScriptTh": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม 8 มุม + 3 center point = 11 รัน (ดูในใบวางแผน A4 ของ D2.2) อ่านลูกบาศก์ให้เป็น: แต่ละจุดคือ “สภาพการรันหนึ่งครั้ง” ไม่ใช่ “การลองผิดลองถูก” เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว จึงเปรียบเทียบกันได้อย่างยุติธรรม จากนั้นไปต่อที่หน้า “S04, ลูกบาศก์การทดลอง (DOE Cube)” กัน",
    "ttsCleanTh": "ตัวอย่างสาธิต: แรงดึงรอยเชื่อม แปด มุม บวก สาม เซนเตอร์ พอยต์ เท่ากับ สิบเอ็ด รัน (ดูในใบวางแผน เอสี่ ของ ดีสอง.สอง) อ่านลูกบาศก์ให้เป็น: แต่ละจุดคือ “สภาพการรันหนึ่งครั้ง” ไม่ใช่ “การลองผิดลองถูก” เพราะทุกจุดถูกเลือกไว้ล่วงหน้าและสุ่มลำดับแล้ว จึงเปรียบเทียบกันได้อย่างยุติธรรม จากนั้นไปต่อที่หน้า “เอสศูนย์สี่, ลูกบาศก์การทดลอง (ดีโออี คิวบ์)” กัน",
-   "seconds": 28,
+   "seconds": 31,
    "enReference": "Demo example: weld tensile strength, 8 corners plus 3 center points equals 11 runs, matching the D2.2 A4 planning sheet. Learn to read the cube: each point is a planned run condition, not trial and error, because every point was chosen upfront and randomized for a fair comparison. Next, let us go to S04, DOE Cube.",
    "audioId": "AUD-31-03",
    "audioFile": "/audio/3-1/AUD-31-03.mp3"
