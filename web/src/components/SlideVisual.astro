@@ -489,8 +489,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       caption: 'Contour plot · response surface: คำตอบที่ดีที่สุดอยู่ตรงไหนของพื้นที่ทดลอง?',
     },
     '1': {
-      alt: 'Warpage contour map across x1 and x2 from -1 to +1 showing isolines, worst corner (-1,-1) at ~16.7 mm in red, minimum basin ~11.8 mm in green, and diagonal steepest descent with interaction x1x2 = 0.62.',
-      caption: 'เส้น contour = ค่าผลตอบเท่ากัน (isoline) · ชิด = เปลี่ยนเร็ว · ห่าง = เปลี่ยนช้า · ลาดลงแนวทแยง (x₁x₂ = 0.62)',
+      alt: 'Warpage contour map across x1 and x2 from -1 to +1 showing isolines, worst corner (-1,-1) at ~16.7 mm in red, minimum basin ~11.8 mm in green, and a diagonal descent from the worst corner toward the upper right; the x1x2 = 0.62 interaction tilts the contours.',
+      caption: 'เส้น contour = ค่าผลตอบเท่ากัน (isoline) · ชิด = เปลี่ยนเร็ว · ห่าง = เปลี่ยนช้า · ลาดลงแนวทแยงไปขวาบน · x₁x₂ = 0.62 ทำให้เส้นเอียง',
     },
     sim: {
       alt: 'S11 Contour Explorer guide: click map to pick a point, green color bar for low warpage, 41x41 grid minimum 11.827 mm at x1 0.550, x2 0.450, and selected point in real units (~211 C, ~87 MPa).',
@@ -4006,7 +4006,7 @@ const spec = visuals[lessonId]?.[key];
             <line x1="120" y1="248" x2="274" y2="164" stroke="#d97706" stroke-width="4" stroke-dasharray="7 5" />
             <polygon points="266,158 284,155 278,172" fill="#d97706" />
             <rect x="425" y="246" width="335" height="114" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
-            <text x="592" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ลาดลงเร็วสุดตามแนวทแยง</text>
+            <text x="592" y="284" text-anchor="middle" font-size="19" font-weight="700" fill="#b45309">ลาดลงตามแนวทแยงไปขวาบน</text>
             <text x="592" y="318" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">(เพิ่ม x₁, x₂ แล้ว warpage ลด)</text>
           </g>
         </svg>
