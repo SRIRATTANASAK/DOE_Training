@@ -336,6 +336,8 @@ def spoken(text: str) -> str:
     out = text or ""
     for english, thai in sorted(PHRASES, key=lambda p: -len(p[0])):
         out = re.sub(re.escape(english), thai, out, flags=re.IGNORECASE)
+    # an ASCII hyphen used as a minus sign (not a range, code or compound word)
+    out = re.sub(r"(?<![A-Za-z0-9)\]%])-(?=\d)", "−", out)
     out = _codes(out)
     for symbol, thai in SYMBOLS:
         out = out.replace(symbol, " " + thai + " ")
